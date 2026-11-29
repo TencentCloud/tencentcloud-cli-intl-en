@@ -15,7 +15,7 @@
       "status": "online"
     },
     "CallbackStatusStatistics": {
-      "document": "This API is used to collect statistics on user receipts.\n>- Note: because of the improved security of **TencentCloud API 3.0**, **API authentication** is more complicated. We recommend you use the Tencent Cloud SMS service with the SDK.\n>- You can run this API directly in [API 3.0 Explorer](https://console.cloud.tencent.com/api/explorer?Product=sms&Version=2021-01-11&Action=SendSms), which eliminates the signature calculation steps. After it is executed successfully, API Explorer can **automatically generate** SDK code samples.",
+      "document": "This API (CallbackStatusStatistics) is used to query receipt statistics.\n>- Note: This API does not support Global SMS. It previously supported Chinese mainland SMS.",
       "input": "CallbackStatusStatisticsRequest",
       "name": "Collects statistics on receipts",
       "output": "CallbackStatusStatisticsResponse",
@@ -344,90 +344,90 @@
         {
           "disabled": false,
           "document": "Messages with receipt.",
-          "example": "",
+          "example": "1745",
           "member": "uint64",
           "name": "CallbackCount",
-          "required": true,
+          "output_required": true,
           "type": "int",
           "value_allowed_null": false
         },
         {
           "disabled": false,
           "document": "Successfully submitted SMS messages.",
-          "example": "",
+          "example": "1880",
           "member": "uint64",
           "name": "RequestSuccessCount",
-          "required": true,
+          "output_required": true,
           "type": "int",
           "value_allowed_null": false
         },
         {
           "disabled": false,
           "document": "Failed receipts.",
-          "example": "",
+          "example": "401",
           "member": "uint64",
           "name": "CallbackFailCount",
-          "required": true,
+          "output_required": true,
           "type": "int",
           "value_allowed_null": false
         },
         {
           "disabled": false,
           "document": "Successful receipts.",
-          "example": "",
+          "example": "1344",
           "member": "uint64",
           "name": "CallbackSuccessCount",
-          "required": true,
+          "output_required": true,
           "type": "int",
           "value_allowed_null": false
         },
         {
           "disabled": false,
           "document": "Carrier's internal error.",
-          "example": "",
+          "example": "0",
           "member": "uint64",
           "name": "InternalErrorCount",
-          "required": true,
+          "output_required": true,
           "type": "int",
           "value_allowed_null": false
         },
         {
           "disabled": false,
           "document": "Invalid numbers.",
-          "example": "",
+          "example": "0",
           "member": "uint64",
           "name": "InvalidNumberCount",
-          "required": true,
+          "output_required": true,
           "type": "int",
           "value_allowed_null": false
         },
         {
           "disabled": false,
           "document": "Errors such as out-of-service or power-off.",
-          "example": "",
+          "example": "401",
           "member": "uint64",
           "name": "ShutdownErrorCount",
-          "required": true,
+          "output_required": true,
           "type": "int",
           "value_allowed_null": false
         },
         {
           "disabled": false,
           "document": "Blocked mobile numbers.",
-          "example": "",
+          "example": "0",
           "member": "uint64",
           "name": "BlackListCount",
-          "required": true,
+          "output_required": true,
           "type": "int",
           "value_allowed_null": false
         },
         {
           "disabled": false,
           "document": "Carrier rate limit hits.",
-          "example": "",
+          "example": "0",
           "member": "uint64",
           "name": "FrequencyLimitCount",
-          "required": true,
+          "output_required": true,
           "type": "int",
           "value_allowed_null": false
         }
@@ -440,7 +440,7 @@
         {
           "disabled": false,
           "document": "Start time in the format of `yyyymmddhh` accurate to the hour, such as 2021050113 (13:00 on May 1, 2021).",
-          "example": "2016090800",
+          "example": "2024090800",
           "member": "string",
           "name": "BeginTime",
           "required": true,
@@ -449,7 +449,7 @@
         {
           "disabled": false,
           "document": "End time in the format of `yyyymmddhh` accurate to the hour, such as 2021050118 (18:00 on May 1, 2021).\nNote: `EndTime` must be after `BeginTime`, and the difference should not exceed 32 days.",
-          "example": "2016090823",
+          "example": "2024090823",
           "member": "string",
           "name": "EndTime",
           "required": true,
@@ -458,7 +458,7 @@
         {
           "disabled": false,
           "document": "The SMS `SdkAppId` generated after an application is added in the [SMS console](https://console.cloud.tencent.com/smsv2/app-manage), such as 1400006666.",
-          "example": "1400006874",
+          "example": "1400006666",
           "member": "string",
           "name": "SmsSdkAppId",
           "required": true,
@@ -491,10 +491,10 @@
         {
           "disabled": false,
           "document": "Receipt statistics response body.",
-          "example": "  \"CallbackStatusStatistics\": {       \"CallbackCount\": 1745,  ",
+          "example": "{\"CallbackCount\":1745,\"RequestSuccessCount\":1880,\"CallbackFailCount\":401,\"CallbackSuccessCount\":1344,\"InternalErrorCount\":0,\"InvalidNumberCount\":0,\"ShutdownErrorCount\":401,\"BlackListCount\":0,\"FrequencyLimitCount\":0}",
           "member": "CallbackStatusStatistics",
           "name": "CallbackStatusStatistics",
-          "required": true,
+          "output_required": true,
           "type": "object",
           "value_allowed_null": false
         },

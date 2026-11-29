@@ -1,11 +1,73 @@
 {
   "actions": {
+    "CreateProtection": [
+      {
+        "document": "This example shows you how to create a protection instance named `protection_name` with the advanced protection level and bind a business tag to it.",
+        "input": "POST / HTTP/1.1\nHost: antiddos.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateProtection\n<Common request parameters>\n\n{\n    \"Name\": \"protection_name\",\n    \"ProtectionLevel\": \"advanced\",\n    \"Tags\": [\n        {\n            \"TagKey\": \"env\",\n            \"TagValue\": \"production\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"ProtectionId\": \"prot-0004c045b8\",\n        \"RequestId\": \"9kl50bew-89ga-44f4-91ce-78125d53vd2a\"\n    }\n}",
+        "title": "Creating a Protection Instance"
+      }
+    ],
+    "DeleteProtection": [
+      {
+        "document": "This example shows you how to delete the protection instance with the ID `prot-0004c045b8`.",
+        "input": "POST / HTTP/1.1\nHost: antiddos.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteProtection\n<Common request parameters>\n\n{\n    \"ProtectionId\": \"prot-0004c045b8\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"9kl50bew-89ga-44f4-91ce-78125d53vd2a\"\n    }\n}",
+        "title": "Deleting a Protection Instance"
+      }
+    ],
     "DescribeDDoSBlockRecords": [
       {
         "document": "Query the block/unblock list.",
         "input": "POST / HTTP/1.1\nHost: antiddos.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeDDoSBlockRecords\n<Common request parameters>\n\n{\n    \"StartTime\": \"2026-04-05T11:30:00+08:00\",\n    \"EndTime\": \"2026-04-21T11:15:00+08:00\",\n    \"Filters\": [\n        {\n            \"Name\": \"Resource\",\n            \"Values\": [\n                \"43.136.33.201\"\n            ]\n        }\n    ],\n    \"Limit\": 1,\n    \"Offset\": 0\n}",
         "output": "{\n    \"Response\": {\n        \"BlockRecords\": [\n            {\n                \"BlockTime\": \"2026-04-21T10:53:00+08:00\",\n                \"Resource\": \"43.136.33.201\",\n                \"Status\": \"Blocked\"\n            }\n        ],\n        \"TotalCount\": 4,\n        \"UnblockQuotaInfo\": {\n            \"QuotaEndTime\": \"2026-04-22T00:00:00+08:00\",\n            \"QuotaStartTime\": \"2026-04-21T00:00:00+08:00\",\n            \"TotalQuota\": 3,\n            \"UsedQuota\": 3\n        },\n        \"RequestId\": \"b450f3fd-6f30-4e2d-84d6-35e5c0afd25d\"\n    }\n}",
         "title": "Querying the block list by public IP address"
+      }
+    ],
+    "DescribeProtectionResources": [
+      {
+        "document": "This example shows you how to query the protected resources bound to the protection instance `prot-3x7powyzy7kx`, returning page 1 with 20 entries per page.",
+        "input": "POST / HTTP/1.1\nHost: antiddos.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeProtectionResources\n<Common request parameters>\n\n{\n    \"ProtectionId\": \"prot-3x7powyzy7kx\",\n    \"Offset\": 0,\n    \"Limit\": 20\n}",
+        "output": "{\n    \"Response\": {\n        \"TotalCount\": 1,\n        \"ResourceInfos\": [\n            {\n                \"Resource\": \"qcs::clb:ap-guangzhou:uin/7000****8005:clb/lb-jm****74\",\n                \"ResourceType\": \"clb\",\n                \"Status\": \"protecting\",\n                \"Region\": \"ap-guangzhou\",\n                \"PublicAddresses\": [\n                    \"lb-jmn***74-u8ovwq****xdj02f.clb.gz-ten****clb.com\"\n                ]\n            }\n        ],\n        \"RequestId\": \"2a146867-7e3f-4854-8e0d-f37cb1c6dd51\"\n    }\n}",
+        "title": "Querying the Protected Resource List of a Protection Instance"
+      }
+    ],
+    "DescribeProtections": [
+      {
+        "document": "This example shows you how to query the detailed information of `prot-0004c045b8` by filtering with the protection instance ID.",
+        "input": "POST / HTTP/1.1\nHost: antiddos.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeProtections\n<Common request parameters>\n\n{\n    \"Filters\": [\n        {\n            \"Name\": \"ProtectionId\",\n            \"Values\": [\n                \"prot-0004c045b8\"\n            ]\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"TotalCount\": 1,\n        \"Protections\": [\n            {\n                \"ProtectionId\": \"prot-0004c045b8\",\n                \"Name\": \"protection_name\",\n                \"ProtectionLevel\": \"advanced\",\n                \"Status\": \"protecting\",\n                \"Tags\": [\n                    {\n                        \"TagKey\": \"business\",\n                        \"TagValue\": \"protection\"\n                    }\n                ]\n            }\n        ],\n        \"RequestId\": \"641a08e3-2ef7-407c-9c2f-2a9928741df5\"\n    }\n}",
+        "title": "Querying the Details of a Specified Protection Instance"
+      }
+    ],
+    "DescribeResourceProtections": [
+      {
+        "document": "This example shows you how to query the DDoS Defender protection instance currently bound to the load balancer resource `lb-6******q`.",
+        "input": "POST / HTTP/1.1\nHost: antiddos.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeResourceProtections\n<Common request parameters>\n\n{\n    \"Resources\": [\n        \"qcs::clb:ap-guangzhou:uin/700******996:clb/lb-6******q\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"ResourceProtections\": [\n            {\n                \"Resource\": \"qcs::clb:ap-guangzhou:uin/700*******96:clb/lb-6******q\",\n                \"ProtectionId\": \"prot-3sk*******py\"\n            }\n        ],\n        \"RequestId\": \"3a0775ce-60d6-4c3b-9c91-021fbe50dd5a\"\n    }\n}",
+        "title": "Querying Protection Instances Bound to Resources"
+      }
+    ],
+    "ModifyProtection": [
+      {
+        "document": "This example shows you how to rename the protection instance `prot-0004c045b8` to `new_protection_name`.",
+        "input": "POST / HTTP/1.1\nHost: antiddos.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyProtection\n<Common request parameters>\n\n{\n    \"ProtectionId\": \"prot-0004c045b8\",\n    \"Name\": \"new_protection_name\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"9kl50bew-89ga-44f4-91ce-78125d53vd2a\"\n    }\n}",
+        "title": "Modifying the Name of a Protection Instance"
+      }
+    ],
+    "ModifyProtectionResource": [
+      {
+        "document": "This example shows you how to bind two additional EIPs to the protection instance `prot-0004c045b8` as protected resources.",
+        "input": "POST / HTTP/1.1\nHost: antiddos.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyProtectionResource\n<Common request parameters>\n\n{\n    \"ProtectionId\": \"prot-0004c045b8\",\n    \"Mode\": \"APPEND\",\n    \"Resources\": [\n        \"qcs::cvm:ap-guangzhou:uin/164256472:eip/eip-1a2b3c4d\",\n        \"qcs::cvm:ap-guangzhou:uin/164256472:eip/eip-5e6f7g8h\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"9kl50bew-89ga-44f4-91ce-78125d53vd2a\"\n    }\n}",
+        "title": "Binding Additional EIPs as Protected Resources to a Protection Instance"
+      },
+      {
+        "document": "This example shows you how to update the protected resource of the protection instance `prot-0004c045b8` to a CLB instance, with forced binding if the resource is already bound to another protection instance.",
+        "input": "POST / HTTP/1.1\nHost: antiddos.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyProtectionResource\n<Common request parameters>\n\n{\n    \"ProtectionId\": \"prot-0004c045b8\",\n    \"Mode\": \"UPDATE\",\n    \"Resources\": [\n        \"qcs::clb:ap-guangzhou:uin/164256472:clb/lb-1a2b3c4d\"\n    ],\n    \"ConflictStrategy\": \"FORCE\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"ea95fca6-715c-4995-9680-2b72b394a2cb\"\n    }\n}",
+        "title": "Updating the Protected Resource List of a Protection Instance"
       }
     ],
     "UnblockResources": [
