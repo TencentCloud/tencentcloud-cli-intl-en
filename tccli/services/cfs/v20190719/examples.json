@@ -34,10 +34,10 @@
     ],
     "CreateCfsFileSystem": [
       {
-        "document": "File system creation scenario",
-        "input": "https://cfs.tencentcloudapi.com/?Action=CreateCfsFileSystem\n&NetInterface=VPC\n&Zone=ap-beijing-1\n&PGroupId=pgroupbasic\n&FsName=test_fs\n&VpcId=vpc-123abc\n&SubnetId=subnet-123abc\n&<Common request parameters>",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"fjo8aejo-fjei-32eu-2je9-fhue83nd81\",\n        \"CreationTime\": \"2017-11-23 20:51:34\",\n        \"CreationToken\": \"test_fs\",\n        \"FileSystemId\": \"cfs-ocakq8tt\",\n        \"LifeCycleState\": \"creating\",\n        \"SizeByte\": 0,\n        \"ZoneId\": 800001,\n        \"FsName\": \"test_fs\",\n        \"Encrypted\": false\n    }\n}",
-        "title": "Creating a File System Instance"
+        "document": "This example shows you how to create a file system.",
+        "input": "POST / HTTP/1.1\nHost: cfs.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCfsFileSystem\n<Common request parameters>\n\n{\n    \"Zone\": \"ap-guangzhou-2\",\n    \"NetInterface\": \"vpc\",\n    \"PGroupId\": \"pgroupbasic\"\n}",
+        "output": "{\n    \"Response\": {\n        \"CreationTime\": \"\",\n        \"CreationToken\": \"\",\n        \"Encrypted\": false,\n        \"FileSystemId\": \"\",\n        \"FsName\": \"\",\n        \"LifeCycleState\": \"\",\n        \"SizeByte\": 0,\n        \"ZoneId\": 10002,\n        \"RequestId\": \"ebefc528-894a-4bc7-85a3-b060cb61c208\"\n    }\n}",
+        "title": "Creating a File System"
       }
     ],
     "CreateCfsPGroup": [

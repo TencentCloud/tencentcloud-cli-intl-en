@@ -618,7 +618,7 @@
         },
         {
           "disabled": false,
-          "document": "Snapshot policy name.",
+          "document": "Snapshot policy name",
           "example": "default",
           "member": "string",
           "name": "PolicyName",
@@ -638,7 +638,7 @@
         },
         {
           "disabled": false,
-          "document": "Number of bound file systems",
+          "document": "Number of Associated File Systems",
           "example": "2",
           "member": "uint64",
           "name": "FileSystemNums",
@@ -648,7 +648,7 @@
         },
         {
           "disabled": false,
-          "document": "The specific day of the week on which to create a snapshot. This parameter is mutually exclusive with `DayOfMonth` and `IntervalDays`.",
+          "document": "Day of the week for scheduled snapshot backups. This parameter is mutually exclusive with DayOfMonth and IntervalDays.",
           "example": "'1,2'",
           "member": "string",
           "name": "DayOfWeek",
@@ -658,7 +658,7 @@
         },
         {
           "disabled": false,
-          "document": "The hour of a day at which to regularly back up the snapshot",
+          "document": "Hour for scheduled snapshot backups",
           "example": "'3,4'",
           "member": "string",
           "name": "Hour",
@@ -668,7 +668,7 @@
         },
         {
           "disabled": false,
-          "document": "Whether the periodic snapshot function is activated; 1 indicates activated, 0 indicates inactive.",
+          "document": "Whether the scheduled snapshot feature is activated. 1 indicates activated; 0 indicates not activated.",
           "example": "1",
           "member": "uint64",
           "name": "IsActivated",
@@ -678,7 +678,7 @@
         },
         {
           "disabled": false,
-          "document": "Next time to trigger snapshot",
+          "document": "Next snapshot trigger time",
           "example": "2020-05-25 19:00:45",
           "member": "string",
           "name": "NextActiveTime",
@@ -688,7 +688,7 @@
         },
         {
           "disabled": false,
-          "document": "Snapshot policy status. available represents normal status. only status here.",
+          "document": "Snapshot policy status. available indicates that the snapshot policy is in a normal state. This is the only status.",
           "example": "available",
           "member": "string",
           "name": "Status",
@@ -708,7 +708,7 @@
         },
         {
           "disabled": false,
-          "document": "Retention period",
+          "document": "Retention period.",
           "example": "3",
           "member": "uint64",
           "name": "AliveDays",
@@ -718,7 +718,7 @@
         },
         {
           "disabled": false,
-          "document": "Region",
+          "document": "Region.",
           "example": "ap-guangzhou",
           "member": "string",
           "name": "RegionName",
@@ -728,7 +728,7 @@
         },
         {
           "disabled": false,
-          "document": "File system information",
+          "document": "File System Information",
           "example": "无",
           "member": "FileSystemByPolicy",
           "name": "FileSystems",
@@ -738,7 +738,7 @@
         },
         {
           "disabled": false,
-          "document": "The specific day of the month on which to create a snapshot. This parameter is mutually exclusive with `DayOfWeek` and `IntervalDays`.\nNote: This field may return null, indicating that no valid values can be obtained.",
+          "document": "Day of the month for scheduled snapshot backups. This parameter is mutually exclusive with DayOfWeek and IntervalDays.",
           "example": "'1,2,3,4'",
           "member": "string",
           "name": "DayOfMonth",
@@ -748,7 +748,7 @@
         },
         {
           "disabled": false,
-          "document": "The snapshot interval (1 to 365 days). This parameter is mutually exclusive with `DayOfWeek` and `DayOfMonth`.\nNote: This field may return null, indicating that no valid values can be obtained.",
+          "document": "Interval in days for scheduled snapshots. The parameter range is 1-365 days. This parameter is mutually exclusive with DayOfMonth and DayOfWeek.",
           "example": "20",
           "member": "uint64",
           "name": "IntervalDays",
@@ -758,7 +758,7 @@
         },
         {
           "disabled": false,
-          "document": "Snapshot retention time for cross-region replication, in days.",
+          "document": "Retention period of cross-region snapshot replication, in days.",
           "example": "10",
           "member": "uint64",
           "name": "CrossRegionsAliveDays",
@@ -768,7 +768,7 @@
         },
         {
           "disabled": false,
-          "document": "Snapshot policy tag.",
+          "document": "Snapshot policy tag",
           "example": "无",
           "member": "TagInfo",
           "name": "Tags",
@@ -780,11 +780,11 @@
       "usage": "out"
     },
     "AvailableProtoStatus": {
-      "document": "Version control - protocol details.",
+      "document": "Version Control - Protocol Details",
       "members": [
         {
           "disabled": false,
-          "document": "Sale status. Valid values: sale_out (sold out), saling (purchasable), no_saling (non-purchasable)",
+          "document": "Sales status. The value can be sale_out, selling, or no_selling. Wherein, \"sale_out\" indicates Sold Out; \"selling\" indicates Available for Sale; \"no_selling\" indicates Not Available for Sale.",
           "example": "sale_out",
           "member": "string",
           "name": "SaleStatus",
@@ -794,7 +794,7 @@
         },
         {
           "disabled": false,
-          "document": "Protocol type. optional values: NFS, CIFS, and TURBO.",
+          "document": "Protocol type. Valid values: NFS, CIFS, and TURBO.",
           "example": "NFS",
           "member": "string",
           "name": "Protocol",
@@ -806,11 +806,11 @@
       "usage": "out"
     },
     "AvailableRegion": {
-      "document": "Versioning - array of regions",
+      "document": "Version Control - Zone Array",
       "members": [
         {
           "disabled": false,
-          "document": "Region name, such as \"ap-beijing\"",
+          "document": "Zone name, for example, ap-beijing",
           "example": "ap-guangzhou",
           "member": "string",
           "name": "Region",
@@ -820,7 +820,7 @@
         },
         {
           "disabled": false,
-          "document": "Region name, such as \"bj\"",
+          "document": "Zone name, for example, bj",
           "example": "gz",
           "member": "string",
           "name": "RegionName",
@@ -830,7 +830,7 @@
         },
         {
           "disabled": false,
-          "document": "Region availability. If a region has at least one AZ where resources are purchasable, this value will be `AVAILABLE`; otherwise, it will be `UNAVAILABLE`",
+          "document": "Zone availability. When at least one availability zone in the zone is available for sale, the value is Available. Otherwise, it is Unavailable.",
           "example": "AVAILABLE",
           "member": "string",
           "name": "RegionStatus",
@@ -840,7 +840,7 @@
         },
         {
           "disabled": false,
-          "document": "Array of AZs",
+          "document": "Availability Zone Array",
           "example": "无",
           "member": "AvailableZone",
           "name": "Zones",
@@ -850,7 +850,7 @@
         },
         {
           "disabled": false,
-          "document": "Region name, such as \"Guangzhou\"",
+          "document": "Zone name (Chinese), for example, Guangzhou",
           "example": "广州区",
           "member": "string",
           "name": "RegionCnName",
@@ -862,7 +862,7 @@
       "usage": "out"
     },
     "AvailableType": {
-      "document": "Versioning - array of classes",
+      "document": "Version Control - Type Array",
       "members": [
         {
           "disabled": false,
@@ -876,7 +876,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Storage type. In the return value, SD indicates General Standard Storage, HP indicates General Performance Storage, TB indicates Standard Turbo, and TP indicates High-Performance Turbo.</p>",
+          "document": "<p>Storage type. In the response, SD indicates Standard storage, HP indicates High-Performance storage, TB indicates Standard Turbo storage, and TP indicates High-Performance Turbo storage.</p>",
           "example": "SD",
           "member": "string",
           "name": "Type",
@@ -886,7 +886,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Support for prepaid. In the return value, true means supported and false means unsupported.</p>",
+          "document": "<p>Whether prepaid is supported. In the response, true indicates supported, and false indicates not supported.</p>",
           "example": "true",
           "member": "bool",
           "name": "Prepayment",
@@ -896,7 +896,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>File system version</p><p>Enumeration value:</p><ul><li>v1.5: Universal Series</li><li>v3.1: Universal Series (enhanced)</li><li>v4.0: Turbo series</li></ul>",
+          "document": "<p>File system version.</p><p>Valid values:</p><ul><li>v1.5: General series</li><li>v3.1: General series (enhanced)</li><li>v4.0: Turbo series</li></ul>",
           "example": "v1.5",
           "member": "string",
           "name": "Version",
@@ -908,11 +908,11 @@
       "usage": "out"
     },
     "AvailableZone": {
-      "document": "Versioning - array of AZs",
+      "document": "Version Control - Availability Zone Array",
       "members": [
         {
           "disabled": false,
-          "document": "AZ name",
+          "document": "AZ name.",
           "example": "ap-beijing-1",
           "member": "string",
           "name": "Zone",
@@ -922,7 +922,7 @@
         },
         {
           "disabled": false,
-          "document": "AZ ID",
+          "document": "AZ ID.",
           "example": "800001",
           "member": "int64",
           "name": "ZoneId",
@@ -932,7 +932,7 @@
         },
         {
           "disabled": false,
-          "document": "Chinese name of an AZ",
+          "document": "AZ Chinese name.",
           "example": "北京一区",
           "member": "string",
           "name": "ZoneCnName",
@@ -942,7 +942,7 @@
         },
         {
           "disabled": false,
-          "document": "Array of classes",
+          "document": "Type Array",
           "example": "无",
           "member": "AvailableType",
           "name": "Types",
@@ -952,7 +952,7 @@
         },
         {
           "disabled": false,
-          "document": "Chinese and English names of an AZ",
+          "document": "AZ name in Chinese and English.",
           "example": "北京一区",
           "member": "string",
           "name": "ZoneName",
@@ -968,7 +968,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "List of file system ids to be unbound, separated by \",\". file system ids can be obtained by querying the file system list through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.",
+          "document": "List of file system IDs to unbind, separated by comma (,). You can obtain the file system IDs through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).",
           "example": "asp-xx",
           "member": "string",
           "name": "AutoSnapshotPolicyId",
@@ -977,7 +977,7 @@
         },
         {
           "disabled": false,
-          "document": "Unbound snapshot policy ID, which can be obtained by querying through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) api.",
+          "document": "ID of the snapshot policy to unbind, which can be obtained through [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1).",
           "example": "cfs-abc,cfs-bdc.",
           "member": "string",
           "name": "FileSystemIds",
@@ -1010,7 +1010,7 @@
       "type": "object"
     },
     "BucketInfo": {
-      "document": "Bucket information",
+      "document": "COS bucket",
       "members": [
         {
           "disabled": false,
@@ -1024,7 +1024,7 @@
         },
         {
           "disabled": false,
-          "document": "Bucket region\nNote: This field may return null, indicating that no valid values can be obtained.",
+          "document": "Bucket region",
           "example": "region",
           "member": "string",
           "name": "Region",
@@ -1151,7 +1151,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Snapshot repeat time point. value range: 0-23 hr.",
+          "document": "Snapshot repeat time point, 0-23, in hours.",
           "example": "1,3,5",
           "member": "string",
           "name": "Hour",
@@ -1160,7 +1160,7 @@
         },
         {
           "disabled": false,
-          "document": "Policy name, limited to 64 characters, only supports input of chinese, letters, numbers, _, or -.",
+          "document": "Policy name. It supports up to 64 characters and can only include Chinese characters, letters, digits, underscores (_), or hyphens (-).",
           "example": "cfs-policy",
           "member": "string",
           "name": "PolicyName",
@@ -1169,7 +1169,7 @@
         },
         {
           "disabled": false,
-          "document": "Snapshot repeat date, monday to sunday. 1 represents monday, 7 represents sunday. choose one from three: DayOfMonth, IntervalDays.",
+          "document": "Snapshot repeat day, from Monday to Sunday. 1 indicates Monday and 7 indicates Sunday. Choose one among this parameter, DayOfMonth, and IntervalDays.",
           "example": "2,3",
           "member": "string",
           "name": "DayOfWeek",
@@ -1178,7 +1178,7 @@
         },
         {
           "disabled": false,
-          "document": "Specifies the snapshot retention duration in days. the default value is 0 (permanent).",
+          "document": "Snapshot retention period in days. Default value: 0, which indicates permanent retention.",
           "example": "3",
           "member": "uint64",
           "name": "AliveDays",
@@ -1187,7 +1187,7 @@
         },
         {
           "disabled": false,
-          "document": "Snapshot monthly recurrence, select a day from the 1st to the 31st of each month, and a snapshot will be automatically created on that day. for example, 1 represents the 1st. choose one of the three: DayOfWeek, IntervalDays.",
+          "document": "Snapshot repeats monthly. Select a day from 1 to 31, and a snapshot will be automatically created on that day each month. For example, 1 indicates the 1st day. Choose one among this parameter, DayOfWeek, and IntervalDays.",
           "example": "1",
           "member": "string",
           "name": "DayOfMonth",
@@ -1196,7 +1196,7 @@
         },
         {
           "disabled": false,
-          "document": "Interval days. choose one of the three with DayOfWeek and DayOfMonth.",
+          "document": "Interval in days. Choose one among this parameter, DayOfWeek, and DayOfMonth.",
           "example": "10",
           "member": "uint64",
           "name": "IntervalDays",
@@ -1205,7 +1205,7 @@
         },
         {
           "disabled": false,
-          "document": "Snapshot policy tag.",
+          "document": "Snapshot policy tag",
           "example": "无",
           "member": "TagInfo",
           "name": "ResourceTags",
@@ -1329,6 +1329,15 @@
           "name": "Encrypted",
           "required": false,
           "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Encryption key ID</p><p>Required only when encrypting General series file systems. Encryption for General series file systems is an allowlist feature and is not supported in all regions. To use it, submit a ticket.</p>",
+          "example": "********-****-****-****-************",
+          "member": "string",
+          "name": "KmsKeyId",
+          "required": false,
+          "type": "string"
         },
         {
           "disabled": false,
@@ -1529,7 +1538,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Permission group name, which can contain 1-64 Chinese characters, letters, numbers, underscores, or dashes",
+          "document": "Permission group name. It supports 1–64 characters and can only include Chinese characters, letters, digits, underscores, or hyphens.",
           "example": "test_pgroup",
           "member": "string",
           "name": "Name",
@@ -1538,7 +1547,7 @@
         },
         {
           "disabled": false,
-          "document": "Permission group description, which can contain 1-255 characters",
+          "document": "Permission group description information. It supports 1–255 characters.",
           "example": "test_pgroup_desc",
           "member": "string",
           "name": "DescInfo",
@@ -1553,7 +1562,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Permission group ID",
+          "document": "Permission Group ID",
           "example": "pgroup-12345",
           "member": "string",
           "name": "PGroupId",
@@ -1563,7 +1572,7 @@
         },
         {
           "disabled": false,
-          "document": "Permission group name",
+          "document": "Permission Group Name",
           "example": "test_pgroup",
           "member": "string",
           "name": "Name",
@@ -1573,7 +1582,7 @@
         },
         {
           "disabled": false,
-          "document": "Permission group description",
+          "document": "Permission Group Description Information",
           "example": "test_pgroup_desc",
           "member": "string",
           "name": "DescInfo",
@@ -1583,7 +1592,7 @@
         },
         {
           "disabled": false,
-          "document": "The number of file systems bound to this permission group",
+          "document": "Number of File Systems Bound to this Permission Group",
           "example": "0",
           "member": "int64",
           "name": "BindCfsNum",
@@ -1593,7 +1602,7 @@
         },
         {
           "disabled": false,
-          "document": "Permission group creation time",
+          "document": "Permission Group Creation Time",
           "example": "2019-7-20 10:25:33",
           "member": "string",
           "name": "CDate",
@@ -1615,7 +1624,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).",
+          "document": "Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).",
           "example": "pgroup-12345",
           "member": "string",
           "name": "PGroupId",
@@ -1624,7 +1633,7 @@
         },
         {
           "disabled": false,
-          "document": "You can enter a single IP or IP range, such as 10.1.10.11 or 10.10.1.0/24. The default visiting address is `*`, indicating that all IPs are allowed. Please note that you need to enter the CVM instance's private IP here.",
+          "document": "Enter a single IP or IP range, such as 10.1.10.11 or 10.10.1.0/24. The default address is *, indicating that all IPs are allowed. Be sure to enter the CVM instance's private network IP.",
           "example": "10.1.1.10",
           "member": "string",
           "name": "AuthClientIp",
@@ -1633,7 +1642,7 @@
         },
         {
           "disabled": false,
-          "document": "Rule priority. Value range: 1-100. 1 represents the highest priority, while 100 the lowest",
+          "document": "Rule priority. The parameter range is 1–100. \"1\" indicates the highest and \"100\" indicates the lowest.",
           "example": "9",
           "member": "int64",
           "name": "Priority",
@@ -1642,7 +1651,7 @@
         },
         {
           "disabled": false,
-          "document": "Read/write permission. Valid values: RO (read-only), RW (read & write). Default value: RO",
+          "document": "Read-write permissions. The value can be RO or RW. Wherein, \"RO\" indicates read-only and \"RW\" indicates read-write. It is read-only by default if not specified.",
           "example": "rw",
           "member": "string",
           "name": "RWPermission",
@@ -1651,7 +1660,7 @@
         },
         {
           "disabled": false,
-          "document": "User permission. valid values: all_squash, no_all_squash, root_squash, no_root_squash. default value: root_squash.\nAll_squash: all accessing users (including the root user) will be mapped to anonymous users or groups.\nno_all_squash: all accessing users (including the root user) retain original UID/GID information.\nroot_squash: maps visiting root user to anonymous user or user group. non-root user keeps original UID/GID information.\nno_root_squash: has the same effect as no_all_squash. all accessing users (including the root user) retain their original UID/GID information.\n",
+          "document": "User permissions. Valid values: all_squash, no_all_squash, root_squash, and no_root_squash. The default value is root_squash\nall_squash: All access users (including root) are mapped to anonymous users or user groups.\nno_all_squash: All access users (including root) retain their original UID/GID information.\nroot_squash: Maps the root user to an anonymous user or user group, while non-root users retain their original UID/GID information.\nno_root_squash: The effect is the same as no_all_squash. All access users (including root) retain their original UID/GID information.\n",
           "example": "root_squash",
           "member": "string",
           "name": "UserPermission",
@@ -1676,7 +1685,7 @@
         },
         {
           "disabled": false,
-          "document": "Permission group ID",
+          "document": "Permission Group ID",
           "example": "pgroup-12345",
           "member": "string",
           "name": "PGroupId",
@@ -1696,7 +1705,7 @@
         },
         {
           "disabled": false,
-          "document": "Read & write permissions",
+          "document": "Read-write permission",
           "example": "rw",
           "member": "string",
           "name": "RWPermission",
@@ -1738,7 +1747,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "File system ID, which can be obtained by querying the file system list; [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).",
+          "document": "File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).",
           "example": "cfs-gagaggag",
           "member": "string",
           "name": "FileSystemId",
@@ -1747,7 +1756,7 @@
         },
         {
           "disabled": false,
-          "document": "Snapshot name, supports no more than 64 characters in length, supports chinese, numbers, _, and -.",
+          "document": "Snapshot name. It supports up to 64 characters and can include Chinese characters, digits, underscores (_), and hyphens (-).",
           "example": "CFS定期快照",
           "member": "string",
           "name": "SnapshotName",
@@ -1771,7 +1780,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "File system snapshot ID",
+          "document": "File system snapshot id.",
           "example": "snapcfs-xx",
           "member": "string",
           "name": "SnapshotId",
@@ -2129,7 +2138,7 @@
         },
         {
           "disabled": false,
-          "document": "Download file type, including FileSuccessList, FileTotalList, FileFailedList.",
+          "document": "Type of the file to download. Valid values: FileSuccessList, FileTotalList, and FileFailedList.",
           "example": "FileTotalList",
           "member": "string",
           "name": "Type",
@@ -2144,7 +2153,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Download path.",
+          "document": "Download path",
           "example": "https://cfs-migrate-xxxxx.cos.ap-chongqing.myqcloud.com/cfs-migrate-results/cfsmigrate-3d2cf062",
           "member": "string",
           "name": "DownloadAddress",
@@ -2166,7 +2175,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Lifecycle management policy name, a combination of chinese/english/digits/underscores/hyphens, no more than 64 characters.",
+          "document": "Lifecycle management policy name, consisting of Chinese characters/English letters/digits/underscores (_)/hyphens (-), up to 64 characters.",
           "example": "大数据NAS存储01",
           "member": "string",
           "name": "LifecyclePolicyName",
@@ -2380,11 +2389,11 @@
       "type": "object"
     },
     "DataFlowInfo": {
-      "document": "Data flow information.",
+      "document": "Data flow information",
       "members": [
         {
           "disabled": false,
-          "document": "Data flow manage ID.",
+          "document": "<p>Data flow management ID</p>",
           "example": "dataflow-gagag",
           "member": "string",
           "name": "DataFlowId",
@@ -2394,7 +2403,7 @@
         },
         {
           "disabled": false,
-          "document": "Data flow name.",
+          "document": "<p>Data flow name</p>",
           "example": "cfsdataflowname",
           "member": "string",
           "name": "DataFlowName",
@@ -2404,7 +2413,7 @@
         },
         {
           "disabled": false,
-          "document": "Source data type.",
+          "document": "<p>Source data type</p>",
           "example": "S3",
           "member": "string",
           "name": "SourceStorageType",
@@ -2414,7 +2423,7 @@
         },
         {
           "disabled": false,
-          "document": "Source storage address.",
+          "document": "<p>Source storage address</p>",
           "example": "https://cos.xx.xx.xx",
           "member": "string",
           "name": "SourceStorageAddress",
@@ -2424,7 +2433,7 @@
         },
         {
           "disabled": false,
-          "document": "Source path.",
+          "document": "<p>Source path</p>",
           "example": "/cos/test",
           "member": "string",
           "name": "SourcePath",
@@ -2434,7 +2443,7 @@
         },
         {
           "disabled": false,
-          "document": "Directory path.",
+          "document": "<p>Target path in the file system specified when setting data flow. It must start with /cfs/ and represents a logical path inside the file storage instance, not a local mount point path.<br>Example:</p><ul><li>If the CFS root directory / is mounted, and you need to map the source directory on object storage to test1/test2 under the mount path, the value of this parameter is /cfs/test1/test2.</li><li>If the CFS subdirectory /subdir is mounted, and you need to map the source directory on object storage to test1/test2 under the mount path, the value of this parameter is /cfs/subdir/test1/test2.</li></ul>",
           "example": "/cfs/defaule-test",
           "member": "string",
           "name": "TargetPath",
@@ -2444,7 +2453,7 @@
         },
         {
           "disabled": false,
-          "document": "available: effective.\npending: configuring.\nunavailable.\nDeleting: deleting.",
+          "document": "<p>available: effective<br>pending: configuring<br>unavailable: ineffective<br>deleting: deleting</p>",
           "example": "available",
           "member": "string",
           "name": "Status",
@@ -2454,7 +2463,7 @@
         },
         {
           "disabled": false,
-          "document": "Creation time.",
+          "document": "<p>Creation time.</p>",
           "example": "2024-10-30 12:43",
           "member": "string",
           "name": "CreationTime",
@@ -2464,7 +2473,7 @@
         },
         {
           "disabled": false,
-          "document": "File system ID",
+          "document": "<p>File system ID</p>",
           "example": "cfs-4agagkkgal",
           "member": "string",
           "name": "FileSystemId",
@@ -2474,7 +2483,7 @@
         },
         {
           "disabled": false,
-          "document": "0: disable auto-update.\n\n1: enable auto-update.",
+          "document": "<p>0: Disable automatic update.</p><p>1: Enable automatic update.</p>",
           "example": "1",
           "member": "uint64",
           "name": "AutoRefresh",
@@ -2484,7 +2493,7 @@
         },
         {
           "disabled": false,
-          "document": "Topic Parameter used by KafkaConsumer during consumption",
+          "document": "<p>Topic parameter used by KafkaConsumer for consumption</p>",
           "example": "1251000004-e37d71b2-4fb1-4b2c-b7d0-522946d17d93",
           "member": "string",
           "name": "UserKafkaTopic",
@@ -2494,7 +2503,7 @@
         },
         {
           "disabled": false,
-          "document": "Service address.",
+          "document": "<p>Service address</p>",
           "example": "kafkaconsumer-ap-beijing.cls.tencentyun.com:9095",
           "member": "string",
           "name": "ServerAddr",
@@ -2504,7 +2513,7 @@
         },
         {
           "disabled": false,
-          "document": "Kafka consuming user name.",
+          "document": "<p>Kafka consumer username</p>",
           "example": "name",
           "member": "string",
           "name": "UserName",
@@ -2514,7 +2523,7 @@
         },
         {
           "disabled": false,
-          "document": "Auto refresh status, available: in effect.\npending: configuring.\nunavailable.",
+          "document": "<p>Status of automatic refresh. available: effective<br>pending: configuring<br>unavailable: ineffective</p>",
           "example": "pending",
           "member": "string",
           "name": "AutoRefreshStatus",
@@ -2524,7 +2533,7 @@
         },
         {
           "disabled": false,
-          "document": "Automatically refresh start time.",
+          "document": "<p>Time when automatic refresh is enabled</p>",
           "example": "2024-10-30 12:43",
           "member": "string",
           "name": "AutoRefreshTime",
@@ -2576,7 +2585,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Snapshot policy ID, which can be obtained by querying the snapshot policy interface through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) api.",
+          "document": "Snapshot policy ID, which can be obtained through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) API.",
           "example": "asp-xxxxx",
           "member": "string",
           "name": "AutoSnapshotPolicyId",
@@ -2640,7 +2649,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).",
+          "document": "Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).",
           "example": "pgroup-12345",
           "member": "string",
           "name": "PGroupId",
@@ -2655,7 +2664,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Permission group ID",
+          "document": "Permission Group ID",
           "example": "pgroup-12345",
           "member": "string",
           "name": "PGroupId",
@@ -2665,7 +2674,7 @@
         },
         {
           "disabled": false,
-          "document": "User ID",
+          "document": "User ID.",
           "example": "1250000000",
           "member": "int64",
           "name": "AppId",
@@ -2687,7 +2696,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).",
+          "document": "Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).",
           "example": "pgroup-12345",
           "member": "string",
           "name": "PGroupId",
@@ -2696,7 +2705,7 @@
         },
         {
           "disabled": false,
-          "document": "Rule ID, which can be obtained through the [DescribeCfsRules](https://www.tencentcloud.com/document/api/582/38156?from_cn_redirect=1) api.",
+          "document": "Rule ID, which can be obtained through the [DescribeCfsRules](https://www.tencentcloud.com/document/api/582/38156?from_cn_redirect=1) API.",
           "example": "rule-12345",
           "member": "string",
           "name": "RuleId",
@@ -2721,7 +2730,7 @@
         },
         {
           "disabled": false,
-          "document": "Permission group ID",
+          "document": "Permission Group ID",
           "example": "pgroup-12345",
           "member": "string",
           "name": "PGroupId",
@@ -2743,7 +2752,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Snapshot ID, which can be obtained by querying through the [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1) api.",
+          "document": "Snapshot ID, which can be obtained through [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1).",
           "example": "snapcfs-1245abcd",
           "member": "string",
           "name": "SnapshotId",
@@ -2752,7 +2761,7 @@
         },
         {
           "disabled": false,
-          "document": "Snapshot ID of the file system snapshot that needs to be deleted. specify either the snapshot ID or the ID list, at least one is required.\nSnapshot ID, which can be obtained by querying through the [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1) api.",
+          "document": "List of file system snapshot IDs to delete. Fill in at least one of the snapshot ID and ID list.\nSnapshot ID, which can be obtained through [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1).",
           "example": "[\"snapcfs-xx\",\"snapcfs-xx1\"]",
           "member": "string",
           "name": "SnapshotIds",
@@ -2767,7 +2776,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "File system ID",
+          "document": "File system ID.",
           "example": "snapcfs-xx",
           "member": "string",
           "name": "SnapshotId",
@@ -2789,7 +2798,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Data flow manage ID.",
+          "document": "Data flow management ID",
           "example": "cfs-dataflow-abcdefgh",
           "member": "string",
           "name": "DataFlowId",
@@ -2798,7 +2807,7 @@
         },
         {
           "disabled": false,
-          "document": "File system ID, which can be obtained by querying the file system through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.",
+          "document": "File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).",
           "example": "cfs-4abcdefgh",
           "member": "string",
           "name": "FileSystemId",
@@ -2879,7 +2888,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Migration task ID",
+          "document": "Migration Task ID",
           "example": "cfsmigrate-aeddcd1d",
           "member": "string",
           "name": "TaskId",
@@ -2980,7 +2989,7 @@
         },
         {
           "disabled": false,
-          "document": "Page offset",
+          "document": "Page number.",
           "example": "2",
           "member": "uint64",
           "name": "Offset",
@@ -2989,7 +2998,7 @@
         },
         {
           "disabled": false,
-          "document": "Page length",
+          "document": "Page length.",
           "example": "2",
           "member": "uint64",
           "name": "Limit",
@@ -2998,7 +3007,7 @@
         },
         {
           "disabled": false,
-          "document": "Filters",
+          "document": "Filter criteria.",
           "example": "无",
           "member": "Filter",
           "name": "Filters",
@@ -3007,7 +3016,7 @@
         },
         {
           "disabled": false,
-          "document": "Ascending or descending order",
+          "document": "Ascending or descending order.",
           "example": "ASC,DESC",
           "member": "string",
           "name": "Order",
@@ -3016,7 +3025,7 @@
         },
         {
           "disabled": false,
-          "document": "Sorting field",
+          "document": "Sorting field. Valid values:",
           "example": "CreationTime",
           "member": "string",
           "name": "OrderField",
@@ -3068,7 +3077,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>Resource sale status in each availability zone as well as supported storage types, storage protocol, etc.</p>",
+          "document": "<p>Resource availability, supported storage types, storage protocols, and other information of each AZ.</p>",
           "example": "无",
           "member": "AvailableRegion",
           "name": "RegionZones",
@@ -3090,7 +3099,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Data source service provider. Valid values: `COS` (Tencent Cloud COS), `OSS` (Alibaba Cloud OSS), and `OBS` (Huawei Cloud OBS).",
+          "document": "Data source service provider. COS: Tencent Cloud COS, OSS: Alibaba Cloud OSS, OBS: Huawei Cloud OBS.",
           "example": "OSS",
           "member": "string",
           "name": "SrcService",
@@ -3108,7 +3117,7 @@
         },
         {
           "disabled": false,
-          "document": "SecretKey of the data source account",
+          "document": "SecretKey of the data source account.",
           "example": "secretkey",
           "member": "string",
           "name": "SrcSecretKey",
@@ -3155,7 +3164,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "File system ID. obtain it by querying the file system interface [DescribeCfsFileSystems\n](https://www.tencentcloud.com/zh/document/product/582/34514)",
+          "document": "File system ID, which can be obtained through the [API for querying file systems](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1).",
           "example": "cfs-12345",
           "member": "string",
           "name": "FileSystemId",
@@ -3164,7 +3173,7 @@
         },
         {
           "disabled": false,
-          "document": "Offset paging number, defaults to 0.",
+          "document": "Page Offset. Default value: 0.",
           "example": "0",
           "member": "uint64",
           "name": "Offset",
@@ -3173,7 +3182,7 @@
         },
         {
           "disabled": false,
-          "document": "Limit page size. default value 10. maximum value 100.",
+          "document": "Page size. Default value: 10. Maximum value: 100.",
           "example": "10",
           "member": "uint64",
           "name": "Limit",
@@ -3198,7 +3207,7 @@
         },
         {
           "disabled": false,
-          "document": "Total number of file systems.",
+          "document": "Total number of file systems",
           "example": "1",
           "member": "uint64",
           "name": "TotalCount",
@@ -3335,7 +3344,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Permission group information list",
+          "document": "Permission Group Information List",
           "example": "无",
           "member": "PGroupInfo",
           "name": "PGroupList",
@@ -3357,7 +3366,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).",
+          "document": "Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).",
           "example": "pgroup-12345",
           "member": "string",
           "name": "PGroupId",
@@ -3372,7 +3381,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "List of permission group rules",
+          "document": "Permission Group Rule List",
           "example": "无",
           "member": "PGroupRuleInfo",
           "name": "RuleList",
@@ -3399,7 +3408,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Current status of the CFS service for this user. Valid values: none (not activated), creating (activating), created (activated)",
+          "document": "The current status of the user's CFS service. \"none\" indicates Not Activated; \"creating\" indicates Being Activated; \"created\" indicates Activated.",
           "example": "none",
           "member": "string",
           "name": "CfsServiceStatus",
@@ -3448,7 +3457,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "File system ID, which can be obtained by querying the file system through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.",
+          "document": "File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).",
           "example": "cfs-gagaggag",
           "member": "string",
           "name": "FileSystemId",
@@ -3457,7 +3466,7 @@
         },
         {
           "disabled": false,
-          "document": "Snapshot ID.",
+          "document": "Snapshot ID",
           "example": "snapcfs-xx",
           "member": "string",
           "name": "SnapshotId",
@@ -3466,7 +3475,7 @@
         },
         {
           "disabled": false,
-          "document": "Paging start position, defaults to 0.",
+          "document": "Pagination offset. Default value: 0.",
           "example": "10",
           "member": "uint64",
           "name": "Offset",
@@ -3475,7 +3484,7 @@
         },
         {
           "disabled": false,
-          "document": "Page length. default value 20.",
+          "document": "Page size. Default value: 20.",
           "example": "10",
           "member": "uint64",
           "name": "Limit",
@@ -3484,7 +3493,7 @@
         },
         {
           "disabled": false,
-          "document": "Filter criteria\nSnapshotId - Array of String - required: no - (filter condition) filter by snapshot ID.\n<br>SnapshotName - Array of String - required: no - (filter condition) filter by snapshot name.\n<br>FileSystemId - Array of String - required: no - (filter condition) filter by file system ID.\n<br>FsName - Array of String - required: no - (filtering conditions) filters file system names.\n<br>Status - Array of String - required: no - (filter criteria) filter by snapshot Status. Status classification: creating: under creation | available: running | deleting: deleting | rollbacking_new: being created for new file system | create-failed: creation failed.\n<br>tag-key - Array of String - required: no - (filter condition) filter by tag key.\n<br>tag:tag-key - Array of String - required: no - (filter condition) filter by tag key-value pair. replace tag-key with a specific tag key.",
+          "document": "Filter criteria.\n<br>SnapshotId - Array of String - optional - (Filter criteria) Filters by snapshot ID.\n<br>SnapshotName - Array of String - optional - (Filter criteria) Filters by snapshot name.\n<br>FileSystemId - Array of String - optional - (Filter criteria) Filters by file system ID.\n<br>FsName - Array of String - optional - (Filter criteria) Filters by file system name.\n<br>Status - Array of String - optional - (Filter criteria) Filters by snapshot status. Status categories: creating: Creating | available: Running | deleting: Deleting | rollbacking_new: Creating a new file system from the snapshot | create-failed: Failed to create.\n<br>tag-key - Array of String - optional - (Filter criteria) Filters by tag key.\n<br>tag:tag-key - Array of String - optional - (Filter criteria) Filters by tag key-value pair. Replace tag-key with the actual tag key.",
           "example": "无",
           "member": "Filter",
           "name": "Filters",
@@ -3493,7 +3502,7 @@
         },
         {
           "disabled": false,
-          "document": "Sort by creation time to obtain value.",
+          "document": "Sort by creation time.",
           "example": "CreationTime",
           "member": "string",
           "name": "OrderField",
@@ -3502,7 +3511,7 @@
         },
         {
           "disabled": false,
-          "document": "Sorting order; ascending or descending order.",
+          "document": "Sort order: ascending or descending.",
           "example": "ASC，DESC",
           "member": "string",
           "name": "Order",
@@ -3537,7 +3546,7 @@
         },
         {
           "disabled": false,
-          "document": "Total size of snapshots",
+          "document": "Snapshot list and summary",
           "example": "333",
           "member": "uint64",
           "name": "TotalSize",
@@ -3559,7 +3568,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "File system ID, which can be obtained by querying the file system through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.",
+          "document": "File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).",
           "example": "cfs-4gagkckgl",
           "member": "string",
           "name": "FileSystemId",
@@ -3568,7 +3577,7 @@
         },
         {
           "disabled": false,
-          "document": "Data flow ID, returned by creating a data flow.",
+          "document": "Data flow ID, which is returned by the data flow creation.",
           "example": "cfs-dataflow-abcdefgh",
           "member": "string",
           "name": "DataFlowId",
@@ -3577,7 +3586,7 @@
         },
         {
           "disabled": false,
-          "document": "Number of query return values. it is 20 by default, and the maximum value is 100.",
+          "document": "Number of returned entries per query. Default value: 20. Maximum value: 100.",
           "example": "10",
           "member": "uint64",
           "name": "Limit",
@@ -3595,7 +3604,7 @@
         },
         {
           "disabled": false,
-          "document": "File system version; version number: v1.5, v3.0, v3.1, v4.0.",
+          "document": "File system version. Version numbers: v1.5, v3.0, v3.1, and v4.0.",
           "example": "v1.5",
           "member": "string",
           "name": "CfsVersion",
@@ -3610,7 +3619,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Total number of queries.",
+          "document": "Total number of queries",
           "example": "10",
           "member": "uint64",
           "name": "TotalCount",
@@ -3824,7 +3833,7 @@
         },
         {
           "disabled": false,
-          "document": "Lifecycle management policy list.",
+          "document": "List of lifecycle management policies.",
           "example": "无",
           "member": "LifecyclePolicy",
           "name": "LifecyclePolicies",
@@ -3846,7 +3855,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "The pagination offset. Default value: 0.",
+          "document": "Page offset. Default value: 0",
           "example": "0",
           "member": "int64",
           "name": "Offset",
@@ -3864,7 +3873,7 @@
         },
         {
           "disabled": false,
-          "document": "<br><li> taskId Filters by [migration task id]. type: String required: no<br></li><br><li> taskName does fuzzy search filtering by [migration task name]. type: String required: no the maximum number of Filters per request is 10, and the maximum number of Filter.Values is 100.</li>.",
+          "document": "<br><li> taskId: Filters by migration task id. Type: String. Optional: No<br></li><br><li> taskName: Filters by migration task name with fuzzy search. Type: String. Optional: No. The maximum number of Filters per request is 10, and the maximum number of Filter.Values is 100.</li>",
           "example": "无",
           "member": "Filter",
           "name": "Filters",
@@ -3889,7 +3898,7 @@
         },
         {
           "disabled": false,
-          "document": "Migration task details",
+          "document": "Migration task details.",
           "example": "无",
           "member": "MigrationTaskInfo",
           "name": "MigrationTasks",
@@ -3911,7 +3920,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "File system ID. you can obtain the ID by querying the file system list through the [describecfsfilesystems](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1) api.",
+          "document": "File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1).",
           "example": "cfs-12345",
           "member": "string",
           "name": "FileSystemId",
@@ -3926,7 +3935,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Mount target details",
+          "document": "Mount Point Details",
           "example": "无",
           "member": "MountInfo",
           "name": "MountTargets",
@@ -3936,7 +3945,7 @@
         },
         {
           "disabled": false,
-          "document": "The number of mount targets",
+          "document": "Number of Mount Points",
           "example": "1",
           "member": "int64",
           "name": "NumberOfMountTargets",
@@ -3958,7 +3967,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Snapshot ID, which can be obtained by querying through the [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1) api.",
+          "document": "Snapshot ID, which can be obtained through [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1).",
           "example": "snapcfs-123abcdd",
           "member": "string",
           "name": "SnapshotId",
@@ -3967,7 +3976,7 @@
         },
         {
           "disabled": false,
-          "document": "Start time, format \"YYYY-MM-DD hh:MM:ss\".",
+          "document": "Start time in the format of \"YYYY-MM-DD hh:mm:ss\".",
           "example": "2021-08-11 11:51:33",
           "member": "string",
           "name": "StartTime",
@@ -3976,7 +3985,7 @@
         },
         {
           "disabled": false,
-          "document": "End time, format \"YYYY-MM-DD hh:MM:ss\".",
+          "document": "End time in the format of \"YYYY-MM-DD hh:mm:ss\".",
           "example": "2021-08-11 11:51:33",
           "member": "string",
           "name": "EndTime",
@@ -4118,11 +4127,11 @@
       "usage": "out"
     },
     "FileSystemByPolicy": {
-      "document": "Information of the file system bound to the snapshot policy",
+      "document": "Information About File System Bound with Snapshot Policy",
       "members": [
         {
           "disabled": false,
-          "document": "File system name",
+          "document": "File System Name",
           "example": "default",
           "member": "string",
           "name": "CreationToken",
@@ -4132,7 +4141,7 @@
         },
         {
           "disabled": false,
-          "document": "File system ID",
+          "document": "File system ID.",
           "example": "cfs-xx",
           "member": "string",
           "name": "FileSystemId",
@@ -4142,7 +4151,7 @@
         },
         {
           "disabled": false,
-          "document": "File system size, in Byte.",
+          "document": "File system size, in bytes.",
           "example": "1",
           "member": "uint64",
           "name": "SizeByte",
@@ -4162,7 +4171,7 @@
         },
         {
           "disabled": false,
-          "document": "Total snapshot size in GiB.",
+          "document": "Total snapshot size, in GiB.",
           "example": "1",
           "member": "uint64",
           "name": "TotalSnapshotSize",
@@ -4172,7 +4181,7 @@
         },
         {
           "disabled": false,
-          "document": "File system creation time",
+          "document": "File System Creation Time",
           "example": "2022-08-20 11:22:33",
           "member": "string",
           "name": "CreationTime",
@@ -4182,7 +4191,7 @@
         },
         {
           "disabled": false,
-          "document": "Region ID of the file system",
+          "document": "ID of the Zone Where the File System Resides",
           "example": "100001",
           "member": "uint64",
           "name": "ZoneId",
@@ -4194,11 +4203,11 @@
       "usage": "out"
     },
     "FileSystemClient": {
-      "document": "Information on the file system client",
+      "document": "File System Client Information",
       "members": [
         {
           "disabled": false,
-          "document": "IP address of the file system",
+          "document": "File System IP Address",
           "example": "10.0.2.3",
           "member": "string",
           "name": "CfsVip",
@@ -4208,7 +4217,7 @@
         },
         {
           "disabled": false,
-          "document": "Client IP",
+          "document": "Client IP Address",
           "example": "10.0.2.2",
           "member": "string",
           "name": "ClientIp",
@@ -4218,7 +4227,7 @@
         },
         {
           "disabled": false,
-          "document": "File system VPCID",
+          "document": "VPCID That File System Belongs to",
           "example": "vpc-agabral",
           "member": "string",
           "name": "VpcId",
@@ -4228,7 +4237,7 @@
         },
         {
           "disabled": false,
-          "document": "Availability zone name, such as ap-beijing-1. see the region and availability zone list in the description [Introduction\n](https://www.tencentcloud.com/zh/document/product/582/50830)",
+          "document": "AZ name, for example, ap-beijing-1. For more information, see [Overview](https://www.tencentcloud.com/document/api/582/38144?from_cn_redirect=1).",
           "example": "ap-guangzhou-1",
           "member": "string",
           "name": "Zone",
@@ -4238,7 +4247,7 @@
         },
         {
           "disabled": false,
-          "document": "AZ name",
+          "document": "AZ Chinese name.",
           "example": "广州一区",
           "member": "string",
           "name": "ZoneName",
@@ -4248,7 +4257,7 @@
         },
         {
           "disabled": false,
-          "document": "Path in which the file system is mounted to the client",
+          "document": "Path Information About File System Mounted to the Client",
           "example": "/cfs/data",
           "member": "string",
           "name": "MountDirectory",
@@ -4836,11 +4845,11 @@
       "usage": "both"
     },
     "LifecyclePolicy": {
-      "document": "Lifecycle management policy information.",
+      "document": "Lifecycle management policy information",
       "members": [
         {
           "disabled": false,
-          "document": "<P>The time when the lifecycle management policy was created</p>.",
+          "document": "<p>Time when the lifecycle management policy was created.</p>",
           "example": "2020-01-05 00:02:00",
           "member": "string",
           "name": "CreateTime",
@@ -4850,7 +4859,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Lifecycle management policy ID.</p>.",
+          "document": "<p>Lifecycle management policy ID.</p>",
           "example": "policy-ek8aw4id",
           "member": "string",
           "name": "LifecyclePolicyID",
@@ -4860,7 +4869,7 @@
         },
         {
           "disabled": false,
-          "document": "<P>Lifecycle management policy name</p>.\nNote: This field may return null, indicating that no valid values can be obtained.",
+          "document": "<p>Lifecycle management policy name.</p>",
           "example": "LifecyclePolicyTest",
           "member": "string",
           "name": "LifecyclePolicyName",
@@ -4870,7 +4879,7 @@
         },
         {
           "disabled": false,
-          "document": "<P>List of management rules associated with the lifecycle management policy.</p>.\nNote: This field may return null, indicating that no valid values can be obtained.",
+          "document": "<p>List of management rules associated with the lifecycle management policy.</p>",
           "example": "无",
           "member": "LifecycleRule",
           "name": "LifecycleRules",
@@ -4880,7 +4889,7 @@
         },
         {
           "disabled": false,
-          "document": "<P>List of absolute paths for directories associated with the lifecycle management policy</p>.\nNote: This field may return null, indicating that no valid values can be obtained.",
+          "document": "<p>List of absolute paths of directories associated with the lifecycle management policy.</p>",
           "example": "无",
           "member": "PathInfo",
           "name": "Paths",
@@ -5041,11 +5050,11 @@
       "usage": "both"
     },
     "MigrationTaskInfo": {
-      "document": "Information of a CFS data migration task",
+      "document": "CFS data migration task information",
       "members": [
         {
           "disabled": false,
-          "document": "Migration task name",
+          "document": "<p>Migration task name.</p>",
           "example": "name",
           "member": "string",
           "name": "TaskName",
@@ -5055,7 +5064,7 @@
         },
         {
           "disabled": false,
-          "document": "Migration task ID",
+          "document": "<p>Migration task ID.</p>",
           "example": "migrate-001",
           "member": "string",
           "name": "TaskId",
@@ -5065,7 +5074,7 @@
         },
         {
           "disabled": false,
-          "document": "Migration type. Valid values: `0` (bucket) and `1` (list). Default value: `0`.",
+          "document": "<p>Migration mode flag. Default value: 0. 0: Bucket migration; 1: Inventory migration.</p>",
           "example": "0",
           "member": "uint64",
           "name": "MigrationType",
@@ -5075,7 +5084,7 @@
         },
         {
           "disabled": false,
-          "document": "Migration mode. Default value: `0` (full migration).",
+          "document": "<p>Migration mode. Default value: 0. 0: Full migration.</p>",
           "example": "0",
           "member": "uint64",
           "name": "MigrationMode",
@@ -5085,7 +5094,7 @@
         },
         {
           "disabled": false,
-          "document": "Data source bucket name.",
+          "document": "<p>Data source bucket name.</p>",
           "example": "xx-123455",
           "member": "string",
           "name": "BucketName",
@@ -5095,7 +5104,7 @@
         },
         {
           "disabled": false,
-          "document": "Source bucket region.",
+          "document": "<p>Region of the data source bucket.</p>",
           "example": "ap-guangzhou",
           "member": "string",
           "name": "BucketRegion",
@@ -5105,7 +5114,7 @@
         },
         {
           "disabled": false,
-          "document": "Data source bucket address.",
+          "document": "<p>Data source bucket address.</p>",
           "example": "https://xx-12345.cos.ap-shanghai.myqcloud.com",
           "member": "string",
           "name": "BucketAddress",
@@ -5115,7 +5124,7 @@
         },
         {
           "disabled": false,
-          "document": "Checklist address.",
+          "document": "<p>Inventory address.</p>",
           "example": "https://xx-12345.cos.ap-shanghai.myqcloud.com/list.csv",
           "member": "string",
           "name": "ListAddress",
@@ -5125,7 +5134,7 @@
         },
         {
           "disabled": false,
-          "document": "File system instance name.",
+          "document": "<p>File system instance name</p>",
           "example": "testcfs",
           "member": "string",
           "name": "FsName",
@@ -5135,7 +5144,7 @@
         },
         {
           "disabled": false,
-          "document": "File system instance ID",
+          "document": "<p>File system instance Id</p>",
           "example": "cfs-xxxx",
           "member": "string",
           "name": "FileSystemId",
@@ -5145,7 +5154,7 @@
         },
         {
           "disabled": false,
-          "document": "File system path",
+          "document": "<p>Directory path in the file system. It does not involve the actual mounted subdirectory or root directory, and does not need to be prefixed with /cfs/.</p>",
           "example": "/cfs/test",
           "member": "string",
           "name": "FsPath",
@@ -5155,7 +5164,7 @@
         },
         {
           "disabled": false,
-          "document": "Overwrite policy for files with the same name. Valid values: `0` (retain the file with the latest modified time), `1` (overwrite); and `2` (not overwrite). Default value: `0`.",
+          "document": "<p>Overwrite policy for files with the same name during migration. Default value: 0. 0: The file with the latest modification time takes precedence; 1: Full overwrite; 2: No overwrite.</p>",
           "example": "0",
           "member": "uint64",
           "name": "CoverType",
@@ -5165,7 +5174,7 @@
         },
         {
           "disabled": false,
-          "document": "Creation time",
+          "document": "<p>Creation time.</p>",
           "example": "1753675581000",
           "member": "int64",
           "name": "CreateTime",
@@ -5175,7 +5184,7 @@
         },
         {
           "disabled": false,
-          "document": "Completion/Termination time.",
+          "document": "<p>Completion/termination time.</p>",
           "example": "1753675581000",
           "member": "int64",
           "name": "EndTime",
@@ -5185,7 +5194,7 @@
         },
         {
           "disabled": false,
-          "document": "Migration status. 0: completed; 1: creating; 2: running; 3: terminating; 4: terminated; 5: creation failed; 6: running failure; 7: ending; 8: deleting; 9: waiting.",
+          "document": "<p>Migration status. 0: Completed; 1: Creating; 2: Running; 3: Terminating; 4: Terminated; 5: Failed to create; 6: Failed to run; 7: Ending; 8: Deleting; 9: Pending.</p>",
           "example": "0",
           "member": "uint64",
           "name": "Status",
@@ -5195,7 +5204,7 @@
         },
         {
           "disabled": false,
-          "document": "Number of files.",
+          "document": "<p>Number of files</p>",
           "example": "10",
           "member": "uint64",
           "name": "FileTotalCount",
@@ -5205,7 +5214,7 @@
         },
         {
           "disabled": false,
-          "document": "Number of migrated files.",
+          "document": "<p>Number of migrated files</p>",
           "example": "10",
           "member": "uint64",
           "name": "FileMigratedCount",
@@ -5215,7 +5224,7 @@
         },
         {
           "disabled": false,
-          "document": "Number of failed files in migration.",
+          "document": "<p>Number of files that failed to migrate</p>",
           "example": "10",
           "member": "uint64",
           "name": "FileFailedCount",
@@ -5225,7 +5234,7 @@
         },
         {
           "disabled": false,
-          "document": "File capacity, in Byte.",
+          "document": "<p>File size, in bytes</p>",
           "example": "1024",
           "member": "int64",
           "name": "FileTotalSize",
@@ -5235,7 +5244,7 @@
         },
         {
           "disabled": false,
-          "document": "Migrated file capacity in Byte.",
+          "document": "<p>Capacity of migrated files, in bytes</p>",
           "example": "1024",
           "member": "int64",
           "name": "FileMigratedSize",
@@ -5245,7 +5254,7 @@
         },
         {
           "disabled": false,
-          "document": "Capacity of failed migration files, in Byte.",
+          "document": "<p>Capacity of files that failed to migrate, in bytes</p>",
           "example": "512",
           "member": "int64",
           "name": "FileFailedSize",
@@ -5255,7 +5264,7 @@
         },
         {
           "disabled": false,
-          "document": "Total inventory.",
+          "document": "<p>Full inventory.</p>",
           "example": "https://cfs-migrate-xxxxx.cos.ap-chongqing.myqcloud.com/cfs-migrate-results/cfsmigrate-3d2cf062",
           "member": "string",
           "name": "FileTotalList",
@@ -5265,7 +5274,7 @@
         },
         {
           "disabled": false,
-          "document": "File list completed.",
+          "document": "<p>List of completed files.</p>",
           "example": "https://cfs-migrate-xxxxx.cos.ap-chongqing.myqcloud.com/cfs-migrate-results/cfsmigrate-3d2cf062",
           "member": "string",
           "name": "FileCompletedList",
@@ -5275,7 +5284,7 @@
         },
         {
           "disabled": false,
-          "document": "Failed file list.",
+          "document": "<p>List of failed files.</p>",
           "example": "https://cfs-migrate-xxxxx.cos.ap-chongqing.myqcloud.com/cfs-migrate-results/cfsmigrate-3d2cf062",
           "member": "string",
           "name": "FileFailedList",
@@ -5285,7 +5294,7 @@
         },
         {
           "disabled": false,
-          "document": "Source bucket path.",
+          "document": "<p>Source bucket path</p>",
           "example": "https://xx-12345.cos.ap-shanghai.myqcloud.com",
           "member": "string",
           "name": "BucketPath",
@@ -5295,12 +5304,22 @@
         },
         {
           "disabled": false,
-          "document": "Migration direction. valid values: 0 (cos migration to file system), 1 (file system migration to cos). default is 0.",
+          "document": "<p>Migration direction. 0: From COS to a file system; 1: From a file system to COS. Default value: 0.</p>",
           "example": "0",
           "member": "uint64",
           "name": "Direction",
           "output_required": true,
           "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data source service provider.</p><p>Valid values:</p><ul><li>COS: Tencent Cloud COS</li><li>OSS: Alibaba Cloud OSS</li><li>OBS: Huawei Cloud OBS</li><li>BOS: Baidu Cloud BOS</li><li>TOS: Volcano Engine TOS</li></ul>",
+          "example": "COS",
+          "member": "string",
+          "name": "SrcService",
+          "output_required": true,
+          "type": "string",
           "value_allowed_null": false
         }
       ],
@@ -5374,7 +5393,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Data flow manage ID, obtained through the api for querying data flow.",
+          "document": "Data flow management ID, obtained through the data flow query API.",
           "example": "cfs-dataflow-abc124",
           "member": "string",
           "name": "DataFlowId",
@@ -5383,7 +5402,7 @@
         },
         {
           "disabled": false,
-          "document": "File system ID, which can be obtained by querying the file system through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.",
+          "document": "File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).",
           "example": "cfs-4gagcgaga",
           "member": "string",
           "name": "FileSystemId",
@@ -5392,7 +5411,7 @@
         },
         {
           "disabled": false,
-          "document": "Data flow name, supports no more than 64 characters in length, supports chinese, numbers, _, and -.",
+          "document": "Data flow name. It supports up to 64 characters and can include Chinese characters, digits, underscores (_), and hyphens (-).",
           "example": "default",
           "member": "string",
           "name": "DataFlowName",
@@ -5401,7 +5420,7 @@
         },
         {
           "disabled": false,
-          "document": "Key ID.",
+          "document": "Secret ID.",
           "example": "galgjagagagj",
           "member": "string",
           "name": "SecretId",
@@ -5410,7 +5429,7 @@
         },
         {
           "disabled": false,
-          "document": "key.",
+          "document": "Secret key.",
           "example": "thipsmyphjshsp",
           "member": "string",
           "name": "SecretKey",
@@ -5428,7 +5447,7 @@
         },
         {
           "disabled": false,
-          "document": "Service address.",
+          "document": "Service address",
           "example": "kafkaconsumer-ap-beijing.cls.tencentyun.com:9095",
           "member": "string",
           "name": "ServerAddr",
@@ -5446,7 +5465,7 @@
         },
         {
           "disabled": false,
-          "document": "Kafka consuming user password.",
+          "document": "Kafka consumer password",
           "example": "axxgbadga",
           "member": "string",
           "name": "Password",
@@ -5455,7 +5474,7 @@
         },
         {
           "disabled": false,
-          "document": "Metadata incremental update switch; 1 enables, 0 disables.",
+          "document": "Metadata incremental update switch. 1: Enable; 0: Disable.",
           "example": "1",
           "member": "uint64",
           "name": "AutoRefresh",
@@ -5470,7 +5489,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Data flow manage ID.",
+          "document": "Data flow management ID",
           "example": "cfs-dataflow-agag124",
           "member": "string",
           "name": "DataFlowId",
@@ -5492,7 +5511,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "File system ID, which can be obtained by querying the file system list; [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).",
+          "document": "File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).",
           "example": "cfs-4abc12343",
           "member": "string",
           "name": "FileSystemId",
@@ -5501,7 +5520,7 @@
         },
         {
           "disabled": false,
-          "document": "Threshold for triggering scaling. Value range: 10-90",
+          "document": "Scale-up threshold. The valid range is 10–90.",
           "example": "90",
           "member": "uint64",
           "name": "ScaleUpThreshold",
@@ -5510,7 +5529,7 @@
         },
         {
           "disabled": false,
-          "document": "Target threshold after expansion. value range: 10-90. the value must be less than ScaleUpThreshold.",
+          "document": "Target threshold after scale-up. The valid range is 10–90, and this value must be smaller than `ScaleUpThreshold`.",
           "example": "80",
           "member": "uint64",
           "name": "TargetThreshold",
@@ -5519,7 +5538,7 @@
         },
         {
           "disabled": false,
-          "document": "Rule status 0: turn off, 1: turn on; keep the original status if not specified.",
+          "document": "Rule status. 0: Disabled; 1: Enabled. If this parameter is not passed, the original status is retained.",
           "example": "0",
           "member": "uint64",
           "name": "Status",
@@ -5534,7 +5553,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "File system ID",
+          "document": "File System ID",
           "example": "cfs-x",
           "member": "string",
           "name": "FileSystemId",
@@ -5544,7 +5563,7 @@
         },
         {
           "disabled": false,
-          "document": "Rule status 0: turn off, 1: turn on.",
+          "document": "Rule status. 0: Disabled; 1: Enabled.",
           "example": "0",
           "member": "uint64",
           "name": "Status",
@@ -5554,7 +5573,7 @@
         },
         {
           "disabled": false,
-          "document": "Expansion threshold. value range: 10-90.",
+          "document": "Scale-up threshold. The valid range is 10–90.",
           "example": "85",
           "member": "uint64",
           "name": "ScaleUpThreshold",
@@ -5564,7 +5583,7 @@
         },
         {
           "disabled": false,
-          "document": "Reach the threshold after expansion. value range: [10-90].",
+          "document": "Threshold reached after scale-up. The valid range is 10–90.",
           "example": "75",
           "member": "uint64",
           "name": "TargetThreshold",
@@ -5586,7 +5605,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Lifecycle management policy name, a combination of chinese/english/digits/underscores/hyphens, no more than 64 characters.",
+          "document": "Lifecycle management policy name, consisting of Chinese characters/English letters/digits/underscores (_)/hyphens (-), up to 64 characters.",
           "example": "大数据NAS存储01",
           "member": "string",
           "name": "LifecyclePolicyName",
@@ -5641,7 +5660,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "File system ID",
+          "document": "<p>File system ID</p>",
           "example": "cfs-hge16re9",
           "member": "string",
           "name": "FileSystemId",
@@ -5651,7 +5670,7 @@
         },
         {
           "disabled": false,
-          "document": "Mount target ID",
+          "document": "<p>Mount target ID</p>",
           "example": "mount-0ylt3o7o",
           "member": "string",
           "name": "MountTargetId",
@@ -5661,7 +5680,7 @@
         },
         {
           "disabled": false,
-          "document": "Mount target IP",
+          "document": "<p>Mount target IP</p>",
           "example": "10.1.0.7",
           "member": "string",
           "name": "IpAddress",
@@ -5671,7 +5690,7 @@
         },
         {
           "disabled": false,
-          "document": "Mount root-directory",
+          "document": "<p>Mount root directory</p>",
           "example": "fwsuvz0l",
           "member": "string",
           "name": "FSID",
@@ -5681,7 +5700,7 @@
         },
         {
           "disabled": false,
-          "document": "Mount point status, including creating: under creation; available: running.\nDeleting: deleting.\nCreation failed.",
+          "document": "<p>Mount target status. Creating: Creating; available: Running; <br>Deleting: Deleting; <br>create_failed: Failed to create.</p>",
           "example": "available",
           "member": "string",
           "name": "LifeCycleState",
@@ -5691,7 +5710,7 @@
         },
         {
           "disabled": false,
-          "document": "Network type, including VPC, CCN.",
+          "document": "<p>Network type. Valid values: VPC and CCN.</p>",
           "example": "VPC",
           "member": "string",
           "name": "NetworkInterface",
@@ -5701,7 +5720,7 @@
         },
         {
           "disabled": false,
-          "document": "VPC ID",
+          "document": "<p>VPC ID</p>",
           "example": "vpc-hq13cw04",
           "member": "string",
           "name": "VpcId",
@@ -5711,7 +5730,7 @@
         },
         {
           "disabled": false,
-          "document": "VPC name",
+          "document": "<p>VPC name</p>",
           "example": "qcloudtest",
           "member": "string",
           "name": "VpcName",
@@ -5721,7 +5740,7 @@
         },
         {
           "disabled": false,
-          "document": "Subnet ID",
+          "document": "<p>Subnet Id</p>",
           "example": "subnet-jdl08no5",
           "member": "string",
           "name": "SubnetId",
@@ -5731,7 +5750,7 @@
         },
         {
           "disabled": false,
-          "document": "Subnet name",
+          "document": "<p>Subnet name.</p>",
           "example": "qcloudtest",
           "member": "string",
           "name": "SubnetName",
@@ -5741,7 +5760,7 @@
         },
         {
           "disabled": false,
-          "document": "CCN instance ID used by CFS Turbo",
+          "document": "<p>CCN ID used by CFS Turbo</p>",
           "example": "ccn-1xhbcp41",
           "member": "string",
           "name": "CcnID",
@@ -5751,12 +5770,32 @@
         },
         {
           "disabled": false,
-          "document": "CCN IP range used by CFS Turbo",
+          "document": "<p>Subnet used by CFS Turbo in CCN</p>",
           "example": "10.0.0.0/24",
           "member": "string",
           "name": "CidrBlock",
           "output_required": true,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of occupied user IPs</p>",
+          "example": "[\"10.0.0.1\",\"10.0.0.2\"]",
+          "member": "string",
+          "name": "ServerList",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether more than 200 IPs are occupied</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "ServerListTruncated",
+          "output_required": true,
+          "type": "bool",
           "value_allowed_null": false
         }
       ],
@@ -5789,7 +5828,7 @@
       "usage": "out"
     },
     "PGroupInfo": {
-      "document": "Array of permission groups",
+      "document": "Permission Group Array",
       "members": [
         {
           "disabled": false,
@@ -5813,7 +5852,7 @@
         },
         {
           "disabled": false,
-          "document": "Description",
+          "document": "Description information",
           "example": "default_pgroup",
           "member": "string",
           "name": "DescInfo",
@@ -5823,7 +5862,7 @@
         },
         {
           "disabled": false,
-          "document": "Creation time",
+          "document": "Creation time.",
           "example": "2022-11-12 00:00:01",
           "member": "string",
           "name": "CDate",
@@ -5833,7 +5872,7 @@
         },
         {
           "disabled": false,
-          "document": "The number of bound file system",
+          "document": "Number of Associated File Systems",
           "example": "1",
           "member": "int64",
           "name": "BindCfsNum",
@@ -5845,7 +5884,7 @@
       "usage": "out"
     },
     "PGroupRuleInfo": {
-      "document": "List of permission group rules",
+      "document": "Permission Group Rule List",
       "members": [
         {
           "disabled": false,
@@ -5859,7 +5898,7 @@
         },
         {
           "disabled": false,
-          "document": "Client IP allowed for access",
+          "document": "Accessible Client IP",
           "example": "10.0.0.2",
           "member": "string",
           "name": "AuthClientIp",
@@ -5869,7 +5908,7 @@
         },
         {
           "disabled": false,
-          "document": "Read/write permission. ro: read-only; rw: read & write",
+          "document": "Read-write permissions. Wherein, \"RO\" indicates read-only and \"RW\" indicates read-write.",
           "example": "ro",
           "member": "string",
           "name": "RWPermission",
@@ -5879,7 +5918,7 @@
         },
         {
           "disabled": false,
-          "document": "All_squash: all accessing users (including the root user) will be mapped to anonymous users or groups.\nno_all_squash: all accessing users (including the root user) retain original UID/GID information.\nroot_squash: maps visiting root user to anonymous user or user group. non-root user keeps original UID/GID information.\nno_root_squash: has the same effect as no_all_squash. all accessing users (including the root user) retain their original UID/GID information.\n",
+          "document": "all_squash: All access users (including root users) are mapped to anonymous users or groups.\nno_all_squash: All access users (including root users) retain their original UID/GID information.\nroot_squash: Maps root users to anonymous users or groups, while non-root users retain their original UID/GID information.\nno_root_squash: The effect is the same as that of no_all_squash. All access users (including root users) retain their original UID/GID information.\n",
           "example": "all_squash",
           "member": "string",
           "name": "UserPermission",
@@ -5889,7 +5928,7 @@
         },
         {
           "disabled": false,
-          "document": "Rule priority. Value range: 1-100. 1 represents the highest priority, while 100 the lowest",
+          "document": "Rule priority. The parameter range is 1–100. \"1\" indicates the highest and \"100\" indicates the lowest.",
           "example": "2",
           "member": "int64",
           "name": "Priority",
@@ -5944,7 +5983,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "File system ID, which can be obtained by querying the file system list; [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).",
+          "document": "File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).",
           "example": "cfs-4abc12345",
           "member": "string",
           "name": "FileSystemId",
@@ -5953,7 +5992,7 @@
         },
         {
           "disabled": false,
-          "document": "Target capacity after scale-out (unit GiB).",
+          "document": "Target capacity for scale-out (in GiB)",
           "example": "20480",
           "member": "uint64",
           "name": "TargetCapacity",
@@ -5968,7 +6007,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "File system ID",
+          "document": "File System Id",
           "example": "cfs-x",
           "member": "string",
           "name": "FileSystemId",
@@ -5978,7 +6017,7 @@
         },
         {
           "disabled": false,
-          "document": "Target capacity after scale-out (unit GiB).",
+          "document": "Target capacity for scale-out (in GiB)",
           "example": "10240",
           "member": "uint64",
           "name": "TargetCapacity",
@@ -6005,7 +6044,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Current status of the CFS service for this user. Valid values: `creating` (activating); `created` (activated)",
+          "document": "The current status of the user's CFS service. \"creating\" indicates Being Activated; \"created\" indicates Activated.",
           "example": "creating",
           "member": "string",
           "name": "CfsServiceStatus",
@@ -6027,7 +6066,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<P>Snapshot creation time</p>.",
+          "document": "<p>Snapshot creation time.</p>",
           "example": "2020-09-16 16:34:33",
           "member": "string",
           "name": "CreationTime",
@@ -6037,7 +6076,7 @@
         },
         {
           "disabled": false,
-          "document": "<P>Snapshot name</p>.",
+          "document": "<p>Snapshot name.</p>",
           "example": "default",
           "member": "string",
           "name": "SnapshotName",
@@ -6047,7 +6086,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Snapshot ID.</p>.",
+          "document": "<p>Snapshot ID.</p>",
           "example": "snapcfs-123abcde",
           "member": "string",
           "name": "SnapshotId",
@@ -6057,7 +6096,7 @@
         },
         {
           "disabled": false,
-          "document": "<P>Snapshot status: creating - creating; available - running; deleting - deleting; rollbacking-new - creating new file system; create-failed - creation failed.</p>.",
+          "document": "<p>Snapshot status. creating: Creating; available: Running; deleting: Deleting; rollbacking-new: Creating a new file system; create-failed: Failed to create.</p>",
           "example": "available",
           "member": "string",
           "name": "Status",
@@ -6067,7 +6106,7 @@
         },
         {
           "disabled": false,
-          "document": "<P>Region name</p>.",
+          "document": "<p>Region name.</p>",
           "example": "ap-guangzhou",
           "member": "string",
           "name": "RegionName",
@@ -6077,7 +6116,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>File system ID</p>.",
+          "document": "<p>File system ID</p>",
           "example": "cfs-xx",
           "member": "string",
           "name": "FileSystemId",
@@ -6087,7 +6126,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Snapshot size</p><p>unit: MiB</p>.",
+          "document": "<p>Snapshot size</p><p>Unit: MiB</p>",
           "example": "11",
           "member": "uint64",
           "name": "Size",
@@ -6097,7 +6136,7 @@
         },
         {
           "disabled": false,
-          "document": "<P>Retention duration days</p>.",
+          "document": "<p>Retention period in days</p>",
           "example": "12",
           "member": "uint64",
           "name": "AliveDay",
@@ -6107,7 +6146,7 @@
         },
         {
           "disabled": false,
-          "document": "<P>Snapshot progress percentage. 1 means 1%. value range: 1-100.</p>.",
+          "document": "<p>Snapshot progress in percentage. 1 indicates 1%. Value range: 1-100.</p>",
           "example": "1",
           "member": "uint64",
           "name": "Percent",
@@ -6117,7 +6156,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Account ID.</p>.",
+          "document": "<p>Account ID</p>",
           "example": "21211",
           "member": "uint64",
           "name": "AppId",
@@ -6127,7 +6166,7 @@
         },
         {
           "disabled": false,
-          "document": "<P>Snapshot deletion time</p>.",
+          "document": "<p>Snapshot deletion time.</p>",
           "example": "2020-10-01 16:34:33",
           "member": "string",
           "name": "DeleteTime",
@@ -6137,7 +6176,7 @@
         },
         {
           "disabled": false,
-          "document": "<P>File system name</p>.",
+          "document": "<p>File system name</p>",
           "example": "default",
           "member": "string",
           "name": "FsName",
@@ -6147,7 +6186,7 @@
         },
         {
           "disabled": false,
-          "document": "<P>Snapshot tag.</p>.",
+          "document": "<p>Snapshot tag</p>",
           "example": "无",
           "member": "TagInfo",
           "name": "Tags",
@@ -6157,7 +6196,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Snapshot type. general indicates a snapshot of the general series. turbo indicates a snapshot of the turbo series.</p>.\nNote: This field may return null, indicating that no valid values can be obtained.",
+          "document": "<p>Snapshot type. General: General series snapshot; Turbo: Turbo series snapshot.</p>",
           "example": "turbo",
           "member": "string",
           "name": "SnapshotType",
@@ -6167,13 +6206,23 @@
         },
         {
           "disabled": false,
-          "document": "<P>Snapshot time reflects the data of the corresponding file system at a certain moment.</p>.\nNote: This field may return null, indicating that no valid values can be obtained.",
+          "document": "<p>Actual snapshot time, which reflects the data of the file system at a specific point in time.</p>",
           "example": "2023-05-16 14:45:15",
           "member": "string",
           "name": "SnapshotTime",
           "output_required": true,
           "type": "string",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Snapshot completion time.</p>",
+          "example": "2026-10-26 10:29:37",
+          "member": "string",
+          "name": "FinishTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -6183,7 +6232,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Operation type\nCreateCfsSnapshot: create a snapshot.\nDeleteCfsSnapshot: delete snapshot.\nCreateCfsFileSystem: create a file system.\nUpdateCfsSnapshotAttribute: update snapshot.",
+          "document": "Operation type\nCreateCfsSnapshot: Creates a snapshot\nDeleteCfsSnapshot: Deletes a snapshot\nCreateCfsFileSystem: Creates a file system\nUpdateCfsSnapshotAttribute: Updates a snapshot",
           "example": "CreateCfsSnapshot",
           "member": "string",
           "name": "Action",
@@ -6193,7 +6242,7 @@
         },
         {
           "disabled": false,
-          "document": "Operation time",
+          "document": "Operation time.",
           "example": "2020-08-11 20:57:17",
           "member": "string",
           "name": "ActionTime",
@@ -6203,7 +6252,7 @@
         },
         {
           "disabled": false,
-          "document": "Operation name.\nCreateCfsSnapshot\nDeleteCfsSnapshot\nCreateCfsFileSystem\nUpdateCfsSnapshotAttribute",
+          "document": "Operation name\nCreateCfsSnapshot\nDeleteCfsSnapshot\nCreateCfsFileSystem\nUpdateCfsSnapshotAttribute",
           "example": "UpdateCfsSnapshotAttribute",
           "member": "string",
           "name": "ActionName",
@@ -6223,7 +6272,7 @@
         },
         {
           "disabled": false,
-          "document": "1- task in progress; 2- task success; 3- task failure.",
+          "document": "1-In progress; 2-Succeeded; 3-Failed.",
           "example": "2",
           "member": "uint64",
           "name": "Result",
@@ -6235,11 +6284,11 @@
       "usage": "out"
     },
     "SnapshotStatistics": {
-      "document": "File system snapshot statistics",
+      "document": "File System Snapshot Statistics",
       "members": [
         {
           "disabled": false,
-          "document": "Region",
+          "document": "Region.",
           "example": "ap-guangzhou",
           "member": "string",
           "name": "Region",
@@ -6249,7 +6298,7 @@
         },
         {
           "disabled": false,
-          "document": "Total number of snapshots",
+          "document": "Total Number of Snapshots",
           "example": "2",
           "member": "uint64",
           "name": "SnapshotNumber",
@@ -6259,7 +6308,7 @@
         },
         {
           "disabled": false,
-          "document": "Total snapshot capacity in MiB.",
+          "document": "Total snapshot capacity, in MiB.",
           "example": "33",
           "member": "uint64",
           "name": "SnapshotSize",
@@ -6302,7 +6351,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Migration task Id.",
+          "document": "Migration Task Id",
           "example": "cfsmigrate-xxxxx",
           "member": "string",
           "name": "TaskId",
@@ -6317,7 +6366,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Migration task ID",
+          "document": "Migration Task Id",
           "example": "cfsmigrate-xxxxxxxx",
           "member": "string",
           "name": "TaskId",
@@ -6327,7 +6376,7 @@
         },
         {
           "disabled": false,
-          "document": "Migration status. 0: completed; 1: creating; 2: running; 3: terminating; 4: terminated; 5: creation failed; 6: running failure; 7: ending; 8: deleting; 9: waiting.",
+          "document": "Migration status. 0: Completed; 1: Creating; 2: Running; 3: Terminating; 4: Terminated; 5: Failed to create; 6: Failed to run; 7: Ending; 8: Deleting; 9: Pending.",
           "example": "3",
           "member": "uint64",
           "name": "Status",
@@ -6405,7 +6454,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "List of file system ids to be unbound, separated by \",\". file system ids can be obtained by querying the file system list through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.",
+          "document": "List of file system IDs to unbind, separated by comma (,). You can obtain the file system IDs through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).",
           "example": "cfs-abc,cfs-dbc",
           "member": "string",
           "name": "FileSystemIds",
@@ -6414,7 +6463,7 @@
         },
         {
           "disabled": false,
-          "document": "Unbound snapshot policy ID, which can be obtained by querying through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) api.",
+          "document": "ID of the snapshot policy to unbind, which can be obtained through [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1).",
           "example": "asp-gagagacg",
           "member": "string",
           "name": "AutoSnapshotPolicyId",
@@ -6451,7 +6500,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Unbound snapshot policy ID, which can be obtained by querying through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) api.",
+          "document": "ID of the snapshot policy to unbind, which can be obtained through [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1).",
           "example": "asp-1234abcd",
           "member": "string",
           "name": "AutoSnapshotPolicyId",
@@ -6460,7 +6509,7 @@
         },
         {
           "disabled": false,
-          "document": "Snapshot policy name, no more than 64 characters.",
+          "document": "Snapshot policy name, up to 64 characters.",
           "example": "cfspolicygz",
           "member": "string",
           "name": "PolicyName",
@@ -6469,7 +6518,7 @@
         },
         {
           "disabled": false,
-          "document": "Snapshot periodic backup, monday to sunday. 1 represents monday, 7 represents sunday. choose one from three: DayOfMonth, IntervalDays.",
+          "document": "Scheduled snapshot backup by day of the week. 1 indicates Monday and 7 indicates Sunday. Choose one among this parameter, DayOfMonth, and IntervalDays.",
           "example": "1,2",
           "member": "string",
           "name": "DayOfWeek",
@@ -6478,7 +6527,7 @@
         },
         {
           "disabled": false,
-          "document": "The hour of a day at which to regularly back up the snapshot",
+          "document": "Hour for scheduled snapshot backups",
           "example": "1,3,4",
           "member": "string",
           "name": "Hour",
@@ -6487,7 +6536,7 @@
         },
         {
           "disabled": false,
-          "document": "Snapshot retention days.",
+          "document": "Snapshot retention period in days.",
           "example": "20",
           "member": "uint64",
           "name": "AliveDays",
@@ -6496,7 +6545,7 @@
         },
         {
           "disabled": false,
-          "document": "Whether the periodic snapshot function is activated; 1 indicates activate, 0 indicates inactive.",
+          "document": "Whether the scheduled snapshot feature is activated. 1 indicates activated; 0 indicates not activated.",
           "example": "0",
           "member": "uint64",
           "name": "IsActivated",
@@ -6505,7 +6554,7 @@
         },
         {
           "disabled": false,
-          "document": "Scheduled snapshot creates a snapshot on the day of the month. this parameter is used in combination with DayOfWeek and IntervalDays. choose one of the three.",
+          "document": "Day of the month for scheduled snapshot creation. Choose one among this parameter, DayOfWeek, and IntervalDays.",
           "example": "1,3,4,10",
           "member": "string",
           "name": "DayOfMonth",
@@ -6514,7 +6563,7 @@
         },
         {
           "disabled": false,
-          "document": "Periodically execute snapshots at interval days. this parameter is used in combination with DayOfWeek and DayOfMonth. choose one of the three.",
+          "document": "Interval in days for scheduled snapshots. Choose one among this parameter, DayOfWeek, and DayOfMonth.",
           "example": "1",
           "member": "uint64",
           "name": "IntervalDays",
@@ -6551,7 +6600,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "File system ID. obtain it by querying the file system interface [DescribeCfsFileSystems\n](https://www.tencentcloud.com/zh/document/product/582/34514)",
+          "document": "File system ID, which can be obtained through the [API for querying file systems](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1).",
           "example": "cfs-abc12345",
           "member": "string",
           "name": "FileSystemId",
@@ -6560,7 +6609,7 @@
         },
         {
           "disabled": false,
-          "document": "User-Defined file system name, alphanumeric chinese characters or _,- within 64 bytes. at least one of them or CreationToken must be provided.",
+          "document": "User-defined file system name, which consists of Chinese characters, letters, digits, underscores (_), or hyphens (-) within 64 bytes. At least one of this parameter and CreationToken must be specified.",
           "example": "fs_name",
           "member": "string",
           "name": "FsName",
@@ -6575,7 +6624,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Custom file system name",
+          "document": "User-Defined File System Name",
           "example": "default_cfs_name",
           "member": "string",
           "name": "CreationToken",
@@ -6585,7 +6634,7 @@
         },
         {
           "disabled": false,
-          "document": "File system ID",
+          "document": "File system ID.",
           "example": "cfs-12345",
           "member": "string",
           "name": "FileSystemId",
@@ -6595,7 +6644,7 @@
         },
         {
           "disabled": false,
-          "document": "Custom file system name",
+          "document": "User-Defined File System Name",
           "example": "default_cfs_name",
           "member": "string",
           "name": "FsName",
@@ -6617,7 +6666,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).",
+          "document": "Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).",
           "example": "pgroup-12345",
           "member": "string",
           "name": "PGroupId",
@@ -6626,7 +6675,7 @@
         },
         {
           "disabled": false,
-          "document": "File system ID. obtain it by querying the file system interface [DescribeCfsFileSystems\n](https://www.tencentcloud.com/zh/document/product/582/34514)",
+          "document": "File system ID, which can be obtained through the [API for querying file systems](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1).",
           "example": "cfs-12345",
           "member": "string",
           "name": "FileSystemId",
@@ -6641,7 +6690,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Permission group ID",
+          "document": "Permission Group ID",
           "example": "pgroup-12345",
           "member": "string",
           "name": "PGroupId",
@@ -6651,7 +6700,7 @@
         },
         {
           "disabled": false,
-          "document": "File system ID",
+          "document": "File System ID",
           "example": "cfs-12345",
           "member": "string",
           "name": "FileSystemId",
@@ -6673,7 +6722,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "File system capacity limit in GB. Value range: 0-1,073,741,824. If 0 is entered, no limit will be imposed on the file system capacity.",
+          "document": "File system capacity limit, in GB. Value range: 0-1073741824, where 0 indicates no limit on file system capacity.",
           "example": "1000",
           "member": "uint64",
           "name": "FsLimit",
@@ -6682,7 +6731,7 @@
         },
         {
           "disabled": false,
-          "document": "File system ID. this feature requires allowlist for usage. please [submit a ticket](https://console.cloud.tencent.com/workorder/category?from=ticket-tab) to apply. currently only common standard file system supports setting the storage capacity limit. this parameter can be obtained by [querying the file system](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).",
+          "document": "File system ID. This feature is not generally available. To use it, please [submit a ticket](https://console.cloud.tencent.com/workorder/category?from=ticket-tab) to apply. Currently, only Standard file systems support setting a storage capacity limit. This parameter can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).",
           "example": "cfs-abc12345",
           "member": "string",
           "name": "FileSystemId",
@@ -6709,7 +6758,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).",
+          "document": "Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).",
           "example": "pgroup-12345",
           "member": "string",
           "name": "PGroupId",
@@ -6718,7 +6767,7 @@
         },
         {
           "disabled": false,
-          "document": "Permission group name, which can contain 1-64 Chinese characters, letters, numbers, underscores, or dashes",
+          "document": "Permission group name. It supports 1–64 characters and can only include Chinese characters, letters, digits, underscores, or hyphens.",
           "example": "gzgroup",
           "member": "string",
           "name": "Name",
@@ -6727,7 +6776,7 @@
         },
         {
           "disabled": false,
-          "document": "Permission group description, 1-255 characters. Name and Descinfo cannot be empty at the same time.",
+          "document": "Permission group description information. It supports 1–255 characters. Name and Descinfo cannot be empty at the same time.",
           "example": "gz_group_test",
           "member": "string",
           "name": "DescInfo",
@@ -6762,7 +6811,7 @@
         },
         {
           "disabled": false,
-          "document": "Description",
+          "document": "Description information",
           "example": "default_pgroup_name",
           "member": "string",
           "name": "DescInfo",
@@ -6784,7 +6833,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).",
+          "document": "Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).",
           "example": "pgroup-12345",
           "member": "string",
           "name": "PGroupId",
@@ -6793,7 +6842,7 @@
         },
         {
           "disabled": false,
-          "document": "Rule ID, which can be obtained through the [DescribeCfsRules](https://www.tencentcloud.com/document/api/582/38156?from_cn_redirect=1) api.",
+          "document": "Rule ID, which can be obtained through the [DescribeCfsRules](https://www.tencentcloud.com/document/api/582/38156?from_cn_redirect=1) API.",
           "example": "rule-12345",
           "member": "string",
           "name": "RuleId",
@@ -6802,7 +6851,7 @@
         },
         {
           "disabled": false,
-          "document": "You can enter a single IP or IP range, such as 10.1.10.11 or 10.10.1.0/24. The default visiting address is `*`, indicating that all IPs are allowed. Please note that you need to enter the CVM instance's private IP here.",
+          "document": "Enter a single IP or IP range, such as 10.1.10.11 or 10.10.1.0/24. The default address is *, indicating that all IPs are allowed. Be sure to enter the CVM instance's private network IP.",
           "example": "10.0.0.10",
           "member": "string",
           "name": "AuthClientIp",
@@ -6811,7 +6860,7 @@
         },
         {
           "disabled": false,
-          "document": "Read/write permission. Valid values: RO (read-only), RW (read & write). Default value: RO",
+          "document": "Read-write permissions. The value can be RO or RW. Wherein, \"RO\" indicates read-only and \"RW\" indicates read-write. It is read-only by default if not specified.",
           "example": "rw",
           "member": "string",
           "name": "RWPermission",
@@ -6820,7 +6869,7 @@
         },
         {
           "disabled": false,
-          "document": "User permission. valid values: all_squash, no_all_squash, root_squash, no_root_squash. default value: root_squash.\nAll_squash: all accessing users (including the root user) will be mapped to anonymous users or groups.\nno_all_squash: all accessing users (including the root user) retain original UID/GID information.\nroot_squash: maps visiting root user to anonymous user or user group. non-root user keeps original UID/GID information.\nno_root_squash: has the same effect as no_all_squash. all accessing users (including the root user) retain their original UID/GID information.\n",
+          "document": "User permissions. Valid values: all_squash, no_all_squash, root_squash, and no_root_squash. The default value is root_squash\nall_squash: All access users (including root users) are mapped to anonymous users or groups.\nno_all_squash: All access users (including root users) retain their original UID/GID information.\nroot_squash: Maps root users to anonymous users or groups, while non-root users retain their original UID/GID information.\nno_root_squash: The effect is the same as that of no_all_squash. All access users (including root users) retain their original UID/GID information.\n",
           "example": "no_root_squash",
           "member": "string",
           "name": "UserPermission",
@@ -6829,7 +6878,7 @@
         },
         {
           "disabled": false,
-          "document": "Rule priority. value range: 1-100. among them, 1 is the highest and 100 is the minimum. default value: 100.",
+          "document": "Rule priority. The parameter range is 1-100. \"1\" indicates the highest and \"100\" indicates the lowest. The default value is 100.",
           "example": "7",
           "member": "int64",
           "name": "Priority",
@@ -6844,7 +6893,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Permission group ID",
+          "document": "Permission Group ID",
           "example": "pgroup-12345",
           "member": "string",
           "name": "PGroupId",
@@ -6864,7 +6913,7 @@
         },
         {
           "disabled": false,
-          "document": "Client IP or IP range allowed for access",
+          "document": "Accessible Client IPs or IP Ranges",
           "example": "10.0.0.10",
           "member": "string",
           "name": "AuthClientIp",
@@ -6874,7 +6923,7 @@
         },
         {
           "disabled": false,
-          "document": "Read & write permission",
+          "document": "Read-write permission",
           "example": "rw",
           "member": "string",
           "name": "RWPermission",
@@ -6916,7 +6965,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Snapshot ID, which can be obtained by querying through the [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1) api.",
+          "document": "Snapshot ID, which can be obtained through [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1).",
           "example": "snapcfs-4agklgllg",
           "member": "string",
           "name": "SnapshotId",
@@ -6925,7 +6974,7 @@
         },
         {
           "disabled": false,
-          "document": "File system snapshot name, must fill in either this or AliveDays. snapshot name supports no more than 64 characters in length, supports chinese, numbers, _, and -.",
+          "document": "File system snapshot name. Either this parameter or AliveDays must be specified. The snapshot name supports up to 64 characters and can include Chinese characters, digits, underscores (_), and hyphens (-).",
           "example": "snapshot123",
           "member": "string",
           "name": "SnapshotName",
@@ -6934,7 +6983,7 @@
         },
         {
           "disabled": false,
-          "document": "File system snapshot retention days. either this or SnapshotName must be specified. if the original setting has permanent retention attribute, it is not allowed to be modified to short-term validity.",
+          "document": "File system snapshot retention period in days. Either this parameter or SnapshotName must be specified. If the snapshot was originally set to permanent retention, changing it to a short-term retention period is not allowed.",
           "example": "7",
           "member": "uint64",
           "name": "AliveDays",

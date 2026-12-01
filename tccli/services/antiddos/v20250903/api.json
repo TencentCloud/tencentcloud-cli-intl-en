@@ -21,6 +21,13 @@
       "output": "DescribeDDoSBlockRecordsResponse",
       "status": "online"
     },
+    "DescribeDDoSProtectionPolicy": {
+      "document": "<p>This API is used to query the details of L3/4 DDoS protection policies under a protection instance by instance ID.</p>",
+      "input": "DescribeDDoSProtectionPolicyRequest",
+      "name": "Queries DDoS protection policies",
+      "output": "DescribeDDoSProtectionPolicyResponse",
+      "status": "online"
+    },
     "DescribeProtectionResources": {
       "document": "<p>This API is used to query the protected resources bound to a protection instance by the protection instance ID. Pagination and filtering by resource type are supported.</p>",
       "input": "DescribeProtectionResourcesRequest",
@@ -40,6 +47,13 @@
       "input": "DescribeResourceProtectionsRequest",
       "name": "Queries the protection instance bound to a resource",
       "output": "DescribeResourceProtectionsResponse",
+      "status": "online"
+    },
+    "ModifyDDoSProtectionPolicy": {
+      "document": "<p>This API is used to modify the L3/4 DDoS protection policy of a protection instance by the protection instance ID.</p>",
+      "input": "ModifyDDoSProtectionPolicyRequest",
+      "name": "Modifies a DDoS protection policy",
+      "output": "ModifyDDoSProtectionPolicyResponse",
       "status": "online"
     },
     "ModifyProtection": {
@@ -70,6 +84,145 @@
     "serviceShortName": "antiddos"
   },
   "objects": {
+    "AbnormalConnectCondition": {
+      "document": "Abnormal connection conditions.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>SYN packet ratio threshold (percentage). 0 indicates that the check is disabled. If the SYN packet ratio in a connection exceeds the configured threshold, the connection is considered abnormal.</p><p>Valid range: [0, 100]</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "SynRatioThreshold",
+          "output_required": false,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>SYN packet ratio threshold (percentage). 0 indicates that the check is disabled. If the SYN packet ratio in a connection exceeds the configured threshold, the connection is considered abnormal.</p><p>Valid range: [0, 65535]</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "SynCountThreshold",
+          "output_required": false,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Connection timeout (in seconds). 0 indicates that the check is disabled. If no data is received within the configured timeout period, the connection is considered abnormal.</p><p>Valid range: [0, 65535]</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "ConnectTimeout",
+          "output_required": false,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to enable empty connection protection. If a large number of empty connections are associated with the same client, they are considered abnormal connections.</p><p>Valid values:</p><ul><li>on: Enable</li><li>off: Disable</li></ul>",
+          "example": "off",
+          "member": "string",
+          "name": "EmptyConnection",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "AbnormalConnectionLimit": {
+      "document": "Abnormal connection protection configuration.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Limit on the number of abnormal connections, which limits the number of abnormal connections from a single source IP at the same time. 0 indicates that the limit is disabled. Value range: 0-4294967295.</p><p>Valid range: [0, 4294967295]</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "AbnormalConnectThreshold",
+          "output_required": false,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Conditions for determining abnormal connections. If any condition is met, it is counted as one abnormal connection.</p>",
+          "example": "无",
+          "member": "AbnormalConnectCondition",
+          "name": "AbnormalConnectCondition",
+          "output_required": false,
+          "required": true,
+          "type": "object",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "ConnectionProtectionConfig": {
+      "document": "Connection attack protection configuration.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Limit on the number of new connections per second from a source IP. 0 indicates no limit (disabled), and a value greater than 0 enables the limit. New connections are limited after the threshold is reached.</p><p>Value range: [0, 4294967295]</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "SourceIPNewConnectionLimit",
+          "output_required": false,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Limit on the number of concurrent connections from a source IP. 0 indicates no limit (disabled), and a value greater than 0 enables the limit. New connections are limited after the threshold is reached.</p><p>Value range: [0, 4294967295]</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "SourceIPConcurrentConnectionLimit",
+          "output_required": false,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Limit on the number of new connections per second to a destination IP. 0 indicates no limit (disabled), and a value greater than 0 enables the limit. New connections are limited after the threshold is reached.</p><p>Value range: [0, 4294967295]</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "DestinationIPNewConnectionLimit",
+          "output_required": false,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Limit on the number of concurrent connections to a destination IP. 0 indicates no limit (disabled), and a value greater than 0 enables the limit. New connections are limited after the threshold is reached.</p><p>Value range: [0, 4294967295]</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "DestinationIPConcurrentConnectionLimit",
+          "output_required": false,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Limit on abnormal connections from a source IP.</p>",
+          "example": "无",
+          "member": "AbnormalConnectionLimit",
+          "name": "AbnormalConnectionLimit",
+          "output_required": false,
+          "required": true,
+          "type": "object",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "CreateProtectionRequest": {
       "document": "CreateProtection request structure.",
       "members": [
@@ -207,6 +360,23 @@
       ],
       "usage": "out"
     },
+    "DefaultProtectionConfig": {
+      "document": "DDoS default protection configuration, which is used to set the sensitivity level of the cleansing policy.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>DDoS protection sensitivity level configuration, which determines the sensitivity of the cleansing policy.</p><p>Valid values:</p><ul><li>high: High sensitivity. The cleansing policy is relatively strict. It is recommended when attack traffic passes through in normal mode.</li><li>medium: Medium sensitivity (default). The cleansing policy is suitable for most services and can effectively protect against common attacks.</li><li>low: Low sensitivity. The cleansing policy is relatively loose and only protects against attack packets with clear attack characteristics.</li></ul><p>For details, see <a href=\"https://www.tencentcloud.com/document/product/297/139103?from_cn_redirect=1\">Protection Policies for Each Protection Sensitivity Level</a>.</p>",
+          "example": "low",
+          "member": "string",
+          "name": "SensitivityLevel",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "DeleteProtectionRequest": {
       "document": "DeleteProtection request structure.",
       "members": [
@@ -315,6 +485,43 @@
           "member": "DDoSUnblockQuota",
           "name": "UnblockQuotaInfo",
           "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDDoSProtectionPolicyRequest": {
+      "document": "DescribeDDoSProtectionPolicy request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Protection instance ID.</p>",
+          "example": "prot-3t4pafh3u10f",
+          "member": "string",
+          "name": "ProtectionId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDDoSProtectionPolicyResponse": {
+      "document": "DescribeDDoSProtectionPolicy response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>DDoS protection policy.</p>",
+          "example": "无",
+          "member": "ProtectionPolicy",
+          "name": "ProtectionPolicy",
+          "output_required": false,
           "type": "object",
           "value_allowed_null": false
         },
@@ -527,6 +734,104 @@
       ],
       "usage": "in"
     },
+    "GeoBlockingConfig": {
+      "document": "Region blocking configuration.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>List of regions to block. Two-letter codes compliant with the <a href=\"https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2\"> ISO 3166-1 alpha-2 </a> standard are used.</p>",
+          "example": "[\"AF\"]",
+          "member": "string",
+          "name": "GeoCode",
+          "output_required": false,
+          "required": true,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "IPACLRule": {
+      "document": "IP allowlist and blocklist rule.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Action.</p><p>Valid values:</p><ul><li>drop: blocklist (block).</li><li>allow: allowlist (allow).</li></ul>",
+          "example": "drop",
+          "member": "string",
+          "name": "Action",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>IP list.</p><p>Format: IPv4, IPv6, and CIDR formats are supported.</p>",
+          "example": "[\"1.1.1.1\"]",
+          "member": "string",
+          "name": "IPs",
+          "output_required": true,
+          "required": true,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "IPACLRules": {
+      "document": "List of IP allowlist and blocklist rules.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>List of IP allowlist and blocklist rules.</p>",
+          "example": "无",
+          "member": "IPACLRule",
+          "name": "Rules",
+          "output_required": true,
+          "required": true,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "ModifyDDoSProtectionPolicyRequest": {
+      "document": "ModifyDDoSProtectionPolicy request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Protected instance ID.</p>",
+          "example": "prot-3xua1doxm4km",
+          "member": "string",
+          "name": "ProtectionId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Protection policy.</p><p>Partial modification is supported: For each sub-policy under <code>ProtectionPolicy</code>, sub-policies not passed in the input parameters remain unchanged.</p>",
+          "example": "无",
+          "member": "ProtectionPolicy",
+          "name": "ProtectionPolicy",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyDDoSProtectionPolicyResponse": {
+      "document": "ModifyDDoSProtectionPolicy response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "ModifyProtectionRequest": {
       "document": "ModifyProtection request structure.",
       "members": [
@@ -616,6 +921,268 @@
         }
       ],
       "type": "object"
+    },
+    "PacketFilterCondition": {
+      "document": "Packet matching condition.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Start position of packet matching.</p><p>Valid values:</p><ul><li>ip_header: Match from the IP header.</li><li>transport_header: Match from the TCP/UDP header.</li><li>payload: Match from the application-layer payload.</li></ul>",
+          "example": "ip_header",
+          "member": "string",
+          "name": "MatchBegin",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Packet matching content.</p>",
+          "example": "无",
+          "member": "PacketMatchContent",
+          "name": "Content",
+          "output_required": true,
+          "required": true,
+          "type": "object",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "PacketFilterRule": {
+      "document": "Feature filtering rule.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Action to perform after a match.</p><p>Valid values:</p><ul><li>drop: Drop the traffic.</li><li>allow: Allow the traffic.</li><li>drop_and_block: Drop the traffic and block the source.</li><li>forward: Continue protection, that is, continue to execute the next protection sub-policy instead of other rules in feature filtering.</li></ul>",
+          "example": "drop",
+          "member": "string",
+          "name": "Action",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Protocol type.</p><p>Valid values:</p><ul><li>tcp: TCP protocol.</li><li>udp: UDP protocol.</li><li>all: All protocols.</li></ul>",
+          "example": "all",
+          "member": "string",
+          "name": "Protocol",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Packet length range.</p>",
+          "example": "无",
+          "member": "SizeRange",
+          "name": "PacketSizeRange",
+          "output_required": true,
+          "required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Source port range.</p>",
+          "example": "无",
+          "member": "PortRange",
+          "name": "SourcePortRange",
+          "output_required": true,
+          "required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Destination port range.</p>",
+          "example": "无",
+          "member": "PortRange",
+          "name": "DestinationPortRange",
+          "output_required": true,
+          "required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of packet matching conditions.</p>",
+          "example": "无",
+          "member": "PacketFilterCondition",
+          "name": "PacketFilterConditions",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "PacketFilterRules": {
+      "document": "List of feature filtering rules.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>List of feature filtering rules.</p>",
+          "example": "无",
+          "member": "PacketFilterRule",
+          "name": "Rules",
+          "output_required": true,
+          "required": true,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "PacketMatchContent": {
+      "document": "Packet matching content.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Format type of the match Value.</p><p>Valid values:</p><ul><li>string: Plaintext string.</li><li>hex: Hexadecimal string.</li></ul>",
+          "example": "string",
+          "member": "string",
+          "name": "Type",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Match value. When Type=string, it is a plaintext string, for example, <code>GET /index</code>; When Type=hex, it is a hexadecimal string, for example, <code>0x7e2f68656c6c6f</code>.</p>",
+          "example": "2",
+          "member": "string",
+          "name": "Value",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Match start offset, calculated from the match start position (MatchBegin).</p><p>Value range: [0, 1500]</p><p>Unit: byte</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Offset",
+          "output_required": false,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Inspection depth, that is, the maximum number of bytes to inspect starting from Offset.</p><p>Value range: [0, 1500]</p><p>Unit: byte</p>",
+          "example": "3",
+          "member": "uint64",
+          "name": "Depth",
+          "output_required": false,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "PortACLRule": {
+      "document": "Port filtering rules.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Source port range.</p>",
+          "example": "无",
+          "member": "PortRange",
+          "name": "SourcePortRange",
+          "output_required": true,
+          "required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Destination port range.</p>",
+          "example": "无",
+          "member": "PortRange",
+          "name": "DestinationPortRange",
+          "output_required": true,
+          "required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Protocol type.</p><p>Valid values:</p><ul><li>all: All protocols.</li><li>tcp: TCP protocol.</li><li>udp: UDP protocol.</li></ul>",
+          "example": "tcp",
+          "member": "string",
+          "name": "Protocol",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Action.</p><p>Valid values:</p><ul><li>drop: Drop.</li><li>allow: Allow.</li><li>forward: Continue protection, that is, continue to execute the next protection sub-policy module instead of other rules in port filtering.</li></ul>",
+          "example": "drop",
+          "member": "string",
+          "name": "Action",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "PortACLRules": {
+      "document": "List of port filtering rules.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>List of port filtering rules.</p>",
+          "example": "无",
+          "member": "PortACLRule",
+          "name": "Rules",
+          "output_required": true,
+          "required": true,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "PortRange": {
+      "document": "Port range.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Start port.</p><p>Value range: [1, 65535]</p><p>When it is the same as <code>ToPort</code>, it indicates a single port.</p>",
+          "example": "20",
+          "member": "uint64",
+          "name": "FromPort",
+          "output_required": false,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>End port.</p><p>Value range: [1, 65535]</p>",
+          "example": "70",
+          "member": "uint64",
+          "name": "ToPort",
+          "output_required": false,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
     },
     "ProtectionFilter": {
       "document": "Used to filter query results by specified fields, such as protection instance ID, name, and status. Multiple filters are combined with a logical AND relationship. Multiple Values within the same Filter are combined with a logical OR relationship.",
@@ -716,6 +1283,161 @@
       ],
       "usage": "out"
     },
+    "ProtectionPolicy": {
+      "document": "L3/4 DDoS protection policy of the protection instance.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Default protection configuration.</p>",
+          "example": "无",
+          "member": "DefaultProtectionConfig",
+          "name": "DefaultProtection",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of IP allowlist and blocklist rules.</p>",
+          "example": "无",
+          "member": "IPACLRules",
+          "name": "IPACLRules",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of port filtering rules.</p>",
+          "example": "无",
+          "member": "PortACLRules",
+          "name": "PortACLRules",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of rate limiting rules.</p>",
+          "example": "无",
+          "member": "SpeedLimitRules",
+          "name": "SpeedLimitRules",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of packet feature filtering rules.</p>",
+          "example": "无",
+          "member": "PacketFilterRules",
+          "name": "PacketFilterRules",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Region blocking configuration.</p>",
+          "example": "无",
+          "member": "GeoBlockingConfig",
+          "name": "GeoBlocking",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Protocol blocking configuration.</p>",
+          "example": "无",
+          "member": "ProtocolBlockingConfig",
+          "name": "ProtocolBlocking",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Connection attack protection configuration.</p>",
+          "example": "无",
+          "member": "ConnectionProtectionConfig",
+          "name": "ConnectionProtection",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Traffic signature configuration.</p>",
+          "example": "无",
+          "member": "TrafficSignatureConfig",
+          "name": "TrafficSignature",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "ProtocolBlockingConfig": {
+      "document": "Protocol blocking configuration.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>TCP protocol blocking.</p><p>Valid values:</p><ul><li>on: Enable</li><li>off: Disable</li></ul>",
+          "example": "off",
+          "member": "string",
+          "name": "TCPProtocol",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>UDP protocol blocking.</p><p>Valid values:</p><ul><li>on: Enable</li><li>off: Disable</li></ul>",
+          "example": "on",
+          "member": "string",
+          "name": "UDPProtocol",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>ICMP protocol blocking.</p><p>Valid values:</p><ul><li>on: Enable</li><li>off: Disable</li></ul>",
+          "example": "off",
+          "member": "string",
+          "name": "ICMPProtocol",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Blocking of other protocols (protocols other than TCP/UDP/ICMP).</p><p>Valid values:</p><ul><li>on: Enable</li><li>off: Disable</li></ul>",
+          "example": "off",
+          "member": "string",
+          "name": "OtherProtocol",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "ResourceInfo": {
       "document": "Detailed information of the protected resource.",
       "members": [
@@ -798,6 +1520,112 @@
       ],
       "usage": "out"
     },
+    "SizeRange": {
+      "document": "Value range.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Minimum value.</p><p>When it is equal to <code>Max</code>, it indicates a single value.</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Min",
+          "output_required": false,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Maximum value.</p>",
+          "example": "31",
+          "member": "uint64",
+          "name": "Max",
+          "output_required": false,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "SpeedLimitRule": {
+      "document": "Port rate limiting rule.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>IP protocol number. For valid values, see <a href=\"https://en.wikipedia.org/wiki/List_of_IP_protocol_numbers\">List of IP protocol numbers</a>.</p><p>Format: a number in the range of 0-255. A single IP protocol number or an IP protocol number range is supported.</p><p><code>0-255</code> indicates all protocols.</p>",
+          "example": "[\"0-255\"]",
+          "member": "string",
+          "name": "IPProtocolNumbers",
+          "output_required": true,
+          "required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of destination port ranges.</p>",
+          "example": "无",
+          "member": "PortRange",
+          "name": "DestinationPortRanges",
+          "output_required": true,
+          "required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Rate limiting aggregation dimension.</p><p>Valid values:</p><ul><li>destination_ip: Aggregates by destination IP.</li><li>source_destination_ip: Aggregates by source IP + destination IP.</li></ul>",
+          "example": "destination_ip",
+          "member": "string",
+          "name": "Mode",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Traffic bandwidth limit.</p><p>Value range: [0, 4294967295]</p><p>Unit: bps</p><p>0 indicates no limit. At least one of BandwidthLimit and PacketRateLimit must be set to a value greater than 0.</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "BandwidthLimit",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Packet rate limit.</p><p>Value range: [0, 4294967295]</p><p>Unit: pps</p><p>0 indicates no limit. At least one of BandwidthLimit and PacketRateLimit must be set to a value greater than 0.</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "PacketRateLimit",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "SpeedLimitRules": {
+      "document": "List of port rate limiting rules.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>List of port rate limiting rules.</p>",
+          "example": "无",
+          "member": "SpeedLimitRule",
+          "name": "Rules",
+          "output_required": true,
+          "required": true,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "TagInfo": {
       "document": "Tag configuration.",
       "members": [
@@ -821,6 +1649,78 @@
           "output_required": true,
           "required": true,
           "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "TrafficSignatureConfig": {
+      "document": "Traffic signature verification configuration.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Switch for traffic signature configuration.</p>",
+          "example": "on",
+          "member": "string",
+          "name": "Switch",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Traffic signature key.</p>",
+          "example": "[\"31313738********-4e94-1fa1e52750f1***************bab76b9c679c5\"]",
+          "member": "string",
+          "name": "TrafficSignatureKeys",
+          "output_required": true,
+          "required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Port range for UDP protocol verification. Multiple ports or port ranges are supported.</p>",
+          "example": "无",
+          "member": "PortRange",
+          "name": "UdpCheckPortRanges",
+          "output_required": true,
+          "required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Port range for TCP protocol verification. Multiple ports or port ranges are supported.</p>",
+          "example": "无",
+          "member": "PortRange",
+          "name": "TcpCheckPortRanges",
+          "output_required": true,
+          "required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Start offset of the signature in the packet payload for the UDP protocol. The offset ranges from 0 to 100 bytes. Default value: 0.</p>",
+          "example": "10",
+          "member": "uint64",
+          "name": "UdpTrafficSignatureOffset",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Start offset of the signature in the packet payload for the TCP protocol. The offset ranges from 0 to 100 bytes. Default value: 0.</p>",
+          "example": "100",
+          "member": "int64",
+          "name": "TcpTrafficSignatureOffset",
+          "output_required": false,
+          "required": false,
+          "type": "int",
           "value_allowed_null": false
         }
       ],

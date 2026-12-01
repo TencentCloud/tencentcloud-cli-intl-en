@@ -2,74 +2,82 @@
   "actions": {
     "CreateProductSecret": [
       {
-        "document": " ",
-        "input": "https://ssm.tencentcloudapi.com/?Action=CreateProductSecret\n&SecretName=testName\n&UserNamePrefix=testPrefix\n&ProductName=Mysql\n&InstanceID=cdb-vosgis\n&Description=test\n&KmsKeyId=2609a8fd-4584-4f89-98be-8c7ae1b81ef4\n&RotationBeginTime=2006-01-02 15:04:05\n&EnableRotation=true\n&RotationFrequency=35\n&Domains.0=%\n&Tags.0.TagKey=tagKey\n&Tags.0.TagValue=tagVal\n&PrivilegesList.0.PrivilegeName=object\n&PrivilegesList.0.Privileges.0=read\n&PrivilegesList.0.Database=testdb\n&PrivilegesList.0.TableName=testtable\n&PrivilegesList.0.ColumnName=testColumn\n&<Common request parameters>",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"2609a8fd-4584-4f89-98be-8c7ae1b81ef4\",\n        \"SecretName\": \"testName\",\n        \"TagCode\": 0,\n        \"TagMsg\": \"success\",\n        \"FlowID\": 123\n    }\n}",
-        "title": "Creating Tencent Cloud service credential"
+        "document": "This example shows you how to create a cloud product credential.",
+        "input": "POST / HTTP/1.1\nHost: ssm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateProductSecret\n<Common request parameters>\n\n{\n    \"SecretName\": \"test3-db-secret\",\n    \"UserNamePrefix\": \"lzctest\",\n    \"ProductName\": \"Mysql\",\n    \"InstanceID\": \"cdb-n4j3y33j\",\n    \"Domains\": [\n        \"%\"\n    ],\n    \"PrivilegesList\": [\n        {\n            \"PrivilegeName\": \"GlobalPrivileges\",\n            \"Privileges\": [\n                \"SELECT\"\n            ]\n        }\n    ],\n    \"Description\": \"Test database credential creation\",\n    \"KmsKeyId\": \"6abd1fdb-86d4-11ef-b72d-52540089bc41\",\n    \"Tags\": [\n        {\n            \"TagKey\": \"env\",\n            \"TagValue\": \"dev\"\n        }\n    ],\n    \"RotationBeginTime\": \"2024-10-31 11:11:00\",\n    \"EnableRotation\": true,\n    \"RotationFrequency\": 30\n}",
+        "output": "{\n    \"Response\": {\n        \"FlowID\": 43415,\n        \"RequestId\": \"0f5fa585-7671-4d4a-bc28-41910b772936\",\n        \"SecretName\": \"test3-db-secret\",\n        \"TagCode\": 0,\n        \"TagMsg\": \"ok\"\n    }\n}",
+        "title": "Creating a Cloud Product Credential"
       }
     ],
     "CreateSSHKeyPairSecret": [
       {
-        "document": "This example shows you how to create an SSH key secret.",
-        "input": "POST / HTTP/1.1\nHost: ssm.tencentcloudapi.comp\nContent-Type: application/json\nX-TC-Action: CreateSSHKeyPairSecret\n<Common request parameters>\n\n{\n    \"ProjectId\": 0,\n    \"Tags\": [\n        {\n            \"TagKey\": \"xx\",\n            \"TagValue\": \"xx\"\n        }\n    ],\n    \"KmsKeyId\": \"xx\",\n    \"Description\": \"xx\",\n    \"SecretName\": \"xx\",\n    \"SSHKeyName\": \"xx\"\n}",
-        "output": "{\n    \"Response\": {\n        \"SSHKeyID\": \"xx\",\n        \"TagMsg\": \"xx\",\n        \"TagCode\": 1,\n        \"RequestId\": \"xx\",\n        \"SecretName\": \"xx\",\n        \"SSHKeyName\": \"xx\"\n    }\n}",
-        "title": "Creating an SSH key secret"
+        "document": "This example shows you how to create an SSH key pair credential.",
+        "input": "POST / HTTP/1.1\nHost: ssm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateSSHKeyPairSecret\n<Common request parameters>\n\n{\n    \"SecretName\": \"test2-sshkey-secret\",\n    \"ProjectId\": 0,\n    \"Description\": \"Description information\",\n    \"KmsKeyId\": \"6abd1fdb-86d4-11ef-b72d-52540089bc41\",\n    \"Tags\": [\n        {\n            \"TagKey\": \"env\",\n            \"TagValue\": \"dev\"\n        }\n    ],\n    \"SSHKeyName\": \"test2_key\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"591e2b21-20e9-4621-8e4a-2697b89e985a\",\n        \"SSHKeyID\": \"skey-e0vbh2ts\",\n        \"SSHKeyName\": \"test2_key\",\n        \"SecretName\": \"test2-sshkey-secret\",\n        \"TagCode\": 0,\n        \"TagMsg\": \"ok\"\n    }\n}",
+        "title": "Creating an SSH Key Pair Credential"
       }
     ],
     "CreateSecret": [
       {
         "document": "This example shows you how to create a custom secret.",
-        "input": "POST / HTTP/1.1\nHost: ssm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateSecret\n<Common request parameters>\n\n{\n    \"VersionId\": \"v1.0\",\n    \"SecretString\": \"test\",\n    \"Description\": \"test create secret\",\n    \"SecretName\": \"test_secret\"\n}",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"9debf284-eff9-465a-97b7-163a8b1cccaf\",\n        \"SecretName\": \"test_secret\",\n        \"VersionId\": \"v1.0\",\n        \"TagCode\": 1,\n        \"TagMsg\": \"success\"\n    }\n}",
-        "title": "Creating a secret"
+        "input": "POST / HTTP/1.1\nHost: ssm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateSecret\n<Common request parameters>\n\n{\n    \"SecretName\": \"test3_secret\",\n    \"VersionId\": \"v2.0\",\n    \"Description\": \"Test custom secret creation\",\n    \"KmsKeyId\": \"6abd1fdb-86d4-11ef-b72d-52540089bc41\",\n    \"SecretType\": 0,\n    \"SecretString\": \"Secret value2\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"be7d863d-8d8d-4d28-97b7-3dad7236bb33\",\n        \"SecretName\": \"test2_secret\",\n        \"TagCode\": 0,\n        \"TagMsg\": \"ok\",\n        \"VersionId\": \"v2.0\"\n    }\n}",
+        "title": "Creating a Secret"
+      }
+    ],
+    "CreateService": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: ssm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateService\n<Common request parameters>\n\n{\n    \"PayMode\": \"PostPay\",\n    \"ClientToken\": \"123344\"\n}",
+        "output": "{\n    \"Response\": {\n        \"OrderId\": \"20260918311023705882391\",\n        \"ResourceId\": \"ssm_260210396\",\n        \"RequestId\": \"444eec98-00e2-42a1-87fe-8304b7500aa9\"\n    }\n}",
+        "title": "Activating the ssm Service"
       }
     ],
     "DeleteSecret": [
       {
-        "document": " ",
-        "input": "https://ssm.tencentcloudapi.com/?Action=DeleteSecret\n&SecretName=test\n&RecoveryWindowInDays=1\n&<Common request parameters>",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"2609a8fd-4584-4f89-98be-8c7ae1b81ef4\",\n        \"SecretName\": \"test\",\n        \"DeleteTime\": 1574247268\n    }\n}",
-        "title": "Deleting credential information"
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: ssm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteSecret\n<Common request parameters>\n\n{\n    \"SecretName\": \"test-vab-206615\",\n    \"RecoveryWindowInDays\": 0,\n    \"DeleteMode\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"DeleteTime\": 1784001025,\n        \"FlowID\": 75810,\n        \"SecretName\": \"test-vab-206615\",\n        \"RequestId\": \"dff868ed-194f-496a-8bf3-3f04ea4a8050\"\n    }\n}",
+        "title": "Deleting a Credential"
       }
     ],
     "DeleteSecretVersion": [
       {
         "document": " ",
-        "input": "https://ssm.tencentcloudapi.com/?Action=DeleteSecretVersion\n&SecretName=test\n&VersionId=v1.0\n&<Common request parameters>",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"c701cf6d-4199-4822-8630-d48ee953f485\",\n        \"SecretName\": \"test\",\n        \"VersionId\": \"v1.0\"\n    }\n}",
-        "title": "Deleting specified credential version"
+        "input": "https://ssm.tencentcloudapi.com/?Action=DeleteSecretVersion\n&SecretName=lzctest\n&VersionId=v1.0\n&<Common request parameters>",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"c701cf6d-4199-4822-8630-d48ee953f485\",\n        \"SecretName\": \"lzctest\",\n        \"VersionId\": \"v1.0\"\n    }\n}",
+        "title": "Deleting a Secret of a Specified Version"
       }
     ],
     "DescribeAsyncRequestInfo": [
       {
         "document": " ",
-        "input": "https://ssm.tencentcloudapi.com/?Action=DescribeAsyncRequestInfo\n&FlowID=123\n&<Common request parameters>",
-        "output": "{\n    \"Response\": {\n        \"Description\": \"task is processing\",\n        \"RequestId\": \"2609a8fd-4584-4f89-98be-8c7ae1b81ef4\",\n        \"TaskStatus\": 0\n    }\n}",
-        "title": "Querying the execution result of async task"
+        "input": "https://ssm.tencentcloudapi.com/?Action=DescribeAsyncRequestInfo\n&FlowID=43414\n&<Common request parameters>",
+        "output": "{\n    \"Response\": {\n        \"Description\": \"success\",\n        \"RequestId\": \"a624794f-4fd3-4e92-b00e-ee46eeb51a0c\",\n        \"TaskStatus\": 1\n    }\n}",
+        "title": "Querying the Execution Result of an Async Task"
       }
     ],
     "DescribeRotationDetail": [
       {
         "document": " ",
-        "input": "https://ssm.tencentcloudapi.com/?Action=DescribeRotationDetail\n&SecretName=test\n&<Common request parameters>",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"2609a8fd-4584-4f89-98be-8c7ae1b81ef4\",\n        \"EnableRotation\": true,\n        \"Frequency\": 35,\n        \"LatestRotateTime\": \"2021-01-02 15:04:05\",\n        \"NextRotateBeginTime\": \"2021-02-02 15:04:05\"\n    }\n}",
-        "title": "Querying credential rotation details"
+        "input": "https://ssm.tencentcloudapi.com/?Action=DescribeRotationDetail\n&SecretName=test3-db-secret\n&<Common request parameters>",
+        "output": "{\n    \"Response\": {\n        \"EnableRotation\": true,\n        \"Frequency\": 30,\n        \"LatestRotateTime\": \"2024-10-30 16:24:48\",\n        \"NextRotateBeginTime\": \"2024-10-31 11:11:00\",\n        \"RequestId\": \"d44e1c39-1e87-4ebe-ac8f-e06d0885971d\"\n    }\n}",
+        "title": "Querying Credential Rotation Details"
       }
     ],
     "DescribeRotationHistory": [
       {
-        "document": " ",
-        "input": "https://ssm.tencentcloudapi.com/?Action=DescribeRotationHistory\n&SecretName=test\n&<Common request parameters>",
-        "output": "{\n    \"Response\": {\n        \"VersionIDs\": [\n            \"testId\"\n        ],\n        \"TotalCount\": 1,\n        \"RequestId\": \"2609a8fd-4584-4f89-98be-8c7ae1b81ef4\"\n    }\n}",
-        "title": "Querying the historical versions of rotated credential"
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: ssm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeRotationHistory\n<Common request parameters>\n\n{\n    \"SecretName\": \"PGSQL_remark_0714\"\n}",
+        "output": "{\n    \"Response\": {\n        \"AccountInfoList\": [\n            {\n                \"AccountName\": \"remm_SSM_hQ4\",\n                \"Host\": [\n                    \"%\"\n                ],\n                \"RotatedTime\": \"2026-07-14 14:21:52\",\n                \"Version\": \"SSM_Current\"\n            }\n        ],\n        \"TotalCount\": 0,\n        \"VersionIDs\": [],\n        \"RequestId\": \"a3ffde0c-192a-47be-8d7d-53d99fca6ebf\"\n    }\n}",
+        "title": "Displaying Information About the Credential Rotation Account"
       }
     ],
     "DescribeSecret": [
       {
-        "document": "This example shows you how to obtain the secret details.",
-        "input": "https://ssm.tencentcloudapi.com/?Action=DescribeSecret\n&SecretName=test\n&<Common request parameters>",
-        "output": "{\n    \"Response\": {\n        \"Status\": \"Enabled\",\n        \"Description\": \"hello\",\n        \"CreateUin\": 1,\n        \"ResourceID\": \"inst-1\",\n        \"ProductName\": \"redis\",\n        \"RotationStatus\": true,\n        \"KmsKeyId\": \"abc-ddd\",\n        \"RequestId\": \"abc-hhm\",\n        \"SecretType\": 0,\n        \"SecretName\": \"secret-a\",\n        \"RotationFrequency\": 1,\n        \"DeleteTime\": 1,\n        \"CreateTime\": 1,\n        \"ResourceName\": \"db-user1\",\n        \"ProjectID\": 1,\n        \"AssociatedInstanceIDs\": [\n            \"inst-1\"\n        ],\n        \"TargetUin\": 12345,\n        \"AdditionalConfig\": \"{}\"\n    }\n}",
-        "title": "Obtaining the secret details"
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: ssm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeSecret\n<Common request parameters>\n\n{\n    \"SecretName\": \"prepaid-quota-gz-1779881924-003\"\n}",
+        "output": "{\n    \"Response\": {\n        \"AdditionalConfig\": \"\",\n        \"AssociatedInstanceIDs\": [],\n        \"CreateTime\": 1779881929,\n        \"CreateUin\": 700002670817,\n        \"CreateUinString\": \"700002670817\",\n        \"DeleteTime\": 0,\n        \"Description\": \"\",\n        \"EncryptSwitching\": false,\n        \"EncryptType\": 1,\n        \"KmsKeyId\": \"\",\n        \"ProductName\": \"default\",\n        \"ProjectID\": 0,\n        \"ResourceID\": \"260201473_700002670817_customize_1779881929918436370_W4H\",\n        \"ResourceName\": \"\",\n        \"RotationFrequency\": 0,\n        \"RotationStatus\": false,\n        \"SecretName\": \"prepaid-quota-gz-1779881924-003\",\n        \"SecretType\": 0,\n        \"Status\": \"Enabled\",\n        \"TargetUin\": 0,\n        \"TargetUinString\": \"0\",\n        \"RequestId\": \"cd63cc40-4d71-4b1d-b571-bcd38be27787\"\n    }\n}",
+        "title": "Getting Credential Details"
       }
     ],
     "DescribeSupportedProducts": [
@@ -77,23 +85,23 @@
         "document": " ",
         "input": "https://ssm.tencentcloudapi.com/?Action=DescribeSupportedProducts\n&<Common request parameters>",
         "output": "{\n    \"Response\": {\n        \"TotalCount\": 1,\n        \"Products\": [\n            \"Mysql\"\n        ],\n        \"RequestId\": \"2609a8fd-4584-4f89-98be-8c7ae1b81ef4\"\n    }\n}",
-        "title": "Querying the list of supported Tencent Cloud services"
+        "title": "Querying the List of Supported Cloud Products"
       }
     ],
     "DisableSecret": [
       {
         "document": " ",
-        "input": "https://ssm.tencentcloudapi.com/?Action=DisableSecret\n&SecretName=test\n&<Common request parameters>",
-        "output": "{\n    \"Response\": {\n        \"SecretName\": \"test\",\n        \"RequestId\": \"1b580852-1e38-11e9-b129-5cb9019b4b00\"\n    }\n}",
-        "title": "Disabling specified credential"
+        "input": "https://ssm.tencentcloudapi.com/?Action=DisableSecret\n&SecretName=lzctest\n&<Common request parameters>",
+        "output": "{\n    \"Response\": {\n        \"SecretName\": \"lzctest\",\n        \"RequestId\": \"1b580852-1e38-11e9-b129-5cb9019b4b00\"\n    }\n}",
+        "title": "Disabling a Specified Secret"
       }
     ],
     "EnableSecret": [
       {
         "document": " ",
-        "input": "https://ssm.tencentcloudapi.com/?Action=EnableSecret\n&SecretName=test\n&<Common request parameters>",
-        "output": "{\n    \"Response\": {\n        \"SecretName\": \"test\",\n        \"RequestId\": \"1b580852-1e38-11e9-b129-5cb9019b4b00\"\n    }\n}",
-        "title": "Enabling credential"
+        "input": "https://ssm.tencentcloudapi.com/?Action=EnableSecret\n&SecretName=test3-secret\n&<Common request parameters>",
+        "output": "{\n    \"Response\": {\n        \"SecretName\": \"test3-secret\",\n        \"RequestId\": \"1b580852-1e38-11e9-b129-5cb9019b4b00\"\n    }\n}",
+        "title": "Enabling a Credential"
       }
     ],
     "GetRegions": [
@@ -101,95 +109,95 @@
         "document": " ",
         "input": "https://ssm.tencentcloudapi.com/?Action=GetRegions\n&<Common request parameters>",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"d1f030f9-35ea-4727-9867-f7b0e214feea\",\n        \"Regions\": [\n            \"ap-guangzhou\",\n            \"ap-hongkong\"\n        ]\n    }\n}",
-        "title": "Obtaining the list of regions displayed on Console"
+        "title": "Obtaining the List of Regions Displayed in the Console"
       }
     ],
     "GetSSHKeyPairValue": [
       {
-        "document": "This example shows you how to obtain the plaintext value of the SSH key secret.",
-        "input": "POST / HTTP/1.1\nHost: ssm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: GetSSHKeyPairValue\n<Common request parameters>\n\n{\n    \"SecretName\": \"xx\"\n}",
-        "output": "{\n    \"Response\": {\n        \"SSHKeyID\": \"xx\",\n        \"ProjectID\": 0,\n        \"PrivateKey\": \"xx\",\n        \"PublicKey\": \"xx\",\n        \"RequestId\": \"xx\",\n        \"SSHKeyName\": \"xx\",\n        \"SSHKeyDescription\": \"xx\"\n    }\n}",
-        "title": "Obtaining the plaintext value of the SSH key secret"
+        "document": "This example shows you how to get the plaintext of an SSH key pair credential.",
+        "input": "POST / HTTP/1.1\nHost: ssm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: GetSSHKeyPairValue\n<Common request parameters>\n\n{\n    \"SecretName\": \"test2-sshkey-secret\"\n}",
+        "output": "{\n    \"Response\": {\n        \"PrivateKey\": \"-----BEGIN RSA PRIVATE KEY-----\\nMIIEowIBAAKC***********NEuTGXFT8sLJ\\n-----END RSA PRIVATE KEY-----\",\n        \"ProjectID\": 0,\n        \"PublicKey\": \"ssh-rsa AAAA********H5TD4ab skey-e0vbh2ts\",\n        \"RequestId\": \"9f436a38-ced1-45f0-9b51-946958b90244\",\n        \"SSHKeyDescription\": \"created by ssm\",\n        \"SSHKeyID\": \"skey-e0vbh2ts\",\n        \"SSHKeyName\": \"test2_key\"\n    }\n}",
+        "title": "Getting the Plaintext of an SSH Key Pair Credential"
       }
     ],
     "GetSecretValue": [
       {
-        "document": "This example shows you how to obtain the plaintext of a Secret.",
-        "input": "POST / HTTP/1.1\nHost: ssm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: GetSecretValue\n<Common request parameters>\n\n{\n    \"VersionId\": \"v1.0\",\n    \"SecretName\": \"test_secret\"\n}",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"b8e6b67f-3ca7-4341-b4fa-a372bdf4e11c\",\n        \"SecretName\": \"test_secret\",\n        \"VersionId\": \"v1.0\",\n        \"SecretBinary\": \"\",\n        \"SecretString\": \"test\"\n    }\n}",
-        "title": "Obtaining the plaintext of a Secret"
+        "document": "Obtaining the Plaintext Secret Information",
+        "input": "POST / HTTP/1.1\nHost: ssm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: GetSecretValue\n<Common request parameters>\n\n{\n    \"SecretName\": \"test3-secret\",\n    \"VersionId\": \"v3\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"91cec765-5604-4287-89b1-634357cfcd29\",\n        \"SecretBinary\": \"5Yet5o2udmFsdWUyCg==\",\n        \"SecretName\": \"test3-secret\",\n        \"SecretString\": \"Secret value3\",\n        \"VersionId\": \"v3\"\n    }\n}",
+        "title": "Obtaining the Plaintext Secret Information"
       }
     ],
     "GetServiceStatus": [
       {
-        "document": " ",
-        "input": "https://ssm.tencentcloudapi.com/?Action=GetServiceStatus\n&<Common request parameters>",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"1a327ad8-5fef-41d5-b1a1-73d58af83d66\",\n        \"ServiceEnabled\": true,\n        \"InvalidType\": 1,\n        \"AccessKeyEscrowEnabled\": true\n    }\n}",
-        "title": "Obtaining service status"
+        "document": "This example shows you how to get the SSM service activation status.",
+        "input": "POST / HTTP/1.1\nHost: ssm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: GetServiceStatus\n<Common request parameters>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"AccessKeyEscrowEnabled\": true,\n        \"ExpireTime\": \"2027-02-01 19:30:31\",\n        \"InvalidType\": 1,\n        \"PayModel\": \"Prepaid_SSM\",\n        \"QPSLimit\": 1000,\n        \"RenewFlag\": 1,\n        \"RequestId\": \"9a405d03-5cff-452b-bf0a-8576e2c1e1be\",\n        \"ResourceId\": \"SSM-Prepaid-rt64sffg\",\n        \"SecretLimit\": 5900,\n        \"ServiceEnabled\": true,\n        \"TotalCount\": 5541\n    }\n}",
+        "title": "Getting the SSM Service Activation Status"
       }
     ],
     "ListSecretVersionIds": [
       {
         "document": " ",
-        "input": "https://ssm.tencentcloudapi.com/?Action=ListSecretVersionIds\n&SecretName=test\n&<Common request parameters>",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"56fe436b-16ca-402e-a9bb-83c14e9cc9e8\",\n        \"SecretName\": \"test\",\n        \"Versions\": [\n            {\n                \"VersionId\": \"v2.0\",\n                \"CreateTime\": 1574161372\n            },\n            {\n                \"VersionId\": \"v1.0\",\n                \"CreateTime\": 1574161748\n            }\n        ]\n    }\n}",
-        "title": "Obtaining the list of versions of a Secret"
+        "input": "POST / HTTP/1.1\nHost: ssm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ListSecretVersionIds\n<Common request parameters>\n\n{\n    \"SecretName\": \"test3-secret\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"9877a5cc-208d-4ec0-b4bb-4e62990de2aa\",\n        \"SecretName\": \"test3-secret\",\n        \"Versions\": [\n            {\n                \"CreateTime\": 1730278717,\n                \"VersionId\": \"v1\"\n            },\n            {\n                \"CreateTime\": 1730278706,\n                \"VersionId\": \"v2\"\n            },\n            {\n                \"CreateTime\": 1730271414,\n                \"VersionId\": \"v3\"\n            }\n        ]\n    }\n}",
+        "title": "Getting the Version List of a Specified Credential"
       }
     ],
     "ListSecrets": [
       {
-        "document": " ",
-        "input": "https://ssm.tencentcloudapi.com/?Action=ListSecrets\n&Limit=2\n&SecretType=0\n&<Common request parameters>",
-        "output": "{\n    \"Response\": {\n        \"TotalCount\": 1,\n        \"SecretMetadatas\": [\n            {\n                \"Status\": \"xx\",\n                \"Description\": \"xx\",\n                \"AssociatedInstanceIDs\": [\n                    \"xx\"\n                ],\n                \"CreateUin\": 1,\n                \"ProjectID\": 0,\n                \"ProductName\": \"xx\",\n                \"RotationStatus\": 0,\n                \"SecretType\": 0,\n                \"KmsKeyId\": \"xx\",\n                \"KmsKeyType\": \"xx\",\n                \"SecretName\": \"xx\",\n                \"ResourceName\": \"xx\",\n                \"DeleteTime\": 1,\n                \"CreateTime\": 1,\n                \"NextRotationTime\": 1,\n                \"TargetUin\": 0\n            },\n            {\n                \"Status\": \"xx\",\n                \"Description\": \"xx\",\n                \"AssociatedInstanceIDs\": [\n                    \"xx\"\n                ],\n                \"CreateUin\": 1,\n                \"SecretName\": \"xx\",\n                \"KmsKeyType\": \"xx\",\n                \"ProductName\": \"xx\",\n                \"SecretType\": 0,\n                \"KmsKeyId\": \"xx\",\n                \"RotationStatus\": 0,\n                \"ProjectID\": 0,\n                \"ResourceName\": \"xx\",\n                \"DeleteTime\": 1,\n                \"CreateTime\": 1,\n                \"NextRotationTime\": 1,\n                \"TargetUin\": 0\n            }\n        ],\n        \"RequestId\": \"xx\"\n    }\n}",
-        "title": "Obtaining the list of secret details"
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: ssm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ListSecrets\n<Common request parameters>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"SecretMetadatas\": [\n            {\n                \"AssociatedInstanceIDs\": [],\n                \"CreateTime\": 1784724042,\n                \"CreateUin\": 700000579952,\n                \"CreateUinString\": \"700000579952\",\n                \"DeleteTime\": 0,\n                \"Description\": \"\",\n                \"EncryptSwitching\": false,\n                \"EncryptType\": 0,\n                \"KmsKeyId\": \"31da3478-85b2-11f1-9b54-525400f44230\",\n                \"KmsKeyType\": \"CUSTOMER\",\n                \"NextRotationTime\": 0,\n                \"ProductName\": \"default\",\n                \"ProjectID\": 0,\n                \"ResourceID\": \"251237300_700000579952_customize_1784724042855182311_RcI\",\n                \"ResourceName\": \"\",\n                \"RotationBeginTime\": \"\",\n                \"RotationFrequency\": 0,\n                \"RotationStatus\": 0,\n                \"SecretName\": \"x1_003\",\n                \"SecretType\": 0,\n                \"Status\": \"Enabled\",\n                \"TargetUin\": 0,\n                \"TargetUinString\": \"0\"\n            }\n        ],\n        \"TotalCount\": 3,\n        \"RequestId\": \"2b80ea44-668c-456f-b298-2bdef4374efc\"\n    }\n}",
+        "title": "Getting the Credential List Based on Filter Criteria"
       }
     ],
     "PutSecretValue": [
       {
         "document": " ",
-        "input": "https://ssm.tencentcloudapi.com/?Action=PutSecretValue\n&SecretName=test\n&VersionId=v2.0\n&SecretString=test v2\n&<Common request parameters>",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"6764f1f5-8229-4033-a831-46180aee30cf\",\n        \"SecretName\": \"test\",\n        \"VersionId\": \"v2.0\"\n    }\n}",
-        "title": "Adding new credential version"
+        "input": "https://ssm.tencentcloudapi.com/?Action=PutSecretValue\n&SecretName=lzctest\n&VersionId=v2.0\n&SecretString=lzctestv2\n&<Common request parameters>",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"6764f1f5-8229-4033-a831-46180aee30cf\",\n        \"SecretName\": \"lzctest\",\n        \"VersionId\": \"v2.0\"\n    }\n}",
+        "title": "Adding a New Credential Version"
       }
     ],
     "RestoreSecret": [
       {
         "document": " ",
-        "input": "https://ssm.tencentcloudapi.com/?Action=RestoreSecret\n&SecretName=test\n&<Common request parameters>",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"bf199317-0d31-4dba-a5e7-217dc37df2d4\",\n        \"SecretName\": \"test\"\n    }\n}",
-        "title": "Restoring a `PendingDelete` Secret"
+        "input": "https://ssm.tencentcloudapi.com/?Action=RestoreSecret\n&SecretName=lzctestss\n&<Common request parameters>",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"bf199317-0d31-4dba-a5e7-217dc37df2d4\",\n        \"SecretName\": \"lzctestss\"\n    }\n}",
+        "title": "Restoring a Credential Pending Deletion"
       }
     ],
     "RotateProductSecret": [
       {
         "document": " ",
-        "input": "https://ssm.tencentcloudapi.com/?Action=RotateProductSecret\n&SecretName=test\n&<Common request parameters>",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"2609a8fd-4584-4f89-98be-8c7ae1b81ef4\",\n        \"FlowID\": 0\n    }\n}",
-        "title": "Rotating Tencent Cloud service credential"
+        "input": "https://ssm.tencentcloudapi.com/?Action=RotateProductSecret\n&SecretName=test3-db-secret\n&<Common request parameters>",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"2609a8fd-4584-4f89-98be-8c7ae1b81ef4\",\n        \"FlowID\": 43416\n    }\n}",
+        "title": "Rotating a Cloud Product Credential"
       }
     ],
     "UpdateDescription": [
       {
         "document": " ",
-        "input": "https://ssm.tencentcloudapi.com/?Action=UpdateDescription\n&SecretName=test\n&Description=new desc\n&<Common request parameters>",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"dfa4908b-a586-4d44-8f76-3fad156c1be2\",\n        \"SecretName\": \"test\"\n    }\n}",
-        "title": "Updating the description of a Secret"
+        "input": "https://ssm.tencentcloudapi.com/?Action=UpdateDescription\n&SecretName=lzctests\n&Description=new desc\n&<Common request parameters>",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"dfa4908b-a586-4d44-8f76-3fad156c1be2\",\n        \"SecretName\": \"lzctests\"\n    }\n}",
+        "title": "Updating the Credential Description"
       }
     ],
     "UpdateRotationStatus": [
       {
         "document": " ",
-        "input": "https://ssm.tencentcloudapi.com/?Action=UpdateRotationStatus\n&SecretName=test\n&EnableRotation=true\n&Frequency=35\n&RotationBeginTime=2006-01-02 15:04:05\n&<Common request parameters>",
+        "input": "https://ssm.tencentcloudapi.com/?Action=UpdateRotationStatus\n&SecretName=lzctests\n&EnableRotation=true\n&Frequency=35\n&RotationBeginTime=2006-01-02 15:04:05\n&<Common request parameters>",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"2609a8fd-4584-4f89-98be-8c7ae1b81ef4\"\n    }\n}",
-        "title": "Setting Tencent Cloud service credential rotation policy"
+        "title": "Setting a Rotation Policy for a Cloud Product Credential"
       }
     ],
     "UpdateSecret": [
       {
         "document": " ",
-        "input": "https://ssm.tencentcloudapi.com/?Action=UpdateSecret\n&SecretName=test\n&VersionId=v1.0\n&SecretString=new value\n&<Common request parameters>",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"e6993612-6922-4f2d-bb36-37348f36eba5\",\n        \"SecretName\": \"test\",\n        \"VersionId\": \"v2.0\"\n    }\n}",
-        "title": "Updating credential content"
+        "input": "https://ssm.tencentcloudapi.com/?Action=UpdateSecret\n&SecretName=lzctestss\n&VersionId=v1.0\n&SecretString=new value\n&<Common request parameters>",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"e6993612-6922-4f2d-bb36-37348f36eba5\",\n        \"SecretName\": \"lzctestss\",\n        \"VersionId\": \"v2.0\"\n    }\n}",
+        "title": "Updating Credential Content"
       }
     ]
   },
