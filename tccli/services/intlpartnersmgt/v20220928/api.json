@@ -119,6 +119,13 @@
       "output": "DescribeCustomerInfoResponse",
       "status": "online"
     },
+    "DescribeCustomerOrder": {
+      "document": "This API is used to query the order list of sub-customers.\nData before November 20, 2026 does not support querying indirect sub-customer data. When querying direct sub-customer data, the data of both direct and indirect sub-customers is included. Second-level resellers are not supported to query sub-customer data.",
+      "input": "DescribeCustomerOrderRequest",
+      "name": "Gets the order list of sub-customers",
+      "output": "DescribeCustomerOrderResponse",
+      "status": "online"
+    },
     "DescribeCustomerOwnCostExplorerFilter": {
       "document": "Cost analysis API advanced filtering",
       "input": "DescribeCustomerOwnCostExplorerFilterRequest",
@@ -1985,6 +1992,262 @@
       ],
       "usage": "out"
     },
+    "CustomerOrderData": {
+      "document": "Data returned by querying the order list of sub-customers",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Large order number.</p>",
+          "example": "20260825595021867263821",
+          "member": "string",
+          "name": "BigDealId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Sub-order number.</p>",
+          "example": "20260825595021867263831",
+          "member": "string",
+          "name": "OrderId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Creation time.</p>",
+          "example": "2026-08-25 10:17:22",
+          "member": "string",
+          "name": "CreateTime",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Payment time.</p>",
+          "example": "2026-10-14 18:07:36",
+          "member": "string",
+          "name": "PayTime",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Order status.</p><p>Valid values:</p><ul><li>1: Unpaid</li><li>2: Processing</li><li>5: Completed</li><li>7: Canceled</li><li>8: Expired</li></ul>",
+          "example": "5",
+          "member": "int64",
+          "name": "Status",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Transaction type.</p><p>Valid values:</p><ul><li>prePurchase: Prepaid new purchase</li><li>preUpgrade: Prepaid upgrade</li><li>preDowngrade: Prepaid downgrade</li><li>preRenew: Prepaid renewal</li><li>preRefund: Prepaid refund</li><li>preModifyBand: Prepaid bandwidth adjustment</li><li>postPurchase: Postpaid new purchase</li><li>postModify: Postpaid configuration change</li></ul>",
+          "example": "preUpgrade",
+          "member": "string",
+          "name": "Action",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Billing mode.</p><p>Valid values:</p><ul><li>0: Postpaid</li><li>1: Prepaid</li><li>2: Reserved instance</li><li>5: Spot instance</li></ul>",
+          "example": "1",
+          "member": "int64",
+          "name": "PayMode",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Payer uin.</p>",
+          "example": "800001840374",
+          "member": "uint64",
+          "name": "PayerUin",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Order owner uin.</p>",
+          "example": "800001841595",
+          "member": "uint64",
+          "name": "OwnerUin",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Group management uin.</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "AdminUin",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Operator.</p>",
+          "example": "800001841595",
+          "member": "uint64",
+          "name": "OperatorUin",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Product code.</p>",
+          "example": "p_jifei",
+          "member": "string",
+          "name": "ProductCode",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Product code name.</p>",
+          "example": "JIFEI",
+          "member": "string",
+          "name": "ProductName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Subproduct code.</p>",
+          "example": "sp_jifei_prepay_resource",
+          "member": "string",
+          "name": "SubProductCode",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Subproduct code name.</p>",
+          "example": "sp_jifei_prepay_resource",
+          "member": "string",
+          "name": "SubProductName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Resource id.</p>",
+          "example": "disk-n7w7kiuc",
+          "member": "string",
+          "name": "ResourceId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Product details.</p>",
+          "example": "无",
+          "member": "ProductInfo",
+          "name": "ProductInfo",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Duration.</p>",
+          "example": "2",
+          "member": "string",
+          "name": "TimeSpan",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Time unit.</p>",
+          "example": "m",
+          "member": "string",
+          "name": "TimeUnit",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Currency.</p>",
+          "example": "USD",
+          "member": "string",
+          "name": "Currency",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Original price.</p>",
+          "example": "200.00000000",
+          "member": "string",
+          "name": "OriginalCost",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Discounted price.</p>",
+          "example": "200.00000000",
+          "member": "string",
+          "name": "DiscountCost",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Voucher expense.</p>",
+          "example": "0.00000000",
+          "member": "string",
+          "name": "VoucherDecline",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Tax.</p>",
+          "example": "0.00000000",
+          "member": "string",
+          "name": "Tax",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total amount.</p>",
+          "example": "200.00000000",
+          "member": "string",
+          "name": "TotalCost",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "DescribeBillDetailRequest": {
       "document": "DescribeBillDetail request structure.",
       "members": [
@@ -2782,6 +3045,125 @@
           "name": "Data",
           "output_required": false,
           "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCustomerOrderRequest": {
+      "document": "DescribeCustomerOrder request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Start point of the query time window. Filter by order `create_time`. Must be in the same year as `end_time`.</p><p>Parameter format: Time format yyyy-MM-dd HH:mm:ss, for example, 2026-07-23 15:04:05</p>",
+          "example": "2026-01-23 15:04:05",
+          "member": "string",
+          "name": "StartTime",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>End point of the query time window. Filter by order `create_time`. Must be in the same year as `start_time`.</p><p>Parameter format: Time format yyyy-MM-dd HH:mm:ss, for example, 2026-10-22 15:04:05</p>",
+          "example": "2026-10-22 15:04:05",
+          "member": "string",
+          "name": "EndTime",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>UIN of the queried sub-customer.</p>",
+          "example": "800001841595",
+          "member": "int64",
+          "name": "CustomerUin",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Sub-customer type: `Customer` = direct sub-customer, `ResellerCustomer` = indirect sub-customer (sub-customer under a second-level distributor). Only a master distributor can pass `ResellerCustomer`; otherwise, no permission is returned. A sub-customer does not need to pass this parameter when querying itself.</p><p>Valid values:</p><ul><li>`Customer`: direct sub-customer</li><li>`ResellerCustomer`: indirect sub-customer</li></ul>",
+          "example": "Customer",
+          "member": "string",
+          "name": "CustomerUinType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of entries per page.</p><p>Value range: [1, 200]</p><p>Default value: 10</p>",
+          "example": "10",
+          "member": "int64",
+          "name": "PageSize",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Page number.</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "Page",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Order display status. Multiple values are supported with OR: 1 = unpaid, 2 = processing, 5 = completed, 6 = refunded, 7 = canceled, 8 = expired, 9 = shipment failed and refunded. Passing other values returns a parameter error.</p>",
+          "example": "[1]",
+          "member": "int64",
+          "name": "Status",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Sub-order number.</p>",
+          "example": "20260825595021867263831",
+          "member": "string",
+          "name": "OrderId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Main order number.</p>",
+          "example": "20260825595021867263821",
+          "member": "string",
+          "name": "BigDealId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCustomerOrderResponse": {
+      "document": "DescribeCustomerOrder response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Order data.</p>",
+          "example": "无",
+          "member": "CustomerOrderData",
+          "name": "Orders",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total number of orders.</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": true,
+          "type": "int",
           "value_allowed_null": false
         },
         {
@@ -4199,6 +4581,32 @@
           "member": "string",
           "name": "EndDate",
           "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "ProductInfo": {
+      "document": "",
+      "members": [
+        {
+          "disabled": false,
+          "document": "",
+          "example": "可用区",
+          "member": "string",
+          "name": "Name",
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "",
+          "example": "广州二区",
+          "member": "string",
+          "name": "Value",
+          "required": true,
           "type": "string",
           "value_allowed_null": false
         }

@@ -1457,7 +1457,7 @@
       "status": "online"
     },
     "ModifyInferenceService": {
-      "document": "Modify an inference service to support updates to the listening port, request path, container image, resource configuration, and description. Only passed parameters will be modified, while unpassed parameters remain unchanged.",
+      "document": "This API is used to modify an inference service, including the listening port, request path, container image, resource configuration, and description. Only the parameters passed in are modified, and the parameters not passed in remain unchanged.",
       "input": "ModifyInferenceServiceRequest",
       "name": "Modifies an inference service",
       "output": "ModifyInferenceServiceResponse",
@@ -8229,7 +8229,7 @@
         {
           "disabled": false,
           "document": "<p>Zone ID.</p>",
-          "example": "zone-3eoxdpew5tad",
+          "example": "zone-************",
           "member": "string",
           "name": "ZoneId",
           "required": true,
@@ -8238,7 +8238,7 @@
         {
           "disabled": false,
           "document": "<p>Name of the reasoning service. Length limited to 30 characters. Only lowercase letters, digits, and hyphens are supported. It must start with a letter and end with a number or letter. Repetition is not supported.</p>",
-          "example": "infer-test-1",
+          "example": "inference-service-demo",
           "member": "string",
           "name": "Name",
           "required": true,
@@ -8246,8 +8246,8 @@
         },
         {
           "disabled": false,
-          "document": "<p>Ports that the model service needs to monitor. Only integers between 1 and 65535 are supported.</p>",
-          "example": "8080",
+          "document": "<p>Model service listening port.</p><p>Valid range: [1024, 9999]</p>",
+          "example": "5000",
           "member": "int64",
           "name": "ListenPort",
           "required": true,
@@ -8307,7 +8307,7 @@
         {
           "disabled": false,
           "document": "<p>Service ID.</p>",
-          "example": "inf-v9p19vsxaov8",
+          "example": "inf-************",
           "member": "string",
           "name": "ServiceId",
           "output_required": true,
@@ -24037,16 +24037,27 @@
           "required": false,
           "type": "list",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Container health check configuration.</p>",
+          "example": "无",
+          "member": "InferenceHealthCheckConfig",
+          "name": "HealthCheckConfig",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
     },
     "InferenceContainerConfigForModify": {
-      "document": "Parameter modification for the inference service container configuration.",
+      "document": "Modification parameters for the inference service container configuration.",
       "members": [
         {
           "disabled": false,
-          "document": "<p>Image type. Valid values: <li>TCR: an image from Tencent Cloud container mirroring service.</li></p>",
+          "document": "<p>Image type. Valid values: <li>TCR: Image from Tencent Cloud Container Registry.</li></p>",
           "example": "TCR",
           "member": "string",
           "name": "ImageType",
@@ -24055,7 +24066,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>TCR image repository info. Required when ImageType is TCR.</p>",
+          "document": "<p>TCR image repository information. Required when ImageType is TCR.</p>",
           "example": "无",
           "member": "InferenceTCRRepositoryConfig",
           "name": "TcrRepositoryConfig",
@@ -24064,7 +24075,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Command executed at container startup. If left empty, the image's Entrypoint/CMD is used by default. Supports up to 1024 characters.</p>",
+          "document": "<p>Command executed at container startup. If not specified, the Entrypoint/CMD of the image is used by default. A maximum of 1024 characters is supported.</p>",
           "example": "python app.py",
           "member": "string",
           "name": "StartupCommand",
@@ -24073,12 +24084,21 @@
         },
         {
           "disabled": false,
-          "document": "<p>Environment variables of the container runtime. Supports up to 10 variables.</p>",
+          "document": "<p>Environment variables for the container runtime. A maximum of 50 variables is supported.</p>",
           "example": "无",
           "member": "InferenceEnvironmentVariable",
           "name": "EnvironmentVariables",
           "required": false,
           "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Container health check configuration.</p>",
+          "example": "无",
+          "member": "InferenceHealthCheckConfig",
+          "name": "HealthCheckConfig",
+          "required": false,
+          "type": "object"
         }
       ],
       "usage": "in"
@@ -24248,11 +24268,11 @@
       "usage": "both"
     },
     "InferenceHardwareConfigForModify": {
-      "document": "Parameter modification for the configured resource hardware of the inference service.",
+      "document": "Modification parameters for the inference service resource hardware configuration.",
       "members": [
         {
           "disabled": false,
-          "document": "<p>CPU cores per instance allocation for the inference service. Currently only support integer values.</p><p>If left blank, no modification will be made.</p>",
+          "document": "<p>Number of CPU cores allocated to a single instance of the inference service. Currently, only integer values are supported.</p><p>If not specified, no modification is made.</p>",
           "example": "16",
           "member": "float",
           "name": "CPUNum",
@@ -24261,7 +24281,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Memory size allocated to a single instance of the inference service.</p><p>Unit: MB</p><p>If left blank, no modification is made; if filled, it must be an integral multiple of <code>1024</code>.</p>",
+          "document": "<p>Memory size allocated to a single instance of the inference service.</p><p>Unit: MB</p><p>If not specified, no modification is made. If specified, it must be an integer multiple of <code>1024</code>.</p>",
           "example": "10240",
           "member": "int64",
           "name": "MemSize",
@@ -24270,7 +24290,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Temporary disk space allocated to a single instance of the inference service.</p><p>Unit: MB</p><p>If left blank, no modification is made; if filled, it must be an integral multiple of <code>1024</code>.</p>",
+          "document": "<p>Ephemeral disk size allocated to a single instance of the inference service.</p><p>Unit: MB</p><p>If not specified, no modification is made. If specified, it must be an integer multiple of <code>1024</code>.</p>",
           "example": "10240",
           "member": "int64",
           "name": "DiskSize",
@@ -24376,6 +24396,45 @@
       ],
       "usage": "out"
     },
+    "InferenceHealthCheckConfig": {
+      "document": "Edge inference health check configuration.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Startup probe.</p><p>If not specified, no startup probe check is configured.</p>",
+          "example": "无",
+          "member": "InferenceProbe",
+          "name": "StartupProbe",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Liveness probe.</p><p>If not specified, no liveness probe check is configured.</p>",
+          "example": "无",
+          "member": "InferenceProbe",
+          "name": "LivenessProbe",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Readiness probe.</p><p>If not specified, no readiness probe check is configured.</p>",
+          "example": "无",
+          "member": "InferenceProbe",
+          "name": "ReadinessProbe",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "InferenceManualInstanceConfig": {
       "document": "Manually set configurations for the inference service.",
       "members": [
@@ -24387,6 +24446,184 @@
           "name": "FixedInstanceCount",
           "output_required": false,
           "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "InferenceProbe": {
+      "document": "Inference probe.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Probe check type.</p><p>Valid values:</p><ul><li>HTTPGet: HTTP GET check</li><li>TCPSocket: TCP socket check</li><li>GRPC: GRPC check</li></ul><p>Default value: HTTPGet</p>",
+          "example": "HTTPGet",
+          "member": "string",
+          "name": "ProbeType",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>HTTP GET request check configuration.</p><p>Input parameter restriction: required when <code>ProbeType</code> is set to <code>HTTPGet</code>.</p><p> The probe is considered healthy when the HTTP response status code is greater than or equal to 200 and less than 400.</p>",
+          "example": "无",
+          "member": "InferenceProbeHTTPGetConfig",
+          "name": "HTTPGet",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>TCP socket check configuration.</p><p>Input parameter restriction: required when <code>ProbeType</code> is set to <code>TCPSocket</code>.</p><p>The probe is considered healthy when a TCP connection is successfully established.</p>",
+          "example": "无",
+          "member": "InferenceProbeTCPSocketConfig",
+          "name": "TCPSocket",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>GRPC check configuration.</p><p>Input parameter restriction: required when <code>ProbeType</code> is set to <code>GRPC</code>.</p><p>Calls the gRPC health check API. The probe is considered healthy when the response <code>status</code> is <code>SERVING</code>.</p>",
+          "example": "无",
+          "member": "InferenceProbeGRPCConfig",
+          "name": "GRPC",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Initial delay time.</p><p>Valid range: [0, 600]</p><p>Unit: Seconds</p><p>Default value: 0</p>",
+          "example": "15",
+          "member": "int64",
+          "name": "InitialDelaySeconds",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Probe interval.</p><p>Valid range: [1, 120]</p><p>Unit: Seconds</p><p>Default value: 10</p>",
+          "example": "10",
+          "member": "int64",
+          "name": "PeriodSeconds",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Probe timeout.</p><p>Valid range: [1, 120]</p><p>Unit: Seconds</p><p>Default value: 1</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "TimeoutSeconds",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Probe success threshold.</p><p>Valid range: [1, 120]</p><p>Unit: Times</p><p>Default value: 1</p><p>The value is fixed at 1 for startup probes and liveness probes.</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "SuccessThreshold",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Probe failure threshold.</p><p>Valid range: [1, 120]</p><p>Unit: Times</p><p>Default value: 3</p>",
+          "example": "5",
+          "member": "int64",
+          "name": "FailureThreshold",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "InferenceProbeGRPCConfig": {
+      "document": "Configuration of the gRPC check for the inference probe.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Probe port</p><p>Default value: 0</p><p>If this parameter is left empty or set to <code>0</code>, the service <code>ListenPort</code> is used. If specified, the valid port range is <code>[1024, 9999]</code>.</p>",
+          "example": "8080",
+          "member": "int64",
+          "name": "Port",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Probe service name.</p><p>Input limit: Up to 256 characters.</p><p>If not specified, the default behavior defined by gRPC is used.</p>",
+          "example": "TestService",
+          "member": "string",
+          "name": "Service",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "InferenceProbeHTTPGetConfig": {
+      "document": "Configuration of the HTTP GET request for the inference probe.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>HTTP probe path.</p><p>Format: must start with <code>/</code> and can contain up to 256 characters.</p><p>Default value: <code>/health</code></p>",
+          "example": "/healthz",
+          "member": "string",
+          "name": "Path",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>HTTP probe port.</p><p>If this parameter is left empty or set to <code>0</code>, the service <code>ListenPort</code> is used. If specified, the valid port range is <code>[1024, 9999]</code>.</p>",
+          "example": "8081",
+          "member": "int64",
+          "name": "Port",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "InferenceProbeTCPSocketConfig": {
+      "document": "Configuration of the TCP socket check for the inference probe.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>TCP socket probe port.</p><p>Default value: 0</p><p>If this parameter is left empty or set to <code>0</code>, the service <code>ListenPort</code> is used. If specified, the valid port range is <code>[1024, 9999]</code>.</p>",
+          "example": "8080",
+          "member": "int64",
+          "name": "Port",
+          "output_required": false,
+          "required": false,
           "type": "int",
           "value_allowed_null": false
         }
@@ -24477,11 +24714,11 @@
       "usage": "both"
     },
     "InferenceResourceConfigForModify": {
-      "document": "Parameter modification for inference service resource configuration.",
+      "document": "Modification parameters for the inference service resource configuration.",
       "members": [
         {
           "disabled": false,
-          "document": "<p>Scaling method. Valid values: <li>Auto: automatically adjust the number of instances based on request volume;</li><li>Manual: manually set a fixed number of instances.</li></p>",
+          "document": "<p>Scaling method. Valid values: <li>Auto: Automatically adjusts the number of instances based on the request volume;</li><li>Manual: Manually sets a fixed number of instances.</li></p>",
           "example": "Manual",
           "member": "string",
           "name": "ScalingMode",
@@ -24490,7 +24727,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Automatic scaling configuration for the inference service. Required when ScalingMode is Auto.</p>",
+          "document": "<p>Auto scaling configuration for the inference service. Required when ScalingMode is Auto.</p>",
           "example": "无",
           "member": "InferenceAutoScalingConfig",
           "name": "AutoScalingConfig",
@@ -24499,7 +24736,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Inference service manual setting instance configuration. Required when ScalingMode is Manual.</p>",
+          "document": "<p>Manual instance configuration for the inference service. Required when ScalingMode is Manual.</p>",
           "example": "无",
           "member": "InferenceManualInstanceConfig",
           "name": "ManualInstanceConfig",
@@ -24508,7 +24745,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Concurrency of a single instance. Default value: 1.</p>",
+          "document": "<p>Number of concurrent requests per instance. Default value: 1.</p>",
           "example": "10",
           "member": "int64",
           "name": "Concurrency",
@@ -24517,7 +24754,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Hardware resource configuration of the inference service.</p>",
+          "document": "<p>Hardware resource configuration for the inference service.</p>",
           "example": "无",
           "member": "InferenceHardwareConfigForModify",
           "name": "HardwareConfig",
@@ -24673,11 +24910,11 @@
       "usage": "both"
     },
     "InferenceService": {
-      "document": "Inference service information.",
+      "document": "Information about the inference service.",
       "members": [
         {
           "disabled": false,
-          "document": "Inference service ID.",
+          "document": "<p>Inference service ID.</p>",
           "example": "inf-9f8***4a3210",
           "member": "string",
           "name": "ServiceId",
@@ -24687,7 +24924,7 @@
         },
         {
           "disabled": false,
-          "document": "Name of the inference service.",
+          "document": "<p>Inference service name.</p>",
           "example": "image-classification-service",
           "member": "string",
           "name": "Name",
@@ -24697,7 +24934,7 @@
         },
         {
           "disabled": false,
-          "document": "Description information.",
+          "document": "<p>Description.</p>",
           "example": "Image inference based on ResNet50 model",
           "member": "string",
           "name": "Description",
@@ -24707,7 +24944,7 @@
         },
         {
           "disabled": false,
-          "document": "Ports that the model service needs to monitor. Only integers between 1 and 65535 are supported.",
+          "document": "<p>Model service listening port.</p><p>Value range: [1024, 9999]</p>",
           "example": "8080",
           "member": "int64",
           "name": "ListenPort",
@@ -24717,7 +24954,7 @@
         },
         {
           "disabled": false,
-          "document": "Request path list for the inference service. Supports up to 20 paths.",
+          "document": "<p>List of request paths for the inference service. A maximum of 20 paths is supported.</p>",
           "example": "[\"/predictions\"]",
           "member": "string",
           "name": "RequestPaths",
@@ -24727,7 +24964,7 @@
         },
         {
           "disabled": false,
-          "document": "Container configuration of the inference service.",
+          "document": "<p>Container configuration of the inference service.</p>",
           "example": "无",
           "member": "InferenceContainerConfig",
           "name": "Containers",
@@ -24737,7 +24974,7 @@
         },
         {
           "disabled": false,
-          "document": "Resource configuration of the inference service.",
+          "document": "<p>Resource configuration of the inference service.</p>",
           "example": "无",
           "member": "InferenceResourceConfig",
           "name": "ResourceConfig",
@@ -24747,7 +24984,17 @@
         },
         {
           "disabled": false,
-          "document": "Status of the inference service, including the following: <li>Deploying: deployment in progress;</li><li>Running: running;</li><li>Stopping: stopping;</li><li>Stopped: stopped;</li><li>Exception: exception;</li><li>Banned: banned.</li>",
+          "document": "<p>Affinity configuration of the inference service.</p>",
+          "example": "无",
+          "member": "InferenceAffinityConfig",
+          "name": "AffinityConfig",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Inference service status, including the following: <li>Deploying: Deploying;</li><li>Running: Running;</li><li>Stopping: Stopping;</li><li>Stopped: Stopped;</li><li>Exception: Exception;</li><li>Banned: Banned.</li></p>",
           "example": "Running",
           "member": "string",
           "name": "Status",
@@ -24757,7 +25004,7 @@
         },
         {
           "disabled": false,
-          "document": "Scaling status. Valid values: <li>Normal: running steadily with no scaling operation in progress;</li><li>ScalingOut: scaling out;</li><li>ScalingIn: scaling in.</li>",
+          "document": "<p>Scaling status. Valid values: <li>Normal: Running stably, with no ongoing scaling operations;</li><li>ScalingOut: Scaling out;</li><li>ScalingIn: Scaling in.</li></p>",
           "example": "Normal",
           "member": "string",
           "name": "ScalingStatus",
@@ -24767,7 +25014,7 @@
         },
         {
           "disabled": false,
-          "document": "Number of currently running instances.",
+          "document": "<p>Number of currently running instances.</p>",
           "example": "0",
           "member": "int64",
           "name": "CurrentInstanceCount",
@@ -24777,7 +25024,7 @@
         },
         {
           "disabled": false,
-          "document": "Inference access address. You can access the underlying model for reasoning via links.",
+          "document": "<p>Inference access address. You can access the underlying model for inference through this link.</p>",
           "example": "https://model-zone-***0300.edgeone-ai.com",
           "member": "string",
           "name": "InferenceURL",
@@ -24787,7 +25034,7 @@
         },
         {
           "disabled": false,
-          "document": "Creation time in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).",
+          "document": "<p>Creation time, in <a href=\"https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I\">ISO date format</a>.</p>",
           "example": "2025-12-09T10:00:00Z",
           "member": "string",
           "name": "CreateTime",
@@ -24797,7 +25044,7 @@
         },
         {
           "disabled": false,
-          "document": "Last modification time in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).",
+          "document": "<p>Last modified time, in <a href=\"https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I\">ISO date format</a>.</p>",
           "example": "2025-12-09T10:30:00Z",
           "member": "string",
           "name": "UpdateTime",
@@ -28191,8 +28438,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>Zone ID.</p>",
-          "example": "zone-3rp44jsombkh",
+          "document": "<p>Site ID.</p>",
+          "example": "zone-************",
           "member": "string",
           "name": "ZoneId",
           "required": true,
@@ -28201,7 +28448,7 @@
         {
           "disabled": false,
           "document": "<p>Inference service ID.</p>",
-          "example": "inf-fe8ddvif05h4",
+          "example": "inf-************",
           "member": "string",
           "name": "ServiceId",
           "required": true,
@@ -28209,8 +28456,8 @@
         },
         {
           "disabled": false,
-          "document": "<p>Ports that the model service needs to monitor. Only integers between 1 and 65535 are supported.</p>",
-          "example": "8080",
+          "document": "<p>Port on which the model service listens.</p><p>Value range: [1024, 9999]</p>",
+          "example": "5000",
           "member": "int64",
           "name": "ListenPort",
           "required": false,
@@ -28218,7 +28465,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Request path list for the inference service. Supports up to 20 paths.</p>",
+          "document": "<p>List of request paths for the inference service. A maximum of 20 paths is supported.</p>",
           "example": "[\"/v1/predictions\"]",
           "member": "string",
           "name": "RequestPaths",
@@ -28227,7 +28474,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Container configuration for the inference service. Currently only support setting 1 container.</p>",
+          "document": "<p>Container configuration for the inference service. Currently, only one container can be configured.</p>",
           "example": "无",
           "member": "InferenceContainerConfigForModify",
           "name": "Containers",
@@ -28236,7 +28483,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Resource configuration of the inference service.</p>",
+          "document": "<p>Resource configuration for the inference service.</p>",
           "example": "无",
           "member": "InferenceResourceConfigForModify",
           "name": "ResourceConfig",
@@ -28245,7 +28492,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Inference service affinity configuration</p>",
+          "document": "<p>Affinity configuration for the inference service</p>",
           "example": "无",
           "member": "InferenceAffinityConfig",
           "name": "AffinityConfig",
@@ -28254,7 +28501,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Description. Length limit: no more than 60 characters.</p>",
+          "document": "<p>Description. The maximum length is 60 characters.</p>",
           "example": "Image inference based on ResNet50 model",
           "member": "string",
           "name": "Description",
@@ -37575,6 +37822,56 @@
       ],
       "usage": "out"
     },
+    "URLNormalizationParameters": {
+      "document": "URL normalization configuration parameters.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Indicates whether to enable URL normalization.</p><p>Valid values:</p><ul><li>on: Enables URL normalization.</li><li>off: Disables URL normalization.</li></ul><p>After it is enabled, client requests are normalized according to RFC-3986 when they arrive at the edge node. The rule engine, cache purge and prefetch, and security protection are all based on the normalized URL. It takes effect for both client access and origin-pull requests. Token authentication calculation still uses the URL before normalization. When the value of Switch is on, you need to set the URL normalization behavior (whether to enable converting backslashes to forward slashes ConvertBackslashesToForwardSlashes, whether to enable merging consecutive forward slashes CollapseConsecutiveSlashes, and whether to enable percent-encoding request parameters PercentEncodeRequestParams).</p>",
+          "example": "off",
+          "member": "string",
+          "name": "Switch",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Indicates whether to convert backslashes to forward slashes.</p><p>Valid values:</p><ul><li>on: Converts backslashes to forward slashes.</li><li>off: Does not convert backslashes to forward slashes.</li></ul><p>Default value: off</p><p>This field is a URL normalization behavior. To enable converting backslashes to forward slashes, you need to enable URL normalization, that is, set Switch to on.</p>",
+          "example": "off",
+          "member": "string",
+          "name": "ConvertBackslashesToForwardSlashes",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Indicates whether to merge consecutive forward slashes.</p><p>Valid values:</p><ul><li>on: Merges consecutive forward slashes.</li><li>off: Does not merge consecutive forward slashes.</li></ul><p>Default value: off</p><p>This field is a URL normalization behavior. To enable merging consecutive forward slashes, you need to enable URL normalization, that is, set Switch to on.</p>",
+          "example": "off",
+          "member": "string",
+          "name": "CollapseConsecutiveSlashes",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Indicates whether to enable percent-encoding for request parameters.</p><p>Valid values:</p><ul><li>on: Enables percent-encoding for request parameters.</li><li>off: Does not enable percent-encoding for request parameters.</li></ul><p>Default value: off</p><p>This field is a URL normalization behavior. To enable percent-encoding for request parameters, you need to enable URL normalization, that is, set Switch to on.</p>",
+          "example": "off",
+          "member": "string",
+          "name": "PercentEncodeRequestParams",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "URLPath": {
       "document": "Path configuration parameter for access URL redirection.",
       "members": [
@@ -38679,7 +38976,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Intelligent acceleration configuration.",
+          "document": "<p>Intelligent acceleration configuration.</p>",
           "example": "无",
           "member": "SmartRoutingParameters",
           "name": "SmartRouting",
@@ -38690,7 +38987,7 @@
         },
         {
           "disabled": false,
-          "document": "Cache expiration time configuration.",
+          "document": "<p>Cache expiration time configuration.</p>",
           "example": "无",
           "member": "CacheConfigParameters",
           "name": "Cache",
@@ -38701,7 +38998,7 @@
         },
         {
           "disabled": false,
-          "document": "Browser cache configuration.",
+          "document": "<p>Browser cache configuration.</p>",
           "example": "无",
           "member": "MaxAgeParameters",
           "name": "MaxAge",
@@ -38712,7 +39009,7 @@
         },
         {
           "disabled": false,
-          "document": "Node cache key configuration.",
+          "document": "<p>Node cache key configuration.</p>",
           "example": "无",
           "member": "CacheKeyConfigParameters",
           "name": "CacheKey",
@@ -38723,7 +39020,7 @@
         },
         {
           "disabled": false,
-          "document": "Cache pre-refresh configuration.",
+          "document": "<p>Cache prefresh configuration.</p>",
           "example": "无",
           "member": "CachePrefreshParameters",
           "name": "CachePrefresh",
@@ -38734,7 +39031,7 @@
         },
         {
           "disabled": false,
-          "document": "Offline cache configuration.",
+          "document": "<p>Offline cache configuration.</p>",
           "example": "无",
           "member": "OfflineCacheParameters",
           "name": "OfflineCache",
@@ -38745,7 +39042,7 @@
         },
         {
           "disabled": false,
-          "document": "Intelligent compression configuration.",
+          "document": "<p>Intelligent compression configuration.</p>",
           "example": "无",
           "member": "CompressionParameters",
           "name": "Compression",
@@ -38756,7 +39053,7 @@
         },
         {
           "disabled": false,
-          "document": "Forced HTTPS redirect configuration for access protocols.",
+          "document": "<p>Forced HTTPS redirect configuration for access protocols.</p>",
           "example": "无",
           "member": "ForceRedirectHTTPSParameters",
           "name": "ForceRedirectHTTPS",
@@ -38767,7 +39064,7 @@
         },
         {
           "disabled": false,
-          "document": "HSTS configuration.",
+          "document": "<p>HSTS-related configuration.</p>",
           "example": "无",
           "member": "HSTSParameters",
           "name": "HSTS",
@@ -38778,7 +39075,7 @@
         },
         {
           "disabled": false,
-          "document": "TLS configuration.",
+          "document": "<p>TLS-related configuration.</p>",
           "example": "无",
           "member": "TLSConfigParameters",
           "name": "TLSConfig",
@@ -38789,7 +39086,7 @@
         },
         {
           "disabled": false,
-          "document": "OCSP stapling configuration.",
+          "document": "<p>OCSP stapling configuration.</p>",
           "example": "无",
           "member": "OCSPStaplingParameters",
           "name": "OCSPStapling",
@@ -38800,7 +39097,7 @@
         },
         {
           "disabled": false,
-          "document": "HTTP/2 configuration.",
+          "document": "<p>HTTP/2-related configuration.</p>",
           "example": "无",
           "member": "HTTP2Parameters",
           "name": "HTTP2",
@@ -38811,7 +39108,7 @@
         },
         {
           "disabled": false,
-          "document": "QUIC access configuration.",
+          "document": "<p>QUIC access configuration.</p>",
           "example": "无",
           "member": "QUICParameters",
           "name": "QUIC",
@@ -38822,7 +39119,7 @@
         },
         {
           "disabled": false,
-          "document": "HTTP/2 origin-pull configuration.",
+          "document": "<p>HTTP/2 origin-pull configuration.</p>",
           "example": "无",
           "member": "UpstreamHTTP2Parameters",
           "name": "UpstreamHTTP2",
@@ -38833,7 +39130,7 @@
         },
         {
           "disabled": false,
-          "document": "IPv6 access configuration.",
+          "document": "<p>IPv6 access configuration.</p>",
           "example": "无",
           "member": "IPv6Parameters",
           "name": "IPv6",
@@ -38844,7 +39141,7 @@
         },
         {
           "disabled": false,
-          "document": "WebSocket configuration.",
+          "document": "<p>WebSocket configuration.</p>",
           "example": "无",
           "member": "WebSocketParameters",
           "name": "WebSocket",
@@ -38855,7 +39152,7 @@
         },
         {
           "disabled": false,
-          "document": "Configuration for POST request transmission.",
+          "document": "<p>POST request transmission configuration.</p>",
           "example": "无",
           "member": "PostMaxSizeParameters",
           "name": "PostMaxSize",
@@ -38866,7 +39163,7 @@
         },
         {
           "disabled": false,
-          "document": "Client IP origin-pull request header configuration.",
+          "document": "<p>Client IP origin-pull request header configuration.</p>",
           "example": "无",
           "member": "ClientIPHeaderParameters",
           "name": "ClientIPHeader",
@@ -38877,7 +39174,7 @@
         },
         {
           "disabled": false,
-          "document": "Configuration of whether to carry the regional information of the client IP during origin-pull.",
+          "document": "<p>Configuration of whether to include the region information of the client IP during origin-pull.</p>",
           "example": "无",
           "member": "ClientIPCountryParameters",
           "name": "ClientIPCountry",
@@ -38888,7 +39185,7 @@
         },
         {
           "disabled": false,
-          "document": "The gRPC protocol supports configuration.",
+          "document": "<p>gRPC protocol support configuration.</p>",
           "example": "无",
           "member": "GrpcParameters",
           "name": "Grpc",
@@ -38899,7 +39196,7 @@
         },
         {
           "disabled": false,
-          "document": "Network error log configuration.",
+          "document": "<p>Network error logging configuration.</p>",
           "example": "无",
           "member": "NetworkErrorLoggingParameters",
           "name": "NetworkErrorLogging",
@@ -38910,7 +39207,7 @@
         },
         {
           "disabled": false,
-          "document": "Acceleration optimization configuration in the Chinese mainland.",
+          "document": "<p>Acceleration optimization configuration for the Chinese mainland.</p>",
           "example": "无",
           "member": "AccelerateMainlandParameters",
           "name": "AccelerateMainland",
@@ -38921,10 +39218,21 @@
         },
         {
           "disabled": false,
-          "document": "Standard Debug configuration.",
+          "document": "<p>Standard Debug configuration.</p>",
           "example": "无",
           "member": "StandardDebugParameters",
           "name": "StandardDebug",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>URL normalization configuration.</p>",
+          "example": "无",
+          "member": "URLNormalizationParameters",
+          "name": "URLNormalization",
           "output_required": false,
           "required": false,
           "type": "object",

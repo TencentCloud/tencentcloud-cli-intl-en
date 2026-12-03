@@ -172,6 +172,14 @@
         "title": "Querying Sub-Customer Information"
       }
     ],
+    "DescribeCustomerOrder": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: intlpartnersmgt.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCustomerOrder\n<Common request parameters>\n\n{\n    \"StartTime\": \"2026-01-23 15:04:05\",\n    \"EndTime\": \"2026-10-22 15:04:05\",\n    \"CustomerUin\": 800001841595,\n    \"CustomerUinType\": \"Customer\",\n    \"PageSize\": 10,\n    \"Page\": 1,\n    \"Status\": [\n        1\n    ],\n    \"OrderId\": \"20260825595021867263831\",\n    \"BigDealId\": \"20260825595021867263821\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Orders\": [\n            {\n                \"Action\": \"prePurchase\",\n                \"AdminUin\": 0,\n                \"BigDealId\": \"20260825595021867263821\",\n                \"CreateTime\": \"2026-08-25 10:17:22\",\n                \"Currency\": \"USD\",\n                \"DiscountCost\": \"200.00000000\",\n                \"OperatorUin\": 800001841595,\n                \"OrderId\": \"20260825595021867263831\",\n                \"OriginalCost\": \"200.00000000\",\n                \"OwnerUin\": 800001841595,\n                \"PayMode\": 1,\n                \"PayTime\": \"\",\n                \"PayerUin\": 800001840374,\n                \"ProductCode\": \"p_jifei\",\n                \"ProductInfo\": [],\n                \"ProductName\": \"JIFEI\",\n                \"ResourceId\": \"\",\n                \"Status\": 1,\n                \"SubProductCode\": \"sp_jifei_prepay_resource\",\n                \"SubProductName\": \"sp_jifei_prepay_resource\",\n                \"Tax\": \"0.00000000\",\n                \"TimeSpan\": \"1\",\n                \"TimeUnit\": \"m\",\n                \"TotalCost\": \"200.00000000\",\n                \"VoucherDecline\": \"0.00000000\"\n            }\n        ],\n        \"TotalCount\": 1,\n        \"RequestId\": \"62c1bf01-4c61-4495-804d-6efd8af9194c\"\n    }\n}",
+        "title": "Querying Sub-customer Orders"
+      }
+    ],
     "DescribeCustomerOwnCostExplorerFilter": [
       {
         "document": "Used for querying the Option List of the cost analysis API",

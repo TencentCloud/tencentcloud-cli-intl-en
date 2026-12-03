@@ -2080,6 +2080,14 @@
         "title": "Obtaining the Host Operating System List"
       }
     ],
+    "DescribeCWPMachinePorts": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCWPMachinePorts\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-a01\"\n    ],\n    \"Filter\": {\n        \"Limit\": 1\n    },\n    \"InstanceId\": \"ins-4ty8h8gy\"\n}",
+        "output": "{\n    \"Response\": {\n        \"MachinePorts\": [\n            {\n                \"BindIp\": \"::\",\n                \"FirstTime\": 1780470099,\n                \"GroupName\": \"to**cat\",\n                \"IsNew\": 0,\n                \"MachineInfo\": {\n                    \"AppId\": 260199982,\n                    \"InstanceId\": \"ins-4ty8h8gy\",\n                    \"InstanceName\": \"change_centos_tat_no_agent\",\n                    \"OsInfo\": \"CentOS 7.8 64-bit\",\n                    \"PrivateIP\": \"172.*.*.4\",\n                    \"Quuid\": \"62740df1-aaaf-****-dd72c635a\",\n                    \"WanIp\": \"\"\n                },\n                \"Md5\": \"c75df552ae482***1cbde58\",\n                \"Param\": \"/usr/lib ******* start\",\n                \"ParentProcessName\": \"systemd\",\n                \"Pid\": \"6721\",\n                \"Port\": \"8080\",\n                \"Ppid\": \"1\",\n                \"ProcessName\": \"org.***.Bootstrap\",\n                \"ProcessPath\": \"/usr/lib/*******\",\n                \"ProcessVersion\": \"7.0.76\",\n                \"Proto\": \"tcp\",\n                \"StartTime\": 1780466988,\n                \"Teletype\": \"?\",\n                \"UpdateTime\": 1780902825,\n                \"User\": \"tomcat\"\n            }\n        ],\n        \"Total\": 7,\n        \"RequestId\": \"ebcc4764-1146-4d1e-9e80-cbd387f9c598\"\n    }\n}",
+        "title": "1"
+      }
+    ],
     "DescribeCWPMachines": [
       {
         "document": "",

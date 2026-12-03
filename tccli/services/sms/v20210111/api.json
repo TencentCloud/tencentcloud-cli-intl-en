@@ -641,7 +641,7 @@
         {
           "disabled": false,
           "document": "A parameter used to query mobile numbers in E.164 format (+[country/region code][subscriber number]). Up to 200 mobile numbers can be queried at a time.\nTake the number +8613711112222 as an example. “86” is the country code (with a “+” sign in its front) and “13711112222” is the subscriber number.",
-          "example": "[\"+8618843210001\"]",
+          "example": "[\"+8618501234444\"]",
           "member": "string",
           "name": "PhoneNumberSet",
           "required": true,
@@ -656,10 +656,10 @@
         {
           "disabled": false,
           "document": "A parameter used to obtain mobile number information.",
-          "example": "无",
+          "example": "[{\"SubscriberNumber\":\"18501234444\", \"Message\":\"Describe success\", \"Code\":\"Ok\", \"PhoneNumber\":\"+8618501234444\", \"IsoCode\":\"CN\", \"IsoName\":\"China\", \"NationCode\":\"86\"}]",
           "member": "PhoneNumberInfo",
           "name": "PhoneNumberInfoSet",
-          "required": true,
+          "output_required": true,
           "type": "list",
           "value_allowed_null": false
         },
@@ -973,7 +973,7 @@
         {
           "disabled": false,
           "document": "Signature name.",
-          "example": "test",
+          "example": "腾讯云",
           "member": "string",
           "name": "SignName",
           "required": true,
@@ -1009,7 +1009,7 @@
         {
           "disabled": false,
           "document": "Signature purpose:\n0: for personal use.\n1: for others.",
-          "example": "1",
+          "example": "0",
           "member": "uint64",
           "name": "SignPurpose",
           "required": true,
@@ -1018,7 +1018,7 @@
         {
           "disabled": false,
           "document": "You should Base64-encode the image of the identity certificate corresponding to the signature first, remove the prefix `data:image/jpeg;base64,` from the resulted string, and then use it as the value of this parameter.",
-          "example": "xxxx",
+          "example": "base64",
           "member": "string",
           "name": "ProofImage",
           "required": true,
@@ -1027,7 +1027,7 @@
         {
           "disabled": false,
           "document": "Power of attorney, which should be submitted if `SignPurpose` is for use by others.\nYou should Base64-encode the image first, remove the prefix `data:image/jpeg;base64,` from the resulted string, and then use it as the value of this parameter.\nNote: this field will take effect only when `SignPurpose` is 1 (for user by others).",
-          "example": "xxxx",
+          "example": "base64",
           "member": "string",
           "name": "CommissionImage",
           "required": false,
@@ -1036,7 +1036,7 @@
         {
           "disabled": false,
           "document": "Signature application remarks.",
-          "example": "xxxx",
+          "example": "自用业务申请",
           "member": "string",
           "name": "Remark",
           "required": false,
@@ -1051,10 +1051,10 @@
         {
           "disabled": false,
           "document": "Signature modification response",
-          "example": "   \"ModifySignStatus\": {       \"SignId\": 1110,       \"SignApplyI",
+          "example": "无",
           "member": "ModifySignStatus",
           "name": "ModifySignStatus",
-          "required": true,
+          "output_required": true,
           "type": "object",
           "value_allowed_null": false
         },
@@ -1171,7 +1171,7 @@
         {
           "disabled": false,
           "document": "Target mobile number in the E.164 standard in the format of +[country/region code][mobile number]. Up to 200 mobile numbers are supported in one request (which should be all global mobile numbers). For example, +60198890000, which has a + sign followed by 60 (country/region code) and then by 198890000 (mobile number).",
-          "example": "+60198890000",
+          "example": "+60198***000",
           "member": "string",
           "name": "PhoneNumber",
           "required": true,
@@ -1301,7 +1301,7 @@
           "example": "11",
           "member": "string",
           "name": "ExtendCode",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": false
         },
@@ -1311,17 +1311,17 @@
           "example": "86",
           "member": "string",
           "name": "CountryCode",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": false
         },
         {
           "disabled": false,
           "document": "Mobile number in the E.164 standard (+[country/region code][mobile number]), such as +8613711112222, which has a + sign followed by 86 (country/region code) and then by 13711112222 (mobile number).",
-          "example": "+8613711112222",
+          "example": "+8618501234444",
           "member": "string",
           "name": "PhoneNumber",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": false
         },
@@ -1331,17 +1331,17 @@
           "example": "腾讯云",
           "member": "string",
           "name": "SignName",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": false
         },
         {
           "disabled": false,
           "document": "User reply.",
-          "example": "test",
+          "example": "2",
           "member": "string",
           "name": "ReplyContent",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": false
         },
@@ -1351,17 +1351,17 @@
           "example": "1620734188",
           "member": "uint64",
           "name": "ReplyTime",
-          "required": true,
+          "output_required": true,
           "type": "int",
           "value_allowed_null": false
         },
         {
           "disabled": false,
           "document": "User's mobile number in a common format such as 13711112222.",
-          "example": "13711112222",
+          "example": "18501234444",
           "member": "string",
           "name": "SubscriberNumber",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": false
         }
@@ -1401,7 +1401,7 @@
         {
           "disabled": false,
           "document": "Target mobile number in the E.164 standard (+[country/region code][mobile number]), such as +8613711112222, which has a + sign followed by 86 (country/region code) and then by 13711112222 (mobile number).",
-          "example": "+8615291996666",
+          "example": "+8618501234444",
           "member": "string",
           "name": "PhoneNumber",
           "required": true,
@@ -1410,7 +1410,7 @@
         {
           "disabled": false,
           "document": "The SMS `SdkAppId` generated after an application is added in the [SMS console](https://console.cloud.tencent.com/smsv2/app-manage), such as 1400006666.",
-          "example": "1400006874",
+          "example": "1400006666",
           "member": "string",
           "name": "SmsSdkAppId",
           "required": true,
@@ -1434,10 +1434,10 @@
         {
           "disabled": false,
           "document": "Reply status response set.",
-          "example": "    \"PullSmsReplyStatusSet\": [       {         \"ExtendCode\": \"11",
+          "example": "[{\"CountryCode\":\"86\",\"ReplyContent\":\"1\",\"SubscriberNumber\":\"18501234444\",\"ExtendCode\":\"11\",\"ReplyTime\":1620734188,\"PhoneNumber\":\"+8618501234444\",\"SignName\":\"腾讯云\"}]",
           "member": "PullSmsReplyStatus",
           "name": "PullSmsReplyStatusSet",
-          "required": true,
+          "output_required": true,
           "type": "list",
           "value_allowed_null": false
         },
@@ -1456,7 +1456,7 @@
         {
           "disabled": false,
           "document": "Maximum number of pulled entries. Maximum value: 100.",
-          "example": "2",
+          "example": "100",
           "member": "uint64",
           "name": "Limit",
           "required": true,
@@ -1465,7 +1465,7 @@
         {
           "disabled": false,
           "document": "The SMS `SdkAppId` generated after an application is added in the [SMS console](https://console.cloud.tencent.com/smsv2/app-manage), such as 1400006666.",
-          "example": "1400006874",
+          "example": "1400006666",
           "member": "string",
           "name": "SmsSdkAppId",
           "required": true,
@@ -1480,10 +1480,10 @@
         {
           "disabled": false,
           "document": "Reply status response set.",
-          "example": " \"PullSmsReplyStatusSet\": [       {         \"ExtendCode\": \"11",
+          "example": "无",
           "member": "PullSmsReplyStatus",
           "name": "PullSmsReplyStatusSet",
-          "required": true,
+          "output_required": true,
           "type": "list",
           "value_allowed_null": false
         },
@@ -1725,7 +1725,7 @@
         {
           "disabled": false,
           "document": "The serial number returned for a message sent.",
-          "example": "5000:1045710669157053657849499619",
+          "example": "a12gb4e2-sd11-5dx6-aav9-8f3d97xa2xu7",
           "member": "string",
           "name": "SerialNo",
           "required": true,
@@ -1734,7 +1734,7 @@
         {
           "disabled": false,
           "document": "The recipient’s reply time in seconds in the format of UNIX timestamp.",
-          "example": "1357702710187",
+          "example": "1658310430",
           "member": "uint64",
           "name": "ConversionTime",
           "required": false,
@@ -1749,10 +1749,10 @@
         {
           "disabled": false,
           "document": "Response packet for conversion rate reporting.",
-          "example": "无",
+          "example": "{\"Code\":\"OK\", \"Message\":\"success\"}",
           "member": "ReportConversionStatus",
           "name": "ReportConversionStatus",
-          "required": true,
+          "output_required": true,
           "type": "object",
           "value_allowed_null": false
         },
@@ -1853,7 +1853,7 @@
         {
           "disabled": false,
           "document": "Mobile number in the E.164 standard (+[country/region code][mobile number]), such as +60198890000, which has a + sign followed by 60 (country/region code) and then by 198890000 (mobile number).",
-          "example": "+60198890000",
+          "example": "+60198***000",
           "member": "string",
           "name": "PhoneNumber",
           "output_required": true,
