@@ -134,9 +134,9 @@
       "status": "online"
     },
     "CreateLiveTranscodeTemplate": {
-      "document": "This API is used to create a transcoding template. Up to 50 transcoding templates can be created in total. To use a template, you need to call [CreateLiveTranscodeRule](https://intl.cloud.tencent.com/document/product/267/32647?from_cn_redirect=1) to bind the template ID returned by this API to a stream.\n<br>For more information about transcoding, see [Live Remuxing and Transcoding](https://intl.cloud.tencent.com/document/product/267/32736?from_cn_redirect=1).",
+      "document": "This API is used to create a transcoding template. The maximum number of templates is 50. After the template id is returned, call [CreateLiveTranscodeRule](https://www.tencentcloud.com/document/product/267/32647?from_cn_redirect=1) to bind the returned template id to a stream for use.\n<br>Transcoding-related documentation: [Live Remuxing and Transcoding](https://www.tencentcloud.com/document/product/267/32736?from_cn_redirect=1).",
       "input": "CreateLiveTranscodeTemplateRequest",
-      "name": "Creating a transcoding template",
+      "name": "Creating a Transcoding Template",
       "output": "CreateLiveTranscodeTemplateResponse",
       "status": "online"
     },
@@ -159,6 +159,20 @@
       "input": "CreateScreenshotTaskRequest",
       "name": "Creates a screencapturing task",
       "output": "CreateScreenshotTaskResponse",
+      "status": "online"
+    },
+    "CreateSubtitleTemplate": {
+      "document": "This API is used to create a single subtitle template.",
+      "input": "CreateSubtitleTemplateRequest",
+      "name": "Creates a subtitle template",
+      "output": "CreateSubtitleTemplateResponse",
+      "status": "online"
+    },
+    "DeleteCustomDictTemplate": {
+      "document": "This API is used to delete a subtitle hotword template.",
+      "input": "DeleteCustomDictTemplateRequest",
+      "name": "Deletes a custom lexicon template",
+      "output": "DeleteCustomDictTemplateResponse",
       "status": "online"
     },
     "DeleteLiveCallbackRule": {
@@ -273,6 +287,13 @@
       "output": "DeleteRecordTaskResponse",
       "status": "online"
     },
+    "DeleteSubtitleTemplate": {
+      "document": "This API is used to delete a subtitle template.",
+      "input": "DeleteSubtitleTemplateRequest",
+      "name": "Deletes a subtitle template",
+      "output": "DeleteSubtitleTemplateResponse",
+      "status": "online"
+    },
     "DescribeAllStreamPlayInfoList": {
       "document": "This API is used to get the playback data of all streams at a specified time point (accurate to the minute).",
       "input": "DescribeAllStreamPlayInfoListRequest",
@@ -292,6 +313,13 @@
       "input": "DescribeConcurrentRecordStreamNumRequest",
       "name": "Queries the number of concurrent recording channels",
       "output": "DescribeConcurrentRecordStreamNumResponse",
+      "status": "online"
+    },
+    "DescribeCustomDictTemplates": {
+      "document": "This API is used to return the subtitle hotword template list of the current user.",
+      "input": "DescribeCustomDictTemplatesRequest",
+      "name": "Obtains the custom lexicon template list",
+      "output": "DescribeCustomDictTemplatesResponse",
       "status": "online"
     },
     "DescribeDeliverBandwidthList": {
@@ -526,16 +554,16 @@
       "status": "online"
     },
     "DescribeLiveTranscodeTemplate": {
-      "document": "This API is used to get a single transcoding template.",
+      "document": "This API is used to obtain a single transcoding template.",
       "input": "DescribeLiveTranscodeTemplateRequest",
-      "name": "Gets a single transcoding template",
+      "name": "Obtains a single transcoding template",
       "output": "DescribeLiveTranscodeTemplateResponse",
       "status": "online"
     },
     "DescribeLiveTranscodeTemplates": {
-      "document": "This API is used to get the transcoding template list.",
+      "document": "This API is used to obtain the transcoding template list.",
       "input": "DescribeLiveTranscodeTemplatesRequest",
-      "name": "Gets the list of transcoding templates",
+      "name": "Obtains the transcoding template list",
       "output": "DescribeLiveTranscodeTemplatesResponse",
       "status": "online"
     },
@@ -637,6 +665,20 @@
       "output": "DescribeStreamPushInfoListResponse",
       "status": "online"
     },
+    "DescribeSubtitleTemplate": {
+      "document": "This API is used to obtain a single subtitle template.",
+      "input": "DescribeSubtitleTemplateRequest",
+      "name": "Obtains a subtitle template",
+      "output": "DescribeSubtitleTemplateResponse",
+      "status": "online"
+    },
+    "DescribeSubtitleTemplates": {
+      "document": "This API is used to return the subtitle template list of the current user.",
+      "input": "DescribeSubtitleTemplatesRequest",
+      "name": "Obtains the subtitle template list",
+      "output": "DescribeSubtitleTemplatesResponse",
+      "status": "online"
+    },
     "DescribeTimeShiftRecordDetail": {
       "document": "This API is used to query the time shifting details of a specific time period (up to 24 hours). You need to call `DescribeTimeShiftStreamList` first to get the request parameters of this API.",
       "input": "DescribeTimeShiftRecordDetailRequest",
@@ -705,6 +747,13 @@
       "input": "ForbidLiveStreamRequest",
       "name": "Forbids a live stream.",
       "output": "ForbidLiveStreamResponse",
+      "status": "online"
+    },
+    "ModifyCustomDictTemplate": {
+      "document": "This API is used to create a custom lexicon template.",
+      "input": "ModifyCustomDictTemplateRequest",
+      "name": "Modifies a custom lexicon template",
+      "output": "ModifyCustomDictTemplateResponse",
       "status": "online"
     },
     "ModifyLiveCallbackTemplate": {
@@ -778,10 +827,17 @@
       "status": "online"
     },
     "ModifyLiveTranscodeTemplate": {
-      "document": "This API is used to modify the transcoding template configuration.",
+      "document": "This API is used to modify a transcoding template configuration.",
       "input": "ModifyLiveTranscodeTemplateRequest",
-      "name": "Modifies the transcoding template configuration",
+      "name": "Modifies a Transcoding Template Configuration",
       "output": "ModifyLiveTranscodeTemplateResponse",
+      "status": "online"
+    },
+    "ModifySubtitleTemplate": {
+      "document": "This API is used to modify a subtitle template.",
+      "input": "ModifySubtitleTemplateRequest",
+      "name": "Modifies a subtitle template",
+      "output": "ModifySubtitleTemplateResponse",
       "status": "online"
     },
     "RestartLivePullStreamTask": {
@@ -1601,6 +1657,210 @@
         }
       ],
       "usage": "out"
+    },
+    "ChildTemplateInfo": {
+      "document": "Adaptive bitrate transcoding template, sub-template, and input/output parameters.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Adaptive bitrate transcoding template, sub-template Id.<br>When used as an input parameter, fill in this field to update a sub-template; Otherwise, a new sub-template will be created.</p>",
+          "example": "485142",
+          "member": "int64",
+          "name": "TemplateId",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Sub-template name.</p>",
+          "example": "p_500",
+          "member": "string",
+          "name": "TemplateName",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Video codec: h264/h265/origin. Default value: origin.</p><p>origin: Keep the original codec.</p>",
+          "example": "origin",
+          "member": "string",
+          "name": "Vcodec",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Video bitrate. Value range: 0kbps - 8000kbps.<br>0 means keeping the original bitrate.<br>Note: Transcoding templates require a unique bitrate, so the final saved bitrate may differ from the input bitrate.</p>",
+          "example": "1080",
+          "member": "int64",
+          "name": "VideoBitrate",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Width. Default value: 0.<br>Value range: [0-3000].<br>The value must be a multiple of 2. 0 means the original width.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Width",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Height. Default value: 0.<br>Value range: [0-3000].<br>The value must be a multiple of 2. 0 means the original height.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Height",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Frame rate. Default value: 0.<br>Range: 0-60fps.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Fps",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Keyframe interval, in seconds.<br>Default value: original interval.<br>Value range: 2-6.<br>All sub-templates under the same parent template must have the same gop, and gop is required.</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "Gop",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to keep the video. 0: No; 1: Yes. Default value: 1.</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "NeedVideo",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to keep the audio. 0: No; 1: Yes. Default value: 1.</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "NeedAudio",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to use the original bitrate when the specified bitrate &gt; the original bitrate.<br>0: No; 1: Yes.<br>Default value: 0.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "BitrateToOrig",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to use the original height when the specified height &gt; the original height.<br>0: No; 1: Yes.<br>Default value: 0.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "HeightToOrig",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to use the original frame rate when the specified frame rate &gt; the original frame rate.<br>0: No; 1: Yes.<br>Default value: 0.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "FpsToOrig",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to use the short side as the height. 0: No; 1: Yes. Default value: 0.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "ShortEdgeAsHeight",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>HLS segment type.<br>Valid values: ts and fmp4.<br>Note: This parameter takes effect only when the encoding method is H.265.</p>",
+          "example": "ts",
+          "member": "string",
+          "name": "HlsContainerFormat",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Encoding tag.<br>Valid values: hvc1 and hev1.<br>Note: This parameter takes effect only when the HLS segment type is fmp4.</p>",
+          "example": "hvc1",
+          "member": "string",
+          "name": "HlsMp4VideoCodecTag",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Substream audio coding type. Default value: Auto.</p>",
+          "example": "aac",
+          "member": "string",
+          "name": "Acodec",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Substream audio bitrate</p><p>Unit: Kbps</p>",
+          "example": "128",
+          "member": "int64",
+          "name": "AudioBitrate",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
     },
     "ClientIpPlaySumInfo": {
       "document": "Aggregated playback information of client IP.",
@@ -3244,8 +3504,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "Template name, such as “900p”. This can be only a combination of letters and digits.\nLength limit:\n  Standard transcoding: 1-10 characters\n  Top speed codec transcoding: 3-10 characters",
-          "example": "无",
+          "document": "<p>Template name, for example, 900p. Only letters and digits are supported.<br>Length limit:<br>  Standard transcoding: 1-10 characters<br>  TSC transcoding: 3-10 characters</p>",
+          "example": "900p",
           "member": "string",
           "name": "TemplateName",
           "required": true,
@@ -3253,8 +3513,8 @@
         },
         {
           "disabled": false,
-          "document": "Video bitrate in Kbps. Value range: 100-8000.\nNote: the transcoding template requires that the bitrate be unique. Therefore, the final saved bitrate may be different from the input bitrate.",
-          "example": "无",
+          "document": "<p>Video bitrate. Value range: 0kbps - 8000kbps.<br>0 means keeping the original bitrate.<br>Note: Transcoding templates require a unique bitrate, so the final saved bitrate may differ from the input bitrate.</p>",
+          "example": "0",
           "member": "int64",
           "name": "VideoBitrate",
           "required": true,
@@ -3262,8 +3522,8 @@
         },
         {
           "disabled": false,
-          "document": "Audio codec. Default value: aac.\nNote: this parameter is unsupported now.",
-          "example": "无",
+          "document": "<p>Audio coding. Default value: Auto.</p>",
+          "example": "aac",
           "member": "string",
           "name": "Acodec",
           "required": false,
@@ -3271,8 +3531,8 @@
         },
         {
           "disabled": false,
-          "document": "Audio bitrate. Default value: 0.\nValue range: 0-500.",
-          "example": "无",
+          "document": "<p>Audio bitrate. Default value: 0.<br>Range: 0-500.</p>",
+          "example": "0",
           "member": "int64",
           "name": "AudioBitrate",
           "required": false,
@@ -3280,8 +3540,8 @@
         },
         {
           "disabled": false,
-          "document": "Video codec. Valid values: h264, h265, origin (default)\n\norigin: original codec as the output codec",
-          "example": "无",
+          "document": "<p>Video codec: h264/h265/origin. Default value: origin.</p><p>origin: Keep the original codec.</p>",
+          "example": "h264",
           "member": "string",
           "name": "Vcodec",
           "required": false,
@@ -3289,8 +3549,8 @@
         },
         {
           "disabled": false,
-          "document": "Template description.",
-          "example": "无",
+          "document": "<p>Template description.</p>",
+          "example": "transcode",
           "member": "string",
           "name": "Description",
           "required": false,
@@ -3298,8 +3558,8 @@
         },
         {
           "disabled": false,
-          "document": "Whether to keep the video. 0: no; 1: yes. Default value: 1.",
-          "example": "无",
+          "document": "<p>Whether to keep the video. 0: No; 1: Yes. Default value: 1.</p>",
+          "example": "0",
           "member": "int64",
           "name": "NeedVideo",
           "required": false,
@@ -3307,8 +3567,8 @@
         },
         {
           "disabled": false,
-          "document": "Width. Default value: 0.\nValue range: 0-3000\nIt must be a multiple of 2. The original width is 0.",
-          "example": "无",
+          "document": "<p>Width. Default value: 0.<br>Value range: [0-3000].<br>The value must be a multiple of 2. 0 means the original width.</p>",
+          "example": "0",
           "member": "int64",
           "name": "Width",
           "required": false,
@@ -3316,8 +3576,8 @@
         },
         {
           "disabled": false,
-          "document": "Whether to keep the audio. 0: no; 1: yes. Default value: 1.",
-          "example": "无",
+          "document": "<p>Whether to keep the audio. 0: No; 1: Yes. Default value: 1.</p>",
+          "example": "0",
           "member": "int64",
           "name": "NeedAudio",
           "required": false,
@@ -3325,8 +3585,8 @@
         },
         {
           "disabled": false,
-          "document": "Height. Default value: 0\nValue range: 0-3000\nThe value must be a multiple of 2. The original height is `0`.\nThis parameter is required for a top speed codec template (when `AiTransCode` is `1`).",
-          "example": "无",
+          "document": "<p>Height. Default value: 0.<br>Value range: [0-3000].<br>The value must be a multiple of 2. 0 means the original height.<br>Required for TSC templates (when AiTransCode = 1).</p>",
+          "example": "0",
           "member": "int64",
           "name": "Height",
           "required": false,
@@ -3334,8 +3594,8 @@
         },
         {
           "disabled": false,
-          "document": "Frame rate. Default value: 0.\nValue range: 0-60",
-          "example": "无",
+          "document": "<p>Frame rate. Default value: 0.<br>Range: 0-60fps</p>",
+          "example": "0",
           "member": "int64",
           "name": "Fps",
           "required": false,
@@ -3343,8 +3603,8 @@
         },
         {
           "disabled": false,
-          "document": "Keyframe interval in seconds. Default value: original interval\nValue range: 2-6",
-          "example": "无",
+          "document": "<p>Keyframe interval, in seconds.<br>Default value: original interval.<br>Range: 1-6.</p>",
+          "example": "2",
           "member": "int64",
           "name": "Gop",
           "required": false,
@@ -3352,8 +3612,8 @@
         },
         {
           "disabled": false,
-          "document": "Rotation angle. Default value: 0.\nValid values: 0, 90, 180, 270",
-          "example": "无",
+          "document": "<p>Rotation angle. Default value: 0.<br>Valid values: 0, 90, 180, and 270.</p>",
+          "example": "0",
           "member": "int64",
           "name": "Rotate",
           "required": false,
@@ -3361,8 +3621,8 @@
         },
         {
           "disabled": false,
-          "document": "Encoding quality:\nbaseline/main/high. Default value: baseline.",
-          "example": "无",
+          "document": "<p>Encoding quality:<br>baseline/main/high. Default value: baseline.</p>",
+          "example": "baseline",
           "member": "string",
           "name": "Profile",
           "required": false,
@@ -3370,8 +3630,8 @@
         },
         {
           "disabled": false,
-          "document": "Whether to use the original bitrate when the set bitrate is larger than the original bitrate.\n0: no, 1: yes\nDefault value: 0.",
-          "example": "无",
+          "document": "<p>Whether to use the original bitrate when the specified bitrate &gt; the original bitrate.<br>0: No; 1: Yes.<br>Default value: 0.</p>",
+          "example": "0",
           "member": "int64",
           "name": "BitrateToOrig",
           "required": false,
@@ -3379,8 +3639,8 @@
         },
         {
           "disabled": false,
-          "document": "Whether to use the original height when the set height is higher than the original height.\n0: no, 1: yes\nDefault value: 0.",
-          "example": "无",
+          "document": "<p>Whether to use the original height when the specified height &gt; the original height.<br>0: No; 1: Yes.<br>Default value: 0.</p>",
+          "example": "0",
           "member": "int64",
           "name": "HeightToOrig",
           "required": false,
@@ -3388,8 +3648,8 @@
         },
         {
           "disabled": false,
-          "document": "Whether to use the original frame rate when the set frame rate is larger than the original frame rate.\n0: no, 1: yes\nDefault value: 0.",
-          "example": "无",
+          "document": "<p>Whether to use the original frame rate when the specified frame rate &gt; the original frame rate.<br>0: No; 1: Yes.<br>Default value: 0.</p>",
+          "example": "0",
           "member": "int64",
           "name": "FpsToOrig",
           "required": false,
@@ -3397,8 +3657,8 @@
         },
         {
           "disabled": false,
-          "document": "Whether it is a top speed codec template. 0: no, 1: yes. Default value: 0.",
-          "example": "无",
+          "document": "<p>Whether it is a TSC template. 0: No; 1: Yes. Default value: 0.</p>",
+          "example": "0",
           "member": "int64",
           "name": "AiTransCode",
           "required": false,
@@ -3406,8 +3666,8 @@
         },
         {
           "disabled": false,
-          "document": "Bitrate compression ratio of top speed codec video.\nTarget bitrate of top speed code = VideoBitrate * (1-AdaptBitratePercent)\n\nValue range: 0.0-0.5.",
-          "example": "无",
+          "document": "<p>TSC video bitrate compression ratio.<br>TSC target bitrate = VideoBitrate * (1-AdaptBitratePercent)</p><p>Value range: 0.0 to 0.5<br>Smart bitrate reduction: 0.5 to 0.9.</p>",
+          "example": "0.0",
           "member": "float",
           "name": "AdaptBitratePercent",
           "required": false,
@@ -3415,8 +3675,8 @@
         },
         {
           "disabled": false,
-          "document": "Whether to use the short side as the video height. 0: no, 1: yes. Default value: 0.",
-          "example": "无",
+          "document": "<p>Whether to use the short side as the height. 0: No; 1: Yes. Default value: 0.</p>",
+          "example": "0",
           "member": "int64",
           "name": "ShortEdgeAsHeight",
           "required": false,
@@ -3424,7 +3684,7 @@
         },
         {
           "disabled": false,
-          "document": "The DRM encryption type. Valid values: fairplay, normalaes, widevine.\nIf you do not pass this parameter or pass in an empty string, the existing configuration will be reset.",
+          "document": "<p>DRM encryption type. Valid values: fairplay, normalaes, and widevine.<br>If this parameter is not passed or is an empty string, the previous DRM configuration is cleared.</p>",
           "example": "normalaes",
           "member": "string",
           "name": "DRMType",
@@ -3433,12 +3693,138 @@
         },
         {
           "disabled": false,
-          "document": "The tracks to encrypt. Valid values: AUDIO, SD, HD, UHD1, UHD2. You can choose only one video track (SD, HD, UHD1, or UHD2).\nIf you do not pass this parameter or pass in an empty string, the existing configuration will be reset.",
+          "document": "<p>DRM encryption items. Valid values: AUDIO, SD, HD, UHD1, and UHD2. The last four values form a group, and only one of them can be selected.<br>If this parameter is not passed or is an empty string, the previous DRM configuration is cleared.</p>",
           "example": "AUDIO|HD",
           "member": "string",
           "name": "DRMTracks",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to create adaptive bitrate. Default value: 0.<br>0: No.<br>1: Yes.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsAdaptiveBitRate",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Adaptive bitrate, sub-transcoding template information. This parameter is valid only when IsAdaptiveBitRate is 1.</p>",
+          "example": "无",
+          "member": "ChildTemplateInfo",
+          "name": "AdaptiveChildren",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>HLS segment type.<br>Valid values: ts, fmp4, and empty string.<br>Note: This parameter takes effect only when the encoding method is H.265. For non-H.265 encoding, you can set this field to an empty string.</p>",
+          "example": "ts",
+          "member": "string",
+          "name": "HlsContainerFormat",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Encoding tag.<br>Valid values: hvc1, hev1, and empty string.<br>Note: This parameter takes effect only when the HLS segment type is fmp4. For non-fmp4 segment types, you can set this field to an empty string.</p>",
+          "example": "hev1",
+          "member": "string",
+          "name": "HlsMp4VideoCodecTag",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Face blurring feature.<br>0 or not specified: Disable.<br>1: Enable.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "OpenFaceBlur",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Loudness.</p>",
+          "example": "0",
+          "member": "float",
+          "name": "Loudness",
+          "required": false,
+          "type": "float"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Live subtitling template Id.</p>",
+          "example": "8389870",
+          "member": "int64",
+          "name": "SubtitleTemplateId",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to enable smart bitrate reduction. 1 indicates smart bitrate reduction. If smart bitrate reduction is enabled, AiTransCode = 1, Height = 0, VideoBitrate = 0, AdaptBitratePercent, and AudienceThreshold must be passed.</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "AudienceDrivenTranscode",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Threshold of the number of viewers for smart bitrate reduction. This parameter is required when AudienceDrivenTranscode = 1.</p><p>Value range: [100, 1000000]</p>",
+          "example": "1001",
+          "member": "int64",
+          "name": "AudienceThreshold",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Audio sample rate, which controls the audio sampling frequency.</p><p>Unit: Hz</p><p>Only 44100 and 48000 are supported. 0 indicates that this item is not configured.</p>",
+          "example": "48000",
+          "member": "int64",
+          "name": "AudioSampleRate",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of audio channels.</p><p>Unit: channel</p><p>1=mono, 2=stereo</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "AudioChannels",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to passthrough SEI information    </p><p>0=No, 1=Yes</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "PassthroughSEI",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Threshold of the duration to stop the stream when no one is watching</p><p>Unit: seconds</p><p>Value range: 15–86400. 0 indicates that this item is not configured. Only standard transcoding and TSC templates are supported. Adaptive bitrate templates do not support the transcoding stop duration.</p>",
+          "example": "15",
+          "member": "int64",
+          "name": "IdleStopTime",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Maximum video bitrate</p><p>Value range: [101, 2000]</p><p>Unit: kbps</p>",
+          "example": "2000",
+          "member": "int64",
+          "name": "MaxVideoBitrate",
+          "required": false,
+          "type": "int"
         }
       ],
       "type": "object"
@@ -3448,15 +3834,16 @@
       "members": [
         {
           "disabled": false,
-          "document": "Template ID.",
-          "example": "",
+          "document": "<p>Template Id.</p>",
+          "example": "459625",
           "member": "int64",
           "name": "TemplateId",
+          "output_required": true,
           "type": "int",
           "value_allowed_null": false
         },
         {
-          "document": "The unique request ID, which is returned for each request. RequestId is required for locating a problem.",
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
           "member": "string",
           "name": "RequestId",
           "type": "string"
@@ -3717,6 +4104,43 @@
       ],
       "type": "object"
     },
+    "CreateSubtitleTemplateRequest": {
+      "document": "CreateSubtitleTemplate request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Subtitle template.</p>",
+          "example": "无",
+          "member": "SubtitleTemplate",
+          "name": "SubtitleTemplate",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateSubtitleTemplateResponse": {
+      "document": "CreateSubtitleTemplate response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Template ID.</p>",
+          "example": "8390557",
+          "member": "int64",
+          "name": "TemplateId",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DayStreamPlayInfo": {
       "document": "Stream playback information",
       "members": [
@@ -3848,6 +4272,33 @@
         }
       ],
       "usage": "out"
+    },
+    "DeleteCustomDictTemplateRequest": {
+      "document": "DeleteCustomDictTemplate request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "Subtitle template ID.",
+          "example": "123",
+          "member": "int64",
+          "name": "TemplateId",
+          "required": true,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteCustomDictTemplateResponse": {
+      "document": "DeleteCustomDictTemplate response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
     },
     "DeleteLiveCallbackRuleRequest": {
       "document": "DeleteLiveCallbackRule request structure.",
@@ -4416,6 +4867,33 @@
       ],
       "type": "object"
     },
+    "DeleteSubtitleTemplateRequest": {
+      "document": "DeleteSubtitleTemplate request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Subtitle template ID.</p>",
+          "example": "123",
+          "member": "int64",
+          "name": "TemplateId",
+          "required": true,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteSubtitleTemplateResponse": {
+      "document": "DeleteSubtitleTemplate response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeAllStreamPlayInfoListRequest": {
       "document": "DescribeAllStreamPlayInfoList request structure.",
       "members": [
@@ -4678,6 +5156,52 @@
         },
         {
           "document": "The unique request ID, which is returned for each request. RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCustomDictTemplatesRequest": {
+      "document": "DescribeCustomDictTemplates request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Page number.</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "PageNum",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Page size.</p>",
+          "example": "10",
+          "member": "int64",
+          "name": "PageSize",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCustomDictTemplatesResponse": {
+      "document": "DescribeCustomDictTemplates response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>List of subtitle templates.</p>",
+          "example": "无",
+          "member": "HotWordsTemplate",
+          "name": "CustomDictTemplates",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
           "member": "string",
           "name": "RequestId",
           "type": "string"
@@ -6549,8 +7073,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "Template ID.\nNote: get the template ID in the returned value of the [CreateLiveTranscodeTemplate](https://intl.cloud.tencent.com/document/product/267/32646?from_cn_redirect=1) API call.",
-          "example": "",
+          "document": "Template ID.\nNote: Obtain the template ID from the response of the [CreateLiveTranscodeTemplate](https://www.tencentcloud.com/document/product/267/32646?from_cn_redirect=1) API call.",
+          "example": "1000",
           "member": "int64",
           "name": "TemplateId",
           "required": true,
@@ -6565,14 +7089,15 @@
         {
           "disabled": false,
           "document": "Template information.",
-          "example": "",
+          "example": "无",
           "member": "TemplateInfo",
           "name": "Template",
+          "output_required": true,
           "type": "object",
           "value_allowed_null": false
         },
         {
-          "document": "The unique request ID, which is returned for each request. RequestId is required for locating a problem.",
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
           "member": "string",
           "name": "RequestId",
           "type": "string"
@@ -6582,7 +7107,17 @@
     },
     "DescribeLiveTranscodeTemplatesRequest": {
       "document": "DescribeLiveTranscodeTemplates request structure.",
-      "members": [],
+      "members": [
+        {
+          "disabled": false,
+          "document": "Transcoding template type. Default value: 0.\n0: Standard transcoding template.\n1: Adaptive bitrate transcoding template.",
+          "example": "1",
+          "member": "int64",
+          "name": "TemplateType",
+          "required": false,
+          "type": "int"
+        }
+      ],
       "type": "object"
     },
     "DescribeLiveTranscodeTemplatesResponse": {
@@ -6591,14 +7126,15 @@
         {
           "disabled": false,
           "document": "List of transcoding templates.",
-          "example": "",
+          "example": "无",
           "member": "TemplateInfo",
           "name": "Templates",
+          "output_required": true,
           "type": "list",
           "value_allowed_null": false
         },
         {
-          "document": "The unique request ID, which is returned for each request. RequestId is required for locating a problem.",
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
           "member": "string",
           "name": "RequestId",
           "type": "string"
@@ -7782,6 +8318,70 @@
       ],
       "type": "object"
     },
+    "DescribeSubtitleTemplateRequest": {
+      "document": "DescribeSubtitleTemplate request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Template ID.</p>",
+          "example": "8389633",
+          "member": "int64",
+          "name": "TemplateId",
+          "required": true,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeSubtitleTemplateResponse": {
+      "document": "DescribeSubtitleTemplate response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Subtitle template.</p>",
+          "example": "无",
+          "member": "SubtitleTemplate",
+          "name": "SubtitleTemplate",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeSubtitleTemplatesRequest": {
+      "document": "DescribeSubtitleTemplates request structure.",
+      "members": [],
+      "type": "object"
+    },
+    "DescribeSubtitleTemplatesResponse": {
+      "document": "DescribeSubtitleTemplates response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>List of subtitle templates.</p>",
+          "example": "无",
+          "member": "SubtitleTemplate",
+          "name": "SubtitleTemplates",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeTimeShiftRecordDetailRequest": {
       "document": "DescribeTimeShiftRecordDetail request structure.",
       "members": [
@@ -8862,6 +9462,144 @@
       ],
       "usage": "in"
     },
+    "HotWordsTemplate": {
+      "document": "Subtitle hotword template.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Template ID. This parameter is not required when calling CreateHotWordsTemplate.<br>This parameter is required when calling ModifyHotWordsTemplate.</p>",
+          "example": "4707278",
+          "member": "int64",
+          "name": "TemplateId",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Template name. This parameter is required when calling CreateHotWordsTemplate.</p>",
+          "example": "term4707278",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Description.</p>",
+          "example": "临时模板用于查询测试",
+          "member": "string",
+          "name": "Description",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Hot words and weights, separated by commas.</p>",
+          "example": "as|2",
+          "member": "string",
+          "name": "WordList",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Creation time.</p>",
+          "example": "2025-07-03 16:09:02",
+          "member": "string",
+          "name": "CreateTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Update time.</p>",
+          "example": "2025-07-03 20:15:50",
+          "member": "string",
+          "name": "UpdateTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Lexicon type. hotword: hot words; term: terminology lexicon.</p>",
+          "example": "term",
+          "member": "string",
+          "name": "Type",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Terminology library id. This parameter is valid only when type is term.</p>",
+          "example": "term-8fe52b82d9d725db5651",
+          "member": "string",
+          "name": "TermBase",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Valid for terminology. Source language.</p>",
+          "example": "zh",
+          "member": "string",
+          "name": "Source",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Valid for terminology. Target language.</p>",
+          "example": "en",
+          "member": "string",
+          "name": "Target",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Valid for terminology. Indicates whether it is bidirectional.</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Reversible",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Valid for terminology. Term pair.</p>",
+          "example": "无",
+          "member": "TermPhrase",
+          "name": "TermPhrase",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "HttpCodeInfo": {
       "document": "HTTP return code and statistics",
       "members": [
@@ -9087,6 +9825,43 @@
         }
       ],
       "usage": "out"
+    },
+    "ModifyCustomDictTemplateRequest": {
+      "document": "ModifyCustomDictTemplate request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Live subtitling template.</p>",
+          "example": "无",
+          "member": "HotWordsTemplate",
+          "name": "CustomDictTemplate",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyCustomDictTemplateResponse": {
+      "document": "ModifyCustomDictTemplate response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Template ID.</p>",
+          "example": "8388608",
+          "member": "int64",
+          "name": "TemplateId",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
     },
     "ModifyLiveCallbackTemplateRequest": {
       "document": "ModifyLiveCallbackTemplate request structure.",
@@ -10013,7 +10788,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Template ID.",
+          "document": "<p>Template Id.</p>",
           "example": "1001",
           "member": "int64",
           "name": "TemplateId",
@@ -10022,7 +10797,7 @@
         },
         {
           "disabled": false,
-          "document": "Video codec. Valid values: h264, h265, origin (default)\n\norigin: original codec as the output codec",
+          "document": "<p>Video codec: h264/h265/origin. Default value: origin.</p><p>origin: Keep the original codec.</p>",
           "example": "h265",
           "member": "string",
           "name": "Vcodec",
@@ -10031,7 +10806,7 @@
         },
         {
           "disabled": false,
-          "document": "Audio codec. Defaut value: aac.\nNote: this parameter is unsupported now.",
+          "document": "<p>Audio coding. Default value: Auto.</p>",
           "example": "aac",
           "member": "string",
           "name": "Acodec",
@@ -10040,8 +10815,8 @@
         },
         {
           "disabled": false,
-          "document": "Audio bitrate. Default value: 0.\nValue range: 0-500.",
-          "example": "600",
+          "document": "<p>Audio bitrate. Default value: 0.<br>Range: 0-500.</p>",
+          "example": "128",
           "member": "int64",
           "name": "AudioBitrate",
           "required": false,
@@ -10049,8 +10824,8 @@
         },
         {
           "disabled": false,
-          "document": "Template description.",
-          "example": "test",
+          "document": "<p>Template description.</p>",
+          "example": "transcode",
           "member": "string",
           "name": "Description",
           "required": false,
@@ -10058,7 +10833,7 @@
         },
         {
           "disabled": false,
-          "document": "Video bitrate in Kbps. Value range: 100-8000.\nNote: the transcoding template requires that the bitrate be unique. Therefore, the final saved bitrate may be different from the input bitrate.",
+          "document": "<p>Video bitrate. Value range: 0kbps - 8000kbps.<br>0 means keeping the original bitrate.<br>Note: Transcoding templates require a unique bitrate, so the final saved bitrate may differ from the input bitrate.</p>",
           "example": "1500",
           "member": "int64",
           "name": "VideoBitrate",
@@ -10067,7 +10842,7 @@
         },
         {
           "disabled": false,
-          "document": "Width in pixels. Value range: 0-3000.\nIt must be a multiple of 2. The original width is 0.",
+          "document": "<p>Width. Value range: 0-3000.<br>The value must be a multiple of 2. 0 means the original width.</p>",
           "example": "250",
           "member": "int64",
           "name": "Width",
@@ -10076,7 +10851,7 @@
         },
         {
           "disabled": false,
-          "document": "Whether to keep the video. 0: no; 1: yes. Default value: 1.",
+          "document": "<p>Whether to keep the video. 0: No; 1: Yes. Default value: 1.</p>",
           "example": "1",
           "member": "int64",
           "name": "NeedVideo",
@@ -10085,7 +10860,7 @@
         },
         {
           "disabled": false,
-          "document": "Whether to keep the audio. 0: no; 1: yes. Default value: 1.",
+          "document": "<p>Whether to keep the audio. 0: No; 1: Yes. Default value: 1.</p>",
           "example": "1",
           "member": "int64",
           "name": "NeedAudio",
@@ -10094,7 +10869,7 @@
         },
         {
           "disabled": false,
-          "document": "Height in pixels. Value range: 0-3000.\nIt must be a multiple of 2. The original height is 0.",
+          "document": "<p>Height. Value range: 0-3000.<br>The value must be a multiple of 2. 0 means the original height.</p>",
           "example": "240",
           "member": "int64",
           "name": "Height",
@@ -10103,7 +10878,7 @@
         },
         {
           "disabled": false,
-          "document": "Frame rate in fps. Default value: 0.\nValue range: 0-60",
+          "document": "<p>Frame rate. Default value: 0.<br>Range: 0-60.</p>",
           "example": "30",
           "member": "int64",
           "name": "Fps",
@@ -10112,7 +10887,7 @@
         },
         {
           "disabled": false,
-          "document": "Keyframe interval in seconds.\nValue range: 2-6",
+          "document": "<p>Keyframe interval, in seconds.<br>Range: 2-6.</p>",
           "example": "3",
           "member": "int64",
           "name": "Gop",
@@ -10121,7 +10896,7 @@
         },
         {
           "disabled": false,
-          "document": "Rotation angle. Default value: 0.\nValid values: 0, 90, 180, 270",
+          "document": "<p>Rotation angle. Default value: 0.<br>Valid values: 0, 90, 180, and 270.</p>",
           "example": "0",
           "member": "int64",
           "name": "Rotate",
@@ -10130,7 +10905,7 @@
         },
         {
           "disabled": false,
-          "document": "Encoding quality:\nbaseline/main/high.",
+          "document": "<p>Encoding quality:<br>baseline/main/high.</p>",
           "example": "main",
           "member": "string",
           "name": "Profile",
@@ -10139,7 +10914,7 @@
         },
         {
           "disabled": false,
-          "document": "Whether to use the original bitrate when the set bitrate is larger than the original bitrate.\n0: no, 1: yes\nDefault value: 0.",
+          "document": "<p>Whether to use the original bitrate when the specified bitrate &gt; the original bitrate.<br>0: No; 1: Yes.<br>Default value: 0.</p>",
           "example": "0",
           "member": "int64",
           "name": "BitrateToOrig",
@@ -10148,7 +10923,7 @@
         },
         {
           "disabled": false,
-          "document": "Whether to use the original height when the set height is higher than the original height.\n0: no, 1: yes\nDefault value: 0.",
+          "document": "<p>Whether to use the original height when the specified height &gt; the original height.<br>0: No; 1: Yes.<br>Default value: 0.</p>",
           "example": "0",
           "member": "int64",
           "name": "HeightToOrig",
@@ -10157,7 +10932,7 @@
         },
         {
           "disabled": false,
-          "document": "Whether to use the original frame rate when the set frame rate is larger than the original frame rate.\n0: no, 1: yes\nDefault value: 0.",
+          "document": "<p>Whether to use the original frame rate when the specified frame rate &gt; the original frame rate.<br>0: No; 1: Yes.<br>Default value: 0.</p>",
           "example": "0",
           "member": "int64",
           "name": "FpsToOrig",
@@ -10166,8 +10941,8 @@
         },
         {
           "disabled": false,
-          "document": "Bitrate compression ratio of top speed codec video.\nTarget bitrate of top speed code = VideoBitrate * (1-AdaptBitratePercent)\n\nValue range: 0.0-0.5.",
-          "example": "1.1",
+          "document": "<p>TSC video bitrate compression ratio.<br>TSC target bitrate = VideoBitrate * (1-AdaptBitratePercent)</p><p>Value range: 0.0 to 0.5<br>Smart bitrate reduction: 0.5 to 0.9</p>",
+          "example": "0.6",
           "member": "float",
           "name": "AdaptBitratePercent",
           "required": false,
@@ -10175,7 +10950,7 @@
         },
         {
           "disabled": false,
-          "document": "Whether to use the short side as the video height. 0: no, 1: yes. Default value: 0.",
+          "document": "<p>Whether to use the short side as the height. 0: No; 1: Yes. Default value: 0.</p>",
           "example": "1",
           "member": "int64",
           "name": "ShortEdgeAsHeight",
@@ -10184,7 +10959,7 @@
         },
         {
           "disabled": false,
-          "document": "The DRM encryption type. Valid values: fairplay, normalaes, widevine.\nIf you do not pass this parameter or pass in an empty string, the existing configuration will be reset.",
+          "document": "<p>DRM encryption type. Valid values: fairplay, normalaes, and widevine.<br>If this parameter is not passed or is an empty string, the previous DRM configuration is cleared.</p>",
           "example": "fairplay",
           "member": "string",
           "name": "DRMType",
@@ -10193,12 +10968,138 @@
         },
         {
           "disabled": false,
-          "document": "The tracks to encrypt. Valid values: AUDIO, SD, HD, UHD1, UHD2. You can choose only one video track (SD, HD, UHD1, or UHD2).\nIf you do not pass this parameter or pass in an empty string, the existing configuration will be reset.",
+          "document": "<p>DRM encryption items. Valid values: AUDIO, SD, HD, UHD1, and UHD2. The last four values form a group, and only one of them can be selected.<br>If this parameter is not passed or is an empty string, the previous DRM configuration is cleared.</p>",
           "example": "AUDIO|HD",
           "member": "string",
           "name": "DRMTracks",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to create adaptive bitrate. Default value: 0.<br>0: No.<br>1: Yes.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsAdaptiveBitRate",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Adaptive bitrate, sub-transcoding template information. This parameter is valid only when IsAdaptiveBitRate is 1.</p>",
+          "example": "无",
+          "member": "ChildTemplateInfo",
+          "name": "AdaptiveChildren",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>HLS segment type.<br>Valid values: ts and fmp4.<br>Note: This parameter takes effect only when the encoding method is H.265.</p>",
+          "example": "ts",
+          "member": "string",
+          "name": "HlsContainerFormat",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Encoding tag.<br>Valid values: hvc1 and hev1.<br>Note: This parameter takes effect only when the HLS segment type is fmp4.</p>",
+          "example": "hev1",
+          "member": "string",
+          "name": "HlsMp4VideoCodecTag",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Face blurring feature.<br>0 or not specified: Disable.<br>1: Enable.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "OpenFaceBlur",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Loudness.</p>",
+          "example": "0",
+          "member": "float",
+          "name": "Loudness",
+          "required": false,
+          "type": "float"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Live subtitling template Id.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "SubtitleTemplateId",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to enable smart bitrate reduction. 1 indicates that smart bitrate reduction is enabled.</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "AudienceDrivenTranscode",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Threshold of the number of viewers for smart bitrate reduction. This parameter takes effect only when AudienceDrivenTranscode = 1. Value range: [100, 1000000].</p>",
+          "example": "1001",
+          "member": "int64",
+          "name": "AudienceThreshold",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Audio sample rate</p><p>Unit: Hz</p><p>Only 44100 and 48000 are supported. 0 indicates that this item is not configured.</p>",
+          "example": "48000",
+          "member": "int64",
+          "name": "AudioSampleRate",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Audio channels: 1/2</p><p>Unit: channel</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "AudioChannels",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to passthrough SEI information</p><p>0=No, 1=Yes</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "PassthroughSEI",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Threshold of the duration to stop the stream when no one is watching</p><p>Unit: seconds</p><p>Value range: 15–86400. 0 indicates that this item is not configured. Only standard transcoding and TSC templates are supported. Adaptive bitrate templates do not support the transcoding stop duration.</p>",
+          "example": "60",
+          "member": "int64",
+          "name": "IdleStopTime",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Maximum video bitrate: 101–2000kbps. 0 indicates that this item is not configured.</p><p>Unit: kbps</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "MaxVideoBitrate",
+          "required": false,
+          "type": "int"
         }
       ],
       "type": "object"
@@ -10207,7 +11108,44 @@
       "document": "ModifyLiveTranscodeTemplate response structure.",
       "members": [
         {
-          "document": "The unique request ID, which is returned for each request. RequestId is required for locating a problem.",
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifySubtitleTemplateRequest": {
+      "document": "ModifySubtitleTemplate request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Live subtitling template.</p>",
+          "example": "无",
+          "member": "SubtitleTemplate",
+          "name": "SubtitleTemplate",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifySubtitleTemplateResponse": {
+      "document": "ModifySubtitleTemplate response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Template ID.</p>",
+          "example": "8390548",
+          "member": "int64",
+          "name": "TemplateId",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
           "member": "string",
           "name": "RequestId",
           "type": "string"
@@ -12547,241 +13485,733 @@
       ],
       "usage": "out"
     },
+    "SubtitleTemplate": {
+      "document": "Subtitle template.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Template ID. This parameter is not required when calling CreateSubtitleTemplate.<br>This parameter is required when calling ModifySubtitleTemplate.</p>",
+          "example": "8390557",
+          "member": "int64",
+          "name": "TemplateId",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Template name. This parameter is required when calling CreateSubtitleTemplate. The prefix must be \"subtitle\", and the total name length must be 9–38 bytes.</p>",
+          "example": "subtitletestmarryjiang12",
+          "member": "string",
+          "name": "TemplateName",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Subtitle description.</p>",
+          "example": "23",
+          "member": "string",
+          "name": "Description",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Font.</p>",
+          "example": "hkjgh.ttf",
+          "member": "string",
+          "name": "Font",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Font color.</p>",
+          "example": "0",
+          "member": "string",
+          "name": "FontColor",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to display the background box. 0: No; 3: Yes.</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "DisplayBackgroundBox",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Horizontal distance.</p>",
+          "example": "25",
+          "member": "int64",
+          "name": "XPositionPercent",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Vertical distance.</p>",
+          "example": "53",
+          "member": "int64",
+          "name": "YPositionPercent",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Maximum number of display lines.</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "MaxLines",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Maximum number of characters per line.</p>",
+          "example": "20",
+          "member": "int64",
+          "name": "MaxWordsPerLine",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Preview content.</p>",
+          "example": "此处为测试1字幕，Here are the test subtitles",
+          "member": "string",
+          "name": "PreviewContent",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Preview window width.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "PreviewWindowWidth",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Preview window height.</p>",
+          "example": "1280",
+          "member": "int64",
+          "name": "PreviewWindowHeight",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Background box color.</p>",
+          "example": "15057985",
+          "member": "int64",
+          "name": "BackgroundBoxColor",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Background box opacity. 0: Fully transparent; 100: Fully opaque.</p>",
+          "example": "10",
+          "member": "int64",
+          "name": "BackgroundBoxAlpha",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Language type of the audio/video source.<br>zh (Chinese), en (English), ja (Japanese), ko (Korean).</p>",
+          "example": "auto",
+          "member": "string",
+          "name": "SourceLanguage",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Target language.</p>",
+          "example": "[\"id\"]",
+          "member": "string",
+          "name": "TargetLanguage",
+          "output_required": true,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>int</p><p>Default value: 0</p><p>Mode. 0: Subtitles; 1: Subtitles + simultaneous interpretation.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Type",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Font of translated subtitles.</p>",
+          "example": "hkjgh.ttf",
+          "member": "string",
+          "name": "TranslateSubtitleFont",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Color of the translated font.</p>",
+          "example": "1122809",
+          "member": "int64",
+          "name": "TranslateSubtitleFontColor",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Subtitle display effect. 1: Delayed steady display; 2: Real-time dynamic display.</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "DisplayMode",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Subtitle delayed display time, in milliseconds. This parameter takes effect only when display_mode is 1.</p>",
+          "example": "10000",
+          "member": "int64",
+          "name": "DelayTimeMS",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Hot word ID.</p>",
+          "example": "1790",
+          "member": "int64",
+          "name": "HotWordsConfID",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Terminology library id.</p>",
+          "example": "8388630",
+          "member": "int64",
+          "name": "TermBaseConfID",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Subtitle background type. 1: Preset style; 2: Custom upload.</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "BackgroundType",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Width of the text box as a percentage of the total video width. Value range: 0-100.</p>",
+          "example": "9800",
+          "member": "int64",
+          "name": "TextBoxWidthPercent",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>url of the background image, which is the address after the image is uploaded to cos.</p>",
+          "example": "https://*ew**-1302487817.cos.ap-guan*zh*u.**qcloud.c*m/ref2va/re*-1.png",
+          "member": "string",
+          "name": "BackgroudPicURL",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Distance from the background image to the leftmost side of the subtitle content as a percentage of the total video width. Value range: -10000 to 10000.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "BackgroundPicXPositionPercent",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Distance from the background image to the top-left corner of the subtitle content as a percentage of the total video height. Value range: -10000 to 10000.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "BackgroundPicYPositionPercent",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Width of the background image as a percentage of the total subtitle width. Value range: 0-10000.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "BackgroundPicWidthPercent",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Height of the background image as a percentage of the total subtitle height. Value range: 0-10000.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "BackgroundPicHeightPercent",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Distance from the text box to the left side as a percentage of the total video width. Value range: 0-10000.</p>",
+          "example": "250",
+          "member": "int64",
+          "name": "TextBoxXPositionPercent",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Distance from the text box to the bottom as a percentage of the total video height. Value range: 0-10000.</p>",
+          "example": "3000",
+          "member": "int64",
+          "name": "TextBoxYPositionPercent",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Real-time voice translation voice id. For specific values, refer to the list of voice ids supported by Tencent Cloud TTS. 1 represents the same voice.</p>",
+          "example": "101006",
+          "member": "int64",
+          "name": "AudioTranslationVoiceType",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>id of the bound moderation template</p><p>Default value: 0</p><p>The default value is 0, indicating that no moderation template is bound.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "AuditConfId",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>biztype of the bound moderation template</p>",
+          "example": "1931988714825715712",
+          "member": "string",
+          "name": "AudioTextBizType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Subtitle mode</p><p>Valid values:</p><ul><li>hardsub: embedded subtitles (hard subtitles, default)</li><li>softsub: sidecar subtitles (HLS + WebVTT)</li></ul><p>Default value: hardsub</p>",
+          "example": "hardsub",
+          "member": "string",
+          "name": "Mode",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Monolingual or bilingual option</p><p>Valid values:</p><ul><li>mono: monolingual subtitles</li><li>dual: bilingual subtitles</li></ul><p>Default value: mono</p>",
+          "example": "mono",
+          "member": "string",
+          "name": "SubtitleLangType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "TemplateInfo": {
       "document": "Transcoding template information.",
       "members": [
         {
           "disabled": false,
-          "document": "Codec: h264/h265/origin. Default value: h264.\n\norigin: keep the original codec.",
+          "document": "<p>Video codec: h264/h265/origin. Default value: h264.</p><p>origin: Keep the original codec.</p>",
           "example": "h264",
           "member": "string",
           "name": "Vcodec",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "Video bitrate. Value range: 0–8,000 Kbps.\nIf the value is 0, the original bitrate will be retained.\nNote: transcoding templates require a unique bitrate. The final saved bitrate may differ from the input bitrate.",
+          "document": "<p>Video bitrate. Value range: 0kbps - 8000kbps.<br>0 means keeping the original bitrate.<br>Note: Transcoding templates require a unique bitrate, so the final saved bitrate may differ from the input bitrate.</p>",
           "example": "0",
           "member": "int64",
           "name": "VideoBitrate",
-          "required": true,
+          "output_required": true,
           "type": "int",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "Audio codec: aac. Default value: aac.\nNote: This parameter will not take effect for now and will be supported soon.",
+          "document": "<p>Audio coding. Default value: Auto.</p>",
           "example": "aac",
           "member": "string",
           "name": "Acodec",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "Audio bitrate. Value range: 0–500 Kbps.\n0 by default.",
+          "document": "<p>Audio bitrate. Value range: 0kbps - 500kbps.<br>Default value: 0.</p>",
           "example": "0",
           "member": "int64",
           "name": "AudioBitrate",
-          "required": true,
+          "output_required": true,
           "type": "int",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "Width. Default value: 0.\nValue range: [0-3,000].\nThe value must be a multiple of 2. The original width is 0.",
+          "document": "<p>Width. Default value: 0.<br>Value range: [0-3000].<br>The value must be a multiple of 2. 0 means the original width.</p>",
           "example": "0",
           "member": "int64",
           "name": "Width",
-          "required": true,
+          "output_required": true,
           "type": "int",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "Height. Default value: 0.\nValue range: [0-3,000].\nThe value must be a multiple of 2. The original width is 0.",
+          "document": "<p>Height. Default value: 0.<br>Value range: [0-3000].<br>The value must be a multiple of 2. 0 means the original height.</p>",
           "example": "0",
           "member": "int64",
           "name": "Height",
-          "required": true,
+          "output_required": true,
           "type": "int",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "Frame rate. Default value: 0.\nRange: 0-60 Fps.",
+          "document": "<p>Frame rate. Default value: 0.<br>Range: 0-60fps</p>",
           "example": "0",
           "member": "int64",
           "name": "Fps",
-          "required": true,
+          "output_required": true,
           "type": "int",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "Keyframe interval, unit: second.\nOriginal interval by default\nRange: 2-6",
+          "document": "<p>Keyframe interval, in seconds.<br>Default value: original interval.<br>Range: 2-6.</p>",
           "example": "3",
           "member": "int64",
           "name": "Gop",
-          "required": true,
+          "output_required": true,
           "type": "int",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "Rotation angle. Default value: 0.\nValue range: 0, 90, 180, 270",
+          "document": "<p>Rotation angle. Default value: 0.<br>Valid values: 0, 90, 180, and 270.</p>",
           "example": "0",
           "member": "int64",
           "name": "Rotate",
-          "required": true,
+          "output_required": true,
           "type": "int",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "Encoding quality:\nbaseline/main/high. Default value: baseline.",
+          "document": "<p>Encoding quality:<br>baseline/main/high. Default value: baseline.</p>",
           "example": "baseline",
           "member": "string",
           "name": "Profile",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "Whether to use the original bitrate when the set bitrate is larger than the original bitrate.\n0: no, 1: yes\nDefault value: 0.",
+          "document": "<p>Whether to use the original bitrate when the specified bitrate &gt; the original bitrate.<br>0: No; 1: Yes.<br>Default value: 0.</p>",
           "example": "0",
           "member": "int64",
           "name": "BitrateToOrig",
-          "required": true,
+          "output_required": true,
           "type": "int",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "Whether to use the original height when the set height is higher than the original height.\n0: no, 1: yes\nDefault value: 0.",
+          "document": "<p>Whether to use the original height when the specified height &gt; the original height.<br>0: No; 1: Yes.<br>Default value: 0.</p>",
           "example": "0",
           "member": "int64",
           "name": "HeightToOrig",
-          "required": true,
+          "output_required": true,
           "type": "int",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "Whether to use the original frame rate when the set frame rate is larger than the original frame rate.\n0: no, 1: yes\nDefault value: 0.",
+          "document": "<p>Whether to use the original frame rate when the specified frame rate &gt; the original frame rate.<br>0: No; 1: Yes.<br>Default value: 0.</p>",
           "example": "0",
           "member": "int64",
           "name": "FpsToOrig",
-          "required": true,
+          "output_required": true,
           "type": "int",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "Whether to keep the video. 0: no; 1: yes.",
+          "document": "<p>Whether to keep the video. 0: No; 1: Yes.</p>",
           "example": "0",
           "member": "int64",
           "name": "NeedVideo",
-          "required": true,
+          "output_required": true,
           "type": "int",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "Whether to keep the audio. 0: no; 1: yes.",
+          "document": "<p>Whether to keep the audio. 0: No; 1: Yes.</p>",
           "example": "0",
           "member": "int64",
           "name": "NeedAudio",
-          "required": true,
+          "output_required": true,
           "type": "int",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "Template ID.",
-          "example": "123",
+          "document": "<p>Template ID.</p>",
+          "example": "855123",
           "member": "int64",
           "name": "TemplateId",
-          "required": true,
+          "output_required": true,
           "type": "int",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "Template name.",
-          "example": "xxx",
+          "document": "<p>Template name.</p>",
+          "example": "templatename",
           "member": "string",
           "name": "TemplateName",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "Template description.",
-          "example": "xx",
+          "document": "<p>Template description.</p>",
+          "example": "description",
           "member": "string",
           "name": "Description",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "Whether it is a top speed codec template. 0: no, 1: yes. Default value: 0.",
+          "document": "<p>Whether it is a TSC template. 0: No; 1: Yes. Default value: 0.</p>",
           "example": "0",
           "member": "int64",
           "name": "AiTransCode",
-          "required": true,
+          "output_required": true,
           "type": "int",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "Bitrate compression ratio of top speed code video.\nTarget bitrate of top speed code = VideoBitrate * (1-AdaptBitratePercent)\n\nValue range: 0.0-0.5.",
+          "document": "<p>TSC video bitrate compression ratio.<br>TSC target bitrate = VideoBitrate * (1-AdaptBitratePercent)</p><p>Value range: 0.0 to 0.5</p>",
           "example": "0.5",
           "member": "float",
           "name": "AdaptBitratePercent",
-          "required": true,
+          "output_required": true,
           "type": "float",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "Whether to take the shorter side as height. 0: no, 1: yes. Default value: 0.\nNote: this field may return `null`, indicating that no valid value is obtained.",
+          "document": "<p>Whether to use the short side as the height. 0: No; 1: Yes. Default value: 0.</p>",
           "example": "0",
           "member": "int64",
           "name": "ShortEdgeAsHeight",
-          "required": true,
+          "output_required": true,
           "type": "int",
           "value_allowed_null": true
         },
         {
           "disabled": false,
-          "document": "The DRM encryption type. Valid values: fairplay, normalaes, widevine.\nNote: This field may return null, indicating that no valid values can be obtained.",
+          "document": "<p>DRM encryption type. Valid values: fairplay, normalaes, and widevine.</p>",
           "example": "widevine",
           "member": "string",
           "name": "DRMType",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": true
         },
         {
           "disabled": false,
-          "document": "The tracks to encrypt. Valid values: AUDIO, SD, HD, UHD1, UHD2. Separate multiple tracks with “|”. You can choose only one video track (SD, HD, UHD1, or UHD2).\nNote: This field may return null, indicating that no valid values can be obtained.",
+          "document": "<p>DRM encryption items, separated by |. Valid values: AUDIO, SD, HD, UHD1, and UHD2. The last four values form a group, and only one of them can be selected.</p>",
           "example": "AUDIO|UHD2",
           "member": "string",
           "name": "DRMTracks",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to create adaptive bitrate. Default value: 0.<br>0: No.<br>1: Yes.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsAdaptiveBitRate",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Adaptive bitrate, sub-transcoding template information. This parameter is valid only when IsAdaptiveBitRate is 1.</p>",
+          "example": "无",
+          "member": "ChildTemplateInfo",
+          "name": "AdaptiveChildren",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to transcode on demand. 0: No; 1: Yes.</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "AudienceDrivenTranscode",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Threshold of the number of viewers for on-demand transcoding.</p>",
+          "example": "1001",
+          "member": "int64",
+          "name": "AudienceThreshold",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
+    },
+    "TermPhrase": {
+      "document": "Term pair",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Source language.</p>",
+          "example": "ASR",
+          "member": "string",
+          "name": "Source",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Target language.</p>",
+          "example": "语音识别",
+          "member": "string",
+          "name": "Target",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
     },
     "TimeShiftBillData": {
       "document": "The time shifting billing data.",

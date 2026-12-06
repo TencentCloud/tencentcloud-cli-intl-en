@@ -178,10 +178,10 @@
     ],
     "CreateLiveTranscodeTemplate": [
       {
-        "document": "This example shows you how to create a transcoding template.",
-        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateLiveTranscodeTemplate\n<Common request parameters>\n\n{\n    \"Profile\": \"main\",\n    \"AudioBitrate\": \"500\",\n    \"Rotate\": \"0\",\n    \"Description\": \"test\",\n    \"TemplateName\": \"900m\",\n    \"VideoBitrate\": \"900\",\n    \"Vcodec\": \"h264\",\n    \"Height\": \"250\",\n    \"Width\": \"250\",\n    \"NeedAudio\": \"1\",\n    \"FpsToOrig\": \"0\",\n    \"Fps\": \"30\",\n    \"BitrateToOrig\": \"0\",\n    \"HeightToOrig\": \"0\",\n    \"NeedVideo\": \"1\",\n    \"Gop\": \"3\",\n    \"Acodec\": \"aac\"\n}",
-        "output": "{\n    \"Response\": {\n        \"TemplateId\": 1000,\n        \"RequestId\": \"3c140219-cfe9-470e-b241-907877d6fb03\"\n    }\n}",
-        "title": "Creating a transcoding template"
+        "document": "This example shows you how to create a live transcoding template.",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateLiveTranscodeTemplate\n<Common request parameters>\n\n{\n    \"TemplateName\": \"jiang8\",\n    \"VideoBitrate\": 0,\n    \"Description\": \"\",\n    \"IsAdaptiveBitRate\": 1,\n    \"AdaptiveChildren\": [\n        {\n            \"TemplateName\": \"jiang9\",\n            \"Vcodec\": \"origin\",\n            \"VideoBitrate\": 3000,\n            \"Height\": 2000,\n            \"Fps\": 0,\n            \"Gop\": 2,\n            \"NeedVideo\": 1,\n            \"NeedAudio\": 1,\n            \"BitrateToOrig\": 0,\n            \"HeightToOrig\": 0,\n            \"FpsToOrig\": 0,\n            \"ShortEdgeAsHeight\": 0,\n            \"HlsContainerFormat\": \"ts\",\n            \"HlsMp4VideoCodecTag\": \"hev1\"\n        }\n    ],\n    \"SubtitleTemplateId\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"TemplateId\": 8453014,\n        \"RequestId\": \"12306f18-9332-412f-bf15-e5b47f6fcaf1\"\n    }\n}",
+        "title": "Request Example"
       }
     ],
     "CreateLiveWatermarkRule": [
@@ -206,6 +206,22 @@
         "input": "https://live.tencentcloudapi.com/?Action=CreateScreenshotTask\n&AppName=live\n&DomainName=5000.live.push.com\n&StreamName=livetest\n&StartTime=1589889600\n&EndTime=1589904000\n&TemplateId=0\n&<Common request parameters>",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"eac6b301-a322-493a-8e36-83b295459397\",\n        \"TaskId\": \"UpTbk5RSVhRQFkAAfHwQCCjcRD0lRFcZ0xTSlNTQltlRVRLU1JAWW9EUb\"\n    }\n}",
         "title": "Creating a screencapturing task"
+      }
+    ],
+    "CreateSubtitleTemplate": [
+      {
+        "document": "Example",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateSubtitleTemplate\n<Common request parameters>\n\n{\n    \"SubtitleTemplate\": {\n        \"TemplateName\": \"subtitlechs2chs\",\n        \"Description\": \"Chinese to Chinese\",\n        \"Font\": \"simhei.ttf\",\n        \"FontColor\": \"44299\",\n        \"XPositionPercent\": 20,\n        \"YPositionPercent\": 20,\n        \"MaxLines\": 20,\n        \"MaxWordsPerLine\": 20,\n        \"PreviewContent\": \"Live subtitles\",\n        \"PreviewWindowWidth\": 20,\n        \"PreviewWindowHeight\": 20,\n        \"BackgroundBoxColor\": 111,\n        \"BackgroundBoxAlpha\": 111,\n        \"SourceLanguage\": \"zh\",\n        \"TargetLanguage\": [\n            \"ch\",\n            \"zh\"\n        ]\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"b135fef2-22ef-4c85-bf90-4b86e33b5474\",\n        \"TemplateId\": 29\n    }\n}",
+        "title": "Example"
+      }
+    ],
+    "DeleteCustomDictTemplate": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCustomDictTemplate\n<Common request parameters>\n\n{\n    \"TemplateId\": 3486\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"83225d7c-1392-4dcf-a9d9-6c3ab2d07661\"\n    }\n}",
+        "title": "Example"
       }
     ],
     "DeleteLiveCallbackRule": [
@@ -336,6 +352,14 @@
         "title": "Sample request"
       }
     ],
+    "DeleteSubtitleTemplate": [
+      {
+        "document": "This example shows you how to make a request.",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteSubtitleTemplate\n<Common request parameters>\n\n{\n    \"TemplateId\": 123\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"7b0e82a1-a7b9-48c7-9a1e-c783660ed285\"\n    }\n}",
+        "title": "Request Example"
+      }
+    ],
     "DescribeAllStreamPlayInfoList": [
       {
         "document": " ",
@@ -358,6 +382,14 @@
         "input": "https://live.tencentcloudapi.com/?Action=DescribeConcurrentRecordStreamNum\n&LiveType=NormalLive\n&MainlandOrOversea=Mainland\n&PushDomains.0=5000.livepush.com\n&StartTime=2019-03-01 00:00:00\n&EndTime=2019-03-01 12:00:00\n&<Common request parameters>",
         "output": "{\n    \"Response\": {\n        \"DataInfoList\": [\n            {\n                \"Time\": \"2019-03-01 01:00\",\n                \"Num\": 100\n            }\n        ],\n        \"RequestId\": \"8e50cdb5-56dc-408b-89b0-31818958d424\"\n    }\n}",
         "title": "Sample request"
+      }
+    ],
+    "DescribeCustomDictTemplates": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCustomDictTemplates\n<Common request parameters>\n\n{\n    \"PageNum\": 1,\n    \"PageSize\": 10\n}",
+        "output": "{\n    \"Response\": {\n        \"CustomDictTemplates\": [\n            {\n                \"CreateTime\": \"2025-07-03 16:09:02\",\n                \"Description\": \"DescriptionTest\",\n                \"Name\": \"termbase001\",\n                \"Reversible\": false,\n                \"Source\": \"zh\",\n                \"Target\": \"en\",\n                \"TemplateId\": 3487,\n                \"TermBase\": \"\",\n                \"TermPhrase\": [\n                    {\n                        \"Source\": \"Computer\",\n                        \"Target\": \"computer\"\n                    },\n                    {\n                        \"Source\": \"World\",\n                        \"Target\": \"world\"\n                    }\n                ],\n                \"Type\": \"term\",\n                \"UpdateTime\": \"2025-07-03 20:15:50\",\n                \"WordList\": \"\"\n            },\n            {\n                \"CreateTime\": \"2025-07-03 11:29:31\",\n                \"Description\": \"\",\n                \"Name\": \"termtest01\",\n                \"TemplateId\": 3486,\n                \"Type\": \"term\",\n                \"UpdateTime\": \"2025-07-03 11:29:31\",\n                \"WordList\": \"\"\n            }\n        ],\n        \"RequestId\": \"9d8119ab-5ca0-4d65-846e-6810fa2808cd\"\n    }\n}",
+        "title": "Example"
       }
     ],
     "DescribeDeliverBandwidthList": [
@@ -628,16 +660,16 @@
       {
         "document": " ",
         "input": "https://live.tencentcloudapi.com/?Action=DescribeLiveTranscodeTemplate\n&TemplateId=1000\n&<Common request parameters>",
-        "output": "{\n    \"Response\": {\n        \"Template\": {\n            \"Profile\": \"xx\",\n            \"AudioBitrate\": 15,\n            \"Rotate\": 0,\n            \"BitrateToOrig\": 0,\n            \"TemplateName\": \"xx\",\n            \"VideoBitrate\": 30,\n            \"ShortEdgeAsHeight\": 0,\n            \"Vcodec\": \"xx\",\n            \"AdaptBitratePercent\": 0.0,\n            \"AiTransCode\": 0,\n            \"Height\": 250,\n            \"Width\": 250,\n            \"NeedAudio\": 1,\n            \"FpsToOrig\": 0,\n            \"Fps\": 30,\n            \"TemplateId\": 1000,\n            \"Description\": \"xx\",\n            \"HeightToOrig\": 0,\n            \"NeedVideo\": 1,\n            \"Gop\": 3,\n            \"Acodec\": \"xx\"\n        },\n        \"RequestId\": \"3c140219-cfe9-470e-b241-907877d6fb03\"\n    }\n}",
-        "title": "Sample request"
+        "output": "{\n    \"Response\": {\n        \"Template\": {\n            \"Profile\": \"baseline\",\n            \"AudioBitrate\": 15,\n            \"Rotate\": 0,\n            \"BitrateToOrig\": 0,\n            \"TemplateName\": \"mytemplate\",\n            \"VideoBitrate\": 30,\n            \"ShortEdgeAsHeight\": 0,\n            \"Vcodec\": \"h264\",\n            \"AdaptBitratePercent\": 0.0,\n            \"AiTransCode\": 0,\n            \"Height\": 250,\n            \"Width\": 250,\n            \"NeedAudio\": 1,\n            \"FpsToOrig\": 0,\n            \"Fps\": 30,\n            \"TemplateId\": 1000,\n            \"Description\": \"desc\",\n            \"HeightToOrig\": 0,\n            \"NeedVideo\": 1,\n            \"Gop\": 3,\n            \"Acodec\": \"aac\",\n            \"DRMTracks\": \"AUDIO\",\n            \"DRMType\": \"widevine\"\n        },\n        \"RequestId\": \"3c140219-cfe9-470e-b241-907877d6fb03\"\n    }\n}",
+        "title": "Request Example"
       }
     ],
     "DescribeLiveTranscodeTemplates": [
       {
         "document": " ",
         "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLiveTranscodeTemplates\n<Common request parameters>\n\n{}",
-        "output": "{\n    \"Response\": {\n        \"Templates\": [\n            {\n                \"Width\": 250,\n                \"Fps\": 30,\n                \"TemplateId\": 1000,\n                \"Gop\": 3,\n                \"Acodec\": \"xx\",\n                \"Profile\": \"xx\",\n                \"Description\": \"xx\",\n                \"VideoBitrate\": 30,\n                \"BitrateToOrig\": 0,\n                \"AiTransCode\": 0,\n                \"HeightToOrig\": 0,\n                \"AudioBitrate\": 15,\n                \"Rotate\": 0,\n                \"TemplateName\": \"xx\",\n                \"AdaptBitratePercent\": 0.0,\n                \"Vcodec\": \"xx\",\n                \"NeedAudio\": 1,\n                \"DRMTracks\": \"xx\",\n                \"NeedVideo\": 1,\n                \"DRMType\": \"xx\",\n                \"ShortEdgeAsHeight\": 0,\n                \"Height\": 250,\n                \"FpsToOrig\": 0\n            }\n        ],\n        \"RequestId\": \"xx\"\n    }\n}",
-        "title": "Sample request"
+        "output": "{\n    \"Response\": {\n        \"Templates\": [\n            {\n                \"Width\": 250,\n                \"Fps\": 30,\n                \"TemplateId\": 1000,\n                \"IsAdaptiveBitRate\": 0,\n                \"Gop\": 3,\n                \"Acodec\": \"aac\",\n                \"Profile\": \"baseline\",\n                \"Description\": \"Template description\",\n                \"VideoBitrate\": 30,\n                \"BitrateToOrig\": 0,\n                \"AiTransCode\": 0,\n                \"HeightToOrig\": 0,\n                \"AudioBitrate\": 15,\n                \"Rotate\": 0,\n                \"TemplateName\": \"Template Name\",\n                \"AdaptBitratePercent\": 0.0,\n                \"Vcodec\": \"h264\",\n                \"NeedAudio\": 1,\n                \"DRMTracks\": \"AUDIO|UHD2\",\n                \"AdaptiveChildren\": [\n                    {\n                        \"BitrateToOrig\": 0,\n                        \"TemplateName\": \"Template Name\",\n                        \"VideoBitrate\": 0,\n                        \"ShortEdgeAsHeight\": 0,\n                        \"Vcodec\": \"h264\",\n                        \"Height\": 0,\n                        \"Width\": 0,\n                        \"NeedAudio\": 0,\n                        \"FpsToOrig\": 0,\n                        \"Fps\": 0,\n                        \"TemplateId\": 0,\n                        \"HeightToOrig\": 0,\n                        \"NeedVideo\": 0,\n                        \"Gop\": 0\n                    }\n                ],\n                \"NeedVideo\": 1,\n                \"DRMType\": \"widevine\",\n                \"ShortEdgeAsHeight\": 0,\n                \"Height\": 250,\n                \"FpsToOrig\": 0\n            }\n        ],\n        \"RequestId\": \"1dc2eb7b-b29b-4c5a-96f6-5699c54140fd\"\n    }\n}",
+        "title": "Request Example"
       }
     ],
     "DescribeLiveTranscodeTotalInfo": [
@@ -752,6 +784,22 @@
         "title": "Sample request"
       }
     ],
+    "DescribeSubtitleTemplate": [
+      {
+        "document": "Example",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeSubtitleTemplate\n<Common request parameters>\n\n{\n    \"TemplateId\": 27\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"8382bd63-a7fa-44b4-9d7e-ca3cc1e3c887\",\n        \"SubtitleTemplate\": {\n            \"BackgroundBoxColor\": 0,\n            \"BackgroundBoxAlpha\": 20,\n            \"Description\": \"Chinese to English\",\n            \"DisplayBackgroundBox\": 3,\n            \"Font\": \"simhei.ttf\",\n            \"FontColor\": \"44288\",\n            \"MaxLines\": 2,\n            \"MaxWordsPerLine\": 20,\n            \"PreviewContent\": \"Live subtitling feature\",\n            \"PreviewWindowHeight\": 1920,\n            \"PreviewWindowWidth\": 1920,\n            \"SourceLanguage\": \"en\",\n            \"TargetLanguage\": [\n                \"zh\",\n                \"en\"\n            ],\n            \"TemplateId\": 27,\n            \"TemplateName\": \"subtitlechs2eng\",\n            \"XPositionPercent\": 30,\n            \"YPositionPercent\": 20\n        }\n    }\n}",
+        "title": "Example"
+      }
+    ],
+    "DescribeSubtitleTemplates": [
+      {
+        "document": "Example",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeSubtitleTemplates\n<Common request parameters>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"40514242-0866-45a7-9249-832fec88fdd3\",\n        \"SubtitleTemplates\": [\n            {\n                \"BackgroundBoxColor\": 0,\n                \"BackgroundBoxAlpha\": 20,\n                \"Description\": \"Chinese to English\",\n                \"DisplayBackgroundBox\": 3,\n                \"Font\": \"simhei.ttf\",\n                \"FontColor\": \"44288\",\n                \"MaxLines\": 2,\n                \"MaxWordsPerLine\": 20,\n                \"PreviewContent\": \"Live subtitling\",\n                \"PreviewWindowHeight\": 1920,\n                \"PreviewWindowWidth\": 1920,\n                \"SourceLanguage\": \"en\",\n                \"TargetLanguage\": [\n                    \"zh\",\n                    \"en\"\n                ],\n                \"TemplateId\": 27,\n                \"TemplateName\": \"subtitlechs2eng\",\n                \"XPositionPercent\": 30,\n                \"YPositionPercent\": 20\n            },\n            {\n                \"BackgroundBoxColor\": 9846591,\n                \"BackgroundBoxAlpha\": 20,\n                \"Description\": \"Chinese to Chinese\",\n                \"DisplayBackgroundBox\": 3,\n                \"Font\": \"simhei.ttf\",\n                \"FontColor\": \"44288\",\n                \"MaxLines\": 2,\n                \"MaxWordsPerLine\": 30,\n                \"PreviewContent\": \"Live subtitling\",\n                \"PreviewWindowHeight\": 30,\n                \"PreviewWindowWidth\": 20,\n                \"SourceLanguage\": \"zh\",\n                \"TargetLanguage\": [\n                    \"zh\",\n                    \"en\"\n                ],\n                \"TemplateId\": 28,\n                \"TemplateName\": \"subtitlechs2chs\",\n                \"XPositionPercent\": 20,\n                \"YPositionPercent\": 30\n            }\n        ]\n    }\n}",
+        "title": "Example"
+      }
+    ],
     "DescribeTimeShiftRecordDetail": [
       {
         "document": "Queries time shifting details",
@@ -830,6 +878,14 @@
         "input": "https://live.tencentcloudapi.com/?Action=ForbidLiveStream\n&DomainName=5000.livepush.myqcloud.com\n&AppName=live\n&StreamName=stream1\n&ResumeTime=2018-11-24T12:00:00Z\n&<Common request parameters>",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"8e50cdb5-56dc-408b-89b0-31818958d424\"\n    }\n}",
         "title": "Disabling a stream"
+      }
+    ],
+    "ModifyCustomDictTemplate": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCustomDictTemplate\n<Common request parameters>\n\n{\n    \"CustomDictTemplate\": {\n        \"TemplateId\": 8388608,\n        \"Name\": \"hotword\",\n        \"Description\": \"Descrip\",\n        \"Type\": \"term\",\n        \"Source\": \"zh\",\n        \"Target\": \"en\",\n        \"Reversible\": false,\n        \"TermPhrase\": [\n            {\n                \"Source\": \"Life\",\n                \"Target\": \"life\"\n            }\n        ]\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"32bb92b5-ec4f-4693-8914-f195b0b8db68\",\n        \"TemplateId\": 8388608\n    }\n}",
+        "title": "Example"
       }
     ],
     "ModifyLiveCallbackTemplate": [
@@ -914,10 +970,18 @@
     ],
     "ModifyLiveTranscodeTemplate": [
       {
-        "document": "This example shows you how to modify a transcoding template.",
-        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLiveTranscodeTemplate\n<Common request parameters>\n\n{\n    \"Profile\": \"main\",\n    \"AudioBitrate\": \"600\",\n    \"Rotate\": \"0\",\n    \"Description\": \"test\",\n    \"VideoBitrate\": \"1500\",\n    \"Vcodec\": \"h265\",\n    \"Height\": \"240\",\n    \"Width\": \"250\",\n    \"NeedAudio\": \"1\",\n    \"FpsToOrig\": \"0\",\n    \"Fps\": \"30\",\n    \"TemplateId\": \"1001\",\n    \"BitrateToOrig\": \"0\",\n    \"HeightToOrig\": \"0\",\n    \"NeedVideo\": \"1\",\n    \"Gop\": \"3\",\n    \"Acodec\": \"aac\"\n}",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"3c140219-cfe9-470e-b241-907877d6fb03\"\n    }\n}",
-        "title": "Modifying a transcoding template"
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLiveTranscodeTemplate\n<Common request parameters>\n\n{\n    \"TemplateId\": 8452765,\n    \"Vcodec\": \"origin\",\n    \"Acodec\": \"\",\n    \"Description\": \"\",\n    \"VideoBitrate\": 0,\n    \"Width\": 0,\n    \"NeedVideo\": 1,\n    \"NeedAudio\": 1,\n    \"Height\": 0,\n    \"Fps\": 0,\n    \"Gop\": 0,\n    \"Rotate\": 0,\n    \"Profile\": \"\",\n    \"BitrateToOrig\": 0,\n    \"HeightToOrig\": 0,\n    \"FpsToOrig\": 0,\n    \"AdaptBitratePercent\": 0.12,\n    \"ShortEdgeAsHeight\": 0,\n    \"DRMType\": \"\",\n    \"DRMTracks\": \"\",\n    \"IsAdaptiveBitRate\": 0,\n    \"HlsContainerFormat\": \"\",\n    \"HlsMp4VideoCodecTag\": \"\",\n    \"OpenFaceBlur\": 0,\n    \"Loudness\": 0,\n    \"SubtitleTemplateId\": 0,\n    \"AudienceDrivenTranscode\": 1,\n    \"AudienceThreshold\": 101,\n    \"PassthroughSEI\": 1,\n    \"IdleStopTime\": 60,\n    \"MaxVideoBitrate\": 1500\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"7a8256df-cd2c-4a23-9516-1b2cd9a31b80\"\n    }\n}",
+        "title": "Modifying a Transcoding Template"
+      }
+    ],
+    "ModifySubtitleTemplate": [
+      {
+        "document": "Example",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifySubtitleTemplate\n<Common request parameters>\n\n{\n    \"SubtitleTemplate\": {\n        \"TemplateId\": 28,\n        \"TargetLanguage\": [\n            \"zh\",\n            \"en\"\n        ]\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"af844f5a-e2ea-476f-80b9-fbe4ac0d4782\",\n        \"TemplateId\": 28\n    }\n}",
+        "title": "Example"
       }
     ],
     "RestartLivePullStreamTask": [

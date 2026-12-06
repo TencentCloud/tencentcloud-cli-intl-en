@@ -2672,7 +2672,7 @@
         },
         {
           "disabled": false,
-          "document": "The unique Id of the transcription task will be returned upon successful startup.",
+          "document": "The unique Id of the transcription task will be returned upon creation.",
           "example": "-m9Ghi1U7upt0******aR8QqgE...",
           "member": "string",
           "name": "TaskId",
@@ -2687,7 +2687,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Time of starting the transcription task.",
+          "document": "The time when the transcription task starts.",
           "example": "1762156499146",
           "member": "uint64",
           "name": "StartTime",
