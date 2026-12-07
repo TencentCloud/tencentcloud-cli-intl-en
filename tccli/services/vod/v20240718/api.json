@@ -1,51 +1,51 @@
 {
   "actions": {
     "CreateIncrementalMigrationStrategy": {
-      "document": "Create an incremental migration strategy for the storage of the professional application.",
+      "document": "Create an incremental migration policy.",
       "input": "CreateIncrementalMigrationStrategyRequest",
-      "name": "CreateIncrementalMigrationStrategy",
+      "name": "Create an incremental migration policy",
       "output": "CreateIncrementalMigrationStrategyResponse",
       "status": "online"
     },
     "CreateStorage": {
-      "document": "This API is used to create storage for professional applications.\n\nNote:\n- This API is exclusively for professional applications.\n- When a customer creates a VOD professional application, the system automatically enables storage in certain regions by default. If the customer needs to enable storage in other regions, they can do so using this API.\n- All storage regions and the regions where storage have already been enabled can be queried using the [DescribeStorageRegions](https://cloud.tencent.com/document/product/266/72480) API.",
+      "document": "This API is used to create a bucket for professional edition applications.\n\nNote:\n-This interface is only used for professional applications.\n-When a customer creates a professional edition application for video-on-demand (VOD), the system default enables storage in partial regions for customers. If users need to enable storage in other regions, they can use this API.\n-You can query ALL storage regions and regions of the storage bucket that have already been enabled via the [DescribeStorageRegions](https://www.tencentcloud.com/document/product/266/72480?from_cn_redirect=1) API.",
       "input": "CreateStorageRequest",
-      "name": "CreateProSubAppStorage",
+      "name": "Create a professional edition application storage",
       "output": "CreateStorageResponse",
       "status": "online"
     },
     "CreateStorageCredentials": {
-      "document": "The API is used to generate access credentials for VOD professional applications, such as generating credentials for client uploads.",
+      "document": "This API is used to generate temporary access credentials for professional applications based on specified policies, such as temporary credentials for client upload.",
       "input": "CreateStorageCredentialsRequest",
-      "name": "Create credentials for the storage of VOD application",
+      "name": "Create application storage temporary access credential",
       "output": "CreateStorageCredentialsResponse",
       "status": "online"
     },
     "DeleteIncrementalMigrationStrategy": {
-      "document": "Delete the incremental migration strategy.",
+      "document": "Delete an incremental migration policy.",
       "input": "DeleteIncrementalMigrationStrategyRequest",
-      "name": "DeleteIncrementalMigrationStrategy",
+      "name": "Delete an incremental migration policy",
       "output": "DeleteIncrementalMigrationStrategyResponse",
       "status": "online"
     },
     "DescribeIncrementalMigrationStrategyInfos": {
-      "document": "Describe the information of the incremental migration strategy.",
+      "document": "Query incremental migration policy information.",
       "input": "DescribeIncrementalMigrationStrategyInfosRequest",
-      "name": "DescribeIncrementalMigrationStrategyInfos",
+      "name": "Query incremental migration policy information",
       "output": "DescribeIncrementalMigrationStrategyInfosResponse",
       "status": "online"
     },
     "DescribeStorage": {
-      "document": "This API is used to query bucket information in the professional application, and it also supports paginated queries.\nNote:\n- This API is exclusively for use in the professional application.",
+      "document": "This API is used to query bucket info in the professional application and simultaneously support paging query.\n\nNote:\n-This interface is only used for professional applications.",
       "input": "DescribeStorageRequest",
-      "name": "DescribeStorage",
+      "name": "Query the storage of the professional edition application",
       "output": "DescribeStorageResponse",
       "status": "online"
     },
     "ModifyIncrementalMigrationStrategy": {
-      "document": "Modify the information of incremental migration strategy.",
+      "document": "Create an incremental migration policy.",
       "input": "ModifyIncrementalMigrationStrategyRequest",
-      "name": "ModifyIncrementalMigrationStrategy",
+      "name": "Modify the incremental migration policy",
       "output": "ModifyIncrementalMigrationStrategyResponse",
       "status": "online"
     }
@@ -61,7 +61,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<b>The ID of [VOD Professional Application](http://tencentcloud.com/document/product/266/67977).</b>",
+          "document": "<b>Video-on-demand (VOD) [Professional Edition](https://www.tencentcloud.com/document/product/266/115396?from_cn_redirect=1) [application](https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1) ID.</b>",
           "example": "1020304056",
           "member": "uint64",
           "name": "SubAppId",
@@ -70,7 +70,7 @@
         },
         {
           "disabled": false,
-          "document": "The bucket ID where the strategy takes effect.",
+          "document": "Bucket ID for policy enforcement.",
           "example": "bucketid123",
           "member": "string",
           "name": "BucketId",
@@ -79,7 +79,7 @@
         },
         {
           "disabled": false,
-          "document": "Incremental migration strategy name. The name length should not exceed 100 characters. Allowed characters include: Chinese characters, English characters, `0-9`,` _` and ` -`.",
+          "document": "Incremental migration strategy name. Name length not exceeding 100 characters. Allowed characters: `Chinese, English, 0-9, _, -`.",
           "example": "strategy_name",
           "member": "string",
           "name": "StrategyName",
@@ -88,7 +88,7 @@
         },
         {
           "disabled": false,
-          "document": "Source type. Valid values: \n<li>HTTP: the source type is HTTP.</li>",
+          "document": "Origin server type. Valid values:\n<li>HTTP: HTTP source.</li>",
           "example": "HTTP",
           "member": "string",
           "name": "OriginType",
@@ -97,7 +97,7 @@
         },
         {
           "disabled": false,
-          "document": "Incremental migration HTTP origin source configuration. This field is required when the OriginType value is `HTTP`.",
+          "document": "Incremental migration HTTP origin server configuration. Required when OriginType takes value `HTTP`.",
           "example": "无",
           "member": "IncrementalMigrationHttpOriginConfig",
           "name": "HttpOriginConfig",
@@ -112,7 +112,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "The ID of the incremental migration strategy.",
+          "document": "Incremental migration policy ID.",
           "example": "im-demo123",
           "member": "string",
           "name": "StrategyId",
@@ -134,7 +134,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<b>The ID of [VOD Professional Application](http://tencentcloud.com/document/product/266/67977).</b>",
+          "document": "<p><b>VOD pro edition <a href=\"/document/product/266/14574?from_cn_redirect=1\">application</a> ID.</b></p>",
           "example": "123456789012",
           "member": "uint64",
           "name": "SubAppId",
@@ -143,8 +143,8 @@
         },
         {
           "disabled": false,
-          "document": "The policy string serialized by URL Encode is used as the input parameter Policy. The server will URL Decode the Policy value and grant temporary access credentials according to the parsed policy. Please pass in parameters according to the specification.\nNote:\n1.The policy syntax refers to [Cloud Access Management](/document/product/598/10603).\n2.The policy cannot contain the principal element.\n3.The policy actions include: \n<li>name/vod:ListObjects;</li>\n<li>name/vod:ListObjectsV2;</li>\n<li>name/vod:HeadObject;</li>\n<li>name/vod:PutObject;</li>\n<li>name/vod:ListParts;</li>\n<li>name/vod:PostObject;</li>\n<li>name/vod:CreateMultipartUpload;</li>\n<li>name/vod:UploadPart;</li>\n<li>name/vod:CompleteMultipartUpload;</li>\n<li>name/vod:AbortMultipartUpload;</li>\n<li>name/vod:ListMultipartUploads;</li>\n<li>name/vod:CopyObject;</li>\n<li>name/vod:RestoreObject;</li>\n<li>name/vod:DeleteObjects;</li>\n<li>name/vod:DeleteObject;</li>\n<li>name/vod:UploadPartCopy.</li>4.The resource format of the policy is `qcs::vod:[region]:uid/[AppID]:prefix//[SubAppId]/[BucketId]/[Path]`, where AppID, SubAppId, BucketId and Path need to be filled in as required.\n",
-          "example": "%7B%22statement%22%3A%5B%7B%22action%22%3A%5B%22name%2Fvod%3APutObject%22%2C%22name%2Fvod%3AListParts%22%2C%22name%2Fvod%3APostObject%22%2C%22name%2Fvod%3AInitiateMultipartUpload%22%2C%22name%2Fvod%3AUploadPart%22%2C%22name%2Fvod%3ACompleteMultipartUpload%22%2C%22name%2Fvod%3AAbortMultipartUpload%22%2C%22name%2Fvod%3AListMultipartUploads%22%5D%2C%22effect%22%3A%22allow%22%2C%22resource%22%3A%5B%22qcs%3Aap-chongqing%3Avod%3A%3Auid%2F1231456789%3Aprefix%2F%2F1234567890%2F2ceds3ew323w3mu%2Ffile_path%22%5D%7D%5D%2C%22version%22%3A%222.0%22%7D",
+          "document": "<p>After assembling the policy according to the syntax below, serialize it into a string, then URL Encode it, and use the result as the Policy field input parameter. The server will URL Decode this field and grant temporary access credential permissions according to the parsed policy. Please pass in the parameters according to standards.<br>Note:<br>1. For policy syntax, refer to <a href=\"/document/product/598/10603\">Access Management Policy</a>.<br>2. The policy cannot contain the principal element.<br>3. The action element of the policy only supports: <li>name/vod:PutObject;</li><li>name/vod:ListParts;</li><li>name/vod:PostObject;</li><li>name/vod:InitiateMultipartUpload;</li><li>name/vod:UploadPart;</li><li>name/vod:CompleteMultipartUpload;</li><li>name/vod:AbortMultipartUpload;</li><li>name/vod:ListMultipartUploads;</li>4. The resource element of the policy is filled in the format: <code>qcs::vod:[storage region]:uid/[account AppID]:prefix//[VOD application ID]/[bucket ID]/[storage path]</code>, where the storage region, account AppID, VOD application ID, bucket ID, and storage path should be filled in as needed. Other content cannot be modified. For example: <code>qcs:ap-chongqing:vod::uid/1231456789:prefix//1234567890/2ceds3ew323w3mu/file_path</code>.</p>",
+          "example": "my policy",
           "member": "string",
           "name": "Policy",
           "required": true,
@@ -152,7 +152,7 @@
         },
         {
           "disabled": false,
-          "document": "Specifies the validity period of credentials in seconds. The default value is 1800 seconds and the maximum value is 129600 seconds.",
+          "document": "<p>Specify the validity period of the temporary certificate. Unit: seconds.<br>Default: 1800 seconds. Maximum: 129600 seconds.</p>",
           "example": "1800",
           "member": "uint64",
           "name": "DurationSeconds",
@@ -167,7 +167,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Credentials.",
+          "document": "<p>Temporary access credentials.</p>",
           "example": "无",
           "member": "Credentials",
           "name": "Credentials",
@@ -189,7 +189,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<b>The ID of [VOD Professional Application](http://tencentcloud.com/document/product/266/67977).</b>",
+          "document": "<b>Video-on-demand (VOD) Professional Edition [application](https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1) ID.</b>",
           "example": "1020304056",
           "member": "uint64",
           "name": "SubAppId",
@@ -198,7 +198,7 @@
         },
         {
           "disabled": false,
-          "document": "Storage region, which must be a region supported by the system. All storage regions and the regions where storage buckets have already been enabled can be queried using the [DescribeStorageRegions](https://www.tencentcloud.com/document/product/266/46542) API.",
+          "document": "Storage region must be a region supported by the system.\nYou can query ALL storage regions and regions of the storage bucket that have already been enabled via the [DescribeStorageRegions](https://www.tencentcloud.com/document/product/266/72480?from_cn_redirect=1) API.",
           "example": "ap-shanghai",
           "member": "string",
           "name": "StorageRegion",
@@ -207,7 +207,7 @@
         },
         {
           "disabled": false,
-          "document": "The name of the storage.\n<li>Only lowercase English letters, numbers, hyphens \"-\", and their combinations are supported.</li>\n<li>The storage name cannot start or end with a \"-\".</li>\n<li>The maximum length of the storage name is 64 characters.</li>",
+          "document": "Storage name.\n<li>Only lowercase letters, digits, hyphens \"-\" and their combinations are supported;</li>\n<li>Storage naming cannot begin or end with \"-\".</li>\n<li>The maximum length of a storage name is 64 characters.</li>",
           "example": "my-storage",
           "member": "string",
           "name": "StorageName",
@@ -222,7 +222,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "The unique identifier ID of the storage bucket.",
+          "document": "Bucket ID.",
           "example": "bucketid123",
           "member": "string",
           "name": "BucketId",
@@ -240,11 +240,11 @@
       "type": "object"
     },
     "Credentials": {
-      "document": "Credentials.",
+      "document": "Temporary access credential.",
       "members": [
         {
           "disabled": false,
-          "document": "Access Key ID.",
+          "document": "<p>Access credential ID.</p>",
           "example": "***********************************",
           "member": "string",
           "name": "AccessKeyId",
@@ -254,7 +254,7 @@
         },
         {
           "disabled": false,
-          "document": "Secret Access Key.",
+          "document": "<p>Access credential Key.</p>",
           "example": "***********************************",
           "member": "string",
           "name": "SecretAccessKey",
@@ -264,7 +264,7 @@
         },
         {
           "disabled": false,
-          "document": "The session token length depends on the binding policy and is no longer than 4096 bytes.",
+          "document": "<p>Access credential Token. Its length is related to the bound policy, with a maximum of no more than 4096 bytes.</p>",
           "example": "***********************************",
           "member": "string",
           "name": "SessionToken",
@@ -274,8 +274,8 @@
         },
         {
           "disabled": false,
-          "document": "The expiration time of the credentials.",
-          "example": "1800",
+          "document": "<p>Expiration time of the access credential.</p>",
+          "example": "2022-01-01T00:00:00+08:00",
           "member": "datetime_iso",
           "name": "Expiration",
           "output_required": false,
@@ -290,7 +290,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<b>The ID of [VOD Professional Application](http://tencentcloud.com/document/product/266/67977).</b>",
+          "document": "<b>Video-on-demand (VOD) [Professional Edition](https://www.tencentcloud.com/document/product/266/115396?from_cn_redirect=1) [application](https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1) ID.</b>",
           "example": "1020304056",
           "member": "uint64",
           "name": "SubAppId",
@@ -299,7 +299,7 @@
         },
         {
           "disabled": false,
-          "document": "The bucket ID where the strategy takes effect.",
+          "document": "Bucket ID for policy enforcement.",
           "example": "bucketid123",
           "member": "string",
           "name": "BucketId",
@@ -308,7 +308,7 @@
         },
         {
           "disabled": false,
-          "document": "The ID of the incremental migration strategy.",
+          "document": "Incremental migration policy ID.",
           "example": "im-demo123",
           "member": "string",
           "name": "StrategyId",
@@ -335,7 +335,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<b>The ID of [VOD Professional Application](http://tencentcloud.com/document/product/266/67977).</b>",
+          "document": "<b>Video-on-demand (VOD) [Professional Edition](https://www.tencentcloud.com/document/product/266/115396?from_cn_redirect=1) [application](https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1) ID.</b>",
           "example": "1020304056",
           "member": "uint64",
           "name": "SubAppId",
@@ -344,7 +344,7 @@
         },
         {
           "disabled": false,
-          "document": "Filter criteria. The maximum number of Filters.Values is `20`. If this parameter is not input, all stategy information under the current SubAppId will be returned. The detailed filter criteria are as follows:\n<li>BucketId: Filter by the ID of bucket;</li>\n<li>StrategyId: Filter by the ID of strategy.</li>",
+          "document": "Filter criteria. The maximum of Filters.Values is `20`. If the length of Filters is `0`, there are no filter condition restrictions during queries. Detailed filter criteria: <li>BucketId<br>   Filter by [<strong>bucket id</strong>]<br>   Type: String<br>   Required: No<br></li><li>StrategyId<br>   Filter by [<strong>policy ID</strong>].<br>   Type: String<br>   Required: No</li>",
           "example": "无",
           "member": "Filter",
           "name": "Filters",
@@ -353,7 +353,7 @@
         },
         {
           "disabled": false,
-          "document": "Sort the returned results according to this field. \nSortBy.Field Values include: \n<li>UpdateTime: (Default) Update time of the strategy.</li>SortBy.Order Values include: \n<li>Desc: (Default) The order is descend.</li> \n",
+          "document": "Sorting of returned results. Valid values of SortBy.Field: <li>UpdateTime: Creation time.</li>If left blank, the default value of SortBy.Field is `UpdateTime`, and the default value of SortBy.Order is `Desc`.",
           "example": "无",
           "member": "SortBy",
           "name": "SortBy",
@@ -362,7 +362,7 @@
         },
         {
           "disabled": false,
-          "document": "Offset for paginated queries. Default value: `0`.",
+          "document": "Starting offset amount for pagination return. Default value: `0`.",
           "example": "0",
           "member": "int64",
           "name": "Offset",
@@ -371,7 +371,7 @@
         },
         {
           "disabled": false,
-          "document": "Limit on paginated queries. Default value: `20`. Maximum value: `100`.",
+          "document": "Number of records returned in pages. Default value is `20`. Maximum value is `100`.",
           "example": "20",
           "member": "int64",
           "name": "Limit",
@@ -386,7 +386,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Total count of matched strategies.",
+          "document": "Total quantity.",
           "example": "100",
           "member": "int64",
           "name": "TotalCount",
@@ -396,7 +396,7 @@
         },
         {
           "disabled": false,
-          "document": "Information of all matched strategies.",
+          "document": "Policy information collection.",
           "example": "无",
           "member": "IncrementalMigrationStrategyInfo",
           "name": "StrategyInfoSet",
@@ -418,7 +418,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<b>The ID of [VOD Professional Application](http://tencentcloud.com/document/product/266/67977).</b>",
+          "document": "<b>Video-on-demand (VOD) Professional Edition [application](https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1) ID.</b>",
           "example": "1020304056",
           "member": "uint64",
           "name": "SubAppId",
@@ -427,7 +427,7 @@
         },
         {
           "disabled": false,
-          "document": "Filter criteria. The maximum number of Filters.Values is `20`. If this parameter is not input, all storage under the current SubAppId will be returned. The detailed filter criteria are as follows:\n<li>BucketId: Filter by the ID of bucket;</li>\n<li>StorageName: Filter by the name of storage.</li>",
+          "document": "Filter criteria. The maximum number of Filters.Values is 20. If the length of Filters is 0, perform a paging query for the storage information under sub-app SubAppId. The detailed filter criteria are as follows:\n<li>BucketId<br>   Filter by [<strong>bucket ID</strong>].<br>   Type: String<br>   Required: No</li>\n<li>StorageName<br>   Filter by <strong>storage name</strong>.<br>   Type: String<br>   Required: No</li>",
           "example": "无",
           "member": "Filter",
           "name": "Filters",
@@ -436,7 +436,7 @@
         },
         {
           "disabled": false,
-          "document": "Sort the returned results according to this field. \nSortBy.Field Values include: \n<li>UpdateTime: (Default) Create time of the storage.</li>SortBy.Order Values include: \n<li>Asc: (Default) The order is ascend.</li> \n",
+          "document": "Sorting of returned results. Valid values of SortBy.Field:\n<li>CreateTime: Creation time.</li>If left blank, the default value of SortBy.Field is CreateTime, and the default value of SortBy.Order is Asc.",
           "example": "无",
           "member": "SortBy",
           "name": "SortBy",
@@ -445,7 +445,7 @@
         },
         {
           "disabled": false,
-          "document": "Offset for paginated queries. Default value: `0`.",
+          "document": "Starting offset amount for pagination return. Default value: 0.",
           "example": "0",
           "member": "uint64",
           "name": "Offset",
@@ -454,7 +454,7 @@
         },
         {
           "disabled": false,
-          "document": "Limit on paginated queries. Default value: `20`. Maximum value: `1000`.",
+          "document": "Number of records returned in pages. Default value is 20. Maximum value is 1000.",
           "example": "20",
           "member": "uint64",
           "name": "Limit",
@@ -469,7 +469,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Total count of matched storage.",
+          "document": "The number of eligible storage entries.",
           "example": "1",
           "member": "int64",
           "name": "TotalCount",
@@ -479,7 +479,7 @@
         },
         {
           "disabled": false,
-          "document": "Information of all matched storage.",
+          "document": "List of eligible storage information.",
           "example": "无",
           "member": "StorageInfo",
           "name": "StorageInfoSet",
@@ -497,11 +497,11 @@
       "type": "object"
     },
     "Filter": {
-      "document": "Key-value pair filters for conditional filtering queries, such as filtering ID, name, and status.\nIf more than one filter exists, the logical relationship between these filters is `AND`.\nIf multiple values exist in one filter, the logical relationship between these values under the same filter is `OR`.",
+      "document": "Key-value pair filter, used for conditional filtering queries. For example, filter by ID, name, or status.\nIf there are multiple Filters, the logical relationship between them is AND.\nIf there are multiple Values in the same Filter, the relationship between the Values under the same Filter is logical OR.\n\nFilter fields are all exact matches.",
       "members": [
         {
           "disabled": false,
-          "document": "Fields to be filtered.",
+          "document": "Fields that need to be filtered.",
           "example": "Status",
           "member": "string",
           "name": "Name",
@@ -510,7 +510,7 @@
         },
         {
           "disabled": false,
-          "document": "Value of the filtered field.",
+          "document": "Filter value of the field.",
           "example": "[\"NORMAL\", \"DISABLE\"]",
           "member": "string",
           "name": "Values",
@@ -521,11 +521,11 @@
       "usage": "in"
     },
     "IncrementalMigrationHttpEndpointInfo": {
-      "document": "Incremental migration source address information.",
+      "document": "Incremental migration origin server address info.",
       "members": [
         {
           "disabled": false,
-          "document": "Address information, supporting domain names or IP addresses.",
+          "document": "Address information supports IP address.",
           "example": "example.com",
           "member": "string",
           "name": "Endpoint",
@@ -536,7 +536,7 @@
         },
         {
           "disabled": false,
-          "document": "Backup address information.",
+          "document": "Backup address info.",
           "example": "[\"standby.com\",\"standby2.com\"]",
           "member": "string",
           "name": "StandbyEndpointSet",
@@ -553,7 +553,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Header Key.",
+          "document": "Header key.",
           "example": "Host",
           "member": "string",
           "name": "Key",
@@ -564,7 +564,7 @@
         },
         {
           "disabled": false,
-          "document": "Header Value.",
+          "document": "Header value.",
           "example": "example.com",
           "member": "string",
           "name": "Value",
@@ -581,7 +581,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "HTTP Header Passthrough Mode. Values valid:\n<li>FOLLOW_ALL: Pass through all header information;<\\li>\n<li>FOLLOW_PART: Pass through partial header information;<\\li>\n<li>IGNORE_PART: Ignore partial header information.<\\li>",
+          "document": "Http Header passthrough mode. Valid values:\n<li>FOLLOW_ALL: Pass through ALL header information.</li>\n<li>FOLLOW_PART: Pass through partial header info;</li>\n<li>IGNORE_PART: Ignore partial header information.</li> Parameter required.",
           "example": "FOLLOW_ALL",
           "member": "string",
           "name": "HeaderFollowMode",
@@ -592,7 +592,7 @@
         },
         {
           "disabled": false,
-          "document": "Header Key Set for Passthrough. This field is required only when the HeaderFollowMode is set to `FOLLOW_PART`.",
+          "document": "Header Key collection to be passed through. Padding is required only when HeaderFollowMode takes value `FOLLOW_PART`.",
           "example": "[\"Host\"]",
           "member": "string",
           "name": "FollowHttpHeaderKeySet",
@@ -603,7 +603,7 @@
         },
         {
           "disabled": false,
-          "document": "Add Header Key-Value Pair Collection.",
+          "document": "Add new collection of key-value pairs for Header.",
           "example": "无",
           "member": "IncrementalMigrationHttpHeader",
           "name": "NewHttpHeaderSet",
@@ -616,11 +616,11 @@
       "usage": "both"
     },
     "IncrementalMigrationHttpOriginCondition": {
-      "document": "Incremental migration back-to-source conditions.",
+      "document": "Incremental migration origin-pull condition.",
       "members": [
         {
           "disabled": false,
-          "document": "HTTP code to trigger back-to-source conditions. If not filled, the default value is `404`.",
+          "document": "HTTP Code that triggers the origin-pull condition. If left blank, the default value is `404`.",
           "example": "404",
           "member": "uint64",
           "name": "HttpStatusCode",
@@ -631,7 +631,7 @@
         },
         {
           "disabled": false,
-          "document": "Object key prefix to trigger back-to-source conditions",
+          "document": "Object key prefix that triggers the origin-pull condition.",
           "example": "prefix_test",
           "member": "string",
           "name": "Prefix",
@@ -644,11 +644,11 @@
       "usage": "both"
     },
     "IncrementalMigrationHttpOriginConfig": {
-      "document": "Configuration of the origin for incremental migration back-to-source.",
+      "document": "Incremental migration origin server configuration.",
       "members": [
         {
           "disabled": false,
-          "document": "Origin information for back-to-source.",
+          "document": "Origin server information.",
           "example": "无",
           "member": "IncrementalMigrationHttpOriginInfo",
           "name": "OriginInfo",
@@ -659,7 +659,7 @@
         },
         {
           "disabled": false,
-          "document": "Back-to-source parameters.",
+          "document": "Origin parameters.",
           "example": "无",
           "member": "IncrementalMigrationHttpOriginParameter",
           "name": "OriginParameter",
@@ -670,7 +670,7 @@
         },
         {
           "disabled": false,
-          "document": "Back-to-source mode. Valid values:\n<li>SYNC: Synchronous back-to-source;</li>\n<li>ASYNC: Asynchronous back-to-source.</li>",
+          "document": "Origin-pull mode. Valid values:\n<li>SYNC: Sync origin-pull;</li>\n<li>ASYNC: asynchronous origin-pull.</li>If left blank, the default value is `SYNC` sync origin-pull.",
           "example": "SYNC",
           "member": "string",
           "name": "Mode",
@@ -681,7 +681,7 @@
         },
         {
           "disabled": false,
-          "document": "Back-to-source conditions.",
+          "document": "Origin-pull condition.",
           "example": "无",
           "member": "IncrementalMigrationHttpOriginCondition",
           "name": "OriginCondition",
@@ -694,11 +694,11 @@
       "usage": "both"
     },
     "IncrementalMigrationHttpOriginInfo": {
-      "document": "Incremental migration source information.",
+      "document": "Incremental migration origin server information.",
       "members": [
         {
           "disabled": false,
-          "document": "Incremental migration source address information.",
+          "document": "Incremental migration origin server address info.",
           "example": "无",
           "member": "IncrementalMigrationHttpEndpointInfo",
           "name": "EndpointInfo",
@@ -709,7 +709,7 @@
         },
         {
           "disabled": false,
-          "document": "Incremental migration source file information.",
+          "document": "Incremental migration origin server file info.",
           "example": "无",
           "member": "IncrementalMigrationOriginFileInfo",
           "name": "FileInfo",
@@ -726,7 +726,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "HTTP header passthrough information.",
+          "document": "HTTP header transparent transmission info.",
           "example": "无",
           "member": "IncrementalMigrationHttpHeaderInfo",
           "name": "HttpHeaderInfo",
@@ -737,7 +737,7 @@
         },
         {
           "disabled": false,
-          "document": "Back-to-source protocol. Valid values:\n<li>HTTP: Force HTTP;</li>\n<li>HTTPS: Force HTTPS;</li>\n<li>FOLLOW: Follow the request protocol.</li>",
+          "document": "Origin-pull protocol. Valid values:\n<li>HTTP: Force HTTP;</li>\n<li>HTTPS: Force HTTPS;</li>\n<li>FOLLOW: Follow request protocol.</li>If left blank, the default value is `FOLLOW`.",
           "example": "HTTP",
           "member": "string",
           "name": "Protocol",
@@ -748,7 +748,7 @@
         },
         {
           "disabled": false,
-          "document": "Query string passthrough mode. Valid values\n<li>FOLLOW: Fully passthrough;</li>\n<li>IGNORE: No passthrough at all.</li>",
+          "document": "Request parameter passthrough mode. Valid values:\n<li>FOLLOW: All passthrough;</li>\n<li>IGNORE: Ignore, no passthrough for all.</li> Default value `FOLLOW`.",
           "example": "FOLLOW",
           "member": "string",
           "name": "QueryStringFollowMode",
@@ -759,7 +759,7 @@
         },
         {
           "disabled": false,
-          "document": "HTTP Code for redirection. Currently, only `301`, `302`, and `307` are supported. The default value is `302`.",
+          "document": "HTTP Code for redirection, currently only support `301`, `302` and `307`. Default value is `302`.",
           "example": "302",
           "member": "uint64",
           "name": "HttpRedirectCode",
@@ -770,7 +770,7 @@
         },
         {
           "disabled": false,
-          "document": "Origin server redirection follow mode. Valid values:\n<li>FOLLOW: Follow origin server redirection;</li>\n<li>IGNORE: Ignore origin server redirection.</li>",
+          "document": "Origin server redirection follow mode. Valid values:\n<li>FOLLOW: Follow origin redirection;</li>\n<li>IGNORE: Ignore origin server redirection.</li> Default value `FOLLOW` follows origin server redirection, meaning when the origin server returns `3xx`, it will follow to the corresponding origin server to pull data by default.",
           "example": "FOLLOW",
           "member": "string",
           "name": "OriginRedirectionFollowMode",
@@ -783,7 +783,7 @@
       "usage": "both"
     },
     "IncrementalMigrationOriginFileInfo": {
-      "document": "Incremental migration of origin file information.",
+      "document": "Incremental migration origin server file info.",
       "members": [
         {
           "disabled": false,
@@ -798,7 +798,7 @@
         },
         {
           "disabled": false,
-          "document": "File \tsuffix configuration.",
+          "document": "File suffix configuration.",
           "example": "无",
           "member": "IncrementalMigrationOriginSuffixConfig",
           "name": "SuffixConfig",
@@ -822,11 +822,11 @@
       "usage": "both"
     },
     "IncrementalMigrationOriginFixedFileConfig": {
-      "document": "Incremental migration of origin fixed file path configuration.",
+      "document": "Incremental migration origin server fixed file path configuration.",
       "members": [
         {
           "disabled": false,
-          "document": "Fixed file path: If you fill in `example/test.png`, the origin-pull address will be: `http(s)://<origin domain>/example/test.png`.",
+          "document": "Fixed file path. For example, if you fill in `example/test.png`, the back-to-source address will be `http(s)://<back-to-source domain name>/example/test.png`.",
           "example": "example/test.png",
           "member": "string",
           "name": "FixedFilePath",
@@ -839,11 +839,11 @@
       "usage": "both"
     },
     "IncrementalMigrationOriginPrefixConfig": {
-      "document": "Incremental migration of origin address prefix configuration.",
+      "document": "Incremental migration origin server address prefix configuration.",
       "members": [
         {
           "disabled": false,
-          "document": "Origin address prefix: If you fill in `test/`, the origin-pull address will be `http(s)://<origin domain>/test/<file name>`.",
+          "document": "Prefix of the origin server address. For example, if you fill in `test/`, the back-to-source address will be `http(s)://<back-to-source domain name>/test/<file name>`.",
           "example": "prefix",
           "member": "string",
           "name": "Prefix",
@@ -856,11 +856,11 @@
       "usage": "both"
     },
     "IncrementalMigrationOriginSuffixConfig": {
-      "document": "Incremental migration of origin file suffix configuration.",
+      "document": "Incremental file migration origin server file suffix configuration.",
       "members": [
         {
           "disabled": false,
-          "document": "File suffix.\nif filled with `.ts`, the origin-pull address will be: `http(s)://<origin domain>/<file name>.ts`.",
+          "document": "File suffix. For example, if you fill in `.ts`, the back-to-source address will be `http(s)://<back-to-source domain name>/<file name>.ts`.",
           "example": "suffix",
           "member": "string",
           "name": "Suffix",
@@ -873,11 +873,11 @@
       "usage": "both"
     },
     "IncrementalMigrationStrategyInfo": {
-      "document": "Incremental migration strategy information.",
+      "document": "Incremental migration policy information.",
       "members": [
         {
           "disabled": false,
-          "document": "The ID of the incremental migration strategy.",
+          "document": "Policy ID.",
           "example": "im-demo123",
           "member": "string",
           "name": "StrategyId",
@@ -887,7 +887,7 @@
         },
         {
           "disabled": false,
-          "document": "The name of the incremental migration strategy.",
+          "document": "Policy name.",
           "example": "strategy_name",
           "member": "string",
           "name": "StrategyName",
@@ -897,7 +897,7 @@
         },
         {
           "disabled": false,
-          "document": "<b>The ID of [VOD Professional Application](http://tencentcloud.com/document/product/266/67977).</b>",
+          "document": "<b>Application ID of the on-demand video Pro Edition with policy enforcement.</b>",
           "example": "1020304056",
           "member": "uint64",
           "name": "SubAppId",
@@ -907,7 +907,7 @@
         },
         {
           "disabled": false,
-          "document": "The bucket ID where the strategy takes effect.",
+          "document": "Bucket ID for policy enforcement.",
           "example": "bucketid-123",
           "member": "string",
           "name": "BucketId",
@@ -917,7 +917,7 @@
         },
         {
           "disabled": false,
-          "document": "Source type.",
+          "document": "Origin server type. Valid values: <li>HTTP: HTTP origin.</li>",
           "example": "HTTP",
           "member": "string",
           "name": "OriginType",
@@ -927,7 +927,7 @@
         },
         {
           "disabled": false,
-          "document": "Incremental migration HTTP origin source configuration.",
+          "document": "Origin server configuration.",
           "example": "无",
           "member": "IncrementalMigrationHttpOriginConfig",
           "name": "HttpOriginConfig",
@@ -943,7 +943,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<b>The ID of [VOD Professional Application](http://tencentcloud.com/document/product/266/67977).</b>",
+          "document": "<b>Video-on-demand (VOD) [Professional Edition](https://www.tencentcloud.com/document/product/266/115396?from_cn_redirect=1) [application](https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1) ID.</b>",
           "example": "1020304056",
           "member": "uint64",
           "name": "SubAppId",
@@ -952,7 +952,7 @@
         },
         {
           "disabled": false,
-          "document": "The bucket ID where the strategy takes effect.",
+          "document": "Bucket ID for policy enforcement.",
           "example": "bucketid123",
           "member": "string",
           "name": "BucketId",
@@ -961,7 +961,7 @@
         },
         {
           "disabled": false,
-          "document": "The ID of the incremental migration strategy.",
+          "document": "Incremental migration policy ID.",
           "example": "im-demo123",
           "member": "string",
           "name": "StrategyId",
@@ -970,7 +970,7 @@
         },
         {
           "disabled": false,
-          "document": "The name of the incremental migration strategy.",
+          "document": "Policy Name. If not filled or filled with an empty string, do not modify.",
           "example": "StrategyName",
           "member": "string",
           "name": "StrategyName",
@@ -979,7 +979,7 @@
         },
         {
           "disabled": false,
-          "document": "Source type. Valid values: \n<li>HTTP: (Default) the source type is HTTP.</li>",
+          "document": "Origin server type. Valid values: <li>HTTP: HTTP origin.</li> If left blank or filled with an empty string, no modification will be made.",
           "example": "HTTP",
           "member": "string",
           "name": "OriginType",
@@ -988,7 +988,7 @@
         },
         {
           "disabled": false,
-          "document": "Incremental migration HTTP origin source configuration. If left blank, it will default to no modification.",
+          "document": "HTTP origin server configuration, unchanged by default if left blank.",
           "example": "无",
           "member": "IncrementalMigrationHttpOriginConfig",
           "name": "HttpOriginConfig",
@@ -1011,11 +1011,11 @@
       "type": "object"
     },
     "SortBy": {
-      "document": "Sort by criterion",
+      "document": "Attribute for sorting.",
       "members": [
         {
           "disabled": false,
-          "document": "Sort by field",
+          "document": "Order field.",
           "example": "CreateTime",
           "member": "string",
           "name": "Field",
@@ -1024,7 +1024,7 @@
         },
         {
           "disabled": false,
-          "document": "Sorting order. Valid values: Asc (ascending), Desc (descending)",
+          "document": "Sorting method. Optional values:\n<li>Asc: ascending order;</li>\n<li>Desc: descending order.</li>",
           "example": "Asc",
           "member": "string",
           "name": "Order",
@@ -1035,11 +1035,11 @@
       "usage": "in"
     },
     "StorageInfo": {
-      "document": "Storage information for the professional application.",
+      "document": "Storage information of the professional edition application.",
       "members": [
         {
           "disabled": false,
-          "document": "The ID of bucket.",
+          "document": "Bucket ID.",
           "example": "bucketId123demo",
           "member": "string",
           "name": "BucketId",
@@ -1049,7 +1049,7 @@
         },
         {
           "disabled": false,
-          "document": "The name of bucket.",
+          "document": "Storage name.",
           "example": "my-storage",
           "member": "string",
           "name": "StorageName",
@@ -1059,7 +1059,7 @@
         },
         {
           "disabled": false,
-          "document": "The region of storage.",
+          "document": "Storage region.",
           "example": "ap-guangzhou",
           "member": "string",
           "name": "StorageRegion",
@@ -1069,7 +1069,7 @@
         },
         {
           "disabled": false,
-          "document": "The status of the internet access domain name is stored. Valid values: <li>ONLINE: Active;</li> <li>DEPLOYING: In deployment.</li>",
+          "document": "Storage state of the public network origin server access domain. Valid values:\n<li>ONLINE: in effect;</li>\n<li>DEPLOYING: Deployment in progress.</li>",
           "example": "ONLINE",
           "member": "string",
           "name": "InternetAccessDomainStatus",
@@ -1079,7 +1079,7 @@
         },
         {
           "disabled": false,
-          "document": "The internet access domain name of storage.",
+          "document": "Access domain of the public network origin server.",
           "example": "example123.vodpro.ap-guangzhou.eovod.com",
           "member": "string",
           "name": "InternetAccessDomain",
@@ -1089,7 +1089,7 @@
         },
         {
           "disabled": false,
-          "document": "The creation time of the storage.",
+          "document": "Creation time of the storage.",
           "example": "2018-07-17T00:00:00+08:00",
           "member": "datetime_iso",
           "name": "CreateTime",

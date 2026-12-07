@@ -294,6 +294,48 @@
       "output": "DescribeAdvertisingOverviewResponse",
       "status": "online"
     },
+    "DescribeAppAdvertChart": {
+      "document": "This API is used to query the time series data of ad metrics for a superapp within a specified date range.",
+      "input": "DescribeAppAdvertChartRequest",
+      "name": "Queries time series data of superapp ad metrics",
+      "output": "DescribeAppAdvertChartResponse",
+      "status": "online"
+    },
+    "DescribeAppDeviceRanking": {
+      "document": "This API is used to query the rankings of mini programs and mini games in a superapp by the number of active devices and the number of new devices within a specified time range.",
+      "input": "DescribeAppDeviceRankingRequest",
+      "name": "Queries mini program and mini game rankings by device count",
+      "output": "DescribeAppDeviceRankingResponse",
+      "status": "online"
+    },
+    "DescribeAppReportDetailedData": {
+      "document": "This API is used to query the daily report data of a superapp within a specified time range.",
+      "input": "DescribeAppReportDetailedDataRequest",
+      "name": "Queries detailed superapp report data",
+      "output": "DescribeAppReportDetailedDataResponse",
+      "status": "online"
+    },
+    "DescribeAppReportOverviewData": {
+      "document": "This API is used to query overview data for a specified superapp.",
+      "input": "DescribeAppReportOverviewDataRequest",
+      "name": "Queries superapp overview data",
+      "output": "DescribeAppReportOverviewDataResponse",
+      "status": "online"
+    },
+    "DescribeAppReportOverviewTrendChart": {
+      "document": "This API is used to query the time-series data of specified metrics in the superapp overview.",
+      "input": "DescribeAppReportOverviewTrendChartRequest",
+      "name": "Queries time-series data of superapp overview metrics",
+      "output": "DescribeAppReportOverviewTrendChartResponse",
+      "status": "online"
+    },
+    "DescribeAppUsageAnalysisTrendChart": {
+      "document": "This API is used to query the time-series data of a specified usage metric for a superapp within a specified time range.",
+      "input": "DescribeAppUsageAnalysisTrendChartRequest",
+      "name": "Queries time-series data of superapp usage metrics",
+      "output": "DescribeAppUsageAnalysisTrendChartResponse",
+      "status": "online"
+    },
     "DescribeApplication": {
       "document": "This API is used to query the superapp details.",
       "input": "DescribeApplicationRequest",
@@ -334,6 +376,13 @@
       "input": "DescribeApplicationSensitiveAPIListRequest",
       "name": "Queries a list of superapp sensitive APIs",
       "output": "DescribeApplicationSensitiveAPIListResponse",
+      "status": "online"
+    },
+    "DescribeApplicationUsageAnalysis": {
+      "document": "This API is used to query usage analytics for a specified superapp within a specified date range.",
+      "input": "DescribeApplicationUsageAnalysisRequest",
+      "name": "Queries superapp usage analytics",
+      "output": "DescribeApplicationUsageAnalysisResponse",
       "status": "online"
     },
     "DescribeGlobalDomainACL": {
@@ -1583,6 +1632,62 @@
       ],
       "usage": "out"
     },
+    "AdvertTrendChart": {
+      "document": "Response containing time-series data of ad metrics.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Number of ad clicks.</p>",
+          "example": "无",
+          "member": "AnalysisDataData",
+          "name": "ClicksNumber",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Effective cost per mille (eCPM), which is the estimated earnings per 1,000 ad impressions.</p>",
+          "example": "无",
+          "member": "AnalysisDataData",
+          "name": "ECPM",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Estimated earnings.</p>",
+          "example": "无",
+          "member": "AnalysisDataData",
+          "name": "EstimatedEarnings",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of ad impressions.</p>",
+          "example": "无",
+          "member": "AnalysisDataData",
+          "name": "Impressions",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of ad requests.</p>",
+          "example": "无",
+          "member": "AnalysisDataData",
+          "name": "RequestsNumber",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "AgeRatingItem": {
       "document": "Age rating information.",
       "members": [
@@ -1679,6 +1784,32 @@
           "member": "string",
           "name": "Number",
           "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "AnalysisDataData": {
+      "document": "Data point of an ad metric.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Date.</p><p>Format: YYYYMMDD.</p>",
+          "example": "20261024",
+          "member": "string",
+          "name": "DataTime",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Value of the metric on the specified date.</p>",
+          "example": "0",
+          "member": "string",
+          "name": "Number",
+          "output_required": true,
           "type": "string",
           "value_allowed_null": false
         }
@@ -5027,6 +5158,647 @@
       ],
       "type": "object"
     },
+    "DescribeAppAdvertChartRequest": {
+      "document": "DescribeAppAdvertChart request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Start date of the data to query.</p><p>Format: YYYYMMDD.</p>",
+          "example": "20261024",
+          "member": "string",
+          "name": "TimeBegin",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>End date of the data to query.</p><p>Format: YYYYMMDD.</p>",
+          "example": "20261030",
+          "member": "string",
+          "name": "TimeEnd",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Type of the ad units to query.</p><p>Valid values:</p><ul><li>1: Banner ad</li><li>2: Rewarded ad</li></ul><p>If you pass an empty string, data of all ad unit types is queried by default.</p>",
+          "example": "2",
+          "member": "string",
+          "name": "AdUnitType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Superapp IDs.</p><p>You can specify only one superapp ID per request.</p>",
+          "example": "[\"app-lkxf8wotjn\"]",
+          "member": "string",
+          "name": "ApplicationIds",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Mini program or mini game type.</p><p>Valid values:</p><ul><li>0: Mini program</li><li>1: Mini game</li><li>100: All.</li></ul>",
+          "example": "0",
+          "member": "int64",
+          "name": "MNPEngineType",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data type.</p><p>Valid values:</p><ul><li>1: Production data</li><li>0: Non-production data.</li></ul>",
+          "example": "1",
+          "member": "int64",
+          "name": "DataType",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Platform ID.</p>",
+          "example": "T08123WM5791733VNCZ",
+          "member": "string",
+          "name": "PlatformId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAppAdvertChartResponse": {
+      "document": "DescribeAppAdvertChart response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Response containing time-series data of ad metrics.</p>",
+          "example": "无",
+          "member": "AdvertTrendChart",
+          "name": "Data",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAppDeviceRankingRequest": {
+      "document": "DescribeAppDeviceRanking request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Superapp ID.</p>",
+          "example": "app-lkxf8wotjn",
+          "member": "string",
+          "name": "ApplicationId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Start date of the data to query.</p><p>Format is YYYYMMDD</p>",
+          "example": "20261001",
+          "member": "int64",
+          "name": "TimeBegin",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>End date of the data to query.</p><p>Format: YYYYMMDD.</p>",
+          "example": "20261030",
+          "member": "int64",
+          "name": "TimeEnd",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Mini program or mini game type.</p><p>Valid values:</p><ul><li>0: Mini program</li><li>1: Mini game</li><li>100: All.</li></ul>",
+          "example": "100",
+          "member": "int64",
+          "name": "MNPEngineType",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data type.</p><p>Valid values:</p><ul><li>1: Production data</li><li>0: Non-production data.</li></ul>",
+          "example": "1",
+          "member": "int64",
+          "name": "DataType",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Platform ID.</p>",
+          "example": "T08123WM5791733VNCZ",
+          "member": "string",
+          "name": "PlatformId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAppDeviceRankingResponse": {
+      "document": "DescribeAppDeviceRanking response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Response of the query for mini program and mini game rankings by device count.</p>",
+          "example": "无",
+          "member": "DescribeDeviceRankRes",
+          "name": "Data",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAppReportDetailRes": {
+      "document": "Response of the detailed superapp report data query.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>List of daily report data.</p>",
+          "example": "无",
+          "member": "DescribeAppReportDetailedData",
+          "name": "DataList",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total number of entries.</p>",
+          "example": "15",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "DescribeAppReportDetailedData": {
+      "document": "Detailed data of a superapp report.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Number of active devices.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "ActiveDeviceNum",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of valid ad impressions.</p>",
+          "example": "0",
+          "member": "string",
+          "name": "AdEffectiveShowNum",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Estimated ad earnings.</p>",
+          "example": "0.00",
+          "member": "string",
+          "name": "AdEstimatedIncome",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Start date of the data to query.</p><p>Format: YYYYMMDD.</p>",
+          "example": "2026-10-30",
+          "member": "string",
+          "name": "DataTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Average usage duration per user of mini games.</p>",
+          "example": "0",
+          "member": "string",
+          "name": "MNGAvgDuration",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of mini game launches.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "MNGOpenNum",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Average usage duration per user of mini programs.</p>",
+          "example": "0",
+          "member": "string",
+          "name": "MNPAvgDuration",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of mini program launches.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "MNPOpenNum",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of new devices.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "NewDeviceNum",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "DescribeAppReportDetailedDataRequest": {
+      "document": "DescribeAppReportDetailedData request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Superapp ID.</p>",
+          "example": "app-lkxf8wotjn",
+          "member": "string",
+          "name": "ApplicationId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Start date of the data to query.</p><p>Format: YYYYMMDD.</p>",
+          "example": "20261016",
+          "member": "int64",
+          "name": "TimeBegin",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>End date of the data to query.</p><p>Format: YYYYMMDD.</p>",
+          "example": "20261030",
+          "member": "int64",
+          "name": "TimeEnd",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Mini program or mini game type.</p><p>Valid values:</p><ul><li>0: Mini program</li><li>1: Mini game</li><li>100: All.</li></ul>",
+          "example": "100",
+          "member": "int64",
+          "name": "MNPEngineType",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data type.</p><p>Valid values:</p><ul><li>1: Production data</li><li>0: Non-production data.</li></ul>",
+          "example": "1",
+          "member": "int64",
+          "name": "DataType",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Pagination offset.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Offset",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Maximum number of entries to return per page.</p>",
+          "example": "10",
+          "member": "int64",
+          "name": "Limit",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Platform ID.</p>",
+          "example": "T08123WM5791733VNCZ",
+          "member": "string",
+          "name": "PlatformId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAppReportDetailedDataResponse": {
+      "document": "DescribeAppReportDetailedData response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Response of the detailed superapp report data query.</p>",
+          "example": "无",
+          "member": "DescribeAppReportDetailRes",
+          "name": "Data",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAppReportOverviewDataRequest": {
+      "document": "DescribeAppReportOverviewData request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Data type.</p><p>Valid values:</p><ul><li>1: Production data</li><li>0: Non-production data.</li></ul>",
+          "example": "1",
+          "member": "int64",
+          "name": "DataType",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Mini program or mini game type.</p><p>Valid values:</p><ul><li>0: Mini program</li><li>1: Mini game</li><li>100: All.</li></ul>",
+          "example": "0",
+          "member": "int64",
+          "name": "MNPEngineType",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of superapp IDs. The array can contain only one superapp ID.</p>",
+          "example": "[\"app-lkxf8wotjn\"]",
+          "member": "string",
+          "name": "ApplicationIds",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Platform ID.</p>",
+          "example": "T08123WM5791733VNCZ",
+          "member": "string",
+          "name": "PlatformId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAppReportOverviewDataRes": {
+      "document": "Response of the superapp overview API.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Number of monthly active users (MAU).</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "MAU",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of created mini programs and mini games.</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "MNPNum",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of released mini programs and mini games.</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "OnlineMNPNum",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "DescribeAppReportOverviewDataResponse": {
+      "document": "DescribeAppReportOverviewData response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Response of the superapp overview API.</p>",
+          "example": "无",
+          "member": "DescribeAppReportOverviewDataRes",
+          "name": "Data",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAppReportOverviewTrendChartRequest": {
+      "document": "DescribeAppReportOverviewTrendChart request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Report ID.</p><p>Valid value: mnp_data_analysis.</p>",
+          "example": "mnp_data_analysis",
+          "member": "string",
+          "name": "ReportId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>IDs of the metrics to query.</p><p>Valid values:</p><ul><li>app_overview_mau: Number of monthly active users (MAU)</li><li>app_overview_mnp_num: Number of created mini programs and mini games</li><li>app_overview_online_mnp_num: Number of released mini programs and mini games</li></ul><p>You can specify only one value per request.</p>",
+          "example": "[\"app_overview_mnp_num\"]",
+          "member": "string",
+          "name": "IndexIds",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data query parameters. You must Base64-encode this parameter before passing it.</p><p>Example before Base64 encoding: {&quot;MNPEngineType&quot;:100,&quot;DataType&quot;:1}</p>",
+          "example": "eyJNTlBFbmdpbmVUeXBlIjowLCJEYXRhVHlwZSI6MX0=",
+          "member": "string",
+          "name": "QueryData",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Superapp ID.</p><p>You can specify only one superapp ID per request.</p>",
+          "example": "[\"app-lkxf8wotjn\"]",
+          "member": "string",
+          "name": "ApplicationIds",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Platform ID.</p>",
+          "example": "T08123WM5791733VNCZ",
+          "member": "string",
+          "name": "PlatformId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAppReportOverviewTrendChartResponse": {
+      "document": "DescribeAppReportOverviewTrendChart response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Common response of data report queries.</p>",
+          "example": "无",
+          "member": "ReportDataResult",
+          "name": "Data",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAppUsageAnalysisTrendChartRequest": {
+      "document": "DescribeAppUsageAnalysisTrendChart request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Report ID.</p><p>Set this parameter to mnp_data_analysis.</p>",
+          "example": "mnp_data_analysis",
+          "member": "string",
+          "name": "ReportId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>IDs of the metrics to query.</p><p>Valid values:</p><ul><li>app_active_device_num_v2: Number of active devices</li><li>app_new_device_num_v2: Number of new devices</li><li>app_open_num: Number of mini program and mini game launches</li><li>app_avg_user_visit_duration: Average usage duration per user</li></ul><p>You can specify only one metric ID per request.</p>",
+          "example": "[\"app_open_num\"]",
+          "member": "string",
+          "name": "IndexIds",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Query conditions. Convert the query conditions from JSON format to a Base64-encoded string before you pass them in.</p><p>Example of the query conditions before Base64 encoding: {&quot;BeginDate&quot;:&quot;20261027&quot;,&quot;EndDate&quot;:&quot;20261102&quot;,&quot;MNPEngineType&quot;:100,&quot;DataType&quot;:1}</p>",
+          "example": "eyJCZWdpbkRhdGUiOiIyMDI2MTAyNCIsIkVuZERhdGUiOiIyMDI2MTAzMCIsIk1OUEVuZ2luZVR5cGUiOjAsIkRhdGFUeXBlIjoxfQ==",
+          "member": "string",
+          "name": "QueryData",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Superapp IDs.</p><p>You can specify only one superapp ID per request.</p>",
+          "example": "[\"app-lkxf8wotjn\"]",
+          "member": "string",
+          "name": "ApplicationIds",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Platform ID.</p>",
+          "example": "T08123WM5791733VNCZ",
+          "member": "string",
+          "name": "PlatformId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAppUsageAnalysisTrendChartResponse": {
+      "document": "DescribeAppUsageAnalysisTrendChart response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Common response of data report queries.</p><p>Base64-encoded result data.</p>",
+          "example": "无",
+          "member": "ReportDataResult",
+          "name": "Data",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeApplicationConfigFileRequest": {
       "document": "DescribeApplicationConfigFile request structure.",
       "members": [
@@ -6205,6 +6977,245 @@
         }
       ],
       "type": "object"
+    },
+    "DescribeApplicationUsageAnalysisRequest": {
+      "document": "DescribeApplicationUsageAnalysis request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Superapp ID.</p>",
+          "example": "app-lkxf8wotjn",
+          "member": "string",
+          "name": "ApplicationID",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Start date of the data to query.</p><p>Format: YYYYMMDD.</p>",
+          "example": "20261024",
+          "member": "string",
+          "name": "StartDate",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>End date of the data to query.</p><p>Format: YYYYMMDD.</p>",
+          "example": "20261030",
+          "member": "string",
+          "name": "EndDate",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Mini program or mini game type.</p><p>Valid values:</p><ul><li>0: Mini program</li><li>1: Mini game</li><li>100: All.</li></ul>",
+          "example": "0",
+          "member": "int64",
+          "name": "MNPEngineType",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data type.</p><p>Valid values:</p><ul><li>1: Production data</li><li>0: Non-production data.</li></ul>",
+          "example": "1",
+          "member": "int64",
+          "name": "DataType",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Type of the ad units to query.</p><p>Valid values:</p><ul><li>1: Banner ad</li><li>2: Rewarded ad</li></ul><p>If you pass an empty string, data of all ad unit types is queried by default.</p>",
+          "example": "1",
+          "member": "string",
+          "name": "AdUnitType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Platform ID.</p>",
+          "example": "T08123WM5791733VNCZ",
+          "member": "string",
+          "name": "PlatformId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeApplicationUsageAnalysisRes": {
+      "document": "Response of the superapp usage analytics query.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Number of active users.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "ActiveUsers",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of new devices.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "NewUsers",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of mini program launches.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "StartsNums",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Average usage duration per user.</p>",
+          "example": "0",
+          "member": "string",
+          "name": "AvgUsageDuration",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of valid ad impressions.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "AdvertImpressions",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Estimated ad earnings.</p>",
+          "example": "0.00",
+          "member": "string",
+          "name": "AdvertEstimatedEarnings",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "DescribeApplicationUsageAnalysisResponse": {
+      "document": "DescribeApplicationUsageAnalysis response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Response of the superapp usage analytics query.</p>",
+          "example": "无",
+          "member": "DescribeApplicationUsageAnalysisRes",
+          "name": "Data",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDeviceRankData": {
+      "document": "Entry in the device ranking of a superapp.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Number of active devices.</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "DeviceNum",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Mini program or mini game type.</p><p>Valid values:</p><ul><li>0: Mini program</li><li>1: Mini game</li><li>100: All.</li></ul>",
+          "example": "0",
+          "member": "int64",
+          "name": "MNPEngineType",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Mini program appid.</p>",
+          "example": "mpp2l8er8m02rzr0",
+          "member": "string",
+          "name": "MNPId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Mini program name.</p>",
+          "example": "小程序_test",
+          "member": "string",
+          "name": "MNPName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Rank.</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "Rank",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "DescribeDeviceRankRes": {
+      "document": "Response of the query for mini program and mini game rankings by device count.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Rankings by number of active devices.</p>",
+          "example": "无",
+          "member": "DescribeDeviceRankData",
+          "name": "ActiveDeviceRank",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Rankings by number of new devices.</p>",
+          "example": "无",
+          "member": "DescribeDeviceRankData",
+          "name": "NewDeviceRank",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
     },
     "DescribeDomainInfoParam": {
       "document": "Response parameters for querying domain information.",
@@ -19857,12 +20868,12 @@
       "type": "object"
     },
     "ReportDataResult": {
-      "document": "General response for data query reports.",
+      "document": "Common response of data report queries.",
       "members": [
         {
           "disabled": false,
-          "document": "Result data in Base64 encoding.",
-          "example": "",
+          "document": "<p>Base64-encoded result data.</p>",
+          "example": "W1siMjAyNjEwMjciLCIwIl0sWyIyMDI2MTAyOCIsIjAiXSxbIjIwMjYxMDI5IiwiMCJdLFsiMjAyNjEwMzAiLCIwIl0sWyIyMDI2MTAzMSIsIjAiXSxbIjIwMjYxMTAxIiwiMCJdLFsiMjAyNjExMDIiLCIwIl1d",
           "member": "string",
           "name": "DataResult",
           "output_required": true,
@@ -19871,8 +20882,8 @@
         },
         {
           "disabled": false,
-          "document": "Executed SQL.\nNote: This field may return null, indicating that no valid values can be obtained.",
-          "example": "",
+          "document": "<p>Executed SQL statement.</p>",
+          "example": "select",
           "member": "string",
           "name": "ExecSql",
           "output_required": false,
@@ -19881,8 +20892,8 @@
         },
         {
           "disabled": false,
-          "document": "Execution time.\nNote: This field may return null, indicating that no valid values can be obtained.",
-          "example": "",
+          "document": "<p>Execution duration, in milliseconds.</p>",
+          "example": "0",
           "member": "int64",
           "name": "ExecTime",
           "output_required": false,
@@ -19891,8 +20902,8 @@
         },
         {
           "disabled": false,
-          "document": "Query index ID.\nNote: This field may return null, indicating that no valid values can be obtained.",
-          "example": "",
+          "document": "<p>Metric ID.</p>",
+          "example": "app_open_num",
           "member": "string",
           "name": "IndexId",
           "output_required": false,

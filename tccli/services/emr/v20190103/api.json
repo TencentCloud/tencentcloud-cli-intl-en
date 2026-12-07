@@ -7921,7 +7921,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>AZ ID. For more information, see https://document.capi.woa.com/document/api/1605/76892.</p>",
+          "document": "<p>AZ Id. You can query relevant information through the <a href=\"https://www.tencentcloud.com/document/product/1596/77929?from_cn_redirect=1\">list of AZs</a>.</p>",
           "example": "100003",
           "member": "int64",
           "name": "ZoneId",
@@ -7988,6 +7988,15 @@
           "example": "emr-cr-xxxxx",
           "member": "string",
           "name": "ComputeResourceId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>EMR resource node type</p><p>Valid values:</p><ul><li>common: common node</li><li>native: native node</li></ul>",
+          "example": "native",
+          "member": "string",
+          "name": "NativeNodeType",
           "required": false,
           "type": "string"
         }

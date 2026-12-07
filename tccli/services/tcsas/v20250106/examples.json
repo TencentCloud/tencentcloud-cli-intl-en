@@ -336,6 +336,54 @@
         "title": "Demo"
       }
     ],
+    "DescribeAppAdvertChart": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tcsas.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAppAdvertChart\n<Common request parameters>\n\n{\n    \"TimeBegin\": \"20261024\",\n    \"TimeEnd\": \"20261030\",\n    \"AdUnitType\": \"2\",\n    \"ApplicationIds\": [\n        \"app-lkxf8wotjn\"\n    ],\n    \"MNPEngineType\": 0,\n    \"DataType\": 1,\n    \"PlatformId\": \"T08123WM5791733VNCZ\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"ClicksNumber\": [\n                {\n                    \"DataTime\": \"20261024\",\n                    \"Number\": \"0\"\n                }\n            ],\n            \"ECPM\": [\n                {\n                    \"DataTime\": \"20261024\",\n                    \"Number\": \"0\"\n                }\n            ],\n            \"EstimatedEarnings\": [\n                {\n                    \"DataTime\": \"20261024\",\n                    \"Number\": \"0\"\n                }\n            ],\n            \"Impressions\": [\n                {\n                    \"DataTime\": \"20261024\",\n                    \"Number\": \"0\"\n                }\n            ],\n            \"RequestsNumber\": [\n                {\n                    \"DataTime\": \"20261024\",\n                    \"Number\": \"0\"\n                }\n            ]\n        },\n        \"RequestId\": \"f9006509-2f99-4b68-a074-840f8c21c71f\"\n    }\n}",
+        "title": "Example of advertising revenue trend chart query"
+      }
+    ],
+    "DescribeAppDeviceRanking": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tcsas.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAppDeviceRanking\n<Common request parameters>\n\n{\n    \"ApplicationId\": \"app-lkxf8wotjn\",\n    \"TimeBegin\": 20261001,\n    \"TimeEnd\": 20261030,\n    \"MNPEngineType\": 100,\n    \"DataType\": 1,\n    \"PlatformId\": \"T08123WM5791733VNCZ\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"ActiveDeviceRank\": [\n                {\n                    \"DeviceNum\": 1,\n                    \"MNPEngineType\": 0,\n                    \"MNPId\": \"mpp2l8er8m02rzr0\",\n                    \"MNPName\": \"mini program_test\",\n                    \"Rank\": 1\n                }\n            ],\n            \"NewDeviceRank\": [\n                {\n                    \"DeviceNum\": 1,\n                    \"MNPEngineType\": 0,\n                    \"MNPId\": \"mpp2l8er8m02rzr0\",\n                    \"MNPName\": \"mini program_test\",\n                    \"Rank\": 1\n                }\n            ]\n        },\n        \"RequestId\": \"8b9c0b46-b078-4603-a8d3-a3d626850056\"\n    }\n}",
+        "title": "Example of active device ranking query"
+      }
+    ],
+    "DescribeAppReportDetailedData": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tcsas.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAppReportDetailedData\n<Common request parameters>\n\n{\n    \"ApplicationId\": \"app-lkxf8wotjn\",\n    \"TimeBegin\": 20261016,\n    \"TimeEnd\": 20261030,\n    \"MNPEngineType\": 100,\n    \"DataType\": 1,\n    \"Offset\": 0,\n    \"Limit\": 10,\n    \"PlatformId\": \"T08123WM5791733VNCZ\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"DataList\": [\n                {\n                    \"ActiveDeviceNum\": 0,\n                    \"AdEffectiveShowNum\": \"0\",\n                    \"AdEstimatedIncome\": \"0.00\",\n                    \"DataTime\": \"2026-10-30\",\n                    \"MNGAvgDuration\": \"0\",\n                    \"MNGOpenNum\": 0,\n                    \"MNPAvgDuration\": \"0\",\n                    \"MNPOpenNum\": 0,\n                    \"NewDeviceNum\": 0\n                }\n            ],\n            \"TotalCount\": 15\n        },\n        \"RequestId\": \"d34b0dae-0c24-4505-ae02-e350509b7d57\"\n    }\n}",
+        "title": "Example of application detailed data query"
+      }
+    ],
+    "DescribeAppReportOverviewData": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tcsas.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAppReportOverviewData\n<Common request parameters>\n\n{\n    \"DataType\": 1,\n    \"MNPEngineType\": 0,\n    \"ApplicationIds\": [\n        \"app-lkxf8wotjn\"\n    ],\n    \"PlatformId\": \"T08123WM5791733VNCZ\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"MAU\": 1,\n            \"MNPNum\": 1,\n            \"OnlineMNPNum\": 1\n        },\n        \"RequestId\": \"7f1359ee-c6c9-48d5-93ea-24ba6c9ae18a\"\n    }\n}",
+        "title": "Example of API call for application overview"
+      }
+    ],
+    "DescribeAppReportOverviewTrendChart": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tcsas.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAppReportOverviewTrendChart\n<Common request parameters>\n\n{\n    \"ReportId\": \"mnp_data_analysis\",\n    \"IndexIds\": [\n        \"app_overview_mnp_num\"\n    ],\n    \"QueryData\": \"eyJNTlBFbmdpbmVUeXBlIjowLCJEYXRhVHlwZSI6MX0=\",\n    \"ApplicationIds\": [\n        \"app-lkxf8wotjn\"\n    ],\n    \"PlatformId\": \"T08123WM5791733VNCZ\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": [\n            {\n                \"DataResult\": \"W1siMjAyNTExIiwiMCJdLFsiMjAyNTEyIiwiMCJdLFsiMjAyNjAxIiwiMCJdLFsiMjAyNjAyIiwiMSJdLFsiMjAyNjAzIiwiMSJdLFsiMjAyNjA0IiwiMSJdLFsiMjAyNjA1IiwiMSJdLFsiMjAyNjA2IiwiMSJdLFsiMjAyNjA3IiwiMSJdLFsiMjAyNjA4IiwiMSJdLFsiMjAyNjA5IiwiMSJdLFsiMjAyNjEwIiwiMSJdXQ==\",\n                \"ExecSql\": \"\",\n                \"ExecTime\": 0,\n                \"IndexId\": \"app_overview_mnp_num\"\n            }\n        ],\n        \"RequestId\": \"1199326c-a7d4-48d0-8fdf-ba70569d9c15\"\n    }\n}",
+        "title": "Example of application overview data query"
+      }
+    ],
+    "DescribeAppUsageAnalysisTrendChart": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tcsas.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAppUsageAnalysisTrendChart\n<Common request parameters>\n\n{\n    \"ReportId\": \"mnp_data_analysis\",\n    \"IndexIds\": [\n        \"app_open_num\"\n    ],\n    \"QueryData\": \"eyJCZWdpbkRhdGUiOiIyMDI2MTAyNCIsIkVuZERhdGUiOiIyMDI2MTAzMCIsIk1OUEVuZ2luZVR5cGUiOjAsIkRhdGFUeXBlIjoxfQ==\",\n    \"ApplicationIds\": [\n        \"app-lkxf8wotjn\"\n    ],\n    \"PlatformId\": \"T08123WM5791733VNCZ\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": [\n            {\n                \"DataResult\": \"W1siMjAyNjEwMjQiLCIwIl0sWyIyMDI2MTAyNSIsIjAiXSxbIjIwMjYxMDI2IiwiMCJdLFsiMjAyNjEwMjciLCIwIl0sWyIyMDI2MTAyOCIsIjAiXSxbIjIwMjYxMDI5IiwiMCJdLFsiMjAyNjEwMzAiLCIwIl1d\",\n                \"ExecSql\": \"\",\n                \"ExecTime\": 0,\n                \"IndexId\": \"app_open_num\"\n            }\n        ],\n        \"RequestId\": \"52c13914-ca5f-426b-ab4c-b777df35f4fe\"\n    }\n}",
+        "title": "Example of application usage analysis query results"
+      }
+    ],
     "DescribeApplication": [
       {
         "document": "",
@@ -382,6 +430,14 @@
         "input": "POST / HTTP/1.1\nHost: tcsas.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeApplicationSensitiveAPIList\n<Common request parameters>\n\n{\n    \"Limit\": 30,\n    \"Offset\": 0,\n    \"Keyword\": \"testState\",\n    \"ApplicationId\": \"app-cc6g35711m\",\n    \"TeamId\": \"3686677859\",\n    \"PlatformId\": \"T04257DS9431720WTAG\"\n}",
         "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"TotalCount\": 1,\n            \"DataList\": [\n                {\n                    \"APIId\": \"api-rj2b08c8cang07nb\",\n                    \"APIName\": \"testState\",\n                    \"APIMethod\": \"testState\",\n                    \"APIDesc\": \"testState\",\n                    \"ApplicationId\": \"app-cc6g35711m\",\n                    \"ApplicationName\": \"autotest_app\",\n                    \"ApplicationLogo\": \"https://127.0.0.1/T04257DS9431720WTAG/console/20240802112441-cf9ba6bd4c.png\",\n                    \"TeamId\": \"3686677859\",\n                    \"TeamName\": \"autotest_app_team\",\n                    \"CreateUser\": \"800001208871\",\n                    \"CreateTime\": \"1724245061\",\n                    \"UpdateUser\": \"800001208871\",\n                    \"UpdateTime\": \"1724245061\",\n                    \"APIType\": 2,\n                    \"Status\": 0\n                }\n            ]\n        },\n        \"RequestId\": \"66d355a2-7ece-49ce-acf0-1ec070da324b\"\n    }\n}",
         "title": "DescribeApplicationSensitiveAPIList"
+      }
+    ],
+    "DescribeApplicationUsageAnalysis": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tcsas.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeApplicationUsageAnalysis\n<Common request parameters>\n\n{\n    \"ApplicationID\": \"app-lkxf8wotjn\",\n    \"StartDate\": \"20261024\",\n    \"EndDate\": \"20261030\",\n    \"MNPEngineType\": 0,\n    \"DataType\": 1,\n    \"AdUnitType\": \"1\",\n    \"PlatformId\": \"T08123WM5791733VNCZ\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"ActiveUsers\": 0,\n            \"AdvertEstimatedEarnings\": \"0.00\",\n            \"AdvertImpressions\": 0,\n            \"AvgUsageDuration\": \"0\",\n            \"NewUsers\": 0,\n            \"StartsNums\": 0\n        },\n        \"RequestId\": \"7c04561a-54f9-40f7-b73e-f2be8f51b863\"\n    }\n}",
+        "title": "Querying Usage Analytics Data of a Superapp"
       }
     ],
     "DescribeGlobalDomainACL": [

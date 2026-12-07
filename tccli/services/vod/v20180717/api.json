@@ -1611,9 +1611,9 @@
       "status": "online"
     },
     "SearchMediaBySemantics": {
-      "document": "Use natural language to conduct semantic search on media.",
+      "document": "This API is used to perform semantic search on media using natural language.",
       "input": "SearchMediaBySemanticsRequest",
-      "name": "Searches for media by semantic search",
+      "name": "Searches media by semantics",
       "output": "SearchMediaBySemanticsResponse",
       "status": "online"
     },
@@ -1699,6 +1699,13 @@
       "input": "VerifyDomainRecordRequest",
       "name": "Verifies domain name resolution",
       "output": "VerifyDomainRecordResponse",
+      "status": "online"
+    },
+    "VideoDepthEstimation": {
+      "document": "This API is used to estimate the depth of a video. It takes a video as input and outputs a grayscale depth video, where white indicates near and black indicates far. The depth values are relative depths normalized within a single video. The output storage is controlled by OutputConfig, and the default temporary storage expires after 7 days. After the task is submitted successfully, a task ID is returned, and the result can be queried through DescribeTaskDetail.",
+      "input": "VideoDepthEstimationRequest",
+      "name": "Estimates video depth",
+      "output": "VideoDepthEstimationResponse",
       "status": "online"
     }
   },
@@ -4367,7 +4374,7 @@
         {
           "disabled": false,
           "document": "Result set of speech keyword recognition.\n<font color=red>Note</font>: This list can only display up to the first 100 elements. To obtain the complete result, get it from the file corresponding to ResultSetFileUrl.",
-          "example": "null",
+          "example": "无",
           "member": "AiRecognitionTaskAsrWordsResultItem",
           "name": "ResultSet",
           "required": true,
@@ -4377,7 +4384,7 @@
         {
           "disabled": false,
           "document": "URL of the speech keyword recognition result set file. The content of the file is in JSON format, and its data structure is consistent with the fields of ResultSet. (The file is not retained permanently. It will be deleted after reaching ResultSetFileUrlExpireTime.)",
-          "example": "htttp://12xxx",
+          "example": "http://12xxx",
           "member": "string",
           "name": "ResultSetFileUrl",
           "required": true,
@@ -8122,7 +8129,7 @@
         {
           "disabled": false,
           "document": "<p>Expiry date of the output file. The file will be deleted after this time. It is permanent with no expiration by default. The format is based on ISO 8601. For details, see <a href=\"https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I\">ISO date format description</a>.</p>",
-          "example": "0000-00-00T00:00:00Z",
+          "example": "2026-05-14T09:19:59Z",
           "member": "string",
           "name": "ExpireTime",
           "output_required": false,
@@ -10683,6 +10690,16 @@
           "name": "ProcedureTaskIds",
           "output_required": true,
           "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Input video duration.</p>",
+          "example": "5",
+          "member": "uint64",
+          "name": "TotalInputVideoDuration",
+          "output_required": false,
+          "type": "int",
           "value_allowed_null": false
         },
         {
@@ -19399,7 +19416,7 @@
         },
         {
           "disabled": false,
-          "document": "String encoded from the material image in [Base64](https://tools.ietf.org/html/rfc4648). Only jpeg and png image formats are supported. Array length limit: 5 images.\nNote: The image must be a single portrait with clear facial features, with pixels not less than 200×200.",
+          "document": "String encoded from the material image in [Base64](https://tools.ietf.org/html/rfc4648). Only jpeg and png image formats are supported. Array length limit: 5 images.\nNote: The image must be a single portrait with clear facial features, with pixels not less than 200*200.",
           "example": "[\"b64abcdefg\"]",
           "member": "string",
           "name": "FaceContents",
@@ -23784,7 +23801,7 @@
         },
         {
           "disabled": false,
-          "document": "User's located region. When Area is Chinese Mainland, the value is the following region information. When Area is other values, the Districts parameter is ignored.\n<li>Beijing: Beijing.</li>\n<li>Inner Mongolia: Inner Mongolia.</li>\n<li>Shanxi: Shanxi.</li>\n<li>Hebei: Hebei.</li>\n<li>Tianjin: Tianjin.</li>\n<li>Ningxia: Ningxia.</li>\n<li>Shaanxi: Shaanxi.</li>\n<li>Gansu: Gansu.</li>\n<li>Qinghai: Qinghai.</li>\n<li>Xinjiang: Xinjiang.</li>\n<li>Heilongjiang: Heilongjiang.</li>\n<li>Jilin: Jilin.</li>\n<li>Liaoning: Liaoning.</li>\n<li>Fujian: Fujian.</li>\n<li>Jiangsu: Jiangsu.</li>\n<li>Anhui: Anhui.</li>\n<li>Shandong: Shandong.</li>\n<li>Shanghai: Shanghai.</li>\n<li>Zhejiang: Zhejiang.</li>\n<li>Henan: Henan.</li>\n<li>Hubei: Hubei.</li>\n<li>Jiangxi: Jiangxi.</li>\n<li>Hu’nan: Hunan.</li>\n<li>Guizhou: Guizhou.</li>\n<li>Yunnan: Yunnan.</li>\n<li>Chongqing: Chongqing.</li>\n<li>Sichuan: Sichuan.</li>\n<li>Xizang: Tibet.</li>\n<li>Guangdong: Guangdong.</li>\n<li>Guangxi: Guangxi.</li>\n<li>Hainan: Hainan.</li>\n<li>Hong Kong, Macao and Taiwan: Hong Kong (China), Macao (China), and Taiwan (China).</li>\n<li>Outside Chinese Mainland: overseas.</li>\n<li>Other: Other.</li>",
+          "document": "User's located region. When Area is Chinese Mainland, the value is the following region information. When Area is other values, the Districts parameter is ignored.\n<li>Beijing: Beijing.</li>\n<li>Inner Mongolia: Inner Mongolia.</li>\n<li>Shanxi: Shanxi.</li>\n<li>Hebei: Hebei.</li>\n<li>Tianjin: Tianjin.</li>\n<li>Ningxia: Ningxia.</li>\n<li>Shaanxi: Shaanxi.</li>\n<li>Gansu: Gansu.</li>\n<li>Qinghai: Qinghai.</li>\n<li>Xinjiang: Xinjiang.</li>\n<li>Heilongjiang: Heilongjiang.</li>\n<li>Jilin: Jilin.</li>\n<li>Liaoning: Liaoning.</li>\n<li>Fujian: Fujian.</li>\n<li>Jiangsu: Jiangsu.</li>\n<li>Anhui: Anhui.</li>\n<li>Shandong: Shandong.</li>\n<li>Shanghai: Shanghai.</li>\n<li>Zhejiang: Zhejiang.</li>\n<li>Henan: Henan.</li>\n<li>Hubei: Hubei.</li>\n<li>Jiangxi: Jiangxi.</li>\n<li>Hu'nan: Hunan.</li>\n<li>Guizhou: Guizhou.</li>\n<li>Yunnan: Yunnan.</li>\n<li>Chongqing: Chongqing.</li>\n<li>Sichuan: Sichuan.</li>\n<li>Xizang: Tibet.</li>\n<li>Guangdong: Guangdong.</li>\n<li>Guangxi: Guangxi.</li>\n<li>Hainan: Hainan.</li>\n<li>Hong Kong, Macao and Taiwan: Hong Kong (China), Macao (China), and Taiwan (China).</li>\n<li>Outside Chinese Mainland: overseas.</li>\n<li>Other: Other.</li>",
           "example": "[\"Beijing\", \"Shanxi\"]",
           "member": "string",
           "name": "Districts",
@@ -28419,7 +28436,7 @@
         {
           "disabled": false,
           "document": "<p>Extended parameters in the format of a JSON string.</p>",
-          "example": "{\"name\": \"abc\"}",
+          "example": "{\"auto_generate_text\":true}",
           "member": "string",
           "name": "ExtParam",
           "required": false,
@@ -33218,11 +33235,11 @@
       "usage": "in"
     },
     "ImageWatermarkInputForUpdate": {
-      "document": "Input parameters of an image watermark template",
+      "document": "Input parameters of the image watermark template",
       "members": [
         {
           "disabled": false,
-          "document": "Base64-encoded string (https://tools.ietf.org/html/rfc4648) of the watermark image. Supports jpeg and png image formats.",
+          "document": "Base64-encoded string (https://tools.ietf.org/html/rfc4648) of the watermark image. jpeg and png image formats are supported.",
           "example": "12ab",
           "member": "string",
           "name": "ImageContent",
@@ -33244,7 +33261,7 @@
         },
         {
           "disabled": false,
-          "document": "Height of a watermark, supporting two formats: % and px.\n<li>If a string ends with %, it indicates that the `Height` of a watermark is a percentage of a video's height. For example, `10%` means that `Height` is 10% of a video's height.</li>\n<li>If a string ends with px, it means the watermark Height is in pixels. For example, 100px means the Height is 100 pixels. Value range: 0 or [8, 4096].</li>",
+          "document": "Height of the watermark. Supports two formats: % and px.\n<li>If a string ends with %, it indicates that the `Height` of a watermark is a percentage of a video's height. For example, `10%` means that `Height` is 10% of a video's height.</li>\n<li>If a string ends with px, it means the watermark Height is in pixels. For example, 100px means the Height is 100 pixels. Value range: 0 or [8, 4096].</li>",
           "example": "10px",
           "member": "string",
           "name": "Height",
@@ -33255,7 +33272,7 @@
         },
         {
           "disabled": false,
-          "document": "Watermark repeat type. Usage scenario: the watermark is a dynamic image. Value range:\n<li>once: The dynamic watermark no longer appears after it is finished playing;</li>\n<li>repeat_last_frame: After the watermark finished playing, stay on the last frame;</li>\n<li>repeat: The watermark loops until the video ends.</li>",
+          "document": "Watermark repeat type. Usage scenario: the watermark is a dynamic image. Value range:\n<li>once: The dynamic watermark will no longer appear after it has finished playing;</li>\n<li>repeat_last_frame: After the watermark finishes playing, stay on the last frame;</li>\n<li>repeat: Watermark loops until the video ends.</li>",
           "example": "once",
           "member": "string",
           "name": "RepeatType",
@@ -53274,8 +53291,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p><b>Video-on-demand (VOD) <a href=\"https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1\">application</a> ID. For customers who activate on-demand services from December 25, 2023, if they access resources in on-demand applications (whether the default application or a newly created application), this field must be filled with the app ID.</b></p>",
-          "example": "1500035838",
+          "document": "<p><b>VOD <a href=\"https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1\">application</a> ID. Customers who activate VOD on or after December 25, 2023 must set this field to the application ID when accessing resources in a VOD application (whether the default application or a newly created application).</b></p>",
+          "example": "1000000000",
           "member": "uint64",
           "name": "SubAppId",
           "required": true,
@@ -53283,16 +53300,34 @@
         },
         {
           "disabled": false,
-          "document": "<p>Content to search</p>",
+          "document": "<p>Content to search for</p>",
           "example": "包含夕阳的海边视频",
           "member": "string",
           "name": "Text",
-          "required": true,
+          "required": false,
           "type": "string"
         },
         {
           "disabled": false,
-          "document": "<p>Knowledge base ID. If left empty, the default knowledge base will be used</p>",
+          "document": "<p>Image FileId to search for.</p><p>Input restriction: The media asset must be of the <strong>image</strong> type, and this parameter, <code>Text</code>, and <code>Url</code> are <strong>mutually exclusive and only one of them can be specified</strong>.</p>",
+          "example": "9****************1",
+          "member": "string",
+          "name": "FileId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Image Url to search for.</p><p>Input restriction: The Url must point to an <strong>image</strong>, and this parameter, <code>Text</code>, and <code>FileId</code> are <strong>mutually exclusive and only one of them can be specified</strong>.</p>",
+          "example": "https://******************.cos.ap-shanghai.myqcloud.com/***********.png",
+          "member": "string",
+          "name": "Url",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Knowledge base ID. If this parameter is left empty, the default knowledge base is used.</p>",
           "example": "kb-**********",
           "member": "string",
           "name": "KnowledgeBaseId",
@@ -53301,7 +53336,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Number of returned records. Default value: 20.</p><p>Value range: [1, 100]</p>",
+          "document": "<p>Number of records to return. Default value: 20.</p><p>Value range: [1, 100]</p>",
           "example": "10",
           "member": "uint64",
           "name": "Limit",
@@ -53310,7 +53345,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>File type. Match any element in the collection: <li>Video: video file</li> <li>Audio: audio file</li> <li>Image: image file</li></p>",
+          "document": "<p>File type. Match any element in the set: <li>Video: video file</li> <li>Audio: audio file</li> <li>Image: image file</li></p>",
           "example": "[\"Video\"]",
           "member": "string",
           "name": "Categories",
@@ -53319,7 +53354,16 @@
         },
         {
           "disabled": false,
-          "document": "<p>Tag set, match any element in the collection.</p><p>Input parameter limits: Single tag length limit: 32 characters. Array length limit: 16.</p>",
+          "document": "<p>Set of category IDs. Match the categories with the specified IDs and all their subcategories.</p><li>Array length limit: 10.</li>",
+          "example": "[546779]",
+          "member": "int64",
+          "name": "ClassIds",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Set of tags. Match any element in the set.</p><p>Input restriction: Length limit of a single tag: 32 characters. Array length limit: 16.</p>",
           "example": "[\"Sports\", \"Food\"]",
           "member": "string",
           "name": "Tags",
@@ -53328,7 +53372,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Collection of people, matching recording clips where all input people appear</p><p>Input limit: array length limit: 16</p>",
+          "document": "<p>Set of persons. Match segments where all the specified persons appear.</p><p>Input restriction: Array length limit: 16</p>",
           "example": "[\"张三\"]",
           "member": "string",
           "name": "Persons",
@@ -53337,7 +53381,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Task type to search. Optional values: </p><ul><li>AiAnalysis.DescriptionTask </li><li>SmartSubtitle.AsrFullTextTask</li></ul>",
+          "document": "<p>Type of task to search for. Valid values:</p><ul><li>AiAnalysis.DescriptionTask </li><li>SmartSubtitle.AsrFullTextTask</li></ul>",
           "example": "[\"AiAnalysis.DescriptionTask \"]",
           "member": "string",
           "name": "TaskTypes",
@@ -53352,7 +53396,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>Media list.</p>",
+          "document": "<p>List of media.</p>",
           "example": "无",
           "member": "SemanticsSearchResult",
           "name": "SearchResults",
@@ -53741,7 +53785,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>Media file unique identifier ID.</p>",
+          "document": "<p>Unique ID of the media file.</p>",
           "example": "327083******3604148",
           "member": "string",
           "name": "FileId",
@@ -53751,7 +53795,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Title generated by Intelligent Media Assets for the current clip</p>",
+          "document": "<p>Title generated by smart media asset for the current segment.</p>",
           "example": "腾讯云数智未来：与伙伴共建健康生态，以智为帆乘风破浪",
           "member": "string",
           "name": "Title",
@@ -53761,7 +53805,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Score of the video in this retrieval. A higher score indicates greater similarity to the retrieval value. Value ranges from 0 to 1.</p>",
+          "document": "<p>Score of the video in this search. A higher score indicates higher similarity to the search value. Value range: [0,1].</p>",
           "example": "0.8",
           "member": "float",
           "name": "Score",
@@ -53771,7 +53815,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Start time of the video clip, unit: seconds</p>",
+          "document": "<p>Start time of the video segment, in seconds.</p>",
           "example": "10.0",
           "member": "float",
           "name": "StartTimeOffset",
@@ -53781,7 +53825,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>End time of the video segment, unit: seconds</p>",
+          "document": "<p>End time of the video segment, in seconds.</p>",
           "example": "20.0",
           "member": "float",
           "name": "EndTimeOffset",
@@ -54934,7 +54978,7 @@
         {
           "disabled": false,
           "document": "Start time of the time interval where the data resides, using [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I). For example, when the time granularity is day, 2018-12-01T00:00:00+08:00 means the interval from December 1, 2018 (inclusive) to December 2, 2018 (exclusive).\n<li>For hour-level data, 2019-08-22T00:00:00+08:00 refers to the stats from 0:00 to 1:00 on August 22, 2019.</li>\n<li>When representing day-level data, 2019-08-22T00:00:00+08:00 refers to the stats for 2019-08-22.</li>",
-          "example": "\t2020-09-07T00:00:00+08:00",
+          "example": "2020-09-07T00:00:00+08:00",
           "member": "string",
           "name": "Time",
           "output_required": true,
@@ -55595,11 +55639,11 @@
       "usage": "both"
     },
     "SvgWatermarkInputForUpdate": {
-      "document": "SVG watermark template input parameters.",
+      "document": "Input parameters of the SVG watermark template",
       "members": [
         {
           "disabled": false,
-          "document": "Width of a watermark, supporting six formats: px, %, W%, H%, S%, and L%.\n<li>If a string ends with px, it means the watermark Width is in pixels. For example, 100px means the Width is 100 pixels. If 0px is entered and\nWhen Height is not 0px, it means the width of the watermark is proportionally scaled based on the original SVG image. When both Width and Height are set to 0px, it means the width of the watermark is the width of the original SVG image.</li>\n<li>If a string ends with W%, it indicates that the `Width` of a watermark is a percentage of a video's width. For example, `10W%` means that `Width` is 10% of a video's width.</li>\n<li>If a string ends with H%, it indicates that the `Width` of a watermark is a percentage of a video's height. For example, `10H%` means that `Width` is 10% of a video's height.</li>\n<li>If a string ends with S%, it indicates that the `Width` of a watermark is a percentage of a video's short side. For example, `10S%` means that `Width` is 10% of a video's short side.</li>\n<li>If a string ends with L%, it indicates that the `Width` of a watermark is a percentage of the long side of the video. For example, `10L%` means that `Width` is 10% of the long side of the video.</li>\n<li>When the string ends with %, it has the same meaning as W%.</li>\nDefault value: 10W%.",
+          "document": "Width of a watermark, supporting six formats: px, %, W%, H%, S%, and L%.\n<li>If a string ends with px, it means the watermark Width is in pixels. For example, 100px means Width is 100 pixels. If you enter 0px and\nWhen Height is not 0px, it means the width of the watermark is proportionally scaled based on the original SVG image. When both Width and Height are 0px, it means the width of the watermark is the width of the original SVG image.</li>\n<li>If a string ends with W%, it indicates that the `Width` of a watermark is a percentage of a video's width. For example, `10W%` means that `Width` is 10% of a video's width.</li>\n<li>If a string ends with H%, it indicates that the `Width` of a watermark is a percentage of a video's height. For example, `10H%` means that `Width` is 10% of a video's height.</li>\n<li>If a string ends with S%, it indicates that the `Width` of a watermark is a percentage of a video's short side. For example, `10S%` means that `Width` is 10% of a video's short side.</li>\n<li>If a string ends with L%, it indicates that the `Width` of a watermark is a percentage of the long side of a video. For example, `10L%` means that `Width` is 10% of the long side of a video.</li>\n<li>When the string ends with %, it has the same meaning as W%.</li>\nDefault value: 10W%.",
           "example": "100px",
           "member": "string",
           "name": "Width",
@@ -55610,7 +55654,7 @@
         },
         {
           "disabled": false,
-          "document": "Height of a watermark, supporting six formats: px, %, W%, H%, S%, and L%.\n<li>If a string ends with px, the watermark Height is in pixels. For example, 100px means the Height is 100 pixels. If 0px is entered and\nWhen Width is not 0px, it means the height of the watermark is proportionally scaled based on the original SVG image. When both Width and Height are 0px, it means the height of the watermark is the height of the original SVG image.</li>\n<li>If a string ends with W%, it indicates that the `Height` of a watermark is a percentage of a video's width. For example, `10W%` means that `Height` is 10% of a video's width.</li>\n<li>If a string ends with H%, it indicates that the `Height` of a watermark is a percentage of a video's height. For example, `10H%` means that `Height` is 10% of a video's height.</li>\n<li>If a string ends with S%, it indicates that the `Height` of a watermark is a percentage of the video's short side. For example, `10S%` means that `Height` is 10% of the video's short side.</li>\n<li>If a string ends with L%, it indicates that the `Height` of a watermark is a percentage of the long side of a video. For example, `10L%` means that `Height` is 10% of the long side of a video.</li>\n<li>When the string ends with %, it has the same meaning as H%.</li>\nDefault value: 0px.",
+          "document": "Height of a watermark, supporting six formats: px, %, W%, H%, S%, and L%.\n<li>If a string ends with px, it means the watermark Height is in pixels; for example, 100px means the Height is 100 pixels. If 0px is entered and\nWhen Width is not 0px, it means the height of the watermark is proportionally scaled based on the original SVG image. When both Width and Height are 0px, it means the height of the watermark is the height of the original SVG image.</li>\n<li>If a string ends with W%, it indicates that the `Height` of a watermark is a percentage of a video's width. For example, `10W%` means that `Height` is 10% of a video's width.</li>\n<li>If a string ends with H%, it indicates that the `Height` of a watermark is a percentage of a video's height. For example, `10H%` means that `Height` is 10% of a video's height.</li>\n<li>If a string ends with S%, it indicates that the `Height` of a watermark is a percentage of the video short side. For example, `10S%` means that `Height` is 10% of the video short side.</li>\n<li>If a string ends with L%, it indicates that the `Height` of a watermark is a percentage of the long side of a video. For example, `10L%` means that `Height` is 10% of the long side of a video.</li>\n<li>When the string ends with %, it has the same meaning as H%.</li>\nDefault value: 0px.",
           "example": "50px",
           "member": "string",
           "name": "Height",
@@ -55621,7 +55665,7 @@
         },
         {
           "disabled": true,
-          "document": "Watermark period configuration, which is used to configure the periodic display and hiding of watermarks.\nMain usage scenarios: to prevent watermark occlusion in videos, set watermarks in multiple places. These watermarks are displayed and hidden periodically in a fixed sequence.\nFor example, set four watermarks A, B, C, and D at the top-left corner, top-right corner, bottom-right corner, and bottom-left corner of the video respectively. When the video starts, { A displays for 5 seconds -> B displays for 5 seconds -> C displays for 5 seconds -> D displays for 5 seconds } -> A displays for 5 seconds -> B displays for 5 seconds -> ..., and only one watermark is displayed at any time.\nCurly braces {} indicate a long cycle consisting of four watermarks: A, B, C, and D. You can see each long cycle lasts 20 seconds.\nYou can see that A, B, C, and D are all displayed for 5 seconds and hidden for 15 seconds periodically, and they have a fixed display order.\nThis configuration item is used to describe the periodic configuration of each watermark.",
+          "document": "Watermark cycle configuration, for configuring the periodic display and hiding of watermarks.\nMain usage scenarios: to prevent video occlusion, set watermarks in multiple places in the video. These watermarks are displayed and hidden periodically in a fixed sequence.\nFor example, set four watermarks A, B, C, and D at the top-left corner, top-right corner, bottom-right corner, and bottom-left corner of the video respectively. When the video starts, { A displays for 5 seconds -> B displays for 5 seconds -> C displays for 5 seconds -> D displays for 5 seconds } -> A displays for 5 seconds -> B displays for 5 seconds -> ..., and only one watermark is displayed at any time.\nCurly braces {} represent a long cycle consisting of four watermarks: A, B, C, and D. You can see each long cycle lasts 20 seconds.\nYou can see that A, B, C, and D are all displayed for 5 seconds and hidden for 15 seconds periodically, and they have a fixed display order.\nThis configuration item is used to describe the periodic configuration of each watermark.",
           "example": "无",
           "member": "WatermarkCycleConfigForUpdate",
           "name": "CycleConfig",
@@ -56562,7 +56606,7 @@
         {
           "disabled": false,
           "document": "<p>Voice Id. Fill in when synthesizing with a specified timbre. Supports system voice types and designed or cloned timbres.</p>",
-          "example": "minimax_5*********527-4dff",
+          "example": "EXAVITQu4vr4xnSDxMaL",
           "member": "string",
           "name": "VoiceId",
           "required": true,
@@ -56700,11 +56744,11 @@
       "usage": "both"
     },
     "TextWatermarkTemplateInputForUpdate": {
-      "document": "Text watermarking template",
+      "document": "Text watermarking template.",
       "members": [
         {
           "disabled": false,
-          "document": "Font type. Currently two are supported:\n<li>simkai.ttf: support Chinese and English;</li>\n<li>arial.ttf: English only.</li>",
+          "document": "Font type. Currently two are supported:\n<li>simkai.ttf: Chinese and English supported;</li>\n<li>arial.ttf: English only.</li>",
           "example": "simkai.ttf",
           "member": "string",
           "name": "FontType",
@@ -56726,7 +56770,7 @@
         },
         {
           "disabled": false,
-          "document": "Text color. Format: 0xRRGGBB. Default value: 0xFFFFFF (white).",
+          "document": "Font color. Format: 0xRRGGBB. Default value: 0xFFFFFF (white).",
           "example": "0xFFFFFF",
           "member": "string",
           "name": "FontColor",
@@ -58101,6 +58145,147 @@
       ],
       "usage": "both"
     },
+    "VideoDepthEstimationOutputConfig": {
+      "document": "Output storage configuration for video depth estimation.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Storage mode. Valid values: Temporary (default, the output is stored temporarily for 7 days and no FileId is returned) and Permanent (the output is written to the media asset library of the current application and a FileId is returned).</p>",
+          "example": "Permanent",
+          "member": "string",
+          "name": "StorageMode",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Name of the output media asset. This parameter takes effect only when StorageMode is Permanent. If not specified, the default value is depthVideoGenFile.</p>",
+          "example": "depth2.mp4",
+          "member": "string",
+          "name": "MediaName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Expiration time of the output media asset, in <a href=\"https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I\">ISO date format</a>. This parameter takes effect only when StorageMode is Permanent. If not specified, the media asset never expires.</p>",
+          "example": "2025-12-28T00:35:00Z",
+          "member": "string",
+          "name": "ExpireTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to retain the audio of the original video. By default, the audio is not retained.</p><p>Valid values:</p><ul><li>ON: Retain the audio</li><li>OFF: Do not retain the audio</li></ul>",
+          "example": "ON",
+          "member": "string",
+          "name": "KeepAudio",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "VideoDepthEstimationRequest": {
+      "document": "VideoDepthEstimation request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p><b>VOD <a href=\"https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1\">application</a> ID. For customers who activate VOD on or after December 25, 2023, this field must be set to the application ID when accessing resources in a VOD application (whether the default application or a newly created application).</b></p>",
+          "example": "1500000001",
+          "member": "uint64",
+          "name": "SubAppId",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "Input video URL. Required. Three forms are supported and automatically identified by prefix:\nvod://{FileId} — References a VOD media asset under the current account. The media asset must exist and not be in a disabled state; otherwise, a parameter error will be reported. The source file is not affected.\nhttp(s)://... — A publicly downloadable video URL, with a maximum length of 8182 characters.\ndata:{mime};base64,{payload} — Base64 inline media, suitable for small-sized materials. The maximum size after decoding is 20 MB, and the mime must be a video container type (such as video/mp4 or video/quicktime).",
+          "example": "https://example.com/video.mp4",
+          "member": "string",
+          "name": "Url",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "Output storage configuration. If not specified, temporary storage is used.",
+          "example": "无",
+          "member": "VideoDepthEstimationOutputConfig",
+          "name": "OutputConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "Deduplication identifier. If a request with the same identifier was made within the last three days, the current request will return an error. The maximum length is 50 characters. If this parameter is not specified or is an empty string, no deduplication is performed.",
+          "example": "SessionId",
+          "member": "string",
+          "name": "SessionId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "Source context, used to pass through user request information. The task completion callback will return the value of this field. The maximum length is 1000 characters.",
+          "example": "SessionContext",
+          "member": "string",
+          "name": "SessionContext",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "Task priority. A larger value indicates a higher priority. The value range is -10 to 10. If not specified, the default value is 0.",
+          "example": "0",
+          "member": "int64",
+          "name": "TasksPriority",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "Reserved field for special use.",
+          "example": "{\"ExtParameters\": \"\"}",
+          "member": "string",
+          "name": "ExtInfo",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "VideoDepthEstimationResponse": {
+      "document": "VideoDepthEstimation response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "Task ID.",
+          "example": "125xxx65-VideoDepthEstimation-bffb15f07530b57bc1aabb01fac74bcat",
+          "member": "string",
+          "name": "TaskId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "VideoDubbingAsyncInput": {
       "document": "Input file for the video dubbing task.",
       "members": [
@@ -59449,7 +59634,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Playback time point when the watermark first appears in the video. Unit: second.",
+          "document": "Playback time point at which a watermark first appears in the video, in seconds.",
           "example": "0",
           "member": "float",
           "name": "StartTime",
@@ -59460,7 +59645,7 @@
         },
         {
           "disabled": false,
-          "document": "Duration of watermark display within a watermark cycle, in seconds.",
+          "document": "Duration of watermark display in a watermark cycle, in seconds.",
           "example": "10",
           "member": "float",
           "name": "DisplayDuration",
@@ -59471,7 +59656,7 @@
         },
         {
           "disabled": false,
-          "document": "Duration of a watermark cycle, in seconds.\n0 means a watermark lasts only one watermark cycle (displayed for DisplayDuration seconds in the entire video).",
+          "document": "Duration of a watermark cycle, in seconds.\nSet to 0, a watermark will last only one watermark cycle (displayed for DisplayDuration seconds in the entire video).",
           "example": "20",
           "member": "float",
           "name": "CycleDuration",
