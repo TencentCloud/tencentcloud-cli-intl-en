@@ -386,14 +386,14 @@
       "status": "online"
     },
     "DescribeVoucherInfo": {
-      "document": "This API is used to query vouchers.",
+      "document": "This API is used to query voucher information for the past two years.",
       "input": "DescribeVoucherInfoRequest",
       "name": "Queries vouchers",
       "output": "DescribeVoucherInfoResponse",
       "status": "online"
     },
     "DescribeVoucherUsageDetails": {
-      "document": "This API is used to query voucher usage details.",
+      "document": "This API is used to query voucher usage records for the past two years.",
       "input": "DescribeVoucherUsageDetailsRequest",
       "name": "Queries voucher usage details",
       "output": "DescribeVoucherUsageDetailsResponse",

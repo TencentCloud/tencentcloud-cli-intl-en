@@ -1,5 +1,33 @@
 {
   "actions": {
+    "BindDatabase": {
+      "document": "This API is used to bind a READY database to a project in the same site. In the next deployment, {Alias}_URL, {Alias}_PUBLISHABLE_KEY, and {Alias}_SECRET_KEY are injected by alias. The default alias is MY_PG.",
+      "input": "BindDatabaseRequest",
+      "name": "Binds a database to a project",
+      "output": "BindDatabaseResponse",
+      "status": "online"
+    },
+    "BlockProject": {
+      "document": "This API is used to ban or unban projects and domains under the specified site of the current account. Status supports Ban or Normal.",
+      "input": "BlockProjectRequest",
+      "name": "Bans or unbans projects",
+      "output": "BlockProjectResponse",
+      "status": "online"
+    },
+    "CancelDeployment": {
+      "document": "This API is used to cancel a deployment in the Pending or Process state.",
+      "input": "CancelDeploymentRequest",
+      "name": "Cancels a deployment",
+      "output": "CancelDeploymentResponse",
+      "status": "online"
+    },
+    "CreateDatabase": {
+      "document": "This API is used to create a platform-managed PostgreSQL database. It is synchronous, and Status is READY when successful. Use DatabaseRegion for the database region instead of the common Region parameter. You can optionally bind it to a project after it is ready.",
+      "input": "CreateDatabaseRequest",
+      "name": "Creates a database",
+      "output": "CreateDatabaseResponse",
+      "status": "online"
+    },
     "CreateDeployment": {
       "document": "This API is used to create a deployment. When uploading an artifact, pass Upload for ViaMeta and Provider, and pass the path of the uploaded object for TempBucketPath.",
       "input": "CreateDeploymentRequest",
@@ -8,10 +36,17 @@
       "status": "online"
     },
     "CreateProject": {
-      "document": "This API is used to create a project. When uploading an artifact, pass Upload for Provider and Custom for Channel.",
+      "document": "This API is used to create a project. When uploading artifacts, pass `Upload` for `Provider` and `Custom` for `Channel`.",
       "input": "CreateProjectRequest",
       "name": "Creates a project",
       "output": "CreateProjectResponse",
+      "status": "online"
+    },
+    "CreateTenantToken": {
+      "document": "This API is used to issue a sub-API token for a tenant (Type is tenant). A sub-token can only access projects with the same TenantId. A tenant can have only one sub-token. Issuing it again renews the same token with the new Expired value and returns the same token. You can delete it by TenantId using the DeleteTokens API.",
+      "input": "CreateTenantTokenRequest",
+      "name": "Issues a sub-API Token",
+      "output": "CreateTenantTokenResponse",
       "status": "online"
     },
     "CreateZoneCustomDomain": {
@@ -19,6 +54,13 @@
       "input": "CreateZoneCustomDomainRequest",
       "name": "Binds a custom domain",
       "output": "CreateZoneCustomDomainResponse",
+      "status": "online"
+    },
+    "DeleteDatabase": {
+      "document": "This API is used to delete a platform-managed PostgreSQL database. If the database is already in the DELETED state, the API returns success directly. If the database is in the MIGRATING state, the API rejects the request.",
+      "input": "DeleteDatabaseRequest",
+      "name": "Deletes a database",
+      "output": "DeleteDatabaseResponse",
       "status": "online"
     },
     "DeleteProject": {
@@ -42,11 +84,81 @@
       "output": "DeleteProjectEnvsResponse",
       "status": "online"
     },
+    "DeleteTokens": {
+      "document": "This API is used to delete an API token by TokenId, or invalidate all sub-tokens under a tenant by TenantId. At least one of TokenIds and TenantId must be passed. If no matching token is found, FailedOperation is returned.",
+      "input": "DeleteTokensRequest",
+      "name": "Deletes an API Token",
+      "output": "DeleteTokensResponse",
+      "status": "online"
+    },
+    "DescribeAgentMetricsByZone": {
+      "document": "This API is used to query site-level Agent invocations, model invocations, error rate, average latency, Token consumption KPI overview, time series charts, and paginated details by project.",
+      "input": "DescribeAgentMetricsByZoneRequest",
+      "name": "Queries site-level Agent observability metric overview",
+      "output": "DescribeAgentMetricsByZoneResponse",
+      "status": "online"
+    },
+    "DescribeBlobStats": {
+      "document": "This API is used to query the read/write request count, upstream/downstream traffic time series, and storage capacity snapshot curves of Blobs under a site or a specified project.",
+      "input": "DescribeBlobStatsRequest",
+      "name": "Queries Blob request traffic and storage capacity time series statistics",
+      "output": "DescribeBlobStatsResponse",
+      "status": "online"
+    },
+    "DescribeCloudFunctionMetrics": {
+      "document": "This API is used to query the invocation count, execution duration, memory usage, resource usage, status code distribution, error rate, and Top path time series data of cloud functions or agents.",
+      "input": "DescribeCloudFunctionMetricsRequest",
+      "name": "Queries cloud function and Agent time series metrics",
+      "output": "DescribeCloudFunctionMetricsResponse",
+      "status": "online"
+    },
+    "DescribeCloudFunctionProjectRequestCount": {
+      "document": "This API is used to query the total number of cloud function or Agent requests for each project under a site within a specified time range, and return up to 1,000 projects in descending order by request count.",
+      "input": "DescribeCloudFunctionProjectRequestCountRequest",
+      "name": "Queries the number of cloud function and Agent requests for each project",
+      "output": "DescribeCloudFunctionProjectRequestCountResponse",
+      "status": "online"
+    },
     "DescribeCosTempToken": {
       "document": "Get the COS bucket, region, target path, and temporary key for uploading artifacts.",
       "input": "DescribeCosTempTokenRequest",
       "name": "Obtains a temporary key for upload",
       "output": "DescribeCosTempTokenResponse",
+      "status": "online"
+    },
+    "DescribeDatabaseBindings": {
+      "document": "This API is used to list the projects bound to a database in descending order by binding time.",
+      "input": "DescribeDatabaseBindingsRequest",
+      "name": "Queries the project bindings of a database",
+      "output": "DescribeDatabaseBindingsResponse",
+      "status": "online"
+    },
+    "DescribeDatabaseDetail": {
+      "document": "This API is used to query a single platform-managed PostgreSQL. If it does not exist or does not belong to the current account, InvalidParameter is returned.",
+      "input": "DescribeDatabaseDetailRequest",
+      "name": "Queries database details",
+      "output": "DescribeDatabaseDetailResponse",
+      "status": "online"
+    },
+    "DescribeDatabaseObjects": {
+      "document": "This API is used to list tables and views under the public schema. The database must be in the READY state.",
+      "input": "DescribeDatabaseObjectsRequest",
+      "name": "Queries database objects",
+      "output": "DescribeDatabaseObjectsResponse",
+      "status": "online"
+    },
+    "DescribeDatabaseQuota": {
+      "document": "This API is used to query the account database quota. Used counts the undeleted databases by AppId. Limit is determined by the input parameter Plan, and defaults to plan-free.",
+      "input": "DescribeDatabaseQuotaRequest",
+      "name": "Queries the database quota",
+      "output": "DescribeDatabaseQuotaResponse",
+      "status": "online"
+    },
+    "DescribeDatabases": {
+      "document": "This API is used to list the undeleted databases under the specified AppId in descending order by creation time. If PageSize is not specified, all databases are returned.",
+      "input": "DescribeDatabasesRequest",
+      "name": "Querying the Database List",
+      "output": "DescribeDatabasesResponse",
       "status": "online"
     },
     "DescribeDeploymentLog": {
@@ -70,6 +182,13 @@
       "output": "DescribeEnvironmentsResponse",
       "status": "online"
     },
+    "DescribeProjectDatabases": {
+      "document": "This API is used to list the databases bound to a project in descending order by binding time. Deleted databases are not displayed.",
+      "input": "DescribeProjectDatabasesRequest",
+      "name": "Queries the databases bound to a project",
+      "output": "DescribeProjectDatabasesResponse",
+      "status": "online"
+    },
     "DescribeProjectEnvs": {
       "document": "Query project environment variables. If Env is not specified, return all application scopes.",
       "input": "DescribeProjectEnvsRequest",
@@ -84,6 +203,27 @@
       "output": "DescribeProjectsResponse",
       "status": "online"
     },
+    "DescribeTimingFunctionAnalysisData": {
+      "document": "This API is used to query the execution count, CPU time, wall-clock time, and quantile time series data of edge functions under a site or project.",
+      "input": "DescribeTimingFunctionAnalysisDataRequest",
+      "name": "Queries edge function time series analysis data",
+      "output": "DescribeTimingFunctionAnalysisDataResponse",
+      "status": "online"
+    },
+    "DescribeTimingFunctionRequestCountData": {
+      "document": "This API is used to query the three time series curves of total requests, successful executions, and abnormal executions of edge functions under a site or project.",
+      "input": "DescribeTimingFunctionRequestCountDataRequest",
+      "name": "Queries edge function execution count classification time series data",
+      "output": "DescribeTimingFunctionRequestCountDataResponse",
+      "status": "online"
+    },
+    "DescribeTimingL7StatusCategoryData": {
+      "document": "This API is used to query the time series curves of L7 status code request counts for the five categories 1XX, 2XX, 3XX, 4XX, and 5XX under a site or a specified project.",
+      "input": "DescribeTimingL7StatusCategoryDataRequest",
+      "name": "Queries L7 status code category time series data",
+      "output": "DescribeTimingL7StatusCategoryDataResponse",
+      "status": "online"
+    },
     "DescribeZoneCustomDomains": {
       "document": "Queries the custom and preset domain names of a project under a site.",
       "input": "DescribeZoneCustomDomainsRequest",
@@ -91,10 +231,31 @@
       "output": "DescribeZoneCustomDomainsResponse",
       "status": "online"
     },
+    "DescribeZoneL7AnalysisData": {
+      "document": "This API is used to query site-level L7 access time series data (traffic, number of requests, and bandwidth) for Makers. Usage of wildcard domains and non-wildcard domains is automatically merged in the backend.",
+      "input": "DescribeZoneL7AnalysisDataRequest",
+      "name": "Queries site-level L7 access time series data",
+      "output": "DescribeZoneL7AnalysisDataResponse",
+      "status": "online"
+    },
+    "ExecuteDatabaseStatement": {
+      "document": "This API is used to perform PostgreSQL database management operations through the customer's own admin account.",
+      "input": "ExecuteDatabaseStatementRequest",
+      "name": "Executes SQL statements",
+      "output": "ExecuteDatabaseStatementResponse",
+      "status": "online"
+    },
+    "ModifyDatabaseBinding": {
+      "document": "This API is used to modify the alias of an existing binding. If the alias remains unchanged, the operation succeeds directly. If the binding does not exist, ResourceNotFound is returned.",
+      "input": "ModifyDatabaseBindingRequest",
+      "name": "Modifies a database binding",
+      "output": "ModifyDatabaseBindingResponse",
+      "status": "online"
+    },
     "ModifyProject": {
-      "document": "Modify the project name and build configuration. Fields not passed retain their original values.",
+      "document": "This API is used to modify the project name and build configuration. Fields that are not passed retain their original values.",
       "input": "ModifyProjectRequest",
-      "name": "Edits basic project information",
+      "name": "Modifies basic project information",
       "output": "ModifyProjectResponse",
       "status": "online"
     },
@@ -111,6 +272,34 @@
       "name": "Modifies the custom domain environment",
       "output": "ModifyZoneCustomDomainEnvResponse",
       "status": "online"
+    },
+    "RevealDatabaseCredential": {
+      "document": "This API is used to deliver the pk_, sk_, and address of the Data API. The database must be READY. Scope only accepts authenticator. The database password is not returned.",
+      "input": "RevealDatabaseCredentialRequest",
+      "name": "Gets the Data API key",
+      "output": "RevealDatabaseCredentialResponse",
+      "status": "online"
+    },
+    "RevertDeployment": {
+      "document": "This API is used to switch the production environment to a specified historical deployment. The default domain and the Production custom domain point to it, and it is set as the current production version. You can only switch to a deployment whose Env is Production and Status is Success. Otherwise, ResourceNotFound is returned.",
+      "input": "RevertDeploymentRequest",
+      "name": "Rolls back the production deployment",
+      "output": "RevertDeploymentResponse",
+      "status": "online"
+    },
+    "RotateDatabaseCredential": {
+      "document": "This API is used to update the key information PUBLISHABLE_KEY and SECRET_KEY. The old keys become invalid immediately after the update. The project needs to be redeployed to use the new keys, and access will be interrupted during the process.",
+      "input": "RotateDatabaseCredentialRequest",
+      "name": "Rotates keys",
+      "output": "RotateDatabaseCredentialResponse",
+      "status": "online"
+    },
+    "UnbindDatabase": {
+      "document": "This API is used to delete a binding between a database and a project. It does not delete the database or the project. If the binding does not exist, ResourceNotFound is returned.",
+      "input": "UnbindDatabaseRequest",
+      "name": "Unbinds a database",
+      "output": "UnbindDatabaseResponse",
+      "status": "online"
     }
   },
   "metadata": {
@@ -119,6 +308,1071 @@
     "serviceShortName": "makers"
   },
   "objects": {
+    "AgentMetricChart": {
+      "document": "Agent time series chart",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Chart ID</p>",
+          "example": "agent_call_chart",
+          "member": "string",
+          "name": "Key",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Chart title</p>",
+          "example": "Agent 调用",
+          "member": "string",
+          "name": "Title",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Unit</p>",
+          "example": "次",
+          "member": "string",
+          "name": "Unit",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether multiple curves are displayed</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "IsMultiLine",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of time series data points</p>",
+          "example": "无",
+          "member": "AgentMetricPoint",
+          "name": "Series",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "AgentMetricPoint": {
+      "document": "Agent chart data point",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Unix timestamp in seconds</p>",
+          "example": "1796713394",
+          "member": "int64",
+          "name": "Name",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Metric value</p>",
+          "example": "42",
+          "member": "float",
+          "name": "Data",
+          "output_required": false,
+          "type": "float",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Series name in multi-curve scenarios</p>",
+          "example": "input_tokens",
+          "member": "string",
+          "name": "Type",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "AgentOverviewItem": {
+      "document": "Agent overview metric card",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Metric identifier, such as agent_call, model_call, model_error_rate, model_avg_latency, token_total, and avg_token_per_model</p>",
+          "example": "agent_call",
+          "member": "string",
+          "name": "Key",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Metric display name</p>",
+          "example": "Agent 调用",
+          "member": "string",
+          "name": "Label",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Metric value</p>",
+          "example": "0",
+          "member": "float",
+          "name": "Value",
+          "output_required": false,
+          "type": "float",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Unit, such as % and s</p>",
+          "example": "%",
+          "member": "string",
+          "name": "Unit",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Percentage change compared to the previous period or the same period last year</p>",
+          "example": "15.6",
+          "member": "float",
+          "name": "Yoy",
+          "output_required": false,
+          "type": "float",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Change semantics: higherIsBetter or lowerIsBetter</p>",
+          "example": "lowerIsBetter",
+          "member": "string",
+          "name": "DeltaSemantic",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "AgentZoneProjectMetric": {
+      "document": "Call details of a single Agent project under the site",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Project ID.</p>",
+          "example": "makers-******poau5c",
+          "member": "string",
+          "name": "ProjectId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Project name.</p>",
+          "example": "consume-agents",
+          "member": "string",
+          "name": "ProjectName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of Agent invocations</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "AgentCall",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of model invocations</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "ModelCall",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "AnalysisFilter": {
+      "document": "Analysis query filter conditions",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Filter field name, such as domain, host, and functionName</p>",
+          "example": "domain",
+          "member": "string",
+          "name": "Key",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Operator: equals, notEquals, include, notInclude, startWith, notStartWith, endWith, notEndWith</p>",
+          "example": "equals",
+          "member": "string",
+          "name": "Operator",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of filter values</p>",
+          "example": "[\"test.example.com\"]",
+          "member": "string",
+          "name": "Value",
+          "required": true,
+          "type": "list"
+        }
+      ],
+      "usage": "in"
+    },
+    "BindDatabaseRequest": {
+      "document": "BindDatabase request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Workspace ID. It must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>",
+          "example": "zone-sd*****se23",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>ID of the platform-hosted PostgreSQL database. The database must be in the READY state.</p><p>Database ID. Only READY databases can be bound.</p>",
+          "example": "makers-xf*****zu",
+          "member": "string",
+          "name": "DatabaseId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Project ID.</p><p>Project ID. It must be in the same site as the database.</p>",
+          "example": "makers-cs*****dc",
+          "member": "string",
+          "name": "ProjectId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Environment variable prefix. It must start with a letter and can contain only letters, digits, and underscores, with a maximum length of 63 characters. It must be unique within a project. Default value: MY_PG.</p><p>Environment variable prefix. Default value: MY_PG. It must match ^[A-Za-z][A-Za-z0-9_]{0,62}$ and be unique within a project.</p>",
+          "example": "MY_PG",
+          "member": "string",
+          "name": "Alias",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "BindDatabaseResponse": {
+      "document": "BindDatabase response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Binding record ID, starting with pgbind-.</p><p>Binding record ID, starting with pgbind-.</p>",
+          "example": "pgbind-vi*****4k",
+          "member": "string",
+          "name": "BindingId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>ID of the platform-managed PostgreSQL database.</p><p>Database ID.</p>",
+          "example": "makers-xf*****zu",
+          "member": "string",
+          "name": "DatabaseId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Project ID.</p><p>Project ID.</p>",
+          "example": "makers-cs*****dc",
+          "member": "string",
+          "name": "ProjectId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Prefix of the bound environment variable.</p><p>Alias.</p>",
+          "example": "MY_PG",
+          "member": "string",
+          "name": "Alias",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Creation time.</p><p>Creation time in ISO 8601 format.</p>",
+          "example": "2025-01-15T08:00:00.000Z",
+          "member": "string",
+          "name": "CreatedOn",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "BlobStoragePoint": {
+      "document": "Blob storage capacity snapshot point",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Snapshot time</p>",
+          "example": "2026-12-09 01:00:00",
+          "member": "string",
+          "name": "SnapshotTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total storage size (in bytes)</p>",
+          "example": "5209325619",
+          "member": "int64",
+          "name": "TotalSizeBytes",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total number of objects</p>",
+          "example": "210",
+          "member": "int64",
+          "name": "ObjectCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "BlobTimeSeriesItem": {
+      "document": "Blob request and traffic time series points",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Time bucket ID</p>",
+          "example": "2026-12-08 07:00:00",
+          "member": "string",
+          "name": "TimeBucket",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of simple operations (reads)</p>",
+          "example": "120",
+          "member": "int64",
+          "name": "SimpleOps",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of complex operations (writes)</p>",
+          "example": "35",
+          "member": "int64",
+          "name": "ComplexOps",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Outbound public traffic (bytes)</p>",
+          "example": "1048576",
+          "member": "int64",
+          "name": "EgressBytes",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Inbound traffic (bytes)</p>",
+          "example": "524288",
+          "member": "int64",
+          "name": "IngressBytes",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "BlockProjectRequest": {
+      "document": "BlockProject request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers site ID</p>",
+          "example": "zone-3vdi1u3iez9g",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Project ID</p>",
+          "example": "makers-gk6nldnxsolv",
+          "member": "string",
+          "name": "ProjectId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Operation type. Currently, Ban indicates banning a project, and Normal indicates unbanning a project.</p><p>Valid values:</p><ul><li>Ban: Ban a project</li><li>Normal: Unban a project</li></ul>",
+          "example": "Ban",
+          "member": "string",
+          "name": "Status",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "BlockProjectResponse": {
+      "document": "BlockProject response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CancelDeploymentRequest": {
+      "document": "CancelDeployment request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers site ID.</p>",
+          "example": "zone-************",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Project ID.</p>",
+          "example": "makers-************",
+          "member": "string",
+          "name": "ProjectId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Deployment ID. Only deployments in Pending or Process status can be canceled.</p>",
+          "example": "************",
+          "member": "string",
+          "name": "DeploymentId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CancelDeploymentResponse": {
+      "document": "CancelDeployment response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>ID of the canceled deployment</p>",
+          "example": "************",
+          "member": "string",
+          "name": "DeploymentId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CloudFunctionErrorRatePoint": {
+      "document": "Time series data point of cloud function and Agent error rate",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Bucket start UTC millisecond timestamp</p>",
+          "example": "1796659200000",
+          "member": "int64",
+          "name": "Ts",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of error requests</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "ErrorCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total number of requests</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Error rate (0–1)</p>",
+          "example": "0",
+          "member": "float",
+          "name": "ErrorRate",
+          "output_required": false,
+          "type": "float",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "CloudFunctionMaxAvgPoint": {
+      "document": "Time series point of maximum and average values for cloud functions and Agent",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Bucket start UTC timestamp in milliseconds</p>",
+          "example": "1796083200000",
+          "member": "int64",
+          "name": "Ts",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Peak value in the interval</p>",
+          "example": "0",
+          "member": "float",
+          "name": "Max",
+          "output_required": false,
+          "type": "float",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Average value in the interval. If there is no invocation, the value is null.</p>",
+          "example": "12.5",
+          "member": "float",
+          "name": "Avg",
+          "output_required": false,
+          "type": "float",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "CloudFunctionMemDurationPoint": {
+      "document": "Time series data point of cloud function and Agent resource usage",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Bucket start UTC millisecond timestamp</p>",
+          "example": "1796706000000",
+          "member": "int64",
+          "name": "Ts",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Resource usage (MB·ms)</p>",
+          "example": "0",
+          "member": "float",
+          "name": "Sum",
+          "output_required": false,
+          "type": "float",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Billing metric GB·s</p>",
+          "example": "0",
+          "member": "float",
+          "name": "GbSeconds",
+          "output_required": false,
+          "type": "float",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "CloudFunctionMetricsData": {
+      "document": "Response body of cloud function and Agent time series metrics",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Aggregation granularity: 5min, hour, and day</p>",
+          "example": "hour",
+          "member": "string",
+          "name": "Interval",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Site region: mainland or intl</p>",
+          "example": "mainland",
+          "member": "string",
+          "name": "Site",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Project type echo: cloud_function or agent. If not passed, the value is null</p>",
+          "example": "cloud_function",
+          "member": "string",
+          "name": "ProjectType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Query scope</p>",
+          "example": "无",
+          "member": "CloudFunctionMetricsScope",
+          "name": "Scope",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Aligned query start UTC millisecond timestamp</p>",
+          "example": "1796659200000",
+          "member": "int64",
+          "name": "StartTime",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Aligned query end UTC millisecond timestamp</p>",
+          "example": "1796814000000",
+          "member": "int64",
+          "name": "EndTime",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Time series data of each metric</p>",
+          "example": "无",
+          "member": "CloudFunctionMetricsSeries",
+          "name": "Series",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "CloudFunctionMetricsScope": {
+      "document": "Scope of time series metric query for cloud functions and agents",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Account AppId</p>",
+          "example": "1374***487",
+          "member": "string",
+          "name": "AppId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Site ID</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Project ID</p>",
+          "example": "makers-******vmdfmg",
+          "member": "string",
+          "name": "ProjectId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "CloudFunctionMetricsSeries": {
+      "document": "Time series collection of cloud function and Agent metrics (returned as needed based on the Metrics parameter)",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Invocation count time series</p>",
+          "example": "无",
+          "member": "CloudFunctionRequestCountPoint",
+          "name": "RequestCount",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Execution duration (ms) time series</p>",
+          "example": "无",
+          "member": "CloudFunctionMaxAvgPoint",
+          "name": "Duration",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Memory usage time series</p>",
+          "example": "无",
+          "member": "CloudFunctionMaxAvgPoint",
+          "name": "MemUsage",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Resource usage time series</p>",
+          "example": "无",
+          "member": "CloudFunctionMemDurationPoint",
+          "name": "MemDuration",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Status code distribution time series</p>",
+          "example": "无",
+          "member": "CloudFunctionStatusCodePoint",
+          "name": "StatusCode",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Top list of request paths</p>",
+          "example": "无",
+          "member": "CloudFunctionPathTopItem",
+          "name": "PathTop",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Error rate time series</p>",
+          "example": "无",
+          "member": "CloudFunctionErrorRatePoint",
+          "name": "ErrorRate",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "CloudFunctionPathTopItem": {
+      "document": "Top items of cloud function and Agent request paths",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Request path</p>",
+          "example": "/api/hello",
+          "member": "string",
+          "name": "Path",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of invocations</p>",
+          "example": "128",
+          "member": "int64",
+          "name": "Calls",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "CloudFunctionProjectRequestCountData": {
+      "document": "Response body of cloud function and Agent request count aggregated by project",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Site region: mainland or intl</p>",
+          "example": "mainland",
+          "member": "string",
+          "name": "Site",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Query scope</p>",
+          "example": "无",
+          "member": "CloudFunctionProjectRequestCountScope",
+          "name": "Scope",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Aligned query start UTC millisecond timestamp</p>",
+          "example": "1796659200000",
+          "member": "int64",
+          "name": "StartTime",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Aligned query end UTC millisecond timestamp</p>",
+          "example": "1796814000000",
+          "member": "int64",
+          "name": "EndTime",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of projects sorted by request count in descending order, up to 1,000 entries</p>",
+          "example": "无",
+          "member": "CloudFunctionProjectRequestCountItem",
+          "name": "Items",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "CloudFunctionProjectRequestCountItem": {
+      "document": "Summary of cloud function and Agent request counts for a single project",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Project ID</p>",
+          "example": "makers-a******zqqi",
+          "member": "string",
+          "name": "ProjectId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total number of requests within the time range</p>",
+          "example": "1651",
+          "member": "int64",
+          "name": "RequestCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "CloudFunctionProjectRequestCountScope": {
+      "document": "Query scope for the number of cloud function and Agent requests aggregated by project",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Account AppId</p>",
+          "example": "1374***487",
+          "member": "string",
+          "name": "AppId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Site ID</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Project type: cloud_function or agent</p>",
+          "example": "cloud_function",
+          "member": "string",
+          "name": "ProjectType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "CloudFunctionRequestCountPoint": {
+      "document": "Time series point of cloud function and Agent request count",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Bucket start UTC millisecond timestamp</p>",
+          "example": "1796659200000",
+          "member": "int64",
+          "name": "Ts",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of calls</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Value",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "CloudFunctionStatusCodePoint": {
+      "document": "Time series point of cloud function and Agent application-layer status code distribution",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Bucket start UTC timestamp in milliseconds</p>",
+          "example": "1796659200000",
+          "member": "int64",
+          "name": "Ts",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of 2xx responses</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Code2xx",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of 3xx responses</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Code3xx",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of 4xx responses</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Code4xx",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of 5xx responses</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Code5xx",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
     "CosCredentials": {
       "document": "COS Temporary Key",
       "members": [
@@ -154,6 +1408,218 @@
         }
       ],
       "usage": "out"
+    },
+    "CreateDatabaseRequest": {
+      "document": "CreateDatabase request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>",
+          "example": "zone-sd*****se23",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Database name, 1–31 characters, starting with a lowercase letter, containing only lowercase letters, digits, or underscores, and not a reserved word.</p><p>Database name. Maximum length: 31. It must match ^[a-z][a-z0-9_]{0,30}$ and cannot be a reserved word.</p>",
+          "example": "app_data",
+          "member": "string",
+          "name": "Name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Database region: ap-guangzhou or ap-singapore. It cannot be replaced by the common parameter Region.</p><p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore.</p>",
+          "example": "ap-guangzhou",
+          "member": "string",
+          "name": "DatabaseRegion",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>ID of the project to bind. If omitted, no project is bound.</p><p>Project ID. If not specified, no project is bound. If specified, the project is bound after the database becomes READY, and the alias defaults to Name.</p>",
+          "example": "makers-p2*****q9",
+          "member": "string",
+          "name": "ProjectId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Binding alias. It takes effect only when ProjectId is specified. It defaults to Name and must be unique within the same project.</p><p>It takes effect only when ProjectId is also passed in. Default value: Name. It must match ^[A-Za-z][A-Za-z0-9_]{0,62}$ and be unique within the same project.</p>",
+          "example": "MY_PG",
+          "member": "string",
+          "name": "Alias",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Display name. Maximum length: 128. It defaults to Name.</p><p>Display name. Maximum length: 128. It defaults to Name.</p>",
+          "example": "Application data",
+          "member": "string",
+          "name": "DisplayName",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateDatabaseResponse": {
+      "document": "CreateDatabase response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>ID of the platform-hosted PostgreSQL database.</p><p>ID of the platform-hosted PostgreSQL database, consisting of \"makers-\" plus 8 lowercase letters or digits.</p>",
+          "example": "makers-kb*****xk",
+          "member": "string",
+          "name": "DatabaseId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Database name.</p><p>Database name</p>",
+          "example": "app_data",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Display name of the database.</p><p>Display name</p>",
+          "example": "Application data",
+          "member": "string",
+          "name": "DisplayName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Active plan. Quotas are calculated based on this plan.</p><p>Plan derived from the site. Valid values: plan-free, plan-makers-pro, and plan-makers-business. The maximum number of databases is calculated based on this plan.</p>",
+          "example": "plan-free",
+          "member": "string",
+          "name": "Plan",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Region where the database resides, not the region for common request access.</p><p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore. This is the database region, not the common parameter Region.</p>",
+          "example": "ap-guangzhou",
+          "member": "string",
+          "name": "Region",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Workspace to which the database belongs.</p><p>Site to which the database belongs</p>",
+          "example": "zone-sd*****se23",
+          "member": "string",
+          "name": "ZoneId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p><p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED</p>",
+          "example": "READY",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Error code for database creation failure, for example, ProvisionFailed. It is null on success.</p><p>Error code. It is null on success</p>",
+          "example": "ProvisionFailed",
+          "member": "string",
+          "name": "FailureCode",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Indicates whether the database is set to read-only due to storage exceeding the limit. It is false when the read fails.</p><p>It is true when the storage quota is reached and the database is set to read-only. It is false when the query fails.</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "StorageOverLimit",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data API hostname. It is not returned when unavailable.</p><p>Data API hostname. It is not returned when the region is unknown.</p>",
+          "example": "*****.example.invalid",
+          "member": "string",
+          "name": "DataApiHost",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data API URL. It is not returned when unavailable.</p><p>Data API URL, https://{DataApiHost}/rest/v1. It is not returned when the region is unknown.</p>",
+          "example": "https://*****.example.invalid/rest/v1",
+          "member": "string",
+          "name": "DataApiUrl",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Public Data API key, starting with pk_. It is not returned when unavailable.</p><p>Public Data API key, starting with pk_. It is not returned when it is not in the ledger. The sk_ key is only issued in RevealDatabaseCredential.</p>",
+          "example": "pk_*****",
+          "member": "string",
+          "name": "PublishableKey",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Creation time.</p><p>Creation time in ISO 8601 format</p>",
+          "example": "2025-01-15T08:00:00.000Z",
+          "member": "string",
+          "name": "CreatedOn",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Last modification time.</p><p>Last modification time in ISO 8601 format</p>",
+          "example": "2025-01-15T08:00:00.000Z",
+          "member": "string",
+          "name": "ModifiedOn",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
     },
     "CreateDeploymentRequest": {
       "document": "CreateDeployment request structure.",
@@ -305,7 +1771,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>Makers site ID</p>",
+          "document": "<p>Makers site ID.</p>",
           "example": "zone-************",
           "member": "string",
           "name": "ZoneId",
@@ -323,7 +1789,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Create Source. Template, Custom, CLI, Guest</p>",
+          "document": "<p>Creation source. Valid values: Template, Custom, CLI, and Guest.</p>",
           "example": "Custom",
           "member": "string",
           "name": "Channel",
@@ -332,7 +1798,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Code source. Upload, Github, Gitee, Gitlab, Coding</p>",
+          "document": "<p>Code source. Valid values: Upload, Github, Gitee, Gitlab, and Coding.</p>",
           "example": "Upload",
           "member": "string",
           "name": "Provider",
@@ -341,7 +1807,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Accessing party identifier.</p>",
+          "document": "<p>Access party identifier.</p>",
           "example": "capi-selftest",
           "member": "string",
           "name": "Source",
@@ -350,7 +1816,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Acceleration region. mainland, overseas, global</p>",
+          "document": "<p>Acceleration region. Valid values: mainland, overseas, and global.</p>",
           "example": "overseas",
           "member": "string",
           "name": "Area",
@@ -359,7 +1825,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Node.js version. 14.21.3, 16.20.2, 18.20.4, 20.18.0, 22.11.0, 22.17.1, 22.21.1, 24.5.0, 24.11.0, 24.18.0</p>",
+          "document": "<p>Node.js version. Valid values: 14.21.3, 16.20.2, 18.20.4, 20.18.0, 22.11.0, 22.17.1, 22.21.1, 24.5.0, 24.11.0, and 24.18.0.</p>",
           "example": "20.18.0",
           "member": "string",
           "name": "NodeJsVersion",
@@ -368,7 +1834,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Project root directory</p>",
+          "document": "<p>Project root directory.</p>",
           "example": "/",
           "member": "string",
           "name": "RootDir",
@@ -377,7 +1843,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Build artifact directory</p>",
+          "document": "<p>Build artifact directory.</p>",
           "example": "dist",
           "member": "string",
           "name": "OutputDir",
@@ -386,7 +1852,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Build command</p>",
+          "document": "<p>Build command.</p>",
           "example": "npm run build",
           "member": "string",
           "name": "BuildCmd",
@@ -395,7 +1861,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Installation command</p>",
+          "document": "<p>Install command.</p>",
           "example": "npm install",
           "member": "string",
           "name": "InstallCmd",
@@ -404,7 +1870,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Framework</p>",
+          "document": "<p>Framework.</p>",
           "example": "Other",
           "member": "string",
           "name": "Framework",
@@ -413,7 +1879,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Template ID</p>",
+          "document": "<p>Template ID.</p>",
           "example": "tpl-demo",
           "member": "string",
           "name": "TemplateId",
@@ -422,7 +1888,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Repository address</p>",
+          "document": "<p>Repository URL.</p>",
           "example": "https://***********************",
           "member": "string",
           "name": "RepoUrl",
@@ -431,7 +1897,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Repository owner</p>",
+          "document": "<p>Repository owner.</p>",
           "example": "example",
           "member": "string",
           "name": "RepoOwner",
@@ -440,7 +1906,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Repository name</p>",
+          "document": "<p>Repository name.</p>",
           "example": "demo",
           "member": "string",
           "name": "RepoName",
@@ -449,7 +1915,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Production branch</p>",
+          "document": "<p>Production branch.</p>",
           "example": "main",
           "member": "string",
           "name": "RepoBranch",
@@ -467,7 +1933,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Coding namespace. Used when the Provider is Coding.</p>",
+          "document": "<p>Coding namespace. Used when Provider is Coding.</p>",
           "example": "demo",
           "member": "string",
           "name": "Namespace",
@@ -476,12 +1942,21 @@
         },
         {
           "disabled": false,
-          "document": "<p>Coding project ID. Used when the Provider is Coding</p>",
+          "document": "<p>Coding project ID. Used when Provider is Coding.</p>",
           "example": "1",
           "member": "int64",
           "name": "CodingProjectId",
           "required": false,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Build specification.</p><p>Valid values:</p><ul><li>standard: 4C6G, the default specification, available for all plans.</li><li>enhanced: 8C14G, available for Pro and higher plans. If declared in a lower plan, it is processed as standard and a prompt to upgrade is displayed.</li></ul>",
+          "example": "standard",
+          "member": "string",
+          "name": "BuildMachine",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -491,10 +1966,104 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>Project ID</p>",
+          "document": "<p>Project ID.</p>",
           "example": "makers-************",
           "member": "string",
           "name": "ProjectId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateTenantTokenRequest": {
+      "document": "CreateTenantToken request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers site ID</p>",
+          "example": "zone-************",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Token name, 1 to 128 characters.</p>",
+          "example": "capi-doc-1130",
+          "member": "string",
+          "name": "Name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Tenant ID, up to 64 characters. Sub-tokens can only access projects created with the same TenantId.</p>",
+          "example": "capi-doc-1130",
+          "member": "string",
+          "name": "TenantId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Validity period, starting from the time of issuance.</p><p>Value range: [10, 315360000].</p><p>Unit: second</p>",
+          "example": "3600",
+          "member": "int64",
+          "name": "Expired",
+          "required": true,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateTenantTokenResponse": {
+      "document": "CreateTenantToken response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Issued sub-token</p>",
+          "example": "无",
+          "member": "TenantTokenData",
+          "name": "TokenData",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>AppId of the account</p>",
+          "example": "1300000000",
+          "member": "int64",
+          "name": "AppId",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Uin of the root account</p>",
+          "example": "700*********",
+          "member": "string",
+          "name": "Uin",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Uin of the caller sub-account</p>",
+          "example": "700*********",
+          "member": "string",
+          "name": "SubAccountUin",
           "output_required": false,
           "type": "string",
           "value_allowed_null": true
@@ -640,6 +2209,322 @@
       ],
       "usage": "out"
     },
+    "Database": {
+      "document": "Platform-managed PostgreSQL database",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>ID of the platform-managed PostgreSQL database, in the format of \"makers-\" plus 8 lowercase letters or digits.</p>",
+          "example": "makers-********",
+          "member": "string",
+          "name": "DatabaseId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Database name</p>",
+          "example": "****_t12",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Display name</p>",
+          "example": "****_t12",
+          "member": "string",
+          "name": "DisplayName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Plan derived from the site. Valid values: plan-free, plan-makers-pro, and plan-makers-business. The maximum number of databases is calculated based on this plan.</p>",
+          "example": "plan-free",
+          "member": "string",
+          "name": "Plan",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore. This is the database region, not the common parameter Region.</p>",
+          "example": "ap-guangzhou",
+          "member": "string",
+          "name": "Region",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Site to which the database belongs</p>",
+          "example": "zone-************",
+          "member": "string",
+          "name": "ZoneId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p>",
+          "example": "READY",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Failure code. Empty when the operation succeeds.</p>",
+          "example": "null",
+          "member": "string",
+          "name": "FailureCode",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether the database is set to read-only when the storage quota is reached. If the query fails, this parameter is set to false.</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "StorageOverLimit",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data API hostname. This parameter is not returned if the region is unknown.</p>",
+          "example": "makers-******************************************",
+          "member": "string",
+          "name": "DataApiHost",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data API URL, in the format of https://{DataApiHost}/rest/v1. This parameter is not returned if the region is unknown.</p>",
+          "example": "https://*********************************************************",
+          "member": "string",
+          "name": "DataApiUrl",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Public Data API key, starting with pk_. This parameter is not returned if it is not available in the ledger. The sk_ key is issued only in RevealDatabaseCredential.</p>",
+          "example": "pk_********************************",
+          "member": "string",
+          "name": "PublishableKey",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Creation time in ISO 8601 format.</p>",
+          "example": "2026-12-01T10:09:53.000Z",
+          "member": "string",
+          "name": "CreatedOn",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Last modified time in ISO 8601 format.</p>",
+          "example": "2026-12-01T10:09:53.000Z",
+          "member": "string",
+          "name": "ModifiedOn",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "DatabaseBinding": {
+      "document": "Projects bound to the database.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Binding record ID.</p>",
+          "example": "pgbind-********",
+          "member": "string",
+          "name": "BindingId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Project ID.</p>",
+          "example": "makers-************",
+          "member": "string",
+          "name": "ProjectId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Environment variable prefix.</p>",
+          "example": "MY_PG",
+          "member": "string",
+          "name": "Alias",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Binding time in ISO 8601 format.</p>",
+          "example": "2026-12-01T10:13:28.000Z",
+          "member": "string",
+          "name": "CreatedOn",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "DatabaseFilter": {
+      "document": "Filtering conditions for the database list.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Database name prefix match, with LIKE wildcards escaped. Maximum length: 64.</p>",
+          "example": "name",
+          "member": "string",
+          "name": "Name",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Exact match. Valid values: CREATING, READY, MIGRATING, DELETING, and FAILED. DELETED is not accepted.</p>",
+          "example": "READY",
+          "member": "string",
+          "name": "Status",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Exact match by database region. Valid values: ap-guangzhou and ap-singapore.</p>",
+          "example": "ap-guangzhou",
+          "member": "string",
+          "name": "Region",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Exact match by site. Maximum length: 64.</p>",
+          "example": "zoneid-xxx",
+          "member": "string",
+          "name": "ZoneId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "usage": "in"
+    },
+    "DatabaseTable": {
+      "document": "Tables or views under public.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Table name.</p>",
+          "example": "table_name",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>BASE TABLE, VIEW, etc.</p>",
+          "example": "BASE TABLE",
+          "member": "string",
+          "name": "Type",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "DeleteDatabaseRequest": {
+      "document": "DeleteDatabase request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>",
+          "example": "zone-sd*****se23",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>",
+          "example": "makers-xf*****zu",
+          "member": "string",
+          "name": "DatabaseId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteDatabaseResponse": {
+      "document": "DeleteDatabase response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID</p>",
+          "example": "makers-xf*****zu",
+          "member": "string",
+          "name": "DatabaseId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>DELETED on success.</p><p>DELETED on success</p>",
+          "example": "DELETED",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DeleteProjectCustomDomainsRequest": {
       "document": "DeleteProjectCustomDomains request structure.",
       "members": [
@@ -757,6 +2642,61 @@
     "DeleteProjectResponse": {
       "document": "DeleteProject response structure.",
       "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteTokensRequest": {
+      "document": "DeleteTokens request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers site ID.</p>",
+          "example": "zone-************",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of Token IDs to delete.</p>",
+          "example": "[\"tenant-************\"]",
+          "member": "string",
+          "name": "TokenIds",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Tenant ID. If this parameter is passed, all sub-tokens under this tenant will be invalidated.</p>",
+          "example": "capi-doc-1130",
+          "member": "string",
+          "name": "TenantId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteTokensResponse": {
+      "document": "DeleteTokens response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Number of deleted tokens.</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "DeleteCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
         {
           "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
           "member": "string",
@@ -986,6 +2926,393 @@
       ],
       "usage": "in"
     },
+    "DescribeAgentMetricsByZoneRequest": {
+      "document": "DescribeAgentMetricsByZone request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers site ID</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Start time in Unix seconds (used together with EndTime; if not specified, TimeRange takes effect)</p>",
+          "example": "1796713200",
+          "member": "int64",
+          "name": "StartTime",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>End time in Unix seconds</p>",
+          "example": "1796799600",
+          "member": "int64",
+          "name": "EndTime",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Quick time range: 15min, 30min, 1hour, 6hour, 24hour, 3day, 7day, 14day, 30day. Default: 24hour</p>",
+          "example": "24hour",
+          "member": "string",
+          "name": "TimeRange",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Environment filter: all, production, preview. Default: all</p>",
+          "example": "all",
+          "member": "string",
+          "name": "Environment",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Page number (starting from 0; Skipped records = Offset × Limit). Applies only to Projects details</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Maximum number of projects per page (1–100, default: 10). Applies only to Projects details</p>",
+          "example": "20",
+          "member": "int64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAgentMetricsByZoneResponse": {
+      "document": "DescribeAgentMetricsByZone response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Overview KPI metric list</p>",
+          "example": "无",
+          "member": "AgentOverviewItem",
+          "name": "Overview",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Time series chart list</p>",
+          "example": "无",
+          "member": "AgentMetricChart",
+          "name": "Charts",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total number of Agent projects under the site</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "Total",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Detailed list of the current page grouped by project</p>",
+          "example": "无",
+          "member": "AgentZoneProjectMetric",
+          "name": "Projects",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether the APM single-return limit is reached</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "HitLimit",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeBlobStatsRequest": {
+      "document": "DescribeBlobStats request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers site ID</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Aggregation granularity: 5min, 1hour, or 1day</p>",
+          "example": "1hour",
+          "member": "string",
+          "name": "Granularity",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>UTC start time in the format of YYYY-MM-DD HH:mm:ss</p>",
+          "example": "2026-12-08 07:00:00",
+          "member": "string",
+          "name": "StartTime",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>UTC end time in the format of YYYY-MM-DD HH:mm:ss</p>",
+          "example": "2026-12-09 07:00:00",
+          "member": "string",
+          "name": "EndTime",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Project ID. If not specified, data is aggregated by site.</p>",
+          "example": "makers-******cwvens",
+          "member": "string",
+          "name": "ProjectId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Timezone offset in minutes. Positive values indicate east of UTC. For example, the offset for UTC+8 is 480.</p>",
+          "example": "480",
+          "member": "int64",
+          "name": "TimezoneOffset",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeBlobStatsResponse": {
+      "document": "DescribeBlobStats response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Request and traffic time series list</p>",
+          "example": "无",
+          "member": "BlobTimeSeriesItem",
+          "name": "TimeSeries",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Storage capacity snapshot curve</p>",
+          "example": "无",
+          "member": "BlobStoragePoint",
+          "name": "Storage",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCloudFunctionMetricsRequest": {
+      "document": "DescribeCloudFunctionMetrics request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers site ID</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Start time in strict ISO 8601 format with explicit timezone (Z or ±HH:mm)</p>",
+          "example": "2026-12-08T00:00:00+08:00",
+          "member": "string",
+          "name": "StartTime",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>End time in the same format as StartTime</p>",
+          "example": "2026-12-09T19:00:00+08:00",
+          "member": "string",
+          "name": "EndTime",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Aggregation granularity: 5min (span ≤ 3 days), hour (≤ 8 days), day (≤ 32 days)</p>",
+          "example": "hour",
+          "member": "string",
+          "name": "Interval",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Non-empty metric list: request_count, duration, mem_usage, mem_duration, status_code, path_top, error_rate</p>",
+          "example": "[\"request_count\"]",
+          "member": "string",
+          "name": "Metrics",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Project ID, filter by single project</p>",
+          "example": "makers-******vmdfmg",
+          "member": "string",
+          "name": "ProjectId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Project type: cloud_function, agent</p>",
+          "example": "cloud_function",
+          "member": "string",
+          "name": "ProjectType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Deployment environment slug (case-sensitive): Production, Preview</p>",
+          "example": "Production",
+          "member": "string",
+          "name": "Env",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCloudFunctionMetricsResponse": {
+      "document": "DescribeCloudFunctionMetrics response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Time series metric data</p>",
+          "example": "无",
+          "member": "CloudFunctionMetricsData",
+          "name": "Data",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCloudFunctionProjectRequestCountRequest": {
+      "document": "DescribeCloudFunctionProjectRequestCount request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers site ID</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Start time in strict ISO 8601 with an explicit time zone; Maximum span: 32 days</p>",
+          "example": "2026-12-08T00:00:00+08:00",
+          "member": "string",
+          "name": "StartTime",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>End time in the same format as StartTime</p>",
+          "example": "2026-12-09T19:00:00+08:00",
+          "member": "string",
+          "name": "EndTime",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Project type: cloud_function, agent</p>",
+          "example": "cloud_function",
+          "member": "string",
+          "name": "ProjectType",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCloudFunctionProjectRequestCountResponse": {
+      "document": "DescribeCloudFunctionProjectRequestCount response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Aggregated request count result by project</p>",
+          "example": "无",
+          "member": "CloudFunctionProjectRequestCountData",
+          "name": "Data",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeCosTempTokenRequest": {
       "document": "DescribeCosTempToken request structure.",
       "members": [
@@ -1080,6 +3407,445 @@
           "name": "Credentials",
           "output_required": false,
           "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDatabaseBindingsRequest": {
+      "document": "DescribeDatabaseBindings request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>",
+          "example": "zone-3fkb8e035afr",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Database ID.</p>",
+          "example": "makers-xf8w1qzu",
+          "member": "string",
+          "name": "DatabaseId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDatabaseBindingsResponse": {
+      "document": "DescribeDatabaseBindings response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Binding list.</p>",
+          "example": "无",
+          "member": "DatabaseBinding",
+          "name": "Bindings",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total quantity.</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDatabaseDetailRequest": {
+      "document": "DescribeDatabaseDetail request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>",
+          "example": "zone-sd*****se23",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID, consisting of \"makers-\" plus 8 lowercase letters or digits.</p>",
+          "example": "makers-kb*****xk",
+          "member": "string",
+          "name": "DatabaseId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDatabaseDetailResponse": {
+      "document": "DescribeDatabaseDetail response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>ID of the platform-hosted PostgreSQL database.</p><p>ID of the platform-hosted PostgreSQL database. It consists of \"makers-\" plus 8 lowercase letters or digits.</p>",
+          "example": "makers-kb*****xk",
+          "member": "string",
+          "name": "DatabaseId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Database name.</p><p>Database name.</p>",
+          "example": "app_data",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Display name of the database.</p><p>Display name.</p>",
+          "example": "Application data",
+          "member": "string",
+          "name": "DisplayName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Active plan. Quotas are calculated based on this plan.</p><p>Plan derived from the site. Valid values: plan-free, plan-makers-pro, and plan-makers-business. The maximum number of databases is calculated based on this plan.</p>",
+          "example": "plan-free",
+          "member": "string",
+          "name": "Plan",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Region where the database resides, not the region for common request access.</p><p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore. This is the database region, not the common parameter Region.</p>",
+          "example": "ap-guangzhou",
+          "member": "string",
+          "name": "Region",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Workspace to which the database belongs.</p><p>Site to which the database belongs.</p>",
+          "example": "zone-sd*****se23",
+          "member": "string",
+          "name": "ZoneId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p><p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p>",
+          "example": "READY",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Failure code for database creation, for example, ProvisionFailed. It is null when the creation succeeds.</p><p>Failure code. It is empty when the operation succeeds.</p>",
+          "example": "ProvisionFailed",
+          "member": "string",
+          "name": "FailureCode",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Indicates whether the database is set to read-only due to storage exceeding the limit. It is false when the query fails.</p><p>It is true when the storage reaches the quota and the database is set to read-only. It is false when the query fails.</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "StorageOverLimit",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data API hostname. It is not returned when unavailable.</p><p>Data API hostname. It is not returned when the region is unknown.</p>",
+          "example": "*****.example.invalid",
+          "member": "string",
+          "name": "DataApiHost",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data API URL. It is not returned when unavailable.</p><p>Data API URL, https://{DataApiHost}/rest/v1. It is not returned when the region is unknown.</p>",
+          "example": "https://*****.example.invalid/rest/v1",
+          "member": "string",
+          "name": "DataApiUrl",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Public Data API key, starting with pk_. It is not returned when unavailable.</p><p>Public Data API key, starting with pk_. It is not returned when it is not in the ledger. The sk_ key is only issued in RevealDatabaseCredential.</p>",
+          "example": "pk_*****",
+          "member": "string",
+          "name": "PublishableKey",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Creation time.</p><p>Creation time in ISO 8601 format.</p>",
+          "example": "2025-01-15T08:00:00.000Z",
+          "member": "string",
+          "name": "CreatedOn",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Last modification time.</p><p>Last modification time in ISO 8601 format.</p>",
+          "example": "2025-01-15T08:00:00.000Z",
+          "member": "string",
+          "name": "ModifiedOn",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Actual disk usage of the database in bytes. It is returned only when the database is READY and the usage is read. The default value is not equal to 0.</p>",
+          "example": "8192",
+          "member": "int64",
+          "name": "StorageUsedBytes",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDatabaseObjectsRequest": {
+      "document": "DescribeDatabaseObjects request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>",
+          "example": "zone-3fkb8e035afr",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Database ID. The database must be READY.</p>",
+          "example": "makers-xf8w1qzu",
+          "member": "string",
+          "name": "DatabaseId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDatabaseObjectsResponse": {
+      "document": "DescribeDatabaseObjects response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Database ID.</p>",
+          "example": "makers-xf8w1qzu",
+          "member": "string",
+          "name": "DatabaseId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Tables and views under public.</p>",
+          "example": "无",
+          "member": "DatabaseTable",
+          "name": "Tables",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDatabaseQuotaRequest": {
+      "document": "DescribeDatabaseQuota request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>",
+          "example": "zone-3fkb8e035afr",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDatabaseQuotaResponse": {
+      "document": "DescribeDatabaseQuota response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Echoes the input plan. Default value: plan-free.</p>",
+          "example": "plan-free",
+          "member": "string",
+          "name": "Plan",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Maximum number of databases for this plan. For allowlisted AppIds, the value is 9007199254740991, indicating no upper limit.</p>",
+          "example": "10",
+          "member": "int64",
+          "name": "Limit",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of undeleted databases under this AppId.</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "Used",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Maximum storage per database for the plan (MB).</p><p>Default value: 100.</p><p>Free: 100, Pro: 8192, Business: 153600.</p>",
+          "example": "100",
+          "member": "uint64",
+          "name": "StorageQuotaMb",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDatabasesRequest": {
+      "document": "DescribeDatabases request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>",
+          "example": "zone-3fkb8e035afr",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Page number, starting from 1. Ignored if PageSize is not specified.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "PageNumber",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of items per page, from 1 to 100. If not specified, all items are returned.</p>",
+          "example": "100",
+          "member": "int64",
+          "name": "PageSize",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter condition. An object.</p>",
+          "example": "无",
+          "member": "DatabaseFilter",
+          "name": "Filters",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDatabasesResponse": {
+      "document": "DescribeDatabases response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Database list</p>",
+          "example": "无",
+          "member": "Database",
+          "name": "Databases",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total number of filtered entries, ignoring pagination</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
           "value_allowed_null": true
         },
         {
@@ -1330,6 +4096,62 @@
       ],
       "type": "object"
     },
+    "DescribeProjectDatabasesRequest": {
+      "document": "DescribeProjectDatabases request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>",
+          "example": "zone-sd*****se23",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Project ID.</p><p>Project ID.</p>",
+          "example": "makers-cs*****dc",
+          "member": "string",
+          "name": "ProjectId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeProjectDatabasesResponse": {
+      "document": "DescribeProjectDatabases response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Undeleted databases bound to the project.</p><p>Bound databases</p>",
+          "example": "无",
+          "member": "ProjectDatabase",
+          "name": "Databases",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total number of matched entries.</p><p>Total number of entries</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeProjectEnvsRequest": {
       "document": "DescribeProjectEnvs request structure.",
       "members": [
@@ -1504,6 +4326,333 @@
       ],
       "type": "object"
     },
+    "DescribeTimingFunctionAnalysisDataRequest": {
+      "document": "DescribeTimingFunctionAnalysisData request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers site ID</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Start time in ISO 8601 with a time zone</p>",
+          "example": "2026-12-08T15:00:00+08:00",
+          "member": "string",
+          "name": "StartTime",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>End time in ISO 8601 with a time zone</p>",
+          "example": "2026-12-09T15:00:00+08:00",
+          "member": "string",
+          "name": "EndTime",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Time granularity: min, 5min, hour, day</p>",
+          "example": "hour",
+          "member": "string",
+          "name": "Interval",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of metric names: function_requestCount, function_cpuCostTime, function_wallClockTime, and p50/p90/p99 percentile metrics</p>",
+          "example": "[\"function_cpuCostTime\"]",
+          "member": "string",
+          "name": "MetricNames",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of filter conditions</p>",
+          "example": "无",
+          "member": "AnalysisFilter",
+          "name": "Filters",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Statistical region: global, mainland, overseas</p>",
+          "example": "global",
+          "member": "string",
+          "name": "Area",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Project ID</p>",
+          "example": "makers-******vmdfmg",
+          "member": "string",
+          "name": "ProjectId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Deployment environment slug</p>",
+          "example": "Production",
+          "member": "string",
+          "name": "Env",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of specified domain names</p>",
+          "example": "[\"makers-ji9e**********dgeone.app\"]",
+          "member": "string",
+          "name": "Hosts",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeTimingFunctionAnalysisDataResponse": {
+      "document": "DescribeTimingFunctionAnalysisData response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>List of edge function time series data</p>",
+          "example": "无",
+          "member": "L7AnalysisDataItem",
+          "name": "Data",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeTimingFunctionRequestCountDataRequest": {
+      "document": "DescribeTimingFunctionRequestCountData request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers site ID</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Start time in ISO 8601 format with timezone</p>",
+          "example": "2026-12-08T15:00:00+08:00",
+          "member": "string",
+          "name": "StartTime",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>End time in ISO 8601 format with timezone</p>",
+          "example": "2026-12-09T15:00:00+08:00",
+          "member": "string",
+          "name": "EndTime",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Time granularity: min, 5min, hour, day</p>",
+          "example": "hour",
+          "member": "string",
+          "name": "Interval",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Statistical region: global, mainland, overseas</p>",
+          "example": "global",
+          "member": "string",
+          "name": "Area",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Project ID</p>",
+          "example": "makers-******vmdfmg",
+          "member": "string",
+          "name": "ProjectId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Deployment environment slug</p>",
+          "example": "Production",
+          "member": "string",
+          "name": "Env",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Specified domain list</p>",
+          "example": "[\"makers-ji9e**********dgeone.app\"]",
+          "member": "string",
+          "name": "Hosts",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeTimingFunctionRequestCountDataResponse": {
+      "document": "DescribeTimingFunctionRequestCountData response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Three curves: Total requests/successful executions/failed executions</p>",
+          "example": "无",
+          "member": "GroupedTypeValueItem",
+          "name": "Data",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeTimingL7StatusCategoryDataRequest": {
+      "document": "DescribeTimingL7StatusCategoryData request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers site ID</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Start time in ISO 8601 format with a time zone</p>",
+          "example": "2026-12-08T15:00:00+08:00",
+          "member": "string",
+          "name": "StartTime",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>End time in ISO 8601 format with a time zone</p>",
+          "example": "2026-12-09T15:00:00+08:00",
+          "member": "string",
+          "name": "EndTime",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Time granularity: min, 5min, hour, and day</p>",
+          "example": "hour",
+          "member": "string",
+          "name": "Interval",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of filter conditions</p>",
+          "example": "无",
+          "member": "AnalysisFilter",
+          "name": "Filters",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Statistical region: global, mainland, and overseas</p>",
+          "example": "global",
+          "member": "string",
+          "name": "Area",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Project ID, used to filter by a single project</p>",
+          "example": "makers-******vmdfmg",
+          "member": "string",
+          "name": "ProjectId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Deployment environment slug</p>",
+          "example": "Production",
+          "member": "string",
+          "name": "Env",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of specified domain names (takes precedence over automatic domain lookup by ProjectId)</p>",
+          "example": "[\"makers-ji9e**********dgeone.app\"]",
+          "member": "string",
+          "name": "Hosts",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeTimingL7StatusCategoryDataResponse": {
+      "document": "DescribeTimingL7StatusCategoryData response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Five time series curves categorized by status code</p>",
+          "example": "无",
+          "member": "GroupedTypeValueItem",
+          "name": "Data",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeZoneCustomDomainsRequest": {
       "document": "DescribeZoneCustomDomains request structure.",
       "members": [
@@ -1569,6 +4718,79 @@
       ],
       "type": "object"
     },
+    "DescribeZoneL7AnalysisDataRequest": {
+      "document": "DescribeZoneL7AnalysisData request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers site ID</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Start time in ISO 8601 format with a time zone, for example, 2026-12-08T15:00:00+08:00. The maximum span is 32 days.</p>",
+          "example": "2026-12-08T15:00:00+08:00",
+          "member": "string",
+          "name": "StartTime",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>End time in ISO 8601 format with a time zone</p>",
+          "example": "2026-12-09T15:00:00+08:00",
+          "member": "string",
+          "name": "EndTime",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Time granularity: min, 5min, hour, and day</p>",
+          "example": "hour",
+          "member": "string",
+          "name": "Interval",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of metric names, such as l7Flow_flux, l7Flow_request, and l7Flow_bandwidth</p>",
+          "example": "[\"l7Flow_flux\"]",
+          "member": "string",
+          "name": "MetricNames",
+          "required": true,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeZoneL7AnalysisDataResponse": {
+      "document": "DescribeZoneL7AnalysisData response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>List of L7 access time series data</p>",
+          "example": "无",
+          "member": "L7AnalysisDataItem",
+          "name": "Data",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DnsVerification": {
       "document": "DNS ownership verification record",
       "members": [
@@ -1606,11 +4828,11 @@
       "usage": "out"
     },
     "EnvVar": {
-      "document": "Environment variable. An empty or default Env array means global. When writing, it unfolds to all current environments of the project.",
+      "document": "Environment variables. If Env is omitted or an empty array, it indicates global. When writing, it is expanded to all current environments of the project.",
       "members": [
         {
           "disabled": false,
-          "document": "<p>Variable name, up to 255 characters</p>",
+          "document": "<p>Variable name, up to 255 characters.</p>",
           "example": "CAPI_TEST",
           "member": "string",
           "name": "Key",
@@ -1621,7 +4843,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Variable value, up to 1000</p>",
+          "document": "<p>Variable value, up to 1000 characters.</p>",
           "example": "_",
           "member": "string",
           "name": "Value",
@@ -1632,7 +4854,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Variable ID. It is not passed in upon creation.</p>",
+          "document": "<p>Variable ID. Do not pass this parameter when creating.</p>",
           "example": "2101",
           "member": "int64",
           "name": "Id",
@@ -1643,7 +4865,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Remark. Up to 255 characters</p>",
+          "document": "<p>Remarks, up to 255 characters.</p>",
           "example": "selftest",
           "member": "string",
           "name": "Comment",
@@ -1654,7 +4876,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Effective environment slug, for example, Production, Preview. Multi-line environments with the same Key must not overlap</p>",
+          "document": "<p>slug of the effective environment, such as Production and Preview. Environments of multiple rows with the same Key cannot overlap.</p>",
           "example": "[\"Production\"]",
           "member": "string",
           "name": "Env",
@@ -1818,6 +5040,139 @@
       ],
       "usage": "out"
     },
+    "ExecuteDatabaseStatementRequest": {
+      "document": "ExecuteDatabaseStatement request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>ID of the platform-managed PostgreSQL database. The database must be in the READY state.</p>",
+          "example": "makers-kb*****xk",
+          "member": "string",
+          "name": "DatabaseId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Only ADMIN is supported. The lowercase admin is compatible for backward compatibility.</p>",
+          "example": "ADMIN",
+          "member": "string",
+          "name": "Scope",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>SQL statement to execute, up to 10,000 characters. When executed through the console, each statement has a timeout of 15 seconds and returns up to 200 rows.</p>",
+          "example": "SELECT $1::int AS value",
+          "member": "string",
+          "name": "SQL",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Binding parameters, as a JSON array string. Only one SQL statement is allowed when this parameter is used.</p>",
+          "example": "[1]",
+          "member": "string",
+          "name": "Parameters",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Workspace ID. It must belong to the current account.</p>",
+          "example": "zone-sd*****se23",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ExecuteDatabaseStatementResponse": {
+      "document": "ExecuteDatabaseStatement response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>ID of the platform-managed PostgreSQL database.</p>",
+          "example": "makers-kb*****xk",
+          "member": "string",
+          "name": "DatabaseId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Actual execution scope. ADMIN is returned.</p>",
+          "example": "ADMIN",
+          "member": "string",
+          "name": "Scope",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>PostgreSQL command tag of the last statement.</p>",
+          "example": "SELECT",
+          "member": "string",
+          "name": "Command",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of rows affected or returned by the last statement.</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "RowCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Row results of the last statement, as a JSON array string.</p>",
+          "example": "[{\"value\":1}]",
+          "member": "string",
+          "name": "Rows",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Indicates whether the results of the last statement are truncated.</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "Truncated",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>JSON array string of row-by-row results. The decoded Rows is an array.</p>",
+          "example": "[{\"Command\":\"SELECT\",\"RowCount\":1,\"Rows\":[{\"value\":1}],\"Truncated\":false}]",
+          "member": "string",
+          "name": "Results",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "FileVerification": {
       "document": "File ownership verification info",
       "members": [
@@ -1870,6 +5225,42 @@
       ],
       "usage": "out"
     },
+    "GroupedTypeValueItem": {
+      "document": "Grouped time series curve (such as status code category or execution status)",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Group identifier, such as 1XX–5XX or total/ok/exception</p>",
+          "example": "ok",
+          "member": "string",
+          "name": "Type",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Curve legend name</p>",
+          "example": "执行成功",
+          "member": "string",
+          "name": "Legend",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of metric time series in this group</p>",
+          "example": "无",
+          "member": "MetricTypeValue",
+          "name": "TypeValue",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
     "HstsConfig": {
       "document": "HSTS configuration",
       "members": [
@@ -1915,6 +5306,172 @@
         }
       ],
       "usage": "out"
+    },
+    "L7AnalysisDataItem": {
+      "document": "L7 or edge function time series data block",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>List of time series data for each metric</p>",
+          "example": "无",
+          "member": "MetricTypeValue",
+          "name": "TypeValue",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "MetricTypeValue": {
+      "document": "Single-metric time series and summary statistics",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Metric name.</p>",
+          "example": "l7Flow_flux",
+          "member": "string",
+          "name": "MetricName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Cumulative value over the interval</p>",
+          "example": "0",
+          "member": "float",
+          "name": "Sum",
+          "output_required": false,
+          "type": "float",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Maximum value over the interval</p>",
+          "example": "0",
+          "member": "float",
+          "name": "Max",
+          "output_required": false,
+          "type": "float",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Average value over the interval</p>",
+          "example": "0",
+          "member": "float",
+          "name": "Avg",
+          "output_required": false,
+          "type": "float",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Time series detail points</p>",
+          "example": "无",
+          "member": "TimingDetail",
+          "name": "Detail",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "ModifyDatabaseBindingRequest": {
+      "document": "ModifyDatabaseBinding request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>",
+          "example": "zone-sd*****se23",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>",
+          "example": "makers-xf*****zu",
+          "member": "string",
+          "name": "DatabaseId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Project ID.</p><p>Project ID</p>",
+          "example": "makers-cs*****dc",
+          "member": "string",
+          "name": "ProjectId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Environment variable prefix. It must start with a letter and can contain only letters, digits, and underscores, with a maximum length of 63 characters. It must be unique within a project.</p><p>New environment variable prefix. ^[A-Za-z][A-Za-z0-9_]{0,62}$, unique within a project</p>",
+          "example": "APP_PG",
+          "member": "string",
+          "name": "Alias",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyDatabaseBindingResponse": {
+      "document": "ModifyDatabaseBinding response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Binding record ID, starting with pgbind-.</p><p>Binding record ID.</p>",
+          "example": "pgbind-vi*****4k",
+          "member": "string",
+          "name": "BindingId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>ID of the platform-managed PostgreSQL database.</p><p>Database ID.</p>",
+          "example": "makers-xf*****zu",
+          "member": "string",
+          "name": "DatabaseId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Project ID.</p><p>Project ID.</p>",
+          "example": "makers-cs*****dc",
+          "member": "string",
+          "name": "ProjectId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Bound environment variable prefix.</p><p>Alias.</p>",
+          "example": "APP_PG",
+          "member": "string",
+          "name": "Alias",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
     },
     "ModifyProjectEnvsRequest": {
       "document": "ModifyProjectEnvs request structure.",
@@ -1966,7 +5523,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>Makers site ID</p>",
+          "document": "<p>Makers site ID.</p>",
           "example": "zone-************",
           "member": "string",
           "name": "ZoneId",
@@ -1975,7 +5532,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Project ID</p>",
+          "document": "<p>Project ID.</p>",
           "example": "makers-************",
           "member": "string",
           "name": "ProjectId",
@@ -1993,7 +5550,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Project root directory</p>",
+          "document": "<p>Project root directory.</p>",
           "example": "/",
           "member": "string",
           "name": "RootDir",
@@ -2002,7 +5559,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Build artifact directory</p>",
+          "document": "<p>Build artifact directory.</p>",
           "example": "dist",
           "member": "string",
           "name": "OutputDir",
@@ -2011,7 +5568,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Build command</p>",
+          "document": "<p>Build command.</p>",
           "example": "npm run build",
           "member": "string",
           "name": "BuildCmd",
@@ -2020,7 +5577,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Installation command</p>",
+          "document": "<p>Install command.</p>",
           "example": "npm install",
           "member": "string",
           "name": "InstallCmd",
@@ -2029,7 +5586,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Framework</p>",
+          "document": "<p>Framework.</p>",
           "example": "Other",
           "member": "string",
           "name": "Framework",
@@ -2038,7 +5595,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Address of a cover</p>",
+          "document": "<p>Cover URL.</p>",
           "example": "**************************************************************",
           "member": "string",
           "name": "CoverUrl",
@@ -2047,10 +5604,19 @@
         },
         {
           "disabled": false,
-          "document": "<p>Node.js version</p>",
+          "document": "<p>Node.js version.</p>",
           "example": "22.11.0",
           "member": "string",
           "name": "NodeJsVersion",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Build specification.</p><p>Valid values:</p><ul><li>standard: 4C6G, the default specification, available for all plans.</li><li>enhanced: 8C14G, available for Pro and higher plans. If declared in a lower plan, it is processed as standard and a prompt to upgrade is displayed.</li></ul>",
+          "example": "standard",
+          "member": "string",
+          "name": "BuildMachine",
           "required": false,
           "type": "string"
         }
@@ -2491,6 +6057,92 @@
       ],
       "usage": "out"
     },
+    "ProjectDatabase": {
+      "document": "Databases bound to the project",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Binding record ID, starting with pgbind-.</p>",
+          "example": "pgbind-********",
+          "member": "string",
+          "name": "BindingId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Database ID</p>",
+          "example": "makers-********",
+          "member": "string",
+          "name": "DatabaseId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Database name</p>",
+          "example": "****_t12",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Display name</p>",
+          "example": "****_t12",
+          "member": "string",
+          "name": "DisplayName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Database status</p>",
+          "example": "READY",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Indicates whether the database is set to read-only because the storage limit is exceeded.</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "StorageOverLimit",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Environment variable prefix</p>",
+          "example": "MY_PG",
+          "member": "string",
+          "name": "Alias",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data API address. This parameter is not returned if it does not exist.</p>",
+          "example": "https://*********************************************************",
+          "member": "string",
+          "name": "DataApiUrl",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
     "ProjectDeployment": {
       "document": "Last deployment of the project",
       "members": [
@@ -2713,6 +6365,231 @@
       ],
       "usage": "out"
     },
+    "RevealDatabaseCredentialRequest": {
+      "document": "RevealDatabaseCredential request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Workspace ID. It must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>",
+          "example": "zone-sd*****se23",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>ID of the platform-hosted PostgreSQL database. The database must be in the READY state.</p><p>Database ID. The database must be READY.</p>",
+          "example": "makers-kb*****xk",
+          "member": "string",
+          "name": "DatabaseId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Credential scope. Only `authenticator` is accepted. Default value: `authenticator`.</p><p>Only `authenticator` is accepted. If not specified, `authenticator` is used by default.</p>",
+          "example": "authenticator",
+          "member": "string",
+          "name": "Scope",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "RevealDatabaseCredentialResponse": {
+      "document": "RevealDatabaseCredential response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>ID of the platform-managed PostgreSQL database.</p><p>Database ID.</p>",
+          "example": "makers-kb*****xk",
+          "member": "string",
+          "name": "DatabaseId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Fixed to authenticator.</p><p>Fixed authenticator.</p>",
+          "example": "authenticator",
+          "member": "string",
+          "name": "Scope",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Public key of the Data API, starting with pk_. If it does not exist, this parameter is not returned.</p><p>Starts with pk_. If it does not exist in the ledger, this parameter is not returned.</p>",
+          "example": "pk_*****",
+          "member": "string",
+          "name": "PublishableKey",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Used only on the server, starting with sk_. If it does not exist, this parameter is not returned.</p><p>Starts with sk_. Can only be placed on the server. If it does not exist in the ledger, this parameter is not returned.</p>",
+          "example": "sk_*****",
+          "member": "string",
+          "name": "SecretKey",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Hostname of the Data API. If it is unavailable, this parameter is not returned.</p><p>Hostname of the Data API.</p>",
+          "example": "*****.example.invalid",
+          "member": "string",
+          "name": "DataApiHost",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Address of the Data API. If it is unavailable, this parameter is not returned.</p><p>https://{DataApiHost}/rest/v1</p>",
+          "example": "https://*****.example.invalid/rest/v1",
+          "member": "string",
+          "name": "DataApiUrl",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "RevertDeploymentRequest": {
+      "document": "RevertDeployment request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers site ID.</p>",
+          "example": "zone-************",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Project ID.</p>",
+          "example": "makers-************",
+          "member": "string",
+          "name": "ProjectId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Target deployment ID. It must be a deployment whose Env is Production and Status is Success.</p>",
+          "example": "************",
+          "member": "string",
+          "name": "DeploymentId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "RevertDeploymentResponse": {
+      "document": "RevertDeployment response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>ID of the production deployment after the switch</p>",
+          "example": "************",
+          "member": "string",
+          "name": "DeploymentId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "RotateDatabaseCredentialRequest": {
+      "document": "RotateDatabaseCredential request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Workspace ID. It must belong to the current account.</p>",
+          "example": "zone-3fkb*****afr",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>ID of the platform-managed PostgreSQL database. The database must be in the READY state.</p>",
+          "example": "makers-kb****xk",
+          "member": "string",
+          "name": "DatabaseId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>PUBLISHABLE_KEY: rotates only the PublishableKey. SECRET_KEY: rotates only the SecretKey. ALL: rotates both keys. No default value.</p>",
+          "example": "SECRET_KEY",
+          "member": "string",
+          "name": "CredentialType",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "RotateDatabaseCredentialResponse": {
+      "document": "RotateDatabaseCredential response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>ID of the database whose credential has been rotated.</p>",
+          "example": "makers-kb6***xk",
+          "member": "string",
+          "name": "DatabaseId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Scope of this rotation, which is the same as the requested value.</p>",
+          "example": "SECRET_KEY",
+          "member": "string",
+          "name": "CredentialType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "SwitchConfig": {
       "document": "Switch configuration",
       "members": [
@@ -2728,6 +6605,183 @@
         }
       ],
       "usage": "out"
+    },
+    "TenantTokenData": {
+      "document": "Sub-API Token",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Token ID</p>",
+          "example": "tenant-************",
+          "member": "string",
+          "name": "TokenId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Token in plaintext. The CLI in the sandbox uses it to call the Token gateway.</p>",
+          "example": "****************************************************************",
+          "member": "string",
+          "name": "Token",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Token name.</p>",
+          "example": "capi-doc-1130",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Token type. It is always tenant.</p>",
+          "example": "tenant",
+          "member": "string",
+          "name": "Type",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Last active time, in Unix seconds. It is empty if never used.</p>",
+          "example": "1796028519",
+          "member": "int64",
+          "name": "Active",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Expiration time, in Unix seconds.</p>",
+          "example": "1796028519",
+          "member": "int64",
+          "name": "Expired",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Creation time.</p>",
+          "example": "2026-11-30T07:48:39.263Z",
+          "member": "string",
+          "name": "CreatedOn",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "TimingDetail": {
+      "document": "Time series data point",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Unix timestamp in seconds</p>",
+          "example": "1794240000",
+          "member": "int64",
+          "name": "Timestamp",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Metric value at this time point</p>",
+          "example": "0",
+          "member": "float",
+          "name": "Value",
+          "output_required": false,
+          "type": "float",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "UnbindDatabaseRequest": {
+      "document": "UnbindDatabase request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>",
+          "example": "zone-sd*****se23",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID</p>",
+          "example": "makers-xf*****zu",
+          "member": "string",
+          "name": "DatabaseId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Project ID.</p><p>Project ID</p>",
+          "example": "makers-cs*****dc",
+          "member": "string",
+          "name": "ProjectId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "UnbindDatabaseResponse": {
+      "document": "UnbindDatabase response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Binding record ID, starting with pgbind-.</p><p>Binding record ID.</p>",
+          "example": "pgbind-vi*****4k",
+          "member": "string",
+          "name": "BindingId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>ID of the platform-managed PostgreSQL database.</p><p>Database ID.</p>",
+          "example": "makers-xf*****zu",
+          "member": "string",
+          "name": "DatabaseId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Project ID.</p><p>Project ID.</p>",
+          "example": "makers-cs*****dc",
+          "member": "string",
+          "name": "ProjectId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
     },
     "ZoneDomain": {
       "document": "Custom domain name under the site",

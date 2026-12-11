@@ -166,6 +166,14 @@
         "title": "Obtaining a consumer group of data subscription"
       }
     ],
+    "DescribeMigrateAccountList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: dts.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeMigrateAccountList\n<Common request parameters>\n\n{\n    \"JobId\": \"dts-40joak4i\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Items\": [\n            {\n                \"Account\": \"'dts'@'%'\",\n                \"Grants\": \"GRANT SELECT ON *.* TO `dts`@`%`\\nGRANT `role1`@`%`,`role2`@`%` TO `dts`@`%`\"\n            }\n        ],\n        \"TotalCount\": 6,\n        \"RequestId\": \"d85181d3-290c-4f24-a4db-777eb9dfcdb0\"\n    }\n}",
+        "title": "Querying Migratable Accounts in the Source"
+      }
+    ],
     "DescribeMigrateDBInstances": [
       {
         "document": "This example shows you how to query the list of migrated instances.",

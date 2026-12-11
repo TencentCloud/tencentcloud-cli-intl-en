@@ -1375,7 +1375,7 @@
     "DescribeAlertList": {
       "document": "Alarm Center full alarm list API",
       "input": "DescribeAlertListRequest",
-      "name": "Queries All Alarm Lists",
+      "name": "Queries all alarm lists",
       "output": "DescribeAlertListResponse",
       "status": "online"
     },
@@ -1459,7 +1459,7 @@
     "DescribeAssetSyncTaskStatus": {
       "document": "Asset sync task status",
       "input": "DescribeAssetSyncTaskStatusRequest",
-      "name": "Queries asset synchronization task status",
+      "name": "Gets asset synchronization task status",
       "output": "DescribeAssetSyncTaskStatusResponse",
       "status": "online"
     },
@@ -1785,11 +1785,53 @@
       "output": "DescribeCWPLicenseBindScheduleResponse",
       "status": "online"
     },
+    "DescribeCWPMachineApps": {
+      "document": "Host asset fingerprint - software application list.",
+      "input": "DescribeCWPMachineAppsRequest",
+      "name": "Queries the software application list of a host",
+      "output": "DescribeCWPMachineAppsResponse",
+      "status": "online"
+    },
+    "DescribeCWPMachineCoreModules": {
+      "document": "Host asset fingerprint - kernel module list.",
+      "input": "DescribeCWPMachineCoreModulesRequest",
+      "name": "Queries the host kernel module list",
+      "output": "DescribeCWPMachineCoreModulesResponse",
+      "status": "online"
+    },
+    "DescribeCWPMachineDatabases": {
+      "document": "Host asset fingerprint - database list.",
+      "input": "DescribeCWPMachineDatabasesRequest",
+      "name": "Queries the software database list of a host",
+      "output": "DescribeCWPMachineDatabasesResponse",
+      "status": "online"
+    },
     "DescribeCWPMachineDetail": {
       "document": "Host details",
       "input": "DescribeCWPMachineDetailRequest",
       "name": "Queries host details",
       "output": "DescribeCWPMachineDetailResponse",
+      "status": "online"
+    },
+    "DescribeCWPMachineEnvs": {
+      "document": "Host asset fingerprint - environment variable list",
+      "input": "DescribeCWPMachineEnvsRequest",
+      "name": "Queries the host environment variable list",
+      "output": "DescribeCWPMachineEnvsResponse",
+      "status": "online"
+    },
+    "DescribeCWPMachineInitServices": {
+      "document": "Host asset fingerprint - start service list",
+      "input": "DescribeCWPMachineInitServicesRequest",
+      "name": "Queries the host initialization service list",
+      "output": "DescribeCWPMachineInitServicesResponse",
+      "status": "online"
+    },
+    "DescribeCWPMachineJars": {
+      "document": "Host asset fingerprint - Jar package list",
+      "input": "DescribeCWPMachineJarsRequest",
+      "name": "Queries the host Jar package list",
+      "output": "DescribeCWPMachineJarsResponse",
       "status": "online"
     },
     "DescribeCWPMachineOsList": {
@@ -1799,11 +1841,81 @@
       "output": "DescribeCWPMachineOsListResponse",
       "status": "online"
     },
+    "DescribeCWPMachinePlanTasks": {
+      "document": "Host asset fingerprint - Scheduled task list.",
+      "input": "DescribeCWPMachinePlanTasksRequest",
+      "name": "Queries the scheduled task list of a host",
+      "output": "DescribeCWPMachinePlanTasksResponse",
+      "status": "online"
+    },
     "DescribeCWPMachinePorts": {
       "document": "Host asset fingerprint - port",
       "input": "DescribeCWPMachinePortsRequest",
       "name": "Queries the host port list",
       "output": "DescribeCWPMachinePortsResponse",
+      "status": "online"
+    },
+    "DescribeCWPMachineProcess": {
+      "document": "Host asset fingerprint - Process list.",
+      "input": "DescribeCWPMachineProcessRequest",
+      "name": "Queries the software process list of a host",
+      "output": "DescribeCWPMachineProcessResponse",
+      "status": "online"
+    },
+    "DescribeCWPMachineSystemPkgs": {
+      "document": "Host asset fingerprint - system installation package list",
+      "input": "DescribeCWPMachineSystemPkgsRequest",
+      "name": "Queries the system installation package list of a host",
+      "output": "DescribeCWPMachineSystemPkgsResponse",
+      "status": "online"
+    },
+    "DescribeCWPMachineSystems": {
+      "document": "Host asset fingerprint - resource monitoring list",
+      "input": "DescribeCWPMachineSystemsRequest",
+      "name": "Queries the host resource monitoring list",
+      "output": "DescribeCWPMachineSystemsResponse",
+      "status": "online"
+    },
+    "DescribeCWPMachineUsers": {
+      "document": "Host list",
+      "input": "DescribeCWPMachineUsersRequest",
+      "name": "Queries the list of users of a host",
+      "output": "DescribeCWPMachineUsersResponse",
+      "status": "online"
+    },
+    "DescribeCWPMachineVersionStatistics": {
+      "document": "This API is used to collect statistics on the number of host protection versions.",
+      "input": "DescribeCWPMachineVersionStatisticsRequest",
+      "name": "Queries host protection version statistics",
+      "output": "DescribeCWPMachineVersionStatisticsResponse",
+      "status": "online"
+    },
+    "DescribeCWPMachineWebApps": {
+      "document": "Host asset fingerprint - Web application list",
+      "input": "DescribeCWPMachineWebAppsRequest",
+      "name": "Queries the Web application list of a host",
+      "output": "DescribeCWPMachineWebAppsResponse",
+      "status": "online"
+    },
+    "DescribeCWPMachineWebFrames": {
+      "document": "Host asset fingerprint - Web framework list",
+      "input": "DescribeCWPMachineWebFramesRequest",
+      "name": "Queries the Web frameworks of a host",
+      "output": "DescribeCWPMachineWebFramesResponse",
+      "status": "online"
+    },
+    "DescribeCWPMachineWebLocations": {
+      "document": "Host asset fingerprint - Web site list",
+      "input": "DescribeCWPMachineWebLocationsRequest",
+      "name": "Queries the Web site list of a host",
+      "output": "DescribeCWPMachineWebLocationsResponse",
+      "status": "online"
+    },
+    "DescribeCWPMachineWebServices": {
+      "document": "Host asset fingerprint - Web application list",
+      "input": "DescribeCWPMachineWebServicesRequest",
+      "name": "Queries the host Web Service List",
+      "output": "DescribeCWPMachineWebServicesResponse",
       "status": "online"
     },
     "DescribeCWPMachines": {
@@ -1825,6 +1937,13 @@
       "input": "DescribeCWPScanIpInfoRequest",
       "name": "Query Tencent Cloud scan IP information (CWP)",
       "output": "DescribeCWPScanIpInfoResponse",
+      "status": "online"
+    },
+    "DescribeCWPSummary": {
+      "document": "This API is used to provide an overview of host data.",
+      "input": "DescribeCWPSummaryRequest",
+      "name": "Queries the information of the host overview",
+      "output": "DescribeCWPSummaryResponse",
       "status": "online"
     },
     "DescribeCWPTaskDuration": {
@@ -2350,6 +2469,13 @@
       "input": "DescribeDspmAccessTopologyIpsRequest",
       "name": "Queries the Dspm access topology ip list",
       "output": "DescribeDspmAccessTopologyIpsResponse",
+      "status": "online"
+    },
+    "DescribeDspmAccessTopologySummary": {
+      "document": "This API is used to query the overview card data of database access topology (database-level/table-level), including the number of source IPs, access accounts, accessed databases/tables, and access counts in the last 7 days and last 30 days.\nThe data is pre-aggregated in the backend, so there is no aggregation overhead on the query side. The output parameter LastCalcTime indicates the last calculation time of the data, which can be used to determine data freshness.",
+      "input": "DescribeDspmAccessTopologySummaryRequest",
+      "name": "Queries the Dspm access topology overview",
+      "output": "DescribeDspmAccessTopologySummaryResponse",
       "status": "online"
     },
     "DescribeDspmApplyHistory": {
@@ -2908,7 +3034,7 @@
     "DescribeExposeRisks": {
       "document": "List of pending risks in cloud boundaries",
       "input": "DescribeExposeRisksRequest",
-      "name": "List of pending risks in cloud boundaries",
+      "name": "Cloud boundary risk list to govern",
       "output": "DescribeExposeRisksResponse",
       "status": "online"
     },
@@ -3671,7 +3797,7 @@
     "DescribeRiskRules": {
       "document": "Illustrative example of the advanced configuration risk rule list",
       "input": "DescribeRiskRulesRequest",
-      "name": "Advanced configuration risk rule list",
+      "name": "Lists risk rules for advanced configuration",
       "output": "DescribeRiskRulesResponse",
       "status": "online"
     },
@@ -3811,7 +3937,7 @@
     "DescribeScanTaskRecordList": {
       "document": "This API is used to query the scan task record list.",
       "input": "DescribeScanTaskRecordListRequest",
-      "name": "Scan task history",
+      "name": "Scan Task Records",
       "output": "DescribeScanTaskRecordListResponse",
       "status": "online"
     },
@@ -4058,6 +4184,13 @@
       "input": "DescribeVulComponentRelateHostRequest",
       "name": "Search for hosts associated with vulnerability components",
       "output": "DescribeVulComponentRelateHostResponse",
+      "status": "online"
+    },
+    "DescribeVulFixRecommendList": {
+      "document": "This API is used to query other vulnerabilities that are within the same \"asset + component\" scope as the current vulnerability to be fixed and support one-click fixing. It is used to guide users to consolidate and deliver fixes before submitting a fix task, reducing duplicate snapshot creation and fix task queuing for the same asset.",
+      "input": "DescribeVulFixRecommendListRequest",
+      "name": "Queries vulnerabilities that can be consolidated for fixing on the same asset and component",
+      "output": "DescribeVulFixRecommendListResponse",
       "status": "online"
     },
     "DescribeVulFixTaskDetail": {
@@ -4422,6 +4555,13 @@
       "input": "ModifyCSIPRaspLicenseUnBindsRequest",
       "name": "Unbinds a RASP license",
       "output": "ModifyCSIPRaspLicenseUnBindsResponse",
+      "status": "online"
+    },
+    "ModifyClusterAuditLogStatus": {
+      "document": "This API is used to modify the cluster audit log status.",
+      "input": "ModifyClusterAuditLogStatusRequest",
+      "name": "Modifies the cluster audit log status",
+      "output": "ModifyClusterAuditLogStatusResponse",
       "status": "online"
     },
     "ModifyClusterDefendStatus": {
@@ -4802,6 +4942,13 @@
       "output": "ModifyImageVulWhitelistResponse",
       "status": "online"
     },
+    "ModifyLogAnalysisCLSDeliveryDetail": {
+      "document": "This API is used to save a CLS shipping rule.",
+      "input": "ModifyLogAnalysisCLSDeliveryDetailRequest",
+      "name": "Saves a CLS shipping rule",
+      "output": "ModifyLogAnalysisCLSDeliveryDetailResponse",
+      "status": "online"
+    },
     "ModifyLoginWhiteCustomEDR": {
       "document": "Modify the CSC abnormal login custom allowlist with full coverage saving (fields not passed are deemed as cleared). This API does not trigger historical alarm rescanning. Exclude itself during deduplication. If the rule does not exist, return ResourceNotFound.",
       "input": "ModifyLoginWhiteCustomEDRRequest",
@@ -4973,7 +5120,7 @@
     "ModifyRiskScanCronConfig": {
       "document": "Update the periodic scanning plan",
       "input": "ModifyRiskScanCronConfigRequest",
-      "name": "Updates the user periodic detection plan",
+      "name": "Updates user periodic detection plan",
       "output": "ModifyRiskScanCronConfigResponse",
       "status": "online"
     },
@@ -9273,6 +9420,17 @@
           "required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Alarm name in English (temporarily supported for the English version of the China site).",
+          "example": "Reverse shell",
+          "member": "string",
+          "name": "NameEn",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -11471,7 +11629,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Risk status</p>",
+          "document": "<p>Risk status.</p><p>Enumeration values:</p><ul><li>0: Unfixed</li><li>1: Ignored</li><li>2: Fixed</li><li>3: Marked for handling</li><li>4: No risk</li></ul>",
           "example": "0",
           "member": "int64",
           "name": "RiskStatus",
@@ -11491,7 +11649,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Check type</p>",
+          "document": "<p>Check type.</p><p>Enumeration values:</p><ul><li>network_security: Network security</li><li>data_security: Data security</li><li>account_security: Account security</li><li>basic_security: Basic security</li><li>security_audit: Security audit</li><li>config_security: Configuration security</li><li>auth_control: Authentication control</li><li>permission_control: Permission control</li></ul>",
           "example": "data_security",
           "member": "string",
           "name": "CheckType",
@@ -11501,7 +11659,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Risk level.</p>",
+          "document": "<p>Risk level.</p><p>Enumeration values:</p><ul><li>critical: Critical</li><li>high: High</li><li>medium: Medium</li><li>low: Low</li></ul>",
           "example": "high",
           "member": "string",
           "name": "Severity",
@@ -11521,7 +11679,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Handling category</p>",
+          "document": "<p>Handling category.</p><p>Enumeration values:</p><ul><li>emergency: Emergency risk governance</li><li>expose: Boundary control</li><li>asset_weakness: Cloud asset hardening</li><li>safety_protection: Security protection improvement</li><li>optimize: Deep optimization</li></ul>",
           "example": "expose",
           "member": "string",
           "name": "Classify",
@@ -20156,6 +20314,32 @@
           "name": "AccountInfo",
           "output_required": true,
           "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "CloudMachineInfo": {
+      "document": "Multi-cloud host asset statistics",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Cloud vendor enumeration.</p>",
+          "example": "AWS",
+          "member": "string",
+          "name": "CloudFromEnum",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of hosts.</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "Count",
+          "output_required": true,
+          "type": "int",
           "value_allowed_null": false
         }
       ],
@@ -38210,8 +38394,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "Filter criteria for tag search",
-          "example": "{     \"Filters\": [       {         \"Name\": \"Status\",         \"Values\": [           \"0\"         ],         \"OperatorType\": 7       },       {         \"Name\": \"Uin\",         \"Values\": [           \"100065\"         ],         \"OperatorType\": 7       }     ],     \"Limit\": 10,     \"Offset\": 0,     \"StartTime\": \"2024-10-26 00:00:00\",     \"EndTime\": \"2024-11-01 23:59:59\"   }",
+          "document": "<p>Tag search filter.</p>",
+          "example": "无",
           "member": "Filter",
           "name": "Filter",
           "required": true,
@@ -38219,7 +38403,7 @@
         },
         {
           "disabled": false,
-          "document": "Group Account Member ID",
+          "document": "<p>Member id of the organization account.</p>",
           "example": "[\"mem-6wfo0fzks3\",\"mem-85fo0fzks4\"]",
           "member": "string",
           "name": "MemberId",
@@ -38237,7 +38421,7 @@
         },
         {
           "disabled": false,
-          "document": "0: Default: All; 1: Asset ID; 2: Domain name",
+          "document": "<p>0: all by default; 1: asset ID; 2: domain.</p>",
           "example": "1",
           "member": "int64",
           "name": "AssetType",
@@ -38252,8 +38436,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "All Alarm List",
-          "example": "[                     {                         \"Action\": 0,                         \"AppID\": \"18346\",                         \"Attacker\": {                             \"Account\": \"\",                             \"Address\": \"\",                             \"AssetType\": 0,                             \"City\": \"\",                             \"ContainerID\": \"\",                             \"ContainerName\": \"\",                             \"Country\": \"\",                             \"Domain\": \"\",                             \"Family\": \"\",                             \"FileName\": \"\",                             \"FromLogAnalysisData\": [                                 {                                     \"Key\": \"appid\",                                     \"Value\": \"18346\"                                 },                                 {                                     \"Key\": \"appid\",                                     \"Value\": \"18346\"                                 }                             ],                             \"HostIP\": \"\",                             \"IP\": \"\",                             \"Info\": \"\",                             \"InstanceID\": \"\",                             \"Latitude\": \"\",                             \"Longitude\": \"\",                             \"MD5\": \"\",                             \"Name\": \"\",                             \"OriginIP\": \"\",                             \"Port\": 0,                             \"Province\": \"\",                             \"VirusName\": \"\"                         },                         \"Count\": 174,                         \"CreateTime\": \"2024-11-01T00:00:00+08:00\",                         \"Date\": \"2024-11-01T00:00:00+08:00\",                         \"EvidenceData\": \"[{\\\"Key\\\":\\\"address_en\\\",\\\"Value\\\":\\\"Amsteam,Noord-Holland,Netherlands\\\"}]\",                         \"EvidenceLocation\": \"\",                         \"EvidencePath\": \"\",                         \"ExtraInfo\": {                             \"AttackIPProfile\": \"\",                             \"AttackIPTags\": \"\",                             \"RelateEvent\": {                                 \"Description\": \"\",                                 \"EventID\": \"-\",                                 \"RelatedCount\": 0                             },                             \"Rule\": \"1148413 | test命中\"                         },                         \"ID\": \"alert-f1cb849f1559772d\",                         \"Key\": \"16bb765ad367a48f382f49b4864e4f66f7d9c081\",                         \"Level\": 5,                         \"LogSearch\": \"\",                         \"LogType\": \"\",                         \"Name\": \"命中\",                         \"NickName\": \"幽兰拿铁\",                         \"ProcessType\": \"NormalProcess\",                         \"RemediationSuggestion\": \"进行安全体检的云资源配置检查，发现云账号和用户的权限配置风险\",                         \"RiskInvestigation\": \"\",                         \"RiskTreatment\": \"\",                         \"Source\": \"UserBehaviorManagement\",                         \"Status\": 0,                         \"SubType\": \"AbnormalUserBehavior\",                         \"Type\": \"AbnormalUserBehavior\",                         \"Uin\": \"17135\",                         \"UpdateTime\": \"2024-11-01T14:20:00+08:00\",                         \"UrgentSuggestion\": \"收敛操作者权限，或限制操作对象的访问权限\",                         \"Victim\": {                             \"Account\": \"\",                             \"Address\": \"\",                             \"AssetType\": 0,                             \"City\": \"\",                             \"ContainerID\": \"\",                             \"ContainerName\": \"\",                             \"Country\": \"\",                             \"Domain\": \"\",                             \"Family\": \"\",                             \"FileName\": \"\",                             \"FromLogAnalysisData\": [                                 {                                     \"Key\": \"action\",                                     \"Value\": \"\"                                 }                             ],                             \"HostIP\": \"\",                             \"IP\": \"\",                             \"Info\": \"\",                             \"InstanceID\": \"\",                             \"Latitude\": \"\",                             \"Longitude\": \"\",                             \"MD5\": \"\",                             \"Name\": \"\",                             \"OriginIP\": \"\",                             \"Port\": 0,                             \"Province\": \"\",                             \"VirusName\": \"\"                         }                     }]",
+          "document": "<p>Full alarm list</p>",
+          "example": "无",
           "member": "AlertInfo",
           "name": "AlertList",
           "output_required": true,
@@ -38262,8 +38446,8 @@
         },
         {
           "disabled": false,
-          "document": "Number of major alarm categories",
-          "example": "[                     {                         \"Count\": 138,                         \"Name\": \"SuspectIntrusion\"                     },                     {                         \"Count\": 221,                         \"Name\": \"InfoGathering\"                     },                     {                         \"Count\": 72,                         \"Name\": \"ActiveOutbound\"                     },                     {                         \"Count\": 134,                         \"Name\": \"ScanDetect\"                     },                     {                         \"Count\": 110,                         \"Name\": \"HostAbnormality\"                     },                     {                         \"Count\": 7,                         \"Name\": \"AbnormalUserBehavior\"                     },                     {                         \"Count\": 7,                         \"Name\": \"ContainerAbnormality\"                     },                     {                         \"Count\": 12835,                         \"Name\": \"AttackAttempts\"                     }                 ]",
+          "document": "<p>Number of alarm categories</p>",
+          "example": "无",
           "member": "TagCount",
           "name": "AlertTypeCount",
           "output_required": false,
@@ -38272,7 +38456,7 @@
         },
         {
           "disabled": false,
-          "document": "Total number of alarms",
+          "document": "<p>Total number of alarms</p>",
           "example": "13524",
           "member": "uint64",
           "name": "TotalCount",
@@ -38282,7 +38466,7 @@
         },
         {
           "disabled": false,
-          "document": "0:succeed 1:timeout",
+          "document": "<p>0:succeed 1:timeout</p>",
           "example": "0",
           "member": "int64",
           "name": "ReturnCode",
@@ -38292,7 +38476,7 @@
         },
         {
           "disabled": false,
-          "document": "Returned status information.",
+          "document": "<p>Returned status information</p>",
           "example": "success",
           "member": "string",
           "name": "ReturnMsg",
@@ -38342,7 +38526,7 @@
         {
           "disabled": false,
           "document": "<p>Group account member id</p>",
-          "example": "[\"mem-***c**t*6*57*5*5**66e429\"]",
+          "example": "[\"mem-tencent-*****5******e429\"]",
           "member": "string",
           "name": "MemberId",
           "required": false,
@@ -38991,7 +39175,7 @@
         },
         {
           "disabled": false,
-          "document": "Filtered Content",
+          "document": "<p>Filter content.</p>",
           "example": "无",
           "member": "Filters",
           "name": "Filters",
@@ -39000,7 +39184,7 @@
         },
         {
           "disabled": false,
-          "document": "Pagination size.",
+          "document": "<p>Page size.</p>",
           "example": "10",
           "member": "uint64",
           "name": "Limit",
@@ -39009,7 +39193,7 @@
         },
         {
           "disabled": false,
-          "document": "Offset.",
+          "document": "<p>Offset.</p>",
           "example": "0",
           "member": "uint64",
           "name": "Offset",
@@ -39018,7 +39202,7 @@
         },
         {
           "disabled": false,
-          "document": "Sorting type",
+          "document": "<p>Sorting type.</p>",
           "example": "desc",
           "member": "string",
           "name": "Order",
@@ -39027,7 +39211,7 @@
         },
         {
           "disabled": false,
-          "document": "Sorting field.",
+          "document": "<p>Sorting field.</p>",
           "example": "update_time",
           "member": "string",
           "name": "By",
@@ -39042,7 +39226,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Number of risks from the asset perspective",
+          "document": "<p>Number of risks from the asset perspective.</p>",
           "example": "1",
           "member": "int64",
           "name": "TotalCount",
@@ -39052,7 +39236,7 @@
         },
         {
           "disabled": false,
-          "document": "Risk list from the asset perspective",
+          "document": "<p>List of risks from the asset perspective.</p>",
           "example": "无",
           "member": "AssetRiskItem",
           "name": "AssetRiskList",
@@ -39062,7 +39246,7 @@
         },
         {
           "disabled": false,
-          "document": "Collection of MLPS standard names",
+          "document": "<p>Set of MLPS compliance standard names.</p>",
           "example": "无",
           "member": "StandardItem",
           "name": "StandardNameList",
@@ -39072,7 +39256,7 @@
         },
         {
           "disabled": false,
-          "document": "Asset type collection",
+          "document": "<p>Set of asset types.</p>",
           "example": "无",
           "member": "AttributeOptionSet",
           "name": "AssetTypeList",
@@ -39094,7 +39278,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "[\"csip-xsjdjss\"]",
+          "document": "<p>[&quot;csip-xsjdjss&quot;]</p>",
           "example": "[\"csip-2g7sp2mj\"]",
           "member": "string",
           "name": "TaskIDs",
@@ -39118,7 +39302,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Asset sync task status",
+          "document": "<p>Asset sync task status.</p><p>Valid values:</p><ul><li>completed: Task completed</li><li>failed: Task failed</li><li>running: Task in progress</li></ul>",
           "example": "completed",
           "member": "string",
           "name": "TaskStatus",
@@ -43124,6 +43308,201 @@
       ],
       "type": "object"
     },
+    "DescribeCWPMachineAppsRequest": {
+      "document": "DescribeCWPMachineApps request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Group account member id</p>",
+          "example": "[\"mem-a01\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Instance ID.</p>",
+          "example": "ins-4ty8h8gy",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineAppsResponse": {
+      "document": "DescribeCWPMachineApps response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Software application list</p>",
+          "example": "无",
+          "member": "MachineApp",
+          "name": "Apps",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total.</p>",
+          "example": "7",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineCoreModulesRequest": {
+      "document": "DescribeCWPMachineCoreModules request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Group account member id</p>",
+          "example": "[\"mem-a01\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Instance ID.</p>",
+          "example": "ins-4ty8h8gy",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineCoreModulesResponse": {
+      "document": "DescribeCWPMachineCoreModules response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Kernel module list.</p>",
+          "example": "无",
+          "member": "MachineCoreModule",
+          "name": "CoreModules",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total.</p>",
+          "example": "57",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineDatabasesRequest": {
+      "document": "DescribeCWPMachineDatabases request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Group account member id</p>",
+          "example": "[\"mem-a01\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Instance ID.</p>",
+          "example": "ins-4ty8h8gy",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineDatabasesResponse": {
+      "document": "DescribeCWPMachineDatabases response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Database list.</p>",
+          "example": "无",
+          "member": "MachineDatabase",
+          "name": "Databases",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total.</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeCWPMachineDetailRequest": {
       "document": "DescribeCWPMachineDetail request structure.",
       "members": [
@@ -43170,6 +43549,201 @@
       ],
       "type": "object"
     },
+    "DescribeCWPMachineEnvsRequest": {
+      "document": "DescribeCWPMachineEnvs request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Group account member id</p>",
+          "example": "[\"mem-a01\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Instance ID.</p>",
+          "example": "ins-4ty8h8gy",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineEnvsResponse": {
+      "document": "DescribeCWPMachineEnvs response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Environment variable list.</p>",
+          "example": "无",
+          "member": "MachineEnv",
+          "name": "Envs",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total.</p>",
+          "example": "43",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineInitServicesRequest": {
+      "document": "DescribeCWPMachineInitServices request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Group account member id</p>",
+          "example": "[\"mem-a01\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Instance ID.</p>",
+          "example": "ins-4ty8h8gy",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineInitServicesResponse": {
+      "document": "DescribeCWPMachineInitServices response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Start service list</p>",
+          "example": "无",
+          "member": "MachineInitService",
+          "name": "InitServices",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total.</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineJarsRequest": {
+      "document": "DescribeCWPMachineJars request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Group account member id</p>",
+          "example": "[\"mem-casd2r\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Instance id</p>",
+          "example": "ins-4ty8h8gy",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineJarsResponse": {
+      "document": "DescribeCWPMachineJars response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Jar package list</p>",
+          "example": "无",
+          "member": "MachineJar",
+          "name": "Jars",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total.</p>",
+          "example": "45",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeCWPMachineOsListRequest": {
       "document": "DescribeCWPMachineOsList request structure.",
       "members": [
@@ -43196,6 +43770,71 @@
           "name": "List",
           "output_required": true,
           "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachinePlanTasksRequest": {
+      "document": "DescribeCWPMachinePlanTasks request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Group account member id</p>",
+          "example": "[\"mem-a01\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Instance ID.</p>",
+          "example": "ins-4ty8h8gy",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachinePlanTasksResponse": {
+      "document": "DescribeCWPMachinePlanTasks response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Scheduled task list</p>",
+          "example": "无",
+          "member": "MachinePlanTask",
+          "name": "PlanTasks",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total.</p>",
+          "example": "4",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
           "value_allowed_null": false
         },
         {
@@ -43257,6 +43896,593 @@
           "disabled": false,
           "document": "<p>Total.</p>",
           "example": "7",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineProcessRequest": {
+      "document": "DescribeCWPMachineProcess request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Group account member id</p>",
+          "example": "[\"mem-a01\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Instance ID.</p>",
+          "example": "ins-4ty8h8gy",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineProcessResponse": {
+      "document": "DescribeCWPMachineProcess response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Process list</p>",
+          "example": "无",
+          "member": "MachineProcess",
+          "name": "Processes",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total.</p>",
+          "example": "29",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineSystemPkgsRequest": {
+      "document": "DescribeCWPMachineSystemPkgs request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Group account member id</p>",
+          "example": "[\"mem-a01\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Instance ID.</p>",
+          "example": "ins-4ty8h8gy",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineSystemPkgsResponse": {
+      "document": "DescribeCWPMachineSystemPkgs response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>System installation package list.</p>",
+          "example": "无",
+          "member": "MachineSystemPkg",
+          "name": "SystemPkgs",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total.</p>",
+          "example": "627",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineSystemsRequest": {
+      "document": "DescribeCWPMachineSystems request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Group account member id</p>",
+          "example": "[\"mem-a01\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Instance id</p>",
+          "example": "ins-4ty8h8gy",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineSystemsResponse": {
+      "document": "DescribeCWPMachineSystems response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Resource monitoring list.</p>",
+          "example": "无",
+          "member": "MachineSystem",
+          "name": "Systems",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total.</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineUsersRequest": {
+      "document": "DescribeCWPMachineUsers request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Group account member id</p>",
+          "example": "[\"mem-a01\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Instance ID.</p>",
+          "example": "ins-4ty8h8gy",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineUsersResponse": {
+      "document": "DescribeCWPMachineUsers response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Account list.</p>",
+          "example": "无",
+          "member": "MachineUser",
+          "name": "Users",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total.</p>",
+          "example": "29",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineVersionStatisticsRequest": {
+      "document": "DescribeCWPMachineVersionStatistics request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Group account member id</p>",
+          "example": "[\"mem-a01\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineVersionStatisticsResponse": {
+      "document": "DescribeCWPMachineVersionStatistics response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Number of basic edition hosts</p>",
+          "example": "4",
+          "member": "uint64",
+          "name": "BasicVersionNum",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Professional edition host count</p>",
+          "example": "3",
+          "member": "uint64",
+          "name": "ProVersionNum",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of flagship edition hosts</p>",
+          "example": "6",
+          "member": "uint64",
+          "name": "FlagshipNum",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of general discount editions</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "GeneralNum",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineWebAppsRequest": {
+      "document": "DescribeCWPMachineWebApps request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Group account member id</p>",
+          "example": "[\"mem-a01\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Instance ID.</p>",
+          "example": "ins-4ty8h8gy",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineWebAppsResponse": {
+      "document": "DescribeCWPMachineWebApps response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Web Application List</p>",
+          "example": "无",
+          "member": "MachineWebApp",
+          "name": "WebApps",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineWebFramesRequest": {
+      "document": "DescribeCWPMachineWebFrames request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Group account member id</p>",
+          "example": "[\"mem-a01\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Instance ID.</p>",
+          "example": "ins-4ty8h8gy",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineWebFramesResponse": {
+      "document": "DescribeCWPMachineWebFrames response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Web frameworks</p>",
+          "example": "无",
+          "member": "MachineWebFrame",
+          "name": "WebFrames",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineWebLocationsRequest": {
+      "document": "DescribeCWPMachineWebLocations request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Group account member id</p>",
+          "example": "[\"mem-a01\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Instance ID.</p>",
+          "example": "ins-4ty8h8gy",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineWebLocationsResponse": {
+      "document": "DescribeCWPMachineWebLocations response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Web Site List</p>",
+          "example": "无",
+          "member": "MachineWebLocation",
+          "name": "WebLocations",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total.</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineWebServicesRequest": {
+      "document": "DescribeCWPMachineWebServices request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Group account member id</p>",
+          "example": "[\"mem-a01\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Instance ID.</p>",
+          "example": "ins-4ty8h8gy",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineWebServicesResponse": {
+      "document": "DescribeCWPMachineWebServices response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Web Service List</p>",
+          "example": "无",
+          "member": "MachineWebService",
+          "name": "WebServices",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total.</p>",
+          "example": "1",
           "member": "int64",
           "name": "Total",
           "output_required": true,
@@ -43546,6 +44772,113 @@
           "name": "IsBelongTencent",
           "output_required": false,
           "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPSummaryRequest": {
+      "document": "DescribeCWPSummary request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-fsanog\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPSummaryResponse": {
+      "document": "DescribeCWPSummary response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Number of exposed machines.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "ExposedMachineCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of machines without the host security Agent installed.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "UninstalledAgentCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of machines with Agent offline.</p>",
+          "example": "4",
+          "member": "int64",
+          "name": "OfflineAgentCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of machines for the Basic edition.</p>",
+          "example": "4",
+          "member": "int64",
+          "name": "UnauthorizedAgentCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of new machines (in the last 15 days).</p>",
+          "example": "8",
+          "member": "int64",
+          "name": "NewMachineCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of unprotected machines.</p>",
+          "example": "7",
+          "member": "int64",
+          "name": "NotProtectedCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Multi-cloud host statistics.</p>",
+          "example": "无",
+          "member": "CloudMachineInfo",
+          "name": "CloudMachineInfo",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Remaining quota.</p>",
+          "example": "8",
+          "member": "uint64",
+          "name": "LeftQuota",
+          "output_required": false,
+          "type": "int",
           "value_allowed_null": false
         },
         {
@@ -47302,7 +48635,7 @@
         },
         {
           "disabled": false,
-          "document": "Filtered Content",
+          "document": "<p>Filter content.</p>",
           "example": "无",
           "member": "Filters",
           "name": "Filters",
@@ -47311,7 +48644,7 @@
         },
         {
           "disabled": false,
-          "document": "Pagination size.",
+          "document": "<p>Page size.</p>",
           "example": "10",
           "member": "uint64",
           "name": "Limit",
@@ -47320,7 +48653,7 @@
         },
         {
           "disabled": false,
-          "document": "Offset.",
+          "document": "<p>Offset.</p>",
           "example": "0",
           "member": "uint64",
           "name": "Offset",
@@ -47329,7 +48662,7 @@
         },
         {
           "disabled": false,
-          "document": "Sorting type",
+          "document": "<p>Sort type.</p>",
           "example": "desc",
           "member": "string",
           "name": "Order",
@@ -47338,7 +48671,7 @@
         },
         {
           "disabled": false,
-          "document": "Sorting field.",
+          "document": "<p>Sorting field.</p>",
           "example": "update_time",
           "member": "string",
           "name": "By",
@@ -47353,7 +48686,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Number of risk rules",
+          "document": "<p>Number of risk rules.</p>",
           "example": "1",
           "member": "int64",
           "name": "TotalCount",
@@ -47363,7 +48696,7 @@
         },
         {
           "disabled": false,
-          "document": "List of risk rules",
+          "document": "<p>List of risk rules.</p>",
           "example": "无",
           "member": "RiskRuleInfo",
           "name": "RuleList",
@@ -47373,7 +48706,7 @@
         },
         {
           "disabled": false,
-          "document": "Cloud vendor type option",
+          "document": "<p>Cloud vendor type options.</p>",
           "example": "无",
           "member": "AttributeOptionSet",
           "name": "ProviderList",
@@ -47383,7 +48716,7 @@
         },
         {
           "disabled": false,
-          "document": "Risk level type option",
+          "document": "<p>Risk level type options.</p>",
           "example": "无",
           "member": "AttributeOptionSet",
           "name": "RiskLevelList",
@@ -47393,7 +48726,7 @@
         },
         {
           "disabled": false,
-          "document": "Disposal category options",
+          "document": "<p>Disposal category options.</p>",
           "example": "无",
           "member": "AttributeOptionSet",
           "name": "DispositionTypeList",
@@ -47403,7 +48736,7 @@
         },
         {
           "disabled": false,
-          "document": "Check type options",
+          "document": "<p>Check type options.</p>",
           "example": "无",
           "member": "AttributeOptionSet",
           "name": "CheckTypeList",
@@ -49748,6 +51081,123 @@
           "name": "Items",
           "output_required": false,
           "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDspmAccessTopologySummaryRequest": {
+      "document": "DescribeDspmAccessTopologySummary request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account</p>",
+          "example": "[\"mem-6wfo0fzks3\",\"mem-85fo0fzks4\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDspmAccessTopologySummaryResponse": {
+      "document": "DescribeDspmAccessTopologySummary response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "Number of source IPs",
+          "example": "3",
+          "member": "int64",
+          "name": "SourceIpCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Number of accessed accounts",
+          "example": "2",
+          "member": "int64",
+          "name": "AccountCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Number of accessed databases",
+          "example": "65",
+          "member": "int64",
+          "name": "DbCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Number of accessed tables",
+          "example": "740",
+          "member": "int64",
+          "name": "TableCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Number of visits in the last 7 days",
+          "example": "38302536",
+          "member": "int64",
+          "name": "AccessCountLast7Days",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Number of visits in the last 30 days",
+          "example": "38302536",
+          "member": "int64",
+          "name": "AccessCountLast30Days",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Number of distinct table-level access combinations (distinct combinations of instance + account + source IP + database + schema + table)",
+          "example": "756",
+          "member": "int64",
+          "name": "TableCombinationCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Indicates whether the number of table-level access combinations has reached the upper limit. If true, the table-level topology data is incomplete: After the limit is reached, newly occurring access combinations will be rejected (existing combinations continue to accumulate). Therefore, the displayed topology may be missing some objects, and which combinations are retained depends on the order of arrival. It is recommended to explicitly indicate that the data is incomplete based on this flag. This field is not returned if the flag cannot be queried.",
+          "example": "false",
+          "member": "bool",
+          "name": "DataIncomplete",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Last calculation time of the data. Topology data is generated by background pre-aggregation, which may cause link latency. In a multi-member account scenario, the earliest time among all members is used.",
+          "example": "2026-09-24 11:23:31",
+          "member": "string",
+          "name": "LastCalcTime",
+          "output_required": false,
+          "type": "string",
           "value_allowed_null": false
         },
         {
@@ -56096,7 +57546,7 @@
         },
         {
           "disabled": false,
-          "document": "Boundary asset ID",
+          "document": "<p>Boundary asset ID.</p>",
           "example": "3896",
           "member": "uint64",
           "name": "ExposureID",
@@ -56105,7 +57555,7 @@
         },
         {
           "disabled": false,
-          "document": "Filter criteria.",
+          "document": "<p>Filter conditions.</p>",
           "example": "无",
           "member": "Filters",
           "name": "Filters",
@@ -56120,7 +57570,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "List of pending risks for the boundary",
+          "document": "<p>List of pending boundary risks.</p>",
           "example": "无",
           "member": "ExposeRiskItem",
           "name": "ExposeRiskList",
@@ -56142,7 +57592,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Filtering items.",
+          "document": "<p>Filter item.</p>",
           "example": "无",
           "member": "Filters",
           "name": "Filters",
@@ -56157,7 +57607,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "List of boundary rules",
+          "document": "<p>List of boundary rules.</p>",
           "example": "无",
           "member": "ExposeRuleItem",
           "name": "ExposeRuleList",
@@ -56460,7 +57910,7 @@
         },
         {
           "disabled": false,
-          "document": "Filtered Content",
+          "document": "<p>Filter content.</p>",
           "example": "无",
           "member": "Filters",
           "name": "Filters",
@@ -56469,7 +57919,7 @@
         },
         {
           "disabled": false,
-          "document": "Pagination size.",
+          "document": "<p>Page size.</p>",
           "example": "10",
           "member": "uint64",
           "name": "Limit",
@@ -56478,7 +57928,7 @@
         },
         {
           "disabled": false,
-          "document": "Offset.",
+          "document": "<p>Offset.</p>",
           "example": "0",
           "member": "uint64",
           "name": "Offset",
@@ -56487,7 +57937,7 @@
         },
         {
           "disabled": false,
-          "document": "Sorting type",
+          "document": "<p>Sorting type.</p>",
           "example": "desc",
           "member": "string",
           "name": "Order",
@@ -56496,7 +57946,7 @@
         },
         {
           "disabled": false,
-          "document": "Sorting field.",
+          "document": "<p>Sorting field.</p>",
           "example": "update_time",
           "member": "string",
           "name": "By",
@@ -56511,7 +57961,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Number of assets in cloud boundary analysis",
+          "document": "<p>Number of assets in cloud boundary analysis</p>",
           "example": "1",
           "member": "int64",
           "name": "TotalCount",
@@ -56521,7 +57971,7 @@
         },
         {
           "disabled": false,
-          "document": "Cloud boundary analysis asset list",
+          "document": "<p>List of assets in cloud boundary analysis</p>",
           "example": "无",
           "member": "ExposesItem",
           "name": "ExposeList",
@@ -61993,7 +63443,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Boundary analysis ID",
+          "document": "<p>Boundary analysis ID.</p>",
           "example": "1",
           "member": "uint64",
           "name": "ExposureID",
@@ -62011,7 +63461,7 @@
         },
         {
           "disabled": false,
-          "document": "Pagination size.",
+          "document": "<p>Page size.</p>",
           "example": "10",
           "member": "uint64",
           "name": "Limit",
@@ -62020,7 +63470,7 @@
         },
         {
           "disabled": false,
-          "document": "Offset.",
+          "document": "<p>Offset.</p>",
           "example": "0",
           "member": "uint64",
           "name": "Offset",
@@ -62035,7 +63485,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Number of port detections",
+          "document": "<p>Number of port probes.</p>",
           "example": "1",
           "member": "int64",
           "name": "TotalCount",
@@ -62045,7 +63495,7 @@
         },
         {
           "disabled": false,
-          "document": "Port detection list",
+          "document": "<p>Port probe list.</p>",
           "example": "无",
           "member": "PortDetectInfo",
           "name": "PortDetectList",
@@ -64251,7 +65701,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Risk rule ID",
+          "document": "<p>Risk rule ID.</p>",
           "example": "tc_001",
           "member": "string",
           "name": "RiskRuleId",
@@ -64269,8 +65719,8 @@
         },
         {
           "disabled": false,
-          "document": "Filtered Content",
-          "example": "{\"Filters\":[{\"Name\":\"Status\",\"Values\":[\"0\"],\"OperatorType\":7}]}",
+          "document": "<p>Filter content.</p>",
+          "example": "无",
           "member": "Filters",
           "name": "Filters",
           "required": false,
@@ -64278,7 +65728,7 @@
         },
         {
           "disabled": false,
-          "document": "Pagination size.",
+          "document": "<p>Page size.</p>",
           "example": "10",
           "member": "uint64",
           "name": "Limit",
@@ -64287,7 +65737,7 @@
         },
         {
           "disabled": false,
-          "document": "Offset.",
+          "document": "<p>Offset.</p>",
           "example": "0",
           "member": "uint64",
           "name": "Offset",
@@ -64296,7 +65746,7 @@
         },
         {
           "disabled": false,
-          "document": "Sorting type",
+          "document": "<p>Sorting type.</p>",
           "example": "desc",
           "member": "string",
           "name": "Order",
@@ -64305,7 +65755,7 @@
         },
         {
           "disabled": false,
-          "document": "Sorting field.",
+          "document": "<p>Sorting field.</p>",
           "example": "update_time",
           "member": "string",
           "name": "By",
@@ -64314,7 +65764,7 @@
         },
         {
           "disabled": false,
-          "document": "Instance ID.",
+          "document": "<p>Instance ID.</p>",
           "example": "ins-cdb0183",
           "member": "string",
           "name": "InstanceId",
@@ -64329,7 +65779,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Number of risk details from the asset's perspective",
+          "document": "<p>Number of risk details from the asset perspective.</p>",
           "example": "1",
           "member": "int64",
           "name": "TotalCount",
@@ -64339,7 +65789,7 @@
         },
         {
           "disabled": false,
-          "document": "Risk Detail List from Asset's Perspective",
+          "document": "<p>List of risk details from the asset perspective.</p>",
           "example": "无",
           "member": "RiskDetailItem",
           "name": "AssetRiskDetailList",
@@ -64513,8 +65963,8 @@
         },
         {
           "disabled": false,
-          "document": "Filtered Content",
-          "example": "{\"Filters\":[{\"Name\":\"Status\",\"Values\":[\"0\"],\"OperatorType\":7}]}",
+          "document": "<p>Filter content.</p>",
+          "example": "无",
           "member": "Filters",
           "name": "Filters",
           "required": false,
@@ -64522,7 +65972,7 @@
         },
         {
           "disabled": false,
-          "document": "Pagination size.",
+          "document": "<p>Page size.</p>",
           "example": "10",
           "member": "uint64",
           "name": "Limit",
@@ -64531,7 +65981,7 @@
         },
         {
           "disabled": false,
-          "document": "Offset.",
+          "document": "<p>Offset.</p>",
           "example": "0",
           "member": "uint64",
           "name": "Offset",
@@ -64540,7 +65990,7 @@
         },
         {
           "disabled": false,
-          "document": "Sorting type",
+          "document": "<p>Sorting type.</p>",
           "example": "desc",
           "member": "string",
           "name": "Order",
@@ -64549,7 +65999,7 @@
         },
         {
           "disabled": false,
-          "document": "Sorting field.",
+          "document": "<p>Sorting field.</p>",
           "example": "update_time",
           "member": "string",
           "name": "By",
@@ -64564,7 +66014,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Number of risk rules",
+          "document": "<p>Number of risk rules.</p>",
           "example": "1",
           "member": "int64",
           "name": "TotalCount",
@@ -64574,7 +66024,7 @@
         },
         {
           "disabled": false,
-          "document": "Risk rule list",
+          "document": "<p>List of risk rules.</p>",
           "example": "无",
           "member": "RiskRuleItem",
           "name": "RiskRuleList",
@@ -64584,7 +66034,7 @@
         },
         {
           "disabled": false,
-          "document": "Instance type options",
+          "document": "<p>Instance type option.</p>",
           "example": "无",
           "member": "AttributeOptionSet",
           "name": "InstanceTypeList",
@@ -66973,7 +68423,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "SHA256 Hash of the ZIP file\nParameter format: sha256:<64-bit hex>",
+          "document": "<p>SHA256 Hash of the ZIP file.<br>Parameter format: sha256:&lt;64-bit hex&gt;</p>",
           "example": "sha256:93329ab36e34abf927eb029bc27db54e0041d7905c1f80a222998d88d62dd4c5",
           "member": "string",
           "name": "ContentHash",
@@ -66982,7 +68432,7 @@
         },
         {
           "disabled": false,
-          "document": "Specify the engine version number.\nParameter value for reference: returned by the CreateSkillScan API.",
+          "document": "<p>Specifies the engine version number.<br>For valid values, see the response of the CreateSkillScan API.</p>",
           "example": "20200",
           "member": "int64",
           "name": "EngineVersion",
@@ -66991,7 +68441,7 @@
         },
         {
           "disabled": false,
-          "document": "Address validity period of the report signature\nUnit: hr\nDefault value: 8760 (1 year)\nSupplementary description: It takes effect on the returned ReportURL.",
+          "document": "<p>Validity period of the signed report URL.<br>Unit: hour.<br>Default value: 8760 (1 year).<br>Note: This parameter takes effect on the returned ReportURL.</p>",
           "example": "24",
           "member": "int64",
           "name": "ReportURLExpireHours",
@@ -67006,7 +68456,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Detection status\nEnumeration value:\nSUCCESS: Detection complete, results returned\nSCANNING: detection in progress\nNOT_FOUND: No detection record\nFAILED: Detection failed",
+          "document": "<p>Detection status.<br>Valid values:<br>SUCCESS: Detection completed with results.<br>SCANNING: Detection in progress.<br>NOT_FOUND: No detection record.<br>FAILED: Detection failed.</p>",
           "example": "SUCCESS",
           "member": "string",
           "name": "Status",
@@ -67016,7 +68466,7 @@
         },
         {
           "disabled": false,
-          "document": "Detection result details. When Status=SUCCESS, most fields have values. When Status=SCANNING, it contains only ContentHash and CreatedAt. When Status=FAILED, it contains only ContentHash, FailedAt, and Message. When Status=NOT_FOUND, it contains only ContentHash.",
+          "document": "<p>Detection result details. When Status=SUCCESS, most fields have values. When Status=SCANNING, only ContentHash and CreatedAt are included. When Status=FAILED, only ContentHash, FailedAt, and Message are included. When Status=NOT_FOUND, only ContentHash is included.</p>",
           "example": "无",
           "member": "SkillScanItem",
           "name": "Data",
@@ -68783,6 +70233,129 @@
           "name": "TotalCount",
           "output_required": true,
           "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeVulFixRecommendListRequest": {
+      "document": "DescribeVulFixRecommendList request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>List of vulnerability IDs to be fixed. Recommendations are provided only when one vulnerability ID is passed in.</p>",
+          "example": "[55124]",
+          "member": "int64",
+          "name": "VulIds",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of host instance IDs selected by the user in the fix dialog box.<br>Recommendations are strictly limited to these assets.<br>Value range: [1, 500]. Exceeding this range returns a parameter error.</p>",
+          "example": "[\"ins-gxfzwb5y\"]",
+          "member": "string",
+          "name": "InstanceIds",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-tencent-54213b157ddf7170\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Pagination offset.<br>Value range: [0, +∞).<br>Default value: 0.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of returned items per page.<br>Value range: [1, 100].<br>Default value: 10.</p>",
+          "example": "100",
+          "member": "int64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeVulFixRecommendListResponse": {
+      "document": "DescribeVulFixRecommendList response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Vulnerability list. The first item is always the current vulnerability (IsCurrent=true), and the rest are vulnerabilities recommended for consolidated fixing</p>",
+          "example": "无",
+          "member": "VulFixRecommendItem",
+          "name": "Data",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total number, including the current vulnerability</p>",
+          "example": "7",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of recommended vulnerabilities, excluding the current vulnerability</p>",
+          "example": "6",
+          "member": "int64",
+          "name": "RecommendCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of component names hit by the current vulnerability on the selected asset, used for displaying the \"same asset + same component\" prompt on the frontend</p>",
+          "example": "[\"openssl\", \"zlib\"]",
+          "member": "string",
+          "name": "BaseComponents",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of all vulnerability IDs (including the current vulnerability). It is used to submit a fix task after selecting all across pages on the frontend, avoiding missing selections caused by pagination</p>",
+          "example": "[10001, 10002, 10003, 10004, 10005, 10006, 10007]",
+          "member": "int64",
+          "name": "AllVulIds",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Indicates whether the recommendation result is truncated.<br>true indicates that the number of selected assets exceeds 500, or the number of recommended vulnerabilities exceeds 50, and a complete recommendation is not returned this time</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "Truncated",
+          "output_required": true,
+          "type": "bool",
           "value_allowed_null": false
         },
         {
@@ -80113,8 +81686,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "Rule type",
-          "example": "",
+          "document": "<p>Rule type.</p><p>Valid values:</p><ul><li>backendhost_high_baseline_risk: The backend host has weak passwords or unauthorized access.</li><li>all_port_open: All ports are open to the public.</li><li>use_high_risk_port: High-risk port numbers are used.</li><li>port_range_open: A range of ports is open to the public.</li><li>waf_access_no_acl: Waf is connected but no origin-pull ACL is configured.</li><li>use_unstandard_port: Non-standard port numbers are used.</li><li>unknown_asset: Shadow assets are detected.</li><li>unaccess_asset: The asset is currently inaccessible.</li></ul>",
+          "example": "use_high_risk_port",
           "member": "string",
           "name": "RuleType",
           "output_required": true,
@@ -80123,8 +81696,8 @@
         },
         {
           "disabled": false,
-          "document": "Risk level",
-          "example": "",
+          "document": "<p>Risk level.</p><p>Valid values:</p><ul><li>emergency: Emergency</li><li>high: High</li><li>medium: Medium</li><li>low: Low</li></ul>",
+          "example": "medium",
           "member": "string",
           "name": "Severity",
           "output_required": true,
@@ -80133,8 +81706,8 @@
         },
         {
           "disabled": false,
-          "document": "Rule name",
-          "example": "",
+          "document": "<p>rule name</p>",
+          "example": "全端口对公网开放",
           "member": "string",
           "name": "Title",
           "output_required": true,
@@ -80149,8 +81722,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "Rule type",
-          "example": "",
+          "document": "<p>Rule type.</p><p>Valid values:</p><ul><li>backendhost_high_baseline_risk: The backend host has weak passwords or unauthorized access.</li><li>all_port_open: All ports are open to the public.</li><li>use_high_risk_port: High-risk port numbers are used.</li><li>port_range_open: A range of ports is open to the public.</li><li>waf_access_no_acl: Waf is connected but no origin-pull ACL is configured.</li><li>use_unstandard_port: Non-standard port numbers are used.</li><li>unknown_asset: Shadow assets are detected.</li><li>unaccess_asset: The asset is currently inaccessible.</li></ul>",
+          "example": "backendhost_high_baseline_risk",
           "member": "string",
           "name": "RuleType",
           "output_required": true,
@@ -80159,8 +81732,8 @@
         },
         {
           "disabled": false,
-          "document": "Risk level",
-          "example": "",
+          "document": "<p>Risk level.</p><p>Valid values:</p><ul><li>emergency: Emergency</li><li>high: High</li><li>medium: Medium</li><li>low: Low</li></ul>",
+          "example": "medium",
           "member": "string",
           "name": "Severity",
           "output_required": true,
@@ -80169,8 +81742,8 @@
         },
         {
           "disabled": false,
-          "document": "Rule name",
-          "example": "",
+          "document": "<p>rule name</p>",
+          "example": "边界后端主机存在弱口令或未授权访问",
           "member": "string",
           "name": "Title",
           "output_required": true,
@@ -80179,8 +81752,8 @@
         },
         {
           "disabled": false,
-          "document": "Fixing suggestion",
-          "example": "",
+          "document": "<p>Fix suggestion.</p>",
+          "example": "点击“详情”，查看存在高危风险的主机，并进行修复。",
           "member": "string",
           "name": "FixAdvice",
           "output_required": true,
@@ -80301,7 +81874,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Open</p>",
+          "document": "<p>Open.</p><p>Valid values:</p><ul><li>close: Inaccessible</li><li>open: Fully open</li><li>acl: Restricted access</li></ul>",
           "example": "open",
           "member": "string",
           "name": "Status",
@@ -80311,7 +81884,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Risk type</p>",
+          "document": "<p>Risk type.</p><p>Valid values:</p><ul><li>high_risk_port: High-risk port</li><li>no_standard_port: Non-standard port</li><li>no_waf_protection: No WAF protection</li><li>other: Other</li></ul>",
           "example": "high_risk_port",
           "member": "string",
           "name": "RiskType",
@@ -80481,7 +82054,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Scan task status</p>",
+          "document": "<p>Scan task status.</p><p>Valid values:</p><ul><li>running: Task running</li><li>finish: Task completed</li><li>fail: Task failed</li><li>stop: Task stopped</li><li>unknown: Unknown</li></ul>",
           "example": "running",
           "member": "string",
           "name": "ScanTaskStatus",
@@ -80561,7 +82134,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Tag.</p>",
+          "document": "<p>Tag.</p><p>Valid values:</p><ul><li>legit_business: Legitimate business</li><li>to_governance: Governance required</li><li>temporary_open: Temporarily open</li></ul>",
           "example": "legit_business",
           "member": "string",
           "name": "Tag",
@@ -87930,6 +89503,194 @@
       ],
       "usage": "out"
     },
+    "LogAnalysisDeliveryCategory": {
+      "document": "Delivery configuration of a log category",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Product name.</p>",
+          "example": "cwp",
+          "member": "string",
+          "name": "Product",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Log category.</p>",
+          "example": "process_log",
+          "member": "string",
+          "name": "LogCategory",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Category-level shipping switch. 0: Disabled; 1: Enabled.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Switch",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Category-level aggregation shipping status. Read-only field, ignored when writing. 0: Not configured; 1: Normal; 2: Abnormal; 4: Disabled.</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "DeliveryStatus",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>All shipping rule groups under this category. The request is the complete set: Rule groups that exist in the database but are not submitted this time will be deleted.</p>",
+          "example": "无",
+          "member": "LogAnalysisDeliveryRuleGroup",
+          "name": "RuleGroups",
+          "output_required": true,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "LogAnalysisDeliveryRuleGroup": {
+      "document": "A single delivery rule group: a batch of log subtypes delivered to one destination. A rule group has no ID, and the array index is its number.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Log subcategories delivered by this group.</p>",
+          "example": "[\"process_launch\"]",
+          "member": "string",
+          "name": "LogSubCategory",
+          "output_required": true,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to deliver all subcategories under this category. 0: No; 1: Yes.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsAllSubCategory",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Target region.</p>",
+          "example": "ap-guangzhou",
+          "member": "string",
+          "name": "Region",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Logset ID.</p>",
+          "example": "0400bdc1-92dc-43d8-a780-980ed3177556",
+          "member": "string",
+          "name": "LogsetId",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Logset name.</p>",
+          "example": "gulu5",
+          "member": "string",
+          "name": "LogsetName",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Kafka TopicId / CLS TopicId</p>",
+          "example": "topic-6ie4dshc",
+          "member": "string",
+          "name": "TopicId",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Kafka TopicName</p>",
+          "example": "cfw_7",
+          "member": "string",
+          "name": "TopicName",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>CLS delivery task ID. Read-only field, ignored when writing.</p>",
+          "example": "csip_e3473b80bdf08a8797d4891944bf9ec9",
+          "member": "string",
+          "name": "InstanceId",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Delivery status of this rule group. Read-only field, ignored when writing.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "DeliveryStatus",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Error message of this rule group. Read-only field, ignored when writing.</p>",
+          "example": "UnknownTopicOrPartition",
+          "member": "string",
+          "name": "ErrorInfo",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Last updated time. Read-only field, ignored when writing.</p>",
+          "example": "2026-09-02T12:12:34+08:00",
+          "member": "string",
+          "name": "UpdateTime",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "LogAppCollectPath": {
       "document": "Collection path of application logs.",
       "members": [
@@ -89665,6 +91426,122 @@
       ],
       "usage": "out"
     },
+    "MachineApp": {
+      "document": "Host asset fingerprint - Software application",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Binary path</p>",
+          "example": "/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.412.b08-1.el7_9.x86_64/jre/bin/java",
+          "member": "string",
+          "name": "BinPath",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Configuration path</p>",
+          "example": "/usr/share/tomcat/conf/server.xml",
+          "member": "string",
+          "name": "ConfigPath",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Description.</p>",
+          "example": "Tomcat 服务器是一个免费的开放源代码的Web 应用服务器，属于轻量级应用服务器，在中小型系统和并发访问用户不是很多的场合下被普遍使用，是开发和调试JSP 程序的首选",
+          "member": "string",
+          "name": "Desc",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>First collection time (Unix timestamp)</p>",
+          "example": "1780470098",
+          "member": "int64",
+          "name": "FirstTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to add</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsNew",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Host basic information</p>",
+          "example": "无",
+          "member": "MachineBaseInfo",
+          "name": "MachineInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Name.</p>",
+          "example": "Tomcat",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of associated processes</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "ProcessCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Type.</p>",
+          "example": "7",
+          "member": "string",
+          "name": "Type",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data update time (Unix timestamp)</p>",
+          "example": "1780902825",
+          "member": "int64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Version.</p>",
+          "example": "7.0.76",
+          "member": "string",
+          "name": "Version",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "MachineBaseInfo": {
       "document": "Machine basic information",
       "members": [
@@ -89810,6 +91687,288 @@
           "example": "2026-01-01 00:00:00",
           "member": "string",
           "name": "CreateTime",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "MachineCoreModule": {
+      "document": "Host asset fingerprint - Kernel module",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Description.</p>",
+          "example": "iSCSI Transport Interface",
+          "member": "string",
+          "name": "Desc",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>First collection time (Unix timestamp)</p>",
+          "example": "1779677921",
+          "member": "int64",
+          "name": "FirstTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Kernel module ID</p>",
+          "example": "4746438",
+          "member": "string",
+          "name": "Id",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to add</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsNew",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Host basic information</p>",
+          "example": "无",
+          "member": "MachineBaseInfo",
+          "name": "MachineInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of dependency modules</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "ModuleCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Name.</p>",
+          "example": "scsi_transport_iscsi",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Path</p>",
+          "example": "/lib/modules/3.10.0-1160.119.1.el7.x86_64/kernel/drivers/scsi/scsi_transport_iscsi.ko.xz",
+          "member": "string",
+          "name": "Path",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of dependent processes</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "ProcessCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Size</p>",
+          "example": "108101",
+          "member": "int64",
+          "name": "Size",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data update time (Unix timestamp).</p>",
+          "example": "1780902825",
+          "member": "int64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Version.</p>",
+          "example": "2.0-870",
+          "member": "string",
+          "name": "Version",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "MachineDatabase": {
+      "document": "Host asset fingerprint - database",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>IP binding</p>",
+          "example": "::",
+          "member": "string",
+          "name": "BindIp",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Configuration file path</p>",
+          "example": "/etc/my.cnf",
+          "member": "string",
+          "name": "ConfigPath",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data path</p>",
+          "example": "/var/lib/mysql",
+          "member": "string",
+          "name": "DataPath",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Database ID</p>",
+          "example": "102002",
+          "member": "string",
+          "name": "DatabaseId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>First collection time (Unix timestamp).</p>",
+          "example": "1780470099",
+          "member": "int64",
+          "name": "FirstTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Associated group</p>",
+          "example": "group-for-test",
+          "member": "string",
+          "name": "GroupName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to add</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsNew",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Log file path</p>",
+          "example": "/var/lib/mysql/VM-16-4-centos.log",
+          "member": "string",
+          "name": "LogPath",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Host basic information</p>",
+          "example": "无",
+          "member": "MachineBaseInfo",
+          "name": "MachineInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Name.</p>",
+          "example": "MySQL",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Port</p>",
+          "example": "3306",
+          "member": "string",
+          "name": "Port",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Protocol</p>",
+          "example": "tcp",
+          "member": "string",
+          "name": "Proto",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data update time (Unix timestamp).</p>",
+          "example": "1780902824",
+          "member": "int64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Running user</p>",
+          "example": "mysql",
+          "member": "string",
+          "name": "User",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Version.</p>",
+          "example": "5.7.44",
+          "member": "string",
+          "name": "Version",
           "output_required": true,
           "type": "string",
           "value_allowed_null": false
@@ -90333,6 +92492,92 @@
       ],
       "usage": "out"
     },
+    "MachineEnv": {
+      "document": "Host asset fingerprint - Environment variable",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>First collection time (Unix timestamp).</p>",
+          "example": "1780470098",
+          "member": "int64",
+          "name": "FirstTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to add</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsNew",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Host basic information</p>",
+          "example": "无",
+          "member": "MachineBaseInfo",
+          "name": "MachineInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Name.</p>",
+          "example": "IFS",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Type.</p>",
+          "example": "0",
+          "member": "string",
+          "name": "Type",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data update time (Unix timestamp).</p>",
+          "example": "1780902825",
+          "member": "int64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>User</p>",
+          "example": "root",
+          "member": "string",
+          "name": "User",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Value.</p>",
+          "example": "$' \\t\\n'",
+          "member": "string",
+          "name": "Value",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "MachineExtraInfo": {
       "document": "Additional Information on Machine",
       "members": [
@@ -90399,6 +92644,218 @@
       ],
       "usage": "out"
     },
+    "MachineInitService": {
+      "document": "Host asset fingerprint - Start service",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>First collection time (Unix timestamp).</p>",
+          "example": "1780819935",
+          "member": "int64",
+          "name": "FirstTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to start up at boot</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "IsAutoRun",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to add</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsNew",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Host basic information</p>",
+          "example": "无",
+          "member": "MachineBaseInfo",
+          "name": "MachineInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Name.</p>",
+          "example": "ldconfig",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Path.</p>",
+          "example": "/tmp",
+          "member": "string",
+          "name": "Path",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Status.</p>",
+          "example": "0",
+          "member": "string",
+          "name": "Status",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Type.</p>",
+          "example": "unknow",
+          "member": "string",
+          "name": "Type",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data update time (Unix timestamp).</p>",
+          "example": "1780907287",
+          "member": "int64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>User</p>",
+          "example": "user1",
+          "member": "string",
+          "name": "User",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "MachineJar": {
+      "document": "Host asset fingerprint - Jar package",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>First collection time (Unix timestamp)</p>",
+          "example": "1780881134",
+          "member": "int64",
+          "name": "FirstTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Jar package record ID.</p>",
+          "example": "1018500",
+          "member": "string",
+          "name": "Id",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to add</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "IsNew",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Host basic information</p>",
+          "example": "无",
+          "member": "MachineBaseInfo",
+          "name": "MachineInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Name.</p>",
+          "example": "tomcat-juli.jar",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Path</p>",
+          "example": "/usr/share/tomcat/lib/tomcat-juli.jar",
+          "member": "string",
+          "name": "Path",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Status.</p>",
+          "example": "0",
+          "member": "string",
+          "name": "Status",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Type.</p>",
+          "example": "3",
+          "member": "string",
+          "name": "Type",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data update time (Unix timestamp)</p>",
+          "example": "1780899225",
+          "member": "int64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Version.</p>",
+          "example": "7.0.76",
+          "member": "string",
+          "name": "Version",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "MachineLoginType": {
       "document": "CVM login method",
       "members": [
@@ -90437,6 +92894,102 @@
         }
       ],
       "usage": "both"
+    },
+    "MachinePlanTask": {
+      "document": "Scheduled tasks of host asset fingerprints",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Command</p>",
+          "example": "flock -xn /tmp/stargate.lock -c '/usr/local/qcloud/stargate/admin/start.sh > /dev/null 2>&1 &'",
+          "member": "string",
+          "name": "Command",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Configuration path</p>",
+          "example": "/var/spool/cron/root",
+          "member": "string",
+          "name": "ConfigPath",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Execution cycle</p>",
+          "example": "*/5 * * * *",
+          "member": "string",
+          "name": "Cycle",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>First collection time (Unix timestamp).</p>",
+          "example": "1779677921",
+          "member": "int64",
+          "name": "FirstTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to add</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsNew",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Host basic information</p>",
+          "example": "无",
+          "member": "MachineBaseInfo",
+          "name": "MachineInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Enablement status. Valid values: 0 (disabled), 1 (enabled).</p>",
+          "example": "1",
+          "member": "string",
+          "name": "Status",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data update time (Unix timestamp).</p>",
+          "example": "1780902824",
+          "member": "int64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>User</p>",
+          "example": "root",
+          "member": "string",
+          "name": "User",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
     },
     "MachinePort": {
       "document": "Host asset fingerprint - Port",
@@ -90634,6 +93187,454 @@
       ],
       "usage": "out"
     },
+    "MachineProcess": {
+      "document": "Host asset fingerprint - process",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Process description</p>",
+          "example": "控制台窗口主机",
+          "member": "string",
+          "name": "Desc",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>First collection time (Unix timestamp).</p>",
+          "example": "1780907601",
+          "member": "int64",
+          "name": "FirstTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Associated group</p>",
+          "example": "mysql",
+          "member": "string",
+          "name": "GroupName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Digital signature. Parameter value: 0 - none, 1 - present</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "HasSign",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to install via a package. Valid values: 0 (no) and 1 (yes).</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "InstallByPackage",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to add</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsNew",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Host basic information</p>",
+          "example": "无",
+          "member": "MachineBaseInfo",
+          "name": "MachineInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Process MD5</p>",
+          "example": "32e904c0517d0e27060d470ea5f1cd48",
+          "member": "string",
+          "name": "Md5",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Name.</p>",
+          "example": "wmiprvse.exe",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Software package name</p>",
+          "example": "bash",
+          "member": "string",
+          "name": "PackageName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Startup parameter</p>",
+          "example": "C:\\WINDOWS\\system32\\wbem\\wmiprvse.exe",
+          "member": "string",
+          "name": "Param",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Parent process name</p>",
+          "example": "svchost.exe",
+          "member": "string",
+          "name": "ParentProcessName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Path.</p>",
+          "example": "C:\\Windows\\System32\\wbem\\WmiPrvSE.exe",
+          "member": "string",
+          "name": "Path",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Process ID</p>",
+          "example": "2256",
+          "member": "string",
+          "name": "Pid",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Parent process PID</p>",
+          "example": "868",
+          "member": "string",
+          "name": "Ppid",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Startup time (Unix timestamp).</p>",
+          "example": "1780906310",
+          "member": "int64",
+          "name": "StartTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>TTY</p>",
+          "example": "?",
+          "member": "string",
+          "name": "Tty",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Process status</p>",
+          "example": "S",
+          "member": "string",
+          "name": "Type",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data update time (Unix timestamp)</p>",
+          "example": "1780907601",
+          "member": "int64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>User</p>",
+          "example": "SYSTEM",
+          "member": "string",
+          "name": "User",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Version.</p>",
+          "example": "10.0.26100.7309",
+          "member": "string",
+          "name": "Version",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "MachineSystem": {
+      "document": "Host asset fingerprint - resource monitoring",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>CPU information</p>",
+          "example": "AMD EPYC 9K65 192-Core Processor",
+          "member": "string",
+          "name": "Cpu",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>CPU usage rate</p>",
+          "example": "0.04",
+          "member": "string",
+          "name": "CpuLoad",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>CPU load metric</p>",
+          "example": "0.0200",
+          "member": "string",
+          "name": "CpuLoadNum",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>CPU cores.</p>",
+          "example": "2",
+          "member": "uint64",
+          "name": "CpuSize",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Disk utilization rate</p>",
+          "example": "15.25",
+          "member": "string",
+          "name": "DiskLoad",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Disk size (MB)</p>",
+          "example": "50267",
+          "member": "uint64",
+          "name": "DiskSize",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>First collection time (Unix timestamp).</p>",
+          "example": "1779677921",
+          "member": "int64",
+          "name": "FirstTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to add</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsNew",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Host basic information</p>",
+          "example": "无",
+          "member": "MachineBaseInfo",
+          "name": "MachineInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Memory usage rate</p>",
+          "example": "30.87",
+          "member": "string",
+          "name": "MemLoad",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Memory size (MB)</p>",
+          "example": "1966",
+          "member": "uint64",
+          "name": "MemSize",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of partitions</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "PartitionCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data update time (Unix timestamp)</p>",
+          "example": "1780902824",
+          "member": "int64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "MachineSystemPkg": {
+      "document": "Host asset fingerprint - system installation package",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Description.</p>",
+          "example": "The ROOT and examples web applications for Apache Tomcat",
+          "member": "string",
+          "name": "Desc",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>First collection time (Unix timestamp).</p>",
+          "example": "1780470098",
+          "member": "int64",
+          "name": "FirstTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Installation time (Unix timestamp).</p>",
+          "example": "1780466989",
+          "member": "int64",
+          "name": "InstallTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to add</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsNew",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Host basic information</p>",
+          "example": "无",
+          "member": "MachineBaseInfo",
+          "name": "MachineInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Name.</p>",
+          "example": "tomcat-webapps",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Type.</p>",
+          "example": "rpm",
+          "member": "string",
+          "name": "Type",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data update time (Unix timestamp).</p>",
+          "example": "1780902824",
+          "member": "int64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Version.</p>",
+          "example": "7.0.76",
+          "member": "string",
+          "name": "Version",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "MachineTag": {
       "document": "Server tag information",
       "members": [
@@ -90665,6 +93666,756 @@
           "name": "TagId",
           "output_required": true,
           "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "MachineUser": {
+      "document": "Host asset fingerprint - Account",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>First collection time (Unix timestamp).</p>",
+          "example": "1780470099",
+          "member": "int64",
+          "name": "FirstTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>GID</p>",
+          "example": "53",
+          "member": "string",
+          "name": "Gid",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Home Directory</p>",
+          "example": "/usr/share/tomcat",
+          "member": "string",
+          "name": "HomePath",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether it is a domain account</p>",
+          "example": "999",
+          "member": "int64",
+          "name": "IsDomain",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to add</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsNew",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether it is root</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsRoot",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether SSH remote login is allowed</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsSshLogin",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether there is sudo permission.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsSudo",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Latest login time (Unix timestamp).</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "LastLoginTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Login method.</p>",
+          "example": "0",
+          "member": "string",
+          "name": "LoginType",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Host basic information</p>",
+          "example": "无",
+          "member": "MachineBaseInfo",
+          "name": "MachineInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Name.</p>",
+          "example": "tomcat",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Password modification time.</p>",
+          "example": "2026-06-03",
+          "member": "string",
+          "name": "PasswordChangeTime",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Password expiration time.</p>",
+          "example": "永不过期",
+          "member": "string",
+          "name": "PasswordDueTime",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Password lockout time (days).</p>",
+          "example": "-1",
+          "member": "int64",
+          "name": "PasswordLockDays",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Password status</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "PasswordStatus",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Default shell path</p>",
+          "example": "/sbin/nologin",
+          "member": "string",
+          "name": "Shell",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>shell logon capability</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "ShellLoginStatus",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Status.</p>",
+          "example": "0",
+          "member": "string",
+          "name": "Status",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>UID</p>",
+          "example": "53",
+          "member": "string",
+          "name": "Uid",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data update time (Unix timestamp).</p>",
+          "example": "1780902824",
+          "member": "int64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Account type. Value: 0: visitor; 1: standard; 2: admin.</p>",
+          "example": "999",
+          "member": "int64",
+          "name": "UserType",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "MachineWebApp": {
+      "document": "Host asset fingerprint - Web application",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Application description.</p>",
+          "example": "这是一个描述",
+          "member": "string",
+          "name": "Desc",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Domain name.</p>",
+          "example": "www.example.com",
+          "member": "string",
+          "name": "Domain",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>First collection time (Unix timestamp).</p>",
+          "example": "1704067200",
+          "member": "int64",
+          "name": "FirstTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to add</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsNew",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Host basic information</p>",
+          "example": "无",
+          "member": "MachineBaseInfo",
+          "name": "MachineInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Name.</p>",
+          "example": "WordPress",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of plug-ins</p>",
+          "example": "12",
+          "member": "int64",
+          "name": "PluginCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Root path</p>",
+          "example": "/var/www/html/wordpress",
+          "member": "string",
+          "name": "RootPath",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Service type</p>",
+          "example": "PHP",
+          "member": "string",
+          "name": "ServiceType",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data update time (Unix timestamp).</p>",
+          "example": "1704067200",
+          "member": "int64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Version.</p>",
+          "example": "6.4.2",
+          "member": "string",
+          "name": "Version",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Virtual path</p>",
+          "example": "/blog",
+          "member": "string",
+          "name": "VirtualPath",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "MachineWebFrame": {
+      "document": "Host asset fingerprint - Web framework",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>First collection time (Unix timestamp).</p>",
+          "example": "1780541645",
+          "member": "int64",
+          "name": "FirstTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to add</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsNew",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Language.</p>",
+          "example": "Java",
+          "member": "string",
+          "name": "Lang",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Host basic information</p>",
+          "example": "无",
+          "member": "MachineBaseInfo",
+          "name": "MachineInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Name.</p>",
+          "example": "shiro",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Path</p>",
+          "example": "/root/apache-tomcat-9.0.97/webapps/samples-web-1.2.4/WEB-INF/lib/",
+          "member": "string",
+          "name": "Path",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Service type</p>",
+          "example": "Tomcat",
+          "member": "string",
+          "name": "ServiceType",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data update time (Unix timestamp).</p>",
+          "example": "1780907531",
+          "member": "int64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Version.</p>",
+          "example": "1.2.4",
+          "member": "string",
+          "name": "Version",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "MachineWebLocation": {
+      "document": "Host asset fingerprint - Web sites",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Startup command.</p>",
+          "example": "prestart ****",
+          "member": "string",
+          "name": "Command",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>First collection time (Unix timestamp).</p>",
+          "example": "1780470098",
+          "member": "int64",
+          "name": "FirstTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>IP binding</p>",
+          "example": "21.101.*.38",
+          "member": "string",
+          "name": "Ip",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to add</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsNew",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Host basic information</p>",
+          "example": "无",
+          "member": "MachineBaseInfo",
+          "name": "MachineInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Main directory</p>",
+          "example": "/usr/share/tomcat/webapps/ROOT",
+          "member": "string",
+          "name": "MainPath",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Home directory owner</p>",
+          "example": "tomcat",
+          "member": "string",
+          "name": "MainPathOwner",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Domain name</p>",
+          "example": "localhost",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of paths</p>",
+          "example": "5",
+          "member": "int64",
+          "name": "PathCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Owner permissions</p>",
+          "example": "drwxr-xr-x",
+          "member": "string",
+          "name": "Permission",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Port.</p>",
+          "example": "8080",
+          "member": "string",
+          "name": "Port",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Protocol</p>",
+          "example": "http",
+          "member": "string",
+          "name": "Proto",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Security module status. Value: 0: not enabled; 1: enabled; 999: null (nginx only)</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "SafeStatus",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Service type</p>",
+          "example": "Tomcat",
+          "member": "string",
+          "name": "ServiceType",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data update time (Unix timestamp).</p>",
+          "example": "1780902825",
+          "member": "int64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Running user.</p>",
+          "example": "tomcat",
+          "member": "string",
+          "name": "User",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Web site ID</p>",
+          "example": "c27258b9602bf5e5250be4f3cd850dc8",
+          "member": "string",
+          "name": "WebId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "MachineWebService": {
+      "document": "Host asset fingerprint - Web service",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Binary path</p>",
+          "example": "/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.412.b08-1.el7_9.x86_64/jre/bin/java",
+          "member": "string",
+          "name": "BinPath",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Configuration path</p>",
+          "example": "/usr/share/tomcat/conf/server.xml",
+          "member": "string",
+          "name": "ConfigPath",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>First collection time (Unix timestamp).</p>",
+          "example": "1780470098",
+          "member": "int64",
+          "name": "FirstTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Web service ID</p>",
+          "example": "131012",
+          "member": "string",
+          "name": "Id",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Installation path.</p>",
+          "example": "/usr/share/tomcat",
+          "member": "string",
+          "name": "InstallPath",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to add</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsNew",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Host basic information</p>",
+          "example": "无",
+          "member": "MachineBaseInfo",
+          "name": "MachineInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Name.</p>",
+          "example": "Tomcat",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of associated processes</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "ProcessCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data update time (Unix timestamp).</p>",
+          "example": "1780902825",
+          "member": "int64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>User</p>",
+          "example": "tomcat",
+          "member": "string",
+          "name": "User",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Version.</p>",
+          "example": "7.0.76",
+          "member": "string",
+          "name": "Version",
+          "output_required": true,
+          "type": "string",
           "value_allowed_null": false
         }
       ],
@@ -92338,6 +96089,69 @@
           "type": "list",
           "value_allowed_null": false
         },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyClusterAuditLogStatusRequest": {
+      "document": "ModifyClusterAuditLogStatus request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "Audit log switch",
+          "example": "true",
+          "member": "bool",
+          "name": "AuditLogSwitch",
+          "required": true,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "Cluster asset id",
+          "example": "86693c5bf9e9fbdce993d557b1038fd8",
+          "member": "string",
+          "name": "ClusterAssetId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "Group Account Member ID",
+          "example": "[\"mem-a6df317cb6a8c424\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "Member ID of the Called Group Account",
+          "example": "[\"mem-6wfo0fzks3\",\"mem-85fo0fzks4\"]",
+          "member": "string",
+          "name": "OperatedMemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "List of cluster CA certificate MD5 values, which uniquely identify a cluster. Supports modification of one or more clusters at a time.",
+          "example": "[\"e3b0c44298fc1c149afbf4c8996fb924\"]",
+          "member": "string",
+          "name": "ClusterCaMD5List",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyClusterAuditLogStatusResponse": {
+      "document": "ModifyClusterAuditLogStatus response structure.",
+      "members": [
         {
           "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
           "member": "string",
@@ -95265,7 +99079,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>Operation result</p>",
+          "document": "<p>Operation result.</p><p>Valid values:</p><ul><li>Success: The operation succeeded.</li><li>Failed: The operation failed.</li></ul>",
           "example": "success",
           "member": "string",
           "name": "Message",
@@ -95352,7 +99166,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Boundary analysis ID set",
+          "document": "<p>Set of cloud boundary analysis IDs.</p>",
           "example": "[2017]",
           "member": "uint64",
           "name": "ExposureIDs",
@@ -95361,7 +99175,7 @@
         },
         {
           "disabled": false,
-          "document": "Tag.",
+          "document": "<p>Tag.</p>",
           "example": "legit_business",
           "member": "string",
           "name": "Tag",
@@ -95379,7 +99193,7 @@
         },
         {
           "disabled": false,
-          "document": "Remarks",
+          "document": "<p>Remarks.</p>",
           "example": "合理业务",
           "member": "string",
           "name": "Comment",
@@ -95394,7 +99208,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Information returned by tag update operation",
+          "document": "<p>Return information of the tag update operation.</p><p>Valid values:</p><ul><li>Success: The operation succeeded.</li><li>Failed: The operation failed.</li></ul>",
           "example": "Success",
           "member": "string",
           "name": "Message",
@@ -95960,6 +99774,42 @@
     },
     "ModifyImageVulWhitelistResponse": {
       "document": "ModifyImageVulWhitelist response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyLogAnalysisCLSDeliveryDetailRequest": {
+      "document": "ModifyLogAnalysisCLSDeliveryDetail request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-*********************a1a\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Delivery configuration aggregated by log category.</p>",
+          "example": "无",
+          "member": "LogAnalysisDeliveryCategory",
+          "name": "DeliveryCategories",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyLogAnalysisCLSDeliveryDetailResponse": {
+      "document": "ModifyLogAnalysisCLSDeliveryDetail response structure.",
       "members": [
         {
           "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
@@ -98208,7 +102058,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>Operation return</p>",
+          "document": "<p>Operation return.</p><p>Valid values:</p><ul><li>Success: The operation succeeded.</li><li>Failed: The operation failed.</li></ul>",
           "example": "Success",
           "member": "string",
           "name": "Message",
@@ -101441,7 +105291,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Host address (ip or domain name)",
+          "document": "<p>Host address (ip or domain name)</p>",
           "example": "11.2.191.2",
           "member": "string",
           "name": "Host",
@@ -101451,7 +105301,7 @@
         },
         {
           "disabled": false,
-          "document": "Port.",
+          "document": "<p>Port</p>",
           "example": "80",
           "member": "uint64",
           "name": "Port",
@@ -101461,7 +105311,7 @@
         },
         {
           "disabled": false,
-          "document": "Protocol",
+          "document": "<p>Protocol.</p>",
           "example": "http",
           "member": "string",
           "name": "Protocol",
@@ -101471,7 +105321,7 @@
         },
         {
           "disabled": false,
-          "document": "Status.",
+          "document": "<p>Status.</p><p>Valid values:</p><ul><li>open: Open</li><li>acl: Restricted access</li><li>close: Inaccessible</li></ul>",
           "example": "open",
           "member": "string",
           "name": "Status",
@@ -101481,7 +105331,7 @@
         },
         {
           "disabled": false,
-          "document": "Last discovery time",
+          "document": "<p>Last discovery time</p>",
           "example": "2025-07-18 12:00:00",
           "member": "string",
           "name": "UpdateTime",
@@ -103509,7 +107359,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Risk status</p>",
+          "document": "<p>Risk status.</p><p>Valid values:</p><ul><li>0: Unfixed</li><li>1: Ignored</li><li>2: Fixed</li><li>3: Marked as handled</li><li>4: No risk</li></ul>",
           "example": "0",
           "member": "int64",
           "name": "RiskStatus",
@@ -103609,7 +107459,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Risk verification status</p>",
+          "document": "<p>Risk verification status.</p><p>Valid values:</p><ul><li>completed: Completed</li><li>failed: Failed</li><li>running: In progress</li></ul>",
           "example": "running",
           "member": "string",
           "name": "CheckStatus",
@@ -103655,7 +107505,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Risk check item ID",
+          "document": "<p>Risk check item ID</p>",
           "example": "tc_001",
           "member": "string",
           "name": "RuleID",
@@ -103665,7 +107515,7 @@
         },
         {
           "disabled": false,
-          "document": "Vendor name",
+          "document": "<p>Cloud vendor name</p>",
           "example": "腾讯云",
           "member": "string",
           "name": "Provider",
@@ -103675,7 +107525,7 @@
         },
         {
           "disabled": false,
-          "document": "Instance type",
+          "document": "<p>Instance type</p>",
           "example": "cvm_instance",
           "member": "string",
           "name": "InstanceType",
@@ -103685,7 +107535,7 @@
         },
         {
           "disabled": false,
-          "document": "Risk name",
+          "document": "<p>Risk name</p>",
           "example": "子账号未开启登录保护",
           "member": "string",
           "name": "RiskTitle",
@@ -103695,7 +107545,7 @@
         },
         {
           "disabled": false,
-          "document": "Check type",
+          "document": "<p>Check type.</p><p>Valid values:</p><ul><li>network_security: Network security</li><li>data_security: Data security</li><li>account_security: Account security</li><li>basic_security: Basic security</li><li>security_audit: Security audit</li><li>config_security: Configuration security</li><li>auth_control: Authentication control</li><li>permission_control: Permission control</li></ul>",
           "example": "数据安全",
           "member": "string",
           "name": "CheckType",
@@ -103705,7 +107555,7 @@
         },
         {
           "disabled": false,
-          "document": "Risk level",
+          "document": "<p>Risk level.</p><p>Valid values:</p><ul><li>critical: Critical</li><li>high: High</li><li>medium: Medium</li><li>low: Low</li></ul>",
           "example": "high",
           "member": "string",
           "name": "RiskLevel",
@@ -103715,7 +107565,7 @@
         },
         {
           "disabled": false,
-          "document": "Risk damage",
+          "document": "<p>Risk impact</p>",
           "example": "风险危害描述",
           "member": "string",
           "name": "RiskInfluence",
@@ -103725,7 +107575,7 @@
         },
         {
           "disabled": false,
-          "document": "Risk remediation guide report link",
+          "document": "<p>Link to the risk remediation guide report</p>",
           "example": "https://cos.tencent.com",
           "member": "string",
           "name": "RiskFixAdvance",
@@ -103735,7 +107585,7 @@
         },
         {
           "disabled": false,
-          "document": "Boundary management and control",
+          "document": "<p>Boundary control.</p><p>Valid values:</p><ul><li>emergency: Emergency risk governance</li><li>expose: Boundary control</li><li>asset_weakness: Cloud asset hardening</li><li>safety_protection: Security protection improvement</li><li>optimize: Deep optimization</li></ul>",
           "example": "expose",
           "member": "string",
           "name": "DispositionType",
@@ -103751,7 +107601,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Risk check item ID",
+          "document": "<p>Risk check item ID</p>",
           "example": "tc_001",
           "member": "string",
           "name": "ItemId",
@@ -103761,7 +107611,7 @@
         },
         {
           "disabled": false,
-          "document": "Vendor name",
+          "document": "<p>Cloud vendor name</p>",
           "example": "腾讯云",
           "member": "string",
           "name": "Provider",
@@ -103771,7 +107621,7 @@
         },
         {
           "disabled": false,
-          "document": "Instance type",
+          "document": "<p>Instance type</p>",
           "example": "cvm_instance",
           "member": "string",
           "name": "InstanceType",
@@ -103781,7 +107631,7 @@
         },
         {
           "disabled": false,
-          "document": "Instance Type Name",
+          "document": "<p>Instance type name</p>",
           "example": "cvm",
           "member": "string",
           "name": "InstanceName",
@@ -103791,7 +107641,7 @@
         },
         {
           "disabled": false,
-          "document": "Risk name",
+          "document": "<p>Risk name</p>",
           "example": "子账号未开启登录保护",
           "member": "string",
           "name": "RiskTitle",
@@ -103801,7 +107651,7 @@
         },
         {
           "disabled": false,
-          "document": "Check type",
+          "document": "<p>Check type.</p><p>Valid values:</p><ul><li>network_security: Network security</li><li>data_security: Data security</li><li>account_security: Account security</li><li>basic_security: Basic security</li><li>security_audit: Security audit</li><li>config_security: Configuration security</li><li>auth_control: Authentication control</li><li>permission_control: Authentication control</li></ul>",
           "example": "数据安全",
           "member": "string",
           "name": "CheckType",
@@ -103811,7 +107661,7 @@
         },
         {
           "disabled": false,
-          "document": "Risk level",
+          "document": "<p>Risk level.</p><p>Valid values:</p><ul><li>critical: Critical</li><li>high: High</li><li>medium: Medium</li><li>low: Low</li></ul>",
           "example": "high",
           "member": "string",
           "name": "Severity",
@@ -103821,7 +107671,7 @@
         },
         {
           "disabled": false,
-          "document": "Risk damage",
+          "document": "<p>Risk impact</p>",
           "example": "风险危害描述",
           "member": "string",
           "name": "RiskInfluence",
@@ -105641,7 +109491,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Task status.</p>",
+          "document": "<p>Task status.</p><p>Valid values:</p><ul><li>completed: The task is completed.</li><li>failed: The task failed.</li><li>running: The task is running.</li></ul>",
           "example": "completed",
           "member": "string",
           "name": "Status",
@@ -105691,7 +109541,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Task source</p>",
+          "document": "<p>Task source.</p><p>Valid values:</p><ul><li>cspm_cron: Scheduled detection task</li><li>cspm_manual: Manual detection task</li><li>cspm_increment_asset: Incremental asset detection task</li></ul>",
           "example": "asset_cron",
           "member": "string",
           "name": "TaskSource",
@@ -114408,6 +118258,102 @@
         }
       ],
       "usage": "both"
+    },
+    "VulFixRecommendItem": {
+      "document": "Vulnerability items that can be consolidated for fixing",
+      "members": [
+        {
+          "disabled": false,
+          "document": "Vulnerability ID",
+          "example": "10002",
+          "member": "int64",
+          "name": "VulId",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Vulnerability name",
+          "example": "Discuz!X 安全漏洞",
+          "member": "string",
+          "name": "VulName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "CVE ID",
+          "example": "CVE-2024-23456",
+          "member": "string",
+          "name": "CveId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Indicates whether it is the current vulnerability to be fixed.\nWhen true, the frontend displays the \"current vulnerability\" label, and this row cannot be deselected",
+          "example": "false",
+          "member": "bool",
+          "name": "IsCurrent",
+          "output_required": true,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Number of affected hosts, intersected with the request parameter InstanceIds",
+          "example": "2",
+          "member": "int64",
+          "name": "AffectedHostCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Number of affected components, limited to the component scope of the current vulnerability",
+          "example": "2",
+          "member": "int64",
+          "name": "AffectedComponentCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "List of affected host instance IDs, intersected with the request parameter InstanceIds. It can be directly used as the fix asset scope for this vulnerability when calling CreateVulFixTask",
+          "example": "[\"ins-a1b2c3d4\", \"ins-e5f6g7h8\"]",
+          "member": "string",
+          "name": "InstanceIds",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "List of affected component names, limited to the component scope of the current vulnerability",
+          "example": "[\"openssl\", \"zlib\"]",
+          "member": "string",
+          "name": "Components",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Indicates whether a system restart is required after the fix",
+          "example": "false",
+          "member": "bool",
+          "name": "NeedReboot",
+          "output_required": true,
+          "type": "bool",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
     },
     "VulFixStatusItem": {
       "document": "Remediation status in vulnerability/KB patch dimension",

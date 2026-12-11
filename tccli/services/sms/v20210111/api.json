@@ -734,6 +734,36 @@
           "output_required": true,
           "type": "int",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Qualification ID for Mainland China SMS. This field is not currently supported by this API and can be ignored.\nNote: Not applicable to Global SMS. The default value is 0.",
+          "example": "1000001",
+          "member": "uint64",
+          "name": "QualificationId",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Qualification name for Mainland China SMS. This field is not currently supported by this API and can be ignored.\nNote: Not applicable to Global SMS. The default value is an empty string.",
+          "example": "腾讯科技有限公司_1000001",
+          "member": "string",
+          "name": "QualificationName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Qualification status for Mainland China SMS. Valid values:\n0: under review;\n1: approved;\n2: rejected;\n3: pending resubmission after supplementation;\n4: under review after modification;\n5: rejected after modification.\nThis field is not currently supported by this API and can be ignored.\nNote: Not applicable to Global SMS. The default value is 0.",
+          "example": "1",
+          "member": "int64",
+          "name": "QualificationStatusCode",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -1271,7 +1301,7 @@
         },
         {
           "disabled": false,
-          "document": "Country or region code such as CN and US. If the country or region code cannot be identified, `DEF` will be returned by default.",
+          "document": "Country or region code such as SG and US. If the country or region code cannot be identified, `DEF` will be returned by default.",
           "example": "CN",
           "member": "string",
           "name": "IsoCode",
@@ -1281,7 +1311,7 @@
         },
         {
           "disabled": false,
-          "document": "Country code or region name such as China. For more information, see [Global SMS Price Overview](https://www.tencentcloud.com/document/product/382/8414?pg=#3c47bbea-5699-48a6-83d3-6b97cf2a23bc)",
+          "document": "Country code or region name such as Singapore. For more information, see [Global SMS Price Overview](https://www.tencentcloud.com/document/product/382/8414?pg=#3c47bbea-5699-48a6-83d3-6b97cf2a23bc)",
           "example": "China",
           "member": "string",
           "name": "IsoName",

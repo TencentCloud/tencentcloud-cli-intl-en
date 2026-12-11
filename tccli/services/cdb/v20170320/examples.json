@@ -1034,6 +1034,14 @@
         "title": "Modifying the Associated Project of a Cloud Database Instance"
       }
     ],
+    "ModifyDBInstanceReadOnlyStatus": [
+      {
+        "document": " ",
+        "input": "POST / HTTP/1.1\nHost: cdb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyDBInstanceReadOnlyStatus\n<Common request parameters>\n\n{\n    \"InstanceId\": \"cdb-uns231ns\",\n    \"ReadOnly\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"2cf0e063-0f70f622-2d5c3f7c-0e612ab0\"\n    }\n}",
+        "title": "Setting a MySQL Cloud Database Instance to Read-Only"
+      }
+    ],
     "ModifyDBInstanceSecurityGroups": [
       {
         "document": " ",

@@ -18584,12 +18584,34 @@
       "usage": "out"
     },
     "ModelUsageDetail": {
-      "document": "Model invocation details",
+      "document": "Model call details",
       "members": [
         {
           "disabled": false,
-          "document": "<p>Invocation type, originating from billing scene_billing (corresponding to filter.call_type)</p>",
-          "example": "chat",
+          "document": "<p>API Key alias or masked value; returning the plaintext key is prohibited</p>",
+          "example": "test-1y***bStx",
+          "member": "string",
+          "name": "ApiKeyDisplay",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Billing mode; Can be unspecified for non-model APIs or historical data; Postpaid billing does not generate PU</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "BillingType",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Call type, sourced from billing scene_billing (corresponding to filter.call_type)</p>",
+          "example": "ChannelExpCallAgentModel",
           "member": "string",
           "name": "CallType",
           "output_required": false,
@@ -18599,7 +18621,18 @@
         },
         {
           "disabled": false,
-          "document": "<p>Whether it is the default knowledge base. It is only meaningful for the business where ResourceType=5 (knowledge base capacity)</p>",
+          "document": "<p>PU consumed by this call</p>",
+          "example": "8.6415",
+          "member": "float",
+          "name": "ConsumptionPU",
+          "output_required": false,
+          "required": false,
+          "type": "float",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether it is the default knowledge base. This is meaningful only when ResourceType=5 (knowledge base capacity)</p>",
           "example": "true",
           "member": "bool",
           "name": "IsDefaultKB",
@@ -18611,7 +18644,7 @@
         {
           "disabled": false,
           "document": "<p>Model name</p>",
-          "example": "hunyuan-turbo",
+          "example": "MiniMax M3",
           "member": "string",
           "name": "ModelName",
           "output_required": false,
@@ -18621,24 +18654,13 @@
         },
         {
           "disabled": false,
-          "document": "<p>List of consumption measurements for a single call in the MODEL field (authoritative field): lists each measurement type by unit + label. When unit=TOKEN, label is case-sensitive for Token subcategories (input/output/avg_*/cache_*), and being empty indicates total_tokens; unit=PAGE_COUNT refers to the number of pages consumed by the model</p>",
+          "document": "<p>Consumption metering list for a single call in the MODEL domain (authoritative field): Lists each metering category by unit + label. When unit=TOKEN, label distinguishes token subcategories (input, output, avg, cache), and an empty label indicates total_tokens; unit=PAGE_COUNT indicates the number of pages consumed by the model</p>",
           "example": "无",
           "member": "ResourceConsumption",
           "name": "ResourceConsumptionList",
           "output_required": false,
           "required": false,
           "type": "list",
-          "value_allowed_null": false
-        },
-        {
-          "disabled": false,
-          "document": "<p>PU consumption of this call</p>",
-          "example": "0.008",
-          "member": "float",
-          "name": "ConsumptionPU",
-          "output_required": false,
-          "required": false,
-          "type": "float",
           "value_allowed_null": false
         }
       ],
@@ -18653,6 +18675,17 @@
           "example": "1800",
           "member": "float",
           "name": "CallCount",
+          "output_required": false,
+          "required": false,
+          "type": "float",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total model PU consumption (sum of PU consumption within the aggregate dimension)</p>",
+          "example": "194395",
+          "member": "float",
+          "name": "ConsumptionPU",
           "output_required": false,
           "required": false,
           "type": "float",
@@ -18682,24 +18715,13 @@
         },
         {
           "disabled": false,
-          "document": "<p>MODEL domain consumption measurement list (authoritative field): lists each measurement category by unit + label. When unit=TOKEN, label is case-sensitive for Token subcategories (input/output/avg_*/cache_*), with an empty label indicating total_tokens; unit=PAGE_COUNT refers to the model's consumed page count</p>",
+          "document": "<p>MODEL domain consumption measurement list (authoritative field): lists each measurement category by unit + label. When unit=TOKEN, label is case-sensitive for Token subcategories (input, output, avg, cache), with an empty label indicating total_tokens; unit=PAGE_COUNT refers to the model's consumed page count</p>",
           "example": "无",
           "member": "ResourceConsumption",
           "name": "ResourceConsumptionList",
           "output_required": false,
           "required": false,
           "type": "list",
-          "value_allowed_null": false
-        },
-        {
-          "disabled": false,
-          "document": "<p>Total model PU consumption (sum of PU consumption within the aggregate dimension)</p>",
-          "example": "194395",
-          "member": "float",
-          "name": "ConsumptionPU",
-          "output_required": false,
-          "required": false,
-          "type": "float",
           "value_allowed_null": false
         }
       ],
