@@ -2120,6 +2120,12 @@
         "input": "POST / HTTP/1.1\nHost: vod.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ProcessMedia\n<Common request parameters>\n\n{\n    \"MediaProcessTask\": {\n        \"TranscodeTaskSet\": [\n            {\n                \"Definition\": 30\n            },\n            {\n                \"Definition\": 20\n            },\n            {\n                \"Definition\": 40\n            }\n        ],\n        \"SampleSnapshotTaskSet\": [\n            {\n                \"Definition\": 10\n            }\n        ]\n    },\n    \"FileId\": \"5285485487985271487\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"6ca31e3a-6b8e-4b4e-9256-fdc700064ef3\",\n        \"TaskId\": \"125xxx65-procedurev2-bffb15f07530b57bc1aabb01fac74bca\"\n    }\n}",
         "title": "Initiating Transcoding and Sampling Screenshot Tasks"
+      },
+      {
+        "document": "For applications in [FileID + Path mode](https://www.tencentcloud.com/document/product/266/126825?from_cn_redirect=1), you can use the OutputAsIndependentMedia and OutputObjectPath parameters to specify the save path of the output files.  Note: Applications in FileID mode only do not support specifying a save path. After OutputAsIndependentMedia is enabled, the output file is saved as an independent media asset with its own FileID.",
+        "input": "POST / HTTP/1.1\nHost: vod.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ProcessMedia\n<Common request parameters>\n\n{\n    \"FileId\": \"9****************7\",\n    \"SubAppId\": 200005,\n    \"MediaProcessTask\": {\n        \"TranscodeTaskSet\": [\n            {\n                \"Definition\": 10181711\n            }\n        ],\n        \"AdaptiveDynamicStreamingTaskSet\": [\n            {\n                \"Definition\": 10\n            }\n        ]\n    },\n    \"OutputAsIndependentMedia\": \"ON\"\n}",
+        "output": "{\n    \"Response\": {\n        \"TaskId\": \"2****5-procedurev2-a061ffda38dfdb6b43c70**************v\",\n        \"RequestId\": \"f1c3b53e-9dd1-423d-861a-0b2813bb26b2\"\n    }\n}",
+        "title": "Saving Output Files as Independent Media Assets at a Custom Path"
       }
     ],
     "ProcessMediaByMPS": [

@@ -2271,6 +2271,17 @@
           "required": false,
           "type": "object",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>The save path of the output file.</p>\n<p>OutputAsIndependentMedia must be set to ON.<br>It must be used together with an application in <a href=\"https://www.tencentcloud.com/document/product/266/126825?from_cn_redirect=1\">FileID + Path mode</a>.</p>",
+          "example": "/my-adaptive-dynamic-streaming/video.m3u8",
+          "member": "string",
+          "name": "OutputObjectPath",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -9243,6 +9254,26 @@
           "output_required": true,
           "type": "list",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Usage of AIGC image generation tasks.</p>",
+          "example": "无",
+          "member": "AigcImageTaskUsage",
+          "name": "Usage",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Average usage of AIGC image generation tasks.</p>",
+          "example": "无",
+          "member": "AigcImageTaskSvgUsage",
+          "name": "SvgUsage",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -9328,6 +9359,98 @@
           "name": "MetaData",
           "output_required": true,
           "type": "object",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "AigcImageTaskSvgUsage": {
+      "document": "SVG usage of AIGC image generation tasks.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Number of input tokens for this task.</p>",
+          "example": "2163",
+          "member": "int64",
+          "name": "InputTokens",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Name of the model used for this task.</p>",
+          "example": "gpt-5.6-sol",
+          "member": "string",
+          "name": "Model",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of output tokens for this task.</p>",
+          "example": "5932",
+          "member": "int64",
+          "name": "OutputTokens",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of reasoning tokens for this task.</p>",
+          "example": "281",
+          "member": "int64",
+          "name": "ReasoningTokens",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total number of tokens for this task.</p>",
+          "example": "8095",
+          "member": "int64",
+          "name": "TotalTokens",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "AigcImageTaskUsage": {
+      "document": "Usage of AIGC image generation tasks.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Number of tokens in the input text.</p>",
+          "example": "76",
+          "member": "int64",
+          "name": "InputTextTokens",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of tokens in the input image.</p>",
+          "example": "1521",
+          "member": "int64",
+          "name": "InputImageTokens",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of tokens in the output image.</p>",
+          "example": "664",
+          "member": "int64",
+          "name": "OutputImageTokens",
+          "output_required": false,
+          "type": "int",
           "value_allowed_null": false
         }
       ],
@@ -57137,6 +57260,17 @@
           "output_required": true,
           "required": false,
           "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>The save path of the output file.</p>\n<p>OutputAsIndependentMedia must be set to ON.<br>It must be used together with an application in <a href=\"https://www.tencentcloud.com/document/product/266/126825?from_cn_redirect=1\">FileID + Path mode</a>.</p>",
+          "example": "/my-mp4/video.mp4",
+          "member": "string",
+          "name": "OutputObjectPath",
+          "output_required": false,
+          "required": false,
+          "type": "string",
           "value_allowed_null": false
         }
       ],
