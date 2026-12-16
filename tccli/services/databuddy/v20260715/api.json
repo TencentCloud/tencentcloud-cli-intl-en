@@ -1,7 +1,7 @@
 {
   "actions": {
     "AddConsoleUsers": {
-      "document": "This API is used to add a console user. This is a console-level API and can only be called in the central region: for the China site, pass in `ap-guangzhou`; for the international site, pass in `ap-singapore`. Calling this API in other regions will return `UnsupportedRegion`.",
+      "document": "This API is used to add a console user. It is a console-level API and can only be called in the central region: pass in ap-guangzhou for the China site and ap-singapore for the international site. If it is called in other regions, UnsupportedRegion will be returned.",
       "input": "AddConsoleUsersRequest",
       "name": "Adds a console user",
       "output": "AddConsoleUsersResponse",
@@ -68,6 +68,13 @@
       "input": "CreateFolderRequest",
       "name": "Creates a folder",
       "output": "CreateFolderResponse",
+      "status": "online"
+    },
+    "CreateLocation": {
+      "document": "This API is used to create a storage location.\nUse case: This API is used to create a new storage location in a data lake warehouse.",
+      "input": "CreateLocationRequest",
+      "name": "Creates a storage location",
+      "output": "CreateLocationResponse",
       "status": "online"
     },
     "CreateModel": {
@@ -441,6 +448,13 @@
       "output": "KillWorkflowRunResponse",
       "status": "online"
     },
+    "ListAnalysisSpaces": {
+      "document": "This API is used to query the list of analysis spaces with page-based pagination. Enterprise sharing: visible to all members in the same workspace of the enterprise. The list is sorted by creation time in descending order.",
+      "input": "ListAnalysisSpacesRequest",
+      "name": "Queries the list of analysis spaces",
+      "output": "ListAnalysisSpacesResponse",
+      "status": "online"
+    },
     "ListCatalogNames": {
       "document": "This API is used to query the data catalog name list by page.",
       "input": "ListCatalogNamesRequest",
@@ -812,6 +826,13 @@
       "output": "UpdateFolderResponse",
       "status": "online"
     },
+    "UpdateLocation": {
+      "document": "Modify the storage location\nUse case: Modify the name, description, or attribute information of a storage location\nPrerequisite: The storage location name must exist\nError code: MetaLakeNotFound - The storage location does not exist.",
+      "input": "UpdateLocationRequest",
+      "name": "Modifies a storage location",
+      "output": "UpdateLocationResponse",
+      "status": "online"
+    },
     "UpdateModelVersion": {
       "document": "This API is used to modify model version information.\nUse case: Modify the alias or comment of a model version. Pass the corresponding fields as needed.\nPrerequisite: The model version must exist.",
       "input": "UpdateModelVersionRequest",
@@ -922,21 +943,39 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>List of user UINs. A maximum of 100 UINs can be added at a time.</p>",
-          "example": "[\"700002692363\"]",
+          "document": "<p>List of role IDs, which can be obtained through the ListConsoleRoles API.</p><p>Valid values:</p><ul><li>2001: Console administrator</li><li>2002: Console member</li></ul>",
+          "example": "[\"2001\"]",
           "member": "string",
-          "name": "UserUins",
+          "name": "RoleIds",
           "required": true,
           "type": "list"
         },
         {
           "disabled": false,
-          "document": "<p>List of role IDs.</p><p>Valid values:</p><ul><li>2001: Console administrator</li><li>2002: Console member</li></ul><p>It can be obtained through the ListConsoleRoles API.</p>",
-          "example": "[\"2002\"]",
+          "document": "<p>List of user UINs. A maximum of 100 UINs can be passed in at a time. Either this parameter or UserNames must be passed in. If both are passed in or neither is passed in, an error will be returned. Only accounts that already exist in CAM can be added.</p>",
+          "example": "[\"700003248056\"]",
           "member": "string",
-          "name": "RoleIds",
-          "required": true,
+          "name": "UserUins",
+          "required": false,
           "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of SSO account names for the roles to create. Either this parameter or UserUins must be passed in. If both are passed in or neither is passed in, an error will be returned.</p><p>Input limits: Letters, digits, and the characters +=,.@-_. A maximum of 64 characters.</p>",
+          "example": "[\"coo*****@tencent.com\"]",
+          "member": "string",
+          "name": "UserNames",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Cam role ID</p><p>ID of the role whose identity provider type is SAML and that supports console login. You can call the GetRole API to obtain the Role ID: https://www.tencentcloud.com/document/product/598/36221?from_cn_redirect=1</p>",
+          "example": "461************5406",
+          "member": "string",
+          "name": "CamRoleId",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -946,7 +985,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>Returned result.</p>",
+          "document": "<p>Response result</p>",
           "example": "无",
           "member": "AddConsoleUsersRsp",
           "name": "Data",
@@ -964,11 +1003,11 @@
       "type": "object"
     },
     "AddConsoleUsersRsp": {
-      "document": "Response to adding a console user",
+      "document": "Response to adding console users",
       "members": [
         {
           "disabled": false,
-          "document": "Whether the operation is successful",
+          "document": "<p>Whether the operation is successful</p>",
           "example": "true",
           "member": "bool",
           "name": "Status",
@@ -1274,6 +1313,260 @@
           "required": false,
           "type": "int",
           "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "AnalysisAgentHealth": {
+      "document": "Summary of agent health analysis (shared by the list page, details page, and check page). HealthStatus is derived from counts: UNCHECKED is returned if the agent is Stale or has never been successfully checked; NEEDS_ACTION is returned if BlockerCount>0; IMPROVABLE is returned if SuggestionCount>0; otherwise, GOOD is returned.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "Health status. Valid values: NEEDS_ACTION / IMPROVABLE / GOOD / UNCHECKED",
+          "example": "NEEDS_ACTION",
+          "member": "string",
+          "name": "HealthStatus",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "The agent configuration or bound assets have changed after the check, and the result is outdated.",
+          "example": "true",
+          "member": "bool",
+          "name": "Stale",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Number of BLOCKER-level conclusions",
+          "example": "1",
+          "member": "int64",
+          "name": "BlockerCount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Number of SUGGESTION-level conclusions",
+          "example": "1",
+          "member": "int64",
+          "name": "SuggestionCount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Number of HINT-level conclusions",
+          "example": "1",
+          "member": "int64",
+          "name": "HintCount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Completion time of the last successful check, in milliseconds timestamp; 0 if no check has ever succeeded.",
+          "example": "1735689600000",
+          "member": "string",
+          "name": "LastCheckTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "ID of the check in progress; An empty string indicates no check is in progress.",
+          "example": "check-20261111-001",
+          "member": "string",
+          "name": "RunningCheckId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "AnalysisSpaceListItem": {
+      "document": "Analysis space list item (simplified view; call GetAnalysisSpace for details)",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Unique identifier of the analysis space. Returned after successful creation by CreateAnalysisSpace. It can also be obtained from the list items of ListAnalysisSpaces or the return value of GetAnalysisSpace.</p>",
+          "example": "867417211070857216",
+          "member": "string",
+          "name": "AnalysisSpaceId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Analysis space name</p>",
+          "example": "默认分析空间_20260721064618-700002270473",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Analysis space description</p>",
+          "example": "系统自动创建的默认分析空间",
+          "member": "string",
+          "name": "Description",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Creator UIN</p>",
+          "example": "700002270473",
+          "member": "string",
+          "name": "CreateUserUin",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Creation time, Unix timestamp in milliseconds</p>",
+          "example": "1784616382163",
+          "member": "string",
+          "name": "CreateTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Analysis space type. Valid values: 1=normal space (default), 2=temporary analysis space (for temporary scenarios such as one-time DataBuddy sessions)</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "SpaceType",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>id of the compute resource bound to the analysis space</p>",
+          "example": "res-fa25215d",
+          "member": "string",
+          "name": "ComputeResourceId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Type label of the compute resource bound to the analysis space</p>",
+          "example": "DORIS",
+          "member": "string",
+          "name": "ClusterType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Owner name</p>",
+          "example": "wedata30-subtest3",
+          "member": "string",
+          "name": "OwnerName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>User avatar</p>",
+          "example": "https://wedata-dashboard-test-1258344699.cos.ap-guangzhou.myqcloud.com/open/data_buddy_embed/700002164619/20261022/190007_9eib3x.png",
+          "member": "string",
+          "name": "Avatar",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>uin of the latest updater</p>",
+          "example": "700003331593",
+          "member": "string",
+          "name": "UpdateUserUin",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Latest update time</p>",
+          "example": "1791916822338",
+          "member": "string",
+          "name": "ModifyTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "Health summary (2026-11), used for the health status label on the list page.",
+          "example": "无",
+          "member": "AnalysisAgentHealth",
+          "name": "Health",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data asset preparation status: READY / PREPARING / FAILED. When the status is PREPARING, the frontend should disable entry points such as conversation.</p>",
+          "example": "READY",
+          "member": "string",
+          "name": "PrepareStatus",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Reason for the last preparation failure. This field has a value only when the status is FAILED.</p>",
+          "example": "知识库同步失败",
+          "member": "string",
+          "name": "PrepareError",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -1956,7 +2249,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Creator. Note: This field may return null, indicating that no valid values can be obtained.",
+          "document": "Creator. Note: This field may return null, indicating that no valid value can be obtained.",
           "example": "155324234",
           "member": "string",
           "name": "Creator",
@@ -1978,7 +2271,7 @@
         },
         {
           "disabled": false,
-          "document": "Last modifier. Note: This field may return null, indicating that no valid value can be obtained.",
+          "document": "Last modified by. Note: This field may return null, indicating that no valid value can be obtained.",
           "example": "155324234",
           "member": "string",
           "name": "LastModifier",
@@ -1989,7 +2282,7 @@
         },
         {
           "disabled": false,
-          "document": "Last modification timestamp",
+          "document": "Last modified timestamp.",
           "example": "10000000000",
           "member": "string",
           "name": "LastModifiedAt",
@@ -2011,7 +2304,7 @@
         },
         {
           "disabled": false,
-          "document": "Name of the last modifier",
+          "document": "Last modified by name.",
           "example": "tom",
           "member": "string",
           "name": "LastModifierName",
@@ -3113,7 +3406,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "CKafka instance ID, for example, ckafka-xxxxxxxx (required for subscription)",
+          "document": "CKafka instance ID, for example, ckafka-xxxxxxxx (required when subscribing)",
           "example": "ckafka-xxxxxxxx",
           "member": "string",
           "name": "InstanceId",
@@ -3124,7 +3417,7 @@
         },
         {
           "disabled": false,
-          "document": "CKafka topic name (required for subscription)",
+          "document": "CKafka topic name (required when subscribing)",
           "example": "cos-event-topic",
           "member": "string",
           "name": "TopicName",
@@ -3135,7 +3428,7 @@
         },
         {
           "disabled": false,
-          "document": "Service role name, for example, COSNotifyRole (required for subscription; the server concatenates the full ARN based on the current tenant)",
+          "document": "Service role name, for example, COSNotifyRole (required when subscribing; the server concatenates the full ARN based on the current tenant)",
           "example": "COSNotifyRole",
           "member": "string",
           "name": "RoleArn",
@@ -3146,7 +3439,7 @@
         },
         {
           "disabled": false,
-          "document": "Region where the COS bucket resides, for example, ap-guangzhou (required for subscription; transitional solution, which may be replaced by automatic server-side resolution and removal in the future)",
+          "document": "Region where the COS bucket is located, for example, ap-guangzhou (required when subscribing; transitional solution, may be changed to server-side automatic resolution and removal later)",
           "example": "ap-guangzhou",
           "member": "string",
           "name": "Region",
@@ -3852,6 +4145,33 @@
         }
       ],
       "usage": "both"
+    },
+    "CreateLocationRequest": {
+      "document": "CreateLocation request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "COS file event subscription configuration. Optional. If not set, no subscription is made (only effective for COS-type locations). If set, subscribe to COS bucket events delivered to CKafka before creating the Location. If creation fails, the subscription is automatically rolled back.",
+          "example": "无",
+          "member": "CosEventSubscription",
+          "name": "FileEventSubscription",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocationResponse": {
+      "document": "CreateLocation response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
     },
     "CreateModelRequest": {
       "document": "CreateModel request structure.",
@@ -11878,7 +12198,7 @@
       "usage": "both"
     },
     "KVPair": {
-      "document": "Extended information key-value pair",
+      "document": "Extended information key-value pairs.",
       "members": [
         {
           "disabled": false,
@@ -12063,6 +12383,158 @@
           "required": false,
           "type": "string",
           "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "ListAnalysisSpacesRequest": {
+      "document": "ListAnalysisSpaces request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Workspace ID, which can be obtained from the current DataBuddy workspace context.</p>",
+          "example": "17678671667189298",
+          "member": "string",
+          "name": "WorkspaceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter by analysis space type. Valid values: 1 (regular space, default) and 2 (temporary analysis space). null or 0 is treated as 1.</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "SpaceType",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Page number, starting from 1. If not specified, the default value is 1. If explicitly specified, the value must be greater than or equal to 1.</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "PageNumber",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of items per page. If not specified, the default value is 10. If explicitly specified, the value must be between 10 and 200.</p>",
+          "example": "10",
+          "member": "int64",
+          "name": "PageSize",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Name keyword.</p>",
+          "example": "lorenzoli",
+          "member": "string",
+          "name": "Keyword",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of analysis space IDs, which can be obtained through the ListAnalysisSpaces API.</p>",
+          "example": "[\"900784396717785088\"]",
+          "member": "string",
+          "name": "AnalysisSpaceIds",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Start update time, in milliseconds timestamp.</p>",
+          "example": "1792600000000",
+          "member": "int64",
+          "name": "StartUpdateTime",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "ListAnalysisSpacesResponse": {
+      "document": "ListAnalysisSpaces response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Response result.</p>",
+          "example": "无",
+          "member": "ListAnalysisSpacesRsp",
+          "name": "Data",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ListAnalysisSpacesRsp": {
+      "document": "Response to the query of analysis space list. Pagination metadata comes first.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "Current page",
+          "example": "1",
+          "member": "int64",
+          "name": "PageNumber",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Current page size",
+          "example": "10",
+          "member": "int64",
+          "name": "PageSize",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Total number of entries that meet the condition.",
+          "example": "10",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Total pages",
+          "example": "1",
+          "member": "int64",
+          "name": "TotalPageNumber",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Analysis space list",
+          "example": "无",
+          "member": "AnalysisSpaceListItem",
+          "name": "Items",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -14985,7 +15457,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>List of tag IDs (optional, exact filter, pass multiple IDs in an array)</p><p>Source: Items[].TagId returned by ListTags or TagIds[] returned by CreateTags</p>",
+          "document": "<p>List of tag IDs (optional, exact filter, pass multiple IDs in an array)<br>Source: Items[].TagId returned by ListTags or TagIds[] returned by CreateTags</p>",
           "example": "[\"359\"]",
           "member": "string",
           "name": "TagIds",
@@ -15012,7 +15484,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>List of tag types (optional, multiple selections, defaults to types 1 and 2 if not passed)</p><p>Enum values:</p><ul><li>1: GOVERNANCE_LABEL: Governance tag</li><li>2: CUSTOM_LABEL: Custom tag</li><li>3: PROPERTY_LABEL: Property tag</li><li>4: DESENSITIZATION_LABEL: Desensitization tag</li></ul>",
+          "document": "<p>List of tag types (optional, multiple selection, types 1 and 2 are queried by default if not passed)</p><p>Enum values:</p><ul><li>1: GOVERNANCE_LABEL: Governance tag</li><li>2: CUSTOM_LABEL: Custom tag</li><li>3: PROPERTY_LABEL: Property tag</li><li>4: DESENSITIZATION_LABEL: Desensitization tag</li></ul>",
           "example": "[1,2]",
           "member": "int64",
           "name": "Types",
@@ -15021,7 +15493,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Keyword (optional, fuzzy query on tag names, takes precedence over TagNames)</p>",
+          "document": "<p>Deprecated. Use Keyword instead. Keyword (optional, fuzzy query by tag name, takes precedence over TagNames)</p>",
           "example": "tag1",
           "member": "string",
           "name": "KeyWord",
@@ -15030,7 +15502,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>List of sorting methods (optional), defaults to descending order by ID if not passed; Each item is in the format of \"field name direction\"</p><p>Supported fields:</p><ul><li>CreateTime: Creation time</li><li>Id: Tag ID</li></ul><p>Supported directions: asc (ascending), desc (descending), case-insensitive</p><p>⚠️ A parameter error is returned if the field name or direction is invalid</p>",
+          "document": "<p>List of sorting methods (optional). By default, sorted by ID in descending order. Each item is in the format of \"FieldName Direction\"</p><p>Supported fields:</p><ul><li>CreateTime: Creation time</li><li>Id: Tag ID</li></ul><p>Supported directions: asc (ascending) and desc (descending), case-insensitive</p><p>⚠️ A parameter error is returned if the field name or direction is invalid</p>",
           "example": "[\"CreateTime desc\"]",
           "member": "string",
           "name": "OrderBy",
@@ -15039,7 +15511,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Source type filter (optional, no filtering if not passed)</p><p>Enum values:</p><ul><li>1: System tag (injected by system initialization)</li><li>2: Custom tag (created by users)</li></ul>",
+          "document": "<p>Source type filter (optional, no filtering if not passed)</p><p>Enum values:</p><ul><li>1: System tag (injected during system initialization)</li><li>2: Custom tag (created by users)</li></ul>",
           "example": "[2]",
           "member": "int64",
           "name": "SourceTypes",
@@ -15066,7 +15538,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Whether to query tenant shared tags (optional): true - tags shared across workspaces, false - tags in the current workspace</p>",
+          "document": "<p>Whether to query tenant-shared tags (optional): true - tags shared across workspaces, false - tags in the current workspace</p>",
           "example": "false",
           "member": "bool",
           "name": "Shared",
@@ -15075,7 +15547,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Page number (optional), starting from 1, defaults to 1</p>",
+          "document": "<p>Page number (optional), starting from 1. Default value: 1</p>",
           "example": "1",
           "member": "int64",
           "name": "PageNumber",
@@ -15084,12 +15556,21 @@
         },
         {
           "disabled": false,
-          "document": "<p>Number of items returned per page (optional), defaults to 10, minimum 10, maximum 200</p>",
+          "document": "<p>Number of returned items per page (optional). Default value: 10. Minimum value: 10. Maximum value: 200</p>",
           "example": "10",
           "member": "int64",
           "name": "PageSize",
           "required": false,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Keyword (optional, fuzzy query by tag name, takes precedence over TagNames)</p>",
+          "example": "wei",
+          "member": "string",
+          "name": "Keyword",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -15117,7 +15598,7 @@
       "type": "object"
     },
     "ListTagsRsp": {
-      "document": "Response to querying the tag list.",
+      "document": "Response for querying the tag list.",
       "members": [
         {
           "disabled": false,
@@ -15141,7 +15622,7 @@
         },
         {
           "disabled": false,
-          "document": "Total number of data entries that meet the query criteria.",
+          "document": "Total number of entries that meet the query conditions.",
           "example": "10",
           "member": "int64",
           "name": "TotalCount",
@@ -15151,7 +15632,7 @@
         },
         {
           "disabled": false,
-          "document": "Number of data pages in the current request.",
+          "document": "Page number of the current request.",
           "example": "1",
           "member": "int64",
           "name": "PageNumber",
@@ -15161,7 +15642,7 @@
         },
         {
           "disabled": false,
-          "document": "Number of data entries per page in the current request.",
+          "document": "Number of entries per page in the current request.",
           "example": "10",
           "member": "int64",
           "name": "PageSize",
@@ -15171,7 +15652,7 @@
         },
         {
           "disabled": false,
-          "document": "Total number of data pages that meet the query criteria.",
+          "document": "Total number of pages that meet the query conditions.",
           "example": "1",
           "member": "int64",
           "name": "TotalPageNumber",
@@ -16899,11 +17380,11 @@
       "usage": "both"
     },
     "LocationInfo": {
-      "document": "Storage location details",
+      "document": "Storage location details.",
       "members": [
         {
           "disabled": false,
-          "document": "Storage location name",
+          "document": "Storage location name.",
           "example": "my_location",
           "member": "string",
           "name": "LocationName",
@@ -16914,7 +17395,7 @@
         },
         {
           "disabled": false,
-          "document": "Storage location URI",
+          "document": "Storage location URI.",
           "example": "https://example.com",
           "member": "string",
           "name": "LocationUri",
@@ -16925,7 +17406,7 @@
         },
         {
           "disabled": false,
-          "document": "Storage location description",
+          "document": "Storage location description.",
           "example": "这是描述信息",
           "member": "string",
           "name": "Comment",
@@ -16936,7 +17417,7 @@
         },
         {
           "disabled": false,
-          "document": "Storage location properties",
+          "document": "Storage location attributes.",
           "example": "无",
           "member": "KVPair",
           "name": "Properties",
@@ -16947,13 +17428,74 @@
         },
         {
           "disabled": false,
-          "document": "Audit information",
+          "document": "Audit information.",
           "example": "无",
           "member": "Audit",
           "name": "Audit",
           "output_required": false,
           "required": false,
           "type": "object",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "LocationUpdate": {
+      "document": "Operation unit for updating a location. The operation type is specified by UpdateType.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "Update type. Valid values: modify_location_name, modify_location_comment, and modify_location_properties.",
+          "example": "modify_location_name",
+          "member": "string",
+          "name": "UpdateType",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "New note. This parameter is optional and is used when UpdateType is modify_location_comment.",
+          "example": "这是描述信息",
+          "member": "string",
+          "name": "NewComment",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "List of property key-value pairs to add or modify. This parameter is optional and is used when UpdateType is modify_location_properties.",
+          "example": "无",
+          "member": "KVPair",
+          "name": "SetProperties",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "List of property keys to remove. This parameter is optional and is used when UpdateType is modify_location_properties.",
+          "example": "[\"key1\"]",
+          "member": "string",
+          "name": "RemoveProperties",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "New name. This parameter is optional and is used when UpdateType is modify_location_name.",
+          "example": "my_location",
+          "member": "string",
+          "name": "NewName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
           "value_allowed_null": false
         }
       ],
@@ -19329,7 +19871,7 @@
         {
           "disabled": false,
           "document": "<p>Workspace ID, which can be obtained through ListWorkspaces. Required.</p>",
-          "example": "17697410068842890",
+          "example": "17623497097012366",
           "member": "string",
           "name": "WorkspaceId",
           "required": true,
@@ -19338,7 +19880,7 @@
         {
           "disabled": false,
           "document": "<p>Workflow ID. You can obtain it through ListWorkflows. Required</p>",
-          "example": "18b1a42e-951d-4b31-98a0-b404dac2c324",
+          "example": "af39770f-8090-435c-8121-b65bb20abf21",
           "member": "string",
           "name": "WorkflowId",
           "required": true,
@@ -19347,7 +19889,7 @@
         {
           "disabled": false,
           "document": "<p>Workflow run ID, which can be obtained through ListWorkflowRuns. Required</p>",
-          "example": "18b1a42e-951d-4b31-98a0-b404dac2c324_1786024800000",
+          "example": "af39770f-8090-435c-8121-b65bb20abf21_1797001332997_p079368bfe24609ca",
           "member": "string",
           "name": "WorkflowRunId",
           "required": true,
@@ -19787,7 +20329,7 @@
         {
           "disabled": false,
           "document": "<p>Workspace ID, which can be obtained through ListWorkspaces. Required</p>",
-          "example": "17697410068842890",
+          "example": "17623497097012366",
           "member": "string",
           "name": "WorkspaceId",
           "required": true,
@@ -19796,7 +20338,7 @@
         {
           "disabled": false,
           "document": "<p>Workflow ID, which can be obtained through ListWorkflows. Required</p>",
-          "example": "8e0e3485-2736-4530-92ed-932e019898f1",
+          "example": "af39770f-8090-435c-8121-b65bb20abf21",
           "member": "string",
           "name": "WorkflowId",
           "required": true,
@@ -22394,7 +22936,7 @@
       "usage": "out"
     },
     "TagItem": {
-      "document": "Tag entry in ListTags output parameters",
+      "document": "Tag entry in the ListTags response parameters.",
       "members": [
         {
           "disabled": false,
@@ -22438,7 +22980,7 @@
         },
         {
           "disabled": false,
-          "document": "Management status. Valid values: 1-UNCONTROLLED: Unmanaged; 2-SYSTEM_CONTROLLED: System-defined and managed; 3-CUSTOMER_CONTROLLED: User-defined and managed.",
+          "document": "Management status. Valid values: 1 - UNCONTROLLED: unmanaged; 2 - SYSTEM_CONTROLLED: system-defined and managed; 3 - CUSTOMER_CONTROLLED: user-defined and managed.",
           "example": "1",
           "member": "int64",
           "name": "Control",
@@ -22488,7 +23030,7 @@
         },
         {
           "disabled": false,
-          "document": "List of tag values. It can be empty when TagType=4 (desensitized tag).",
+          "document": "List of tag values. This parameter can be empty when TagType=4 (desensitized tag).",
           "example": "无",
           "member": "TagValueItem",
           "name": "TagValues",
@@ -22498,7 +23040,7 @@
         },
         {
           "disabled": false,
-          "document": "Tag type. Valid values: 1-GOVERNANCE_LABEL: Governance tag; 2-CUSTOM_LABEL: Custom tag; 3-PROPERTY_LABEL: Property tag; 4-DESENSITIZATION_LABEL: Desensitization tag.",
+          "document": "Tag type. Valid values: 1 - GOVERNANCE_LABEL: Governance tag; 2 - CUSTOM_LABEL: Custom tag; 3 - PROPERTY_LABEL: Property tag; 4 - DESENSITIZATION_LABEL: Desensitized tag.",
           "example": "1",
           "member": "int64",
           "name": "Type",
@@ -22508,7 +23050,7 @@
         },
         {
           "disabled": false,
-          "document": "Tag source type. Valid values: 1-System; 2-Custom.",
+          "document": "Tag source type. Valid values: 1 - system; 2 - custom.",
           "example": "2",
           "member": "int64",
           "name": "SourceType",
@@ -22540,11 +23082,11 @@
       "usage": "out"
     },
     "TagMaskPolicyBrief": {
-      "document": "Brief information of the masking policy associated with the tag (Items[].MaskPolicy returned by ListTags)",
+      "document": "Brief information of the masking policy associated with the tag (MaskPolicy in Items[] returned by ListTags).",
       "members": [
         {
           "disabled": false,
-          "document": "Masking policy ID (used by the frontend to navigate to the masking policy details page)",
+          "document": "Masking policy ID (used by the frontend to redirect to the masking policy details page).",
           "example": "policy-abc123",
           "member": "string",
           "name": "PolicyId",
@@ -22564,7 +23106,7 @@
         },
         {
           "disabled": false,
-          "document": "Time when the association was established (13-digit timestamp).",
+          "document": "Time when the association was established (a 13-digit timestamp).",
           "example": "1753833600000",
           "member": "string",
           "name": "BindTime",
@@ -22721,7 +23263,7 @@
         },
         {
           "disabled": false,
-          "document": "Tag value weight, a positive integer. A smaller value indicates a higher ranking. Default value: 1.",
+          "document": "Weight of the tag value, a positive integer. A smaller value indicates a higher ranking. Default value: 1.",
           "example": "1",
           "member": "int64",
           "name": "Weight",
@@ -22731,7 +23273,7 @@
         },
         {
           "disabled": false,
-          "document": "UIN of the Tencent Cloud sub-account that created the tag value.",
+          "document": "UIN of the Tencent Cloud sub-account that created the tag.",
           "example": "100000000001",
           "member": "string",
           "name": "CreateUserUin",
@@ -22741,7 +23283,7 @@
         },
         {
           "disabled": false,
-          "document": "UIN of the Tencent Cloud sub-account that last modified the tag value.",
+          "document": "UIN of the Tencent Cloud sub-account that last modified the tag.",
           "example": "100000000002",
           "member": "string",
           "name": "UpdateUserUin",
@@ -24006,6 +24548,98 @@
           "output_required": false,
           "required": false,
           "type": "bool",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "UpdateLocationRequest": {
+      "document": "UpdateLocation request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "Storage location name. Required.",
+          "example": "test_1",
+          "member": "string",
+          "name": "LocationName",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "List of operations for updating the location. Required.",
+          "example": "无",
+          "member": "LocationUpdate",
+          "name": "Updates",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "Unique id of the workspace where the call is made. Required.",
+          "example": "17697667906247629",
+          "member": "string",
+          "name": "WorkspaceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "COS file event subscription configuration. Optional. If not set, the existing subscription remains unchanged (only effective for COS-type locations). If set, the system first resubscribes with the new configuration (overwrites for the same bucket, idempotent), and then updates the Location metadata. Used together with modify_file_event_subscription in Updates to express the on/off operation: if Updates contains this type and this field has a value, the subscription is enabled or edited; if Updates contains this type and this field is not set, the subscription is disabled; if Updates does not contain this type, the default semantics apply (not set means no change, set means overwrite).",
+          "example": "无",
+          "member": "CosEventSubscription",
+          "name": "FileEventSubscription",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "UpdateLocationResponse": {
+      "document": "UpdateLocation response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "Response result.",
+          "example": "无",
+          "member": "UpdateLocationRsp",
+          "name": "Data",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "UpdateLocationRsp": {
+      "document": "Response to storage location modification.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "Details of the modified storage location.",
+          "example": "无",
+          "member": "LocationInfo",
+          "name": "Location",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "COS file event subscription details (empty if not subscribed).",
+          "example": "无",
+          "member": "CosEventSubscription",
+          "name": "FileEventSubscription",
+          "output_required": false,
+          "required": false,
+          "type": "object",
           "value_allowed_null": false
         }
       ],
@@ -28242,5 +28876,6 @@
       ],
       "usage": "both"
     }
-  }
+  },
+  "version": "1.0"
 }

@@ -533,9 +533,9 @@
       "status": "online"
     },
     "UpdateOIDCConfig": {
-      "document": "This API is used to modify role OIDC configurations.",
+      "document": "This API is used to modify the OIDC configuration of a role.",
       "input": "UpdateOIDCConfigRequest",
-      "name": "Modifies role OIDC configurations",
+      "name": "Modifies the OIDC configuration of a role",
       "output": "UpdateOIDCConfigResponse",
       "status": "online"
     },
@@ -6509,7 +6509,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "IdP URL.",
+          "document": "<p>Identity provider URL</p>",
           "example": "https://xxx.qq.cn/oidc",
           "member": "string",
           "name": "IdentityUrl",
@@ -6518,17 +6518,8 @@
         },
         {
           "disabled": false,
-          "document": "Public key for signature, which must be Base64-encoded.",
-          "example": "dazw****",
-          "member": "string",
-          "name": "IdentityKey",
-          "required": true,
-          "type": "string"
-        },
-        {
-          "disabled": false,
-          "document": "Client ID.",
-          "example": "61adcf00620c31e3ddbc9546",
+          "document": "<p>Client ID</p>",
+          "example": "[\"61adcf00620c31e3ddbc9546\"]",
           "member": "string",
           "name": "ClientId",
           "required": true,
@@ -6536,7 +6527,7 @@
         },
         {
           "disabled": false,
-          "document": "Name.",
+          "document": "<p>Name.</p>",
           "example": "OIDC",
           "member": "string",
           "name": "Name",
@@ -6545,12 +6536,30 @@
         },
         {
           "disabled": false,
-          "document": "Description.",
+          "document": "<p>Signature public key, base64 required</p>",
+          "example": "dazw****",
+          "member": "string",
+          "name": "IdentityKey",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Description.</p>",
           "example": "this is description",
           "member": "string",
           "name": "Description",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>OIDC public key automatic rotation switch</p><p>Enumeration values:</p><ul><li>0: Disable</li><li>1: Enable</li></ul><p>Default value: 0</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "AutoRotateKey",
+          "required": false,
+          "type": "int"
         }
       ],
       "type": "object"

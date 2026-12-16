@@ -3,8 +3,8 @@
     "AddConsoleUsers": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: AddConsoleUsers\n<Common request parameters>\n\n{\n    \"UserUins\": [\n        \"700002692363\"\n    ],\n    \"RoleIds\": [\n        \"2002\"\n    ]\n}",
-        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Status\": true\n        },\n        \"RequestId\": \"5412bd73-9874-44be-955a-077d92a4f94a\"\n    }\n}",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: AddConsoleUsers\n<Common request parameters>\n\n{\n    \"RoleIds\": [\n        \"2001\"\n    ],\n    \"UserNames\": [\n        \"coo*****@tencent.com\"\n    ],\n    \"CamRoleId\": \"461************5406\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Status\": true\n        },\n        \"RequestId\": \"3973283a-8bdb-4d5f-a375-c0f9b1fb14bb\"\n    }\n}",
         "title": "Example 1"
       }
     ],
@@ -78,6 +78,14 @@
         "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateFolder\n<Common request parameters>\n\n{\n    \"WorkspaceId\": \"17799542221324491\",\n    \"FolderName\": \"folder1\",\n    \"FolderType\": \"FOLDER\",\n    \"ParentFolder\": {\n        \"FolderId\": \"847862709978656768\"\n    }\n}",
         "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"FolderId\": \"872499382026919936\"\n        },\n        \"RequestId\": \"6f839388-9463-4f58-976c-3c39162505e9\"\n    }\n}",
         "title": "Example"
+      }
+    ],
+    "CreateLocation": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateLocation\n<Common request parameters>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\"\n    }\n}",
+        "title": "Creating a Storage Location"
       }
     ],
     "CreateModel": [
@@ -558,6 +566,14 @@
         "title": "Terminating All Running Instances"
       }
     ],
+    "ListAnalysisSpaces": [
+      {
+        "document": "This example shows you how to query the analysis space list.",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ListAnalysisSpaces\n<Common request parameters>\n\n{\n    \"WorkspaceId\": \"17678671667189298\",\n    \"SpaceType\": 1,\n    \"PageNumber\": 1,\n    \"PageSize\": 10\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Items\": [\n                {\n                    \"AnalysisSpaceId\": \"868502852862504960\",\n                    \"CreateTime\": \"1784875216217\",\n                    \"CreateUserUin\": \"700002164619\",\n                    \"Description\": \"\",\n                    \"Name\": \"jademaTest0724cq2\",\n                    \"SpaceType\": 1\n                }\n            ],\n            \"PageNumber\": 1,\n            \"PageSize\": 10,\n            \"TotalCount\": 39,\n            \"TotalPageNumber\": 4\n        },\n        \"RequestId\": \"c8f2a9d1-3afe-4b7a-b624-5e63f829fe33\"\n    }\n}",
+        "title": "Querying the Analysis Space List"
+      }
+    ],
     "ListCatalogNames": [
       {
         "document": "",
@@ -752,7 +768,7 @@
       {
         "document": "This example shows you how to query the tag list.",
         "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ListTags\n<Common request parameters>\n\n{\n    \"WorkspaceId\": \"17697667906247629\",\n    \"TagIds\": [\n        \"359\"\n    ]\n}",
-        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Items\": [\n                {\n                    \"Control\": 1,\n                    \"CreateTime\": \"1785642635\",\n                    \"CreateUserUin\": \"wedata30-dev@tencent.com\",\n                    \"Description\": \"Used for data security fields.\",\n                    \"ModifyTime\": \"1785642635\",\n                    \"SecurityTypes\": [],\n                    \"SourceType\": 2,\n                    \"TagId\": \"359\",\n                    \"TagName\": \"Data Security\",\n                    \"TagValues\": [\n                        {\n                            \"CreateTime\": \"1785652500\",\n                            \"CreateUserUin\": \"700002164618\",\n                            \"ModifyTime\": \"1785652500\",\n                            \"TagId\": \"359\",\n                            \"TagValue\": \"Tag value\",\n                            \"TagValueId\": \"278\",\n                            \"UpdateUserUin\": \"700002164618\",\n                            \"Weight\": 1\n                        }\n                    ],\n                    \"Type\": 2,\n                    \"UpdateUserUin\": \"wedata30-dev@tencent.com\",\n                    \"WorkspaceId\": \"17697667906247629\"\n                },\n                {\n                    \"Control\": 1,\n                    \"CreateTime\": \"1785642700\",\n                    \"CreateUserUin\": \"700002164618\",\n                    \"Description\": \"Phone number masking tag\",\n                    \"MaskPolicy\": {\n                        \"BindTime\": \"1735689600000\",\n                        \"PolicyId\": \"17676143448574812\",\n                        \"PolicyName\": \"my_mask_policy\"\n                    },\n                    \"ModifyTime\": \"1785642700\",\n                    \"SecurityTypes\": [\n                        \"PII\"\n                    ],\n                    \"SourceType\": 2,\n                    \"TagId\": \"360\",\n                    \"TagName\": \"Phone Number\",\n                    \"TagValues\": [],\n                    \"Type\": 4,\n                    \"UpdateUserUin\": \"700002164618\",\n                    \"WorkspaceId\": \"17697667906247629\"\n                }\n            ],\n            \"Message\": \"Query succeeded.\",\n            \"PageNumber\": 1,\n            \"PageSize\": 10,\n            \"TotalCount\": 2,\n            \"TotalPageNumber\": 1\n        },\n        \"RequestId\": \"2d771135-2a62-4fbd-89a7-1bbe29c26b88\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Items\": [\n                {\n                    \"Control\": 1,\n                    \"CreateTime\": \"1785642635\",\n                    \"CreateUserUin\": \"wedata30-dev@tencent.com\",\n                    \"Description\": \"Used for data security fields\",\n                    \"ModifyTime\": \"1785642635\",\n                    \"SecurityTypes\": [],\n                    \"SourceType\": 2,\n                    \"TagId\": \"359\",\n                    \"TagName\": \"Data Security\",\n                    \"TagValues\": [\n                        {\n                            \"CreateTime\": \"1785652500\",\n                            \"CreateUserUin\": \"700002164618\",\n                            \"ModifyTime\": \"1785652500\",\n                            \"TagId\": \"359\",\n                            \"TagValue\": \"Tag value\",\n                            \"TagValueId\": \"278\",\n                            \"UpdateUserUin\": \"700002164618\",\n                            \"Weight\": 1\n                        }\n                    ],\n                    \"Type\": 2,\n                    \"UpdateUserUin\": \"wedata30-dev@tencent.com\",\n                    \"WorkspaceId\": \"17697667906247629\"\n                },\n                {\n                    \"Control\": 1,\n                    \"CreateTime\": \"1785642700\",\n                    \"CreateUserUin\": \"700002164618\",\n                    \"Description\": \"Mobile number masking tag\",\n                    \"MaskPolicy\": {\n                        \"BindTime\": \"1735689600000\",\n                        \"PolicyId\": \"17676143448574812\",\n                        \"PolicyName\": \"my_mask_policy\"\n                    },\n                    \"ModifyTime\": \"1785642700\",\n                    \"SecurityTypes\": [\n                        \"PII\"\n                    ],\n                    \"SourceType\": 2,\n                    \"TagId\": \"360\",\n                    \"TagName\": \"Mobile Number\",\n                    \"TagValues\": [],\n                    \"Type\": 4,\n                    \"UpdateUserUin\": \"700002164618\",\n                    \"WorkspaceId\": \"17697667906247629\"\n                }\n            ],\n            \"Message\": \"The query is successful.\",\n            \"PageNumber\": 1,\n            \"PageSize\": 10,\n            \"TotalCount\": 2,\n            \"TotalPageNumber\": 1\n        },\n        \"RequestId\": \"2d771135-2a62-4fbd-89a7-1bbe29c26b88\"\n    }\n}",
         "title": "ListTags Example"
       }
     ],
@@ -1000,6 +1016,14 @@
         "title": "Example"
       }
     ],
+    "UpdateLocation": [
+      {
+        "document": "This example shows you how to modify the name, description, or attribute information of a storage location.",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: UpdateLocation\n<Common request parameters>\n\n{\n    \"LocationName\": \"test_1\",\n    \"Updates\": [\n        {\n            \"UpdateType\": \"modify_location_comment\",\n            \"NewComment\": \"updated comment\"\n        }\n    ],\n    \"WorkspaceId\": \"17697667906247629\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Location\": {\n                \"LocationName\": \"test_1\",\n                \"LocationUri\": \"cos://bucket-30-251436191\",\n                \"Comment\": \"updated comment\"\n            }\n        },\n        \"RequestId\": \"ea139f3f-cbf7-46b4-8ef3-a1a99bf2b655\"\n    }\n}",
+        "title": "Modifying Storage Location Information"
+      }
+    ],
     "UpdateModelVersion": [
       {
         "document": "",
@@ -1214,5 +1238,6 @@
         "title": "Example"
       }
     ]
-  }
+  },
+  "version": "1.0"
 }
