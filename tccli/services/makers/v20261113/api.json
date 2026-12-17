@@ -7,6 +7,13 @@
       "output": "BindDatabaseResponse",
       "status": "online"
     },
+    "BindKVNamespaceToProject": {
+      "document": "This API is used to bind the new KV namespaces under the current account and site to live projects in the same site by variable name. Old KV namespaces are not accepted. No business fields are returned upon success.",
+      "input": "BindKVNamespaceToProjectRequest",
+      "name": "Binds a KV namespace to a project",
+      "output": "BindKVNamespaceToProjectResponse",
+      "status": "online"
+    },
     "BlockProject": {
       "document": "This API is used to ban or unban projects and domains under the specified site of the current account. Status supports Ban or Normal.",
       "input": "BlockProjectRequest",
@@ -49,6 +56,13 @@
       "output": "CreateEventSubscriptionsResponse",
       "status": "online"
     },
+    "CreateKVNamespace": {
+      "document": "This API is used to create a new KV namespace in an explicitly specified site and return its NamespaceId. NamespaceId cannot be passed in during creation.",
+      "input": "CreateKVNamespaceRequest",
+      "name": "Creates a KV namespace",
+      "output": "CreateKVNamespaceResponse",
+      "status": "online"
+    },
     "CreateProject": {
       "document": "This API is used to create a project. When uploading artifacts, pass `Upload` for `Provider` and `Custom` for `Channel`.",
       "input": "CreateProjectRequest",
@@ -89,6 +103,20 @@
       "input": "DeleteEventSubscriptionsRequest",
       "name": "This API is used to delete an event subscription.",
       "output": "DeleteEventSubscriptionsResponse",
+      "status": "online"
+    },
+    "DeleteKVNamespace": {
+      "document": "This API is used to delete a new KV namespace that is not bound to any project in the specified site. If the namespace is still bound to any project, `ResourceInUse.KVNamespaceBound` is returned, and all bindings must be removed first. The `Force` parameter is not supported, and cascading unbinding is not performed. If the namespace does not exist, an error is returned instead of treating the deletion as successful. No business fields are returned upon success.",
+      "input": "DeleteKVNamespaceRequest",
+      "name": "Deletes a KV namespace",
+      "output": "DeleteKVNamespaceResponse",
+      "status": "online"
+    },
+    "DeleteKVRecord": {
+      "document": "This API is used to delete a single record by its full key name. No business fields are returned upon success. If the key is confirmed to not exist, the deletion is also considered successful. If the namespace does not exist, you do not have the required permissions, or a service error occurs, the deletion is not considered successful.",
+      "input": "DeleteKVRecordRequest",
+      "name": "Deletes a KV record",
+      "output": "DeleteKVRecordResponse",
       "status": "online"
     },
     "DeleteProject": {
@@ -217,6 +245,34 @@
       "output": "DescribeEventSubscriptionsResponse",
       "status": "online"
     },
+    "DescribeKVBindings": {
+      "document": "This API is used to query the new KV project bindings of the current account in the specified site. If all filter conditions are omitted, all new KV bindings in the site are listed. If both `NamespaceId` and `ProjectId` are specified, the intersection is returned. When querying by `ProjectId`, project validation may return `ResourceNotFound`.",
+      "input": "DescribeKVBindingsRequest",
+      "name": "Queries the KV binding list",
+      "output": "DescribeKVBindingsResponse",
+      "status": "online"
+    },
+    "DescribeKVKeys": {
+      "document": "This API is used to list key names by page in a specified namespace, with optional prefix filtering. Values are not returned. Stop paging when `NextCursor` is an empty string.",
+      "input": "DescribeKVKeysRequest",
+      "name": "Lists KV key names by page",
+      "output": "DescribeKVKeysResponse",
+      "status": "online"
+    },
+    "DescribeKVNamespaces": {
+      "document": "This API is used to query the new KV namespaces of the current account in the specified site. If all filter conditions are omitted, all new KV namespaces in the site are listed. If both NamespaceId and Name are specified, the intersection is returned. Name is matched exactly, and fuzzy matching with LIKE is not supported.",
+      "input": "DescribeKVNamespacesRequest",
+      "name": "Queries the KV namespace list",
+      "output": "DescribeKVNamespacesResponse",
+      "status": "online"
+    },
+    "DescribeKVRecord": {
+      "document": "This API is used to read a single record by its full key name. Found=false and Value=null are returned only when the key is confirmed to not exist. Lack of permissions, a nonexistent namespace, or a service error are not considered as a missing key.",
+      "input": "DescribeKVRecordRequest",
+      "name": "Queries a KV record",
+      "output": "DescribeKVRecordResponse",
+      "status": "online"
+    },
     "DescribeProjectDatabases": {
       "document": "This API is used to list the databases bound to a project in descending order by binding time. Deleted databases are not displayed.",
       "input": "DescribeProjectDatabasesRequest",
@@ -322,6 +378,13 @@
       "output": "ModifyZoneCustomDomainEnvResponse",
       "status": "online"
     },
+    "PutKVRecord": {
+      "document": "This API is used to write a single text record. If the key already exists, its value is overwritten. Setting an expiration time is not supported. Storage capacity limits only prevent writes. If the write operation quota is also reached, LimitExceeded.CreateKvStorageQuotaExceeded is returned first. No business fields are returned upon success.",
+      "input": "PutKVRecordRequest",
+      "name": "Writes a KV record",
+      "output": "PutKVRecordResponse",
+      "status": "online"
+    },
     "RevealDatabaseCredential": {
       "document": "This API is used to deliver the pk_, sk_, and address of the Data API. The database must be READY. Scope only accepts authenticator. The database password is not returned.",
       "input": "RevealDatabaseCredentialRequest",
@@ -348,6 +411,13 @@
       "input": "UnbindDatabaseRequest",
       "name": "Unbinds a database",
       "output": "UnbindDatabaseResponse",
+      "status": "online"
+    },
+    "UnbindKVNamespaceFromProject": {
+      "document": "This API is used to unbind a new KV namespace from a project in the specified site. If both the namespace and the project are still valid, repeated unbinding succeeds even if the binding no longer exists. Project validation may return `ResourceNotFound`. Unbinding only modifies the management plane configuration and does not revoke access rights of deployed versions in real time. The change takes effect only after the original deployment is redeployed or the related configuration is refreshed. No business fields are returned upon success.",
+      "input": "UnbindKVNamespaceFromProjectRequest",
+      "name": "Unbinds a KV namespace from a project",
+      "output": "UnbindKVNamespaceFromProjectResponse",
       "status": "online"
     }
   },
@@ -689,6 +759,60 @@
           "type": "string",
           "value_allowed_null": true
         },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "BindKVNamespaceToProjectRequest": {
+      "document": "BindKVNamespaceToProject request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>ID of the KV namespace under the site. It must contain at least one non-whitespace character.</p>",
+          "example": "pns-i0*****im6s8",
+          "member": "string",
+          "name": "NamespaceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>ID of the project under the same site. It must contain at least one non-whitespace character.</p>",
+          "example": "makers-******vmdfmg",
+          "member": "string",
+          "name": "ProjectId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Binding variable name, 1–63 letters, digits, or underscores. It cannot start with a digit. The exact name MAKERS_KV_CACHE is reserved for cache (case-sensitive).</p>",
+          "example": "CAPI_KV_TEST",
+          "member": "string",
+          "name": "VarName",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "BindKVNamespaceToProjectResponse": {
+      "document": "BindKVNamespaceToProject response structure.",
+      "members": [
         {
           "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
           "member": "string",
@@ -2007,6 +2131,52 @@
       ],
       "type": "object"
     },
+    "CreateKVNamespaceRequest": {
+      "document": "CreateKVNamespace request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Namespace name, 1–50 ASCII letters, digits, underscores, or hyphens. Hyphens cannot be at the beginning or end, and cannot be consecutive.</p>",
+          "example": "capi-kv-1215a",
+          "member": "string",
+          "name": "Name",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateKVNamespaceResponse": {
+      "document": "CreateKVNamespace response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>ID of the newly created namespace</p>",
+          "example": "pns-i0*****im6s8",
+          "member": "string",
+          "name": "NamespaceId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "CreateProjectRequest": {
       "document": "CreateProject request structure.",
       "members": [
@@ -2837,6 +3007,87 @@
     },
     "DeleteEventSubscriptionsResponse": {
       "document": "DeleteEventSubscriptions response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteKVNamespaceRequest": {
+      "document": "DeleteKVNamespace request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>ID of the KV namespace under the site. It must contain at least one non-whitespace character.</p>",
+          "example": "pns-i0*****im6s8",
+          "member": "string",
+          "name": "NamespaceId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteKVNamespaceResponse": {
+      "document": "DeleteKVNamespace response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteKVRecordRequest": {
+      "document": "DeleteKVRecord request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>ID of the KV namespace under the site. It must contain at least one non-whitespace character.</p>",
+          "example": "pns-i0*****im6s8",
+          "member": "string",
+          "name": "NamespaceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>UTF-8 text, 1–512 bytes. Spaces are retained. C0/C1 control characters (including DEL) and unpaired UTF-16 surrogates are not allowed.</p>",
+          "example": "capi/kv/test2",
+          "member": "string",
+          "name": "Key",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteKVRecordResponse": {
+      "document": "DeleteKVRecord response structure.",
       "members": [
         {
           "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
@@ -4519,6 +4770,320 @@
       ],
       "type": "object"
     },
+    "DescribeKVBindingsRequest": {
+      "document": "DescribeKVBindings request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filters by exact namespace ID. It must contain at least one non-whitespace character.</p>",
+          "example": "pns-i0*****im6s8",
+          "member": "string",
+          "name": "NamespaceId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filters by exact project ID of the current site. It must contain at least one non-whitespace character.</p>",
+          "example": "makers-******vmdfmg",
+          "member": "string",
+          "name": "ProjectId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Offset from which to start returning rows (starting from 0, not a page number). Only non-negative safe integers are accepted. Default value: 0.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Maximum number of rows to return per page. The value is an integer ranging from 1 to 100. Default value: 20.</p>",
+          "example": "20",
+          "member": "int64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeKVBindingsResponse": {
+      "document": "DescribeKVBindings response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Total number of rows that meet all filter criteria, unaffected by Offset and Limit.</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of bindings on this page. If there are no results on this page, an empty array is returned.</p>",
+          "example": "无",
+          "member": "KVBindingItem",
+          "name": "Bindings",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeKVKeysRequest": {
+      "document": "DescribeKVKeys request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>ID of the KV namespace under the site. It must contain at least one non-whitespace character.</p>",
+          "example": "pns-i0*****im6s8",
+          "member": "string",
+          "name": "NamespaceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter by key prefix. Omit this parameter to disable filtering. If provided, it must be 1–512 bytes of UTF-8 text, with spaces preserved. C0/C1 control characters (including DEL) and unpaired UTF-16 surrogates are not allowed.</p>",
+          "example": "capi/",
+          "member": "string",
+          "name": "Prefix",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Opaque pagination cursor. It must be 1–4096 bytes of UTF-8 text, and unpaired UTF-16 surrogates are not allowed. Omit this parameter for the first page. For subsequent pages, pass the non-empty NextCursor from the previous page as-is. Do not pass an empty string.</p>",
+          "example": "capi/kv/test",
+          "member": "string",
+          "name": "Cursor",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Maximum number of keys to return per page. If omitted, the default value is 20. Valid range: 1–1000.</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeKVKeysResponse": {
+      "document": "DescribeKVKeys response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>List of matched key names, excluding values. If no key is matched, an empty array is returned.</p>",
+          "example": "[\"capi/kv/test2\"]",
+          "member": "string",
+          "name": "Keys",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>If there is a next page, pass this value as the Cursor for the next request. If this is the last page, this parameter is an empty string.</p>",
+          "example": "capi/kv/test",
+          "member": "string",
+          "name": "NextCursor",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeKVNamespacesRequest": {
+      "document": "DescribeKVNamespaces request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Site ID. It must be explicitly specified and contain at least one non-whitespace character</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Exact filter for namespace ID. It must contain at least one non-whitespace character</p>",
+          "example": "pns-i0*****im6s8",
+          "member": "string",
+          "name": "NamespaceId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Exact match filter by name. LIKE fuzzy match is not supported. It must contain 1–63 ASCII letters, digits, underscores, or hyphens</p>",
+          "example": "capi-kv-1215a",
+          "member": "string",
+          "name": "Name",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Offset from which to start returning rows (starting from 0, not a page number). Only non-negative safe integers are accepted. Default: 0</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Maximum number of rows to return per page. The value must be an integer from 1 to 100. Default: 20</p>",
+          "example": "20",
+          "member": "int64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeKVNamespacesResponse": {
+      "document": "DescribeKVNamespaces response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Total number of rows that meet all filter criteria, unaffected by Offset and Limit.</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of namespaces on this page. If there are no results on this page, it is an empty array.</p>",
+          "example": "无",
+          "member": "KVNamespaceItem",
+          "name": "Namespaces",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeKVRecordRequest": {
+      "document": "DescribeKVRecord request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>ID of the KV namespace under the site. It must contain at least one non-whitespace character.</p>",
+          "example": "pns-i0*****im6s8",
+          "member": "string",
+          "name": "NamespaceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>UTF-8 text, 1–512 bytes. Spaces are preserved. C0/C1 control characters (including DEL) or unpaired UTF-16 surrogates are not allowed.</p>",
+          "example": "capi/kv/test",
+          "member": "string",
+          "name": "Key",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeKVRecordResponse": {
+      "document": "DescribeKVRecord response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>true if the key exists; false only when the key is confirmed to not exist</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Found",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Text if the key exists. Empty text is also considered a hit. null only when the key is confirmed to be missing</p>",
+          "example": "hello-kv",
+          "member": "string",
+          "name": "Value",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeProjectDatabasesRequest": {
       "document": "DescribeProjectDatabases request structure.",
       "members": [
@@ -5868,6 +6433,68 @@
       ],
       "usage": "out"
     },
+    "KVBindingItem": {
+      "document": "Binding relationship between a KV namespace and a project",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Namespace ID</p>",
+          "example": "pns-i0*****im6s8",
+          "member": "string",
+          "name": "NamespaceId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Project ID</p>",
+          "example": "makers-******vmdfmg",
+          "member": "string",
+          "name": "ProjectId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Name of the variable bound to this namespace in the project</p>",
+          "example": "CAPI_KV_TEST",
+          "member": "string",
+          "name": "VarName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "KVNamespaceItem": {
+      "document": "KV namespace metadata",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Namespace ID</p>",
+          "example": "pns-i0*****im6s8",
+          "member": "string",
+          "name": "NamespaceId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Namespace name</p>",
+          "example": "capi-kv-1215a",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
     "L7AnalysisDataItem": {
       "document": "L7 or edge function time series data block",
       "members": [
@@ -7072,6 +7699,60 @@
       ],
       "usage": "in"
     },
+    "PutKVRecordRequest": {
+      "document": "PutKVRecord request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>ID of the KV namespace under the site. It must contain at least one non-whitespace character.</p>",
+          "example": "pns-i0*****im6s8",
+          "member": "string",
+          "name": "NamespaceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>UTF-8 text, 1–512 bytes. Spaces are preserved. C0/C1 control characters (including DEL) or unpaired UTF-16 surrogates are not allowed.</p>",
+          "example": "capi/kv/test2",
+          "member": "string",
+          "name": "Key",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Non-empty UTF-8 text, 1–1048576 bytes (1 MiB). Unpaired UTF-16 surrogates are not allowed. Submit the text directly without Base64 encoding.</p>",
+          "example": "second-kv",
+          "member": "string",
+          "name": "Value",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "PutKVRecordResponse": {
+      "document": "PutKVRecord response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "Regions": {
       "document": "Project deployment region",
       "members": [
@@ -7507,6 +8188,51 @@
           "type": "string",
           "value_allowed_null": true
         },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "UnbindKVNamespaceFromProjectRequest": {
+      "document": "UnbindKVNamespaceFromProject request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>ID of the KV namespace under the site. It must contain at least one non-whitespace character.</p>",
+          "example": "pns-i0*****im6s8",
+          "member": "string",
+          "name": "NamespaceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>ID of the project under the same site. It must contain at least one non-whitespace character.</p>",
+          "example": "makers-******vmdfmg",
+          "member": "string",
+          "name": "ProjectId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "UnbindKVNamespaceFromProjectResponse": {
+      "document": "UnbindKVNamespaceFromProject response structure.",
+      "members": [
         {
           "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
           "member": "string",
