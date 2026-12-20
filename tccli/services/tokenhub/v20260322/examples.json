@@ -3,8 +3,8 @@
     "CreateApiKey": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: tokenhub.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateApiKey\n<Common request parameters>\n\n{}",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"c7fdc4d0-04d5-4c76-a55e-b8528047a782\"\n    }\n}",
+        "input": "POST / HTTP/1.1\nHost: tokenhub.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateApiKey\n<Common request parameters>\n\n{\n    \"ApiKeyName\": \"my-api-key\",\n    \"Platform\": \"maas\",\n    \"BindType\": \"all\",\n    \"Quotas\": [\n        {\n            \"CycleUnit\": \"d\",\n            \"CycleCredits\": \"1000\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"ApiKeyId\": \"ak-20260609-f294a4aa4e2a7412780914226ad3ffd8\",\n        \"RequestId\": \"c7fdc4d0-04d5-4c76-a55e-b8528047a782\"\n    }\n}",
         "title": "CreateApiKey"
       }
     ],
@@ -19,8 +19,8 @@
     "CreateGlossaryEntries": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: tokenhub.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateGlossaryEntries\n<Common request parameters>\n\n{\n    \"GlossaryId\": \"c5a3fa588af94ddaa50ca896ae6392e5\",\n    \"Entries\": [\n        {\n\"SourceTerm\": \"Cloud server\",\n            \"TargetTerm\": \"Cloud Server\"\n        },\n        {\n\"SourceTerm\": \"Cloud server 222\"\n            \"TargetTerm\": \"Cloud Server222\"\n        }\n    ]\n}",
-        "output": "{\n    \"Response\": {\n        \"Entries\": [\n            {\n                \"EntryId\": \"bfbc15bbefa2dfcec068372c774ef45c\",\n\"SourceTerm\": \"Cloud server\",\n                \"TargetTerm\": \"Cloud Server\",\n                \"UpdatedAt\": 1779970384\n            },\n            {\n                \"EntryId\": \"b395853160e117177041f0dff7a56274\",\n\"SourceTerm\": \"Cloud server 222\"\n                \"TargetTerm\": \"Cloud Server222\",\n                \"UpdatedAt\": 1779970384\n            }\n        ],\n        \"RequestId\": \"04cfa4f3-68d1-4a85-9ae3-3e2bd6d46fbb\"\n    }\n}",
+        "input": "POST / HTTP/1.1\nHost: tokenhub.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateGlossaryEntries\n<Common request parameters>\n\n{\n    \"GlossaryId\": \"c5a3fa588af94ddaa50ca896ae6392e5\",\n    \"Entries\": [\n        {\n            \"SourceTerm\": \"Cloud Virtual Machine\",\n            \"TargetTerm\": \"Cloud Server\"\n        },\n        {\n            \"SourceTerm\": \"CVM 222\",\n            \"TargetTerm\": \"Cloud Server222\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Entries\": [\n            {\n                \"EntryId\": \"bfbc15bbefa2dfcec068372c774ef45c\",\n                \"SourceTerm\": \"Cloud Virtual Machine\",\n                \"TargetTerm\": \"Cloud Server\",\n                \"UpdatedAt\": 1779970384\n            },\n            {\n                \"EntryId\": \"b395853160e117177041f0dff7a56274\",\n                \"SourceTerm\": \"CVM 222\",\n                \"TargetTerm\": \"Cloud Server222\",\n                \"UpdatedAt\": 1779970384\n            }\n        ],\n        \"RequestId\": \"04cfa4f3-68d1-4a85-9ae3-3e2bd6d46fbb\"\n    }\n}",
         "title": "CreateGlossaryEntries"
       }
     ],
@@ -43,9 +43,17 @@
     "DeleteApiKey": [
       {
         "document": "Delete an API key",
-        "input": "POST / HTTP/1.1\nHost: tokenhub.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteApiKey\n<Common request parameters>\n\n{}",
+        "input": "POST / HTTP/1.1\nHost: tokenhub.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteApiKey\n<Common request parameters>\n\n{\n    \"ApiKeyId\": \"ak-20260325-xxxxxx\",\n    \"Platform\": \"maas\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"d35eb080-e39b-4c61-8f04-86f3c66ba533\"\n    }\n}",
-        "title": "Deleting an API Key"
+        "title": "Delete an API key"
+      }
+    ],
+    "DeleteEndpoint": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tokenhub.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteEndpoint\n<Common request parameters>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"6fb80692-71e3-42d2-9fde-d4722b6c62de\"\n    }\n}",
+        "title": "Normal response"
       }
     ],
     "DeleteGlossary": [
@@ -82,10 +90,18 @@
     ],
     "DescribeApiKeyList": [
       {
-        "document": "Check current user API key list with secret key value masking display. Support paginate, filter and sort.",
+        "document": "Query the API key list of the current user, with key values masked. Supports pagination, filtering, and sorting.",
         "input": "POST / HTTP/1.1\nHost: tokenhub.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeApiKeyList\n<Common request parameters>\n\n{\n    \"Platform\": \"maas\",\n    \"Filters\": [\n        {\n            \"Name\": \"apiKeyName\",\n            \"Op\": \"EXACT\",\n            \"Values\": [\n                \"my-apikey\"\n            ]\n        }\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"ApiKeySet\": [\n            {\n                \"ApiKey\": \"sk-2b***3sQc\",\n                \"ApiKeyId\": \"ak-20260325-xxxxxx\",\n                \"AppId\": \"1300056794\",\n                \"BindType\": \"model_custom_endpoint_custom\",\n                \"BindingItems\": [\n                    {\n                        \"ResourceId\": \"deepseek-v3.2\",\n                        \"ResourceType\": \"model\"\n                    }\n                ],\n                \"CreateTime\": \"2026-03-25 19:50:56\",\n                \"Creator\": \"\",\n                \"Editable\": true,\n                \"Name\": \"my-apikey\",\n                \"Platform\": \"maas\",\n                \"Remark\": \"for test use\",\n                \"Status\": \"enable\",\n                \"SubUin\": \"1234556\",\n                \"Uin\": \"1234556\",\n                \"UpdateTime\": \"2026-03-25 19:50:56\"\n            }\n        ],\n        \"RequestId\": \"3ec32d91-3e21-40bf-8874-516fa9197d5b\",\n        \"TotalCount\": 1\n    }\n}",
-        "title": "Query API Key List"
+        "title": "Query the API key list."
+      }
+    ],
+    "DescribeEndpoint": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tokenhub.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeEndpoint\n<Common request parameters>\n\n{\n    \"EndpointId\": \"ep-uikic4v5\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Endpoint\": {\n            \"ChargeDetail\": \"{\\\"FreeQuota\\\":{\\\"TotalQuota\\\":200,\\\"UsedQuota\\\":0,\\\"UsagePercent\\\":0,\\\"ExpireTime\\\":\\\"2026-09-21T17:39:22.10566639+08:00\\\"}}\",\n            \"ChargeType\": \"FREE\",\n            \"EndpointId\": \"ep-test\",\n            \"EndpointName\": \"test service\",\n            \"ModelId\": \"deepseek-v3.2\",\n            \"ModelName\": \"deepseek-v3.2\",\n            \"PaymentEnabled\": false,\n            \"ServiceType\": \"TEXT_GENERATION\",\n            \"Status\": \"ACTIVE\"\n        },\n        \"RequestId\": \"6903b78b-a277-46c7-9bb6-805da0ec6a57\"\n    }\n}",
+        "title": "Normal response"
       }
     ],
     "DescribeGlossaries": [
@@ -100,8 +116,40 @@
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: tokenhub.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeGlossaryEntries\n<Common request parameters>\n\n{\n    \"GlossaryId\": \"c5a3fa588af94ddaa50ca896ae6392e5\"\n}",
-        "output": "{\n    \"Response\": {\n        \"Entries\": [\n            {\n                \"EntryId\": \"b395853160e117177041f0dff7a56274\",\n\"SourceTerm\": \"Cloud server 222\"\n                \"TargetTerm\": \"Cloud Server222\",\n                \"UpdatedAt\": 1779970384\n            },\n            {\n                \"EntryId\": \"bfbc15bbefa2dfcec068372c774ef45c\",\n\"SourceTerm\": \"Cloud server\",\n                \"TargetTerm\": \"Cloud Server\",\n                \"UpdatedAt\": 1779970384\n            }\n        ],\n        \"Page\": 1,\n        \"PageSize\": 20,\n        \"RequestId\": \"b32c2fcf-bbcc-40a0-8b6c-6af9a4e8a967\",\n        \"Total\": 2\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"Entries\": [\n            {\n                \"EntryId\": \"b395853160e117177041f0dff7a56274\",\n                \"SourceTerm\": \"CVM 222\",\n                \"TargetTerm\": \"Cloud Server222\",\n                \"UpdatedAt\": 1779970384\n            },\n            {\n                \"EntryId\": \"bfbc15bbefa2dfcec068372c774ef45c\",\n                \"SourceTerm\": \"Cloud Virtual Machine\",\n                \"TargetTerm\": \"Cloud Server\",\n                \"UpdatedAt\": 1779970384\n            }\n        ],\n        \"Page\": 1,\n        \"PageSize\": 20,\n        \"RequestId\": \"b32c2fcf-bbcc-40a0-8b6c-6af9a4e8a967\",\n        \"Total\": 2\n    }\n}",
         "title": "DescribeGlossaryEntries"
+      }
+    ],
+    "DescribeModelCapabilityList": [
+      {
+        "document": "DescribeModelCapabilityList",
+        "input": "POST / HTTP/1.1\nHost: tokenhub.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeModelCapabilityList\n<Common request parameters>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"CapabilitySet\": [\n            {\n                \"CapabilityName\": \"Experience\",\n                \"CapabilityValue\": \"true\",\n\"Description\": \"Whether the model supports online experience.\"\n\"DisplayName\": \"Model Trial\"\n            },\n            {\n                \"CapabilityName\": \"DeepThink\",\n                \"CapabilityValue\": \"true\",\n\"Description\": \"Whether deep thinking is supported by the model\"\n\"DisplayName\": \"Deep thinking\"\n            },\n            {\n                \"CapabilityName\": \"ThinkTypeNonSwitchable\",\n                \"CapabilityValue\": \"true\",\n\"Description\": \"The model's deep thinking mode cannot be switched\"\n\"DisplayName\": \"Not switchable\"\n            },\n            {\n                \"CapabilityName\": \"ThinkTypeSwitchable\",\n                \"CapabilityValue\": \"true\",\n\"Description\": \"The model's deep thinking is a switchable mode\"\n\"DisplayName\": \"Switchable\"\n            },\n            {\n                \"CapabilityName\": \"FunctionCall\",\n                \"CapabilityValue\": \"true\",\n\"Description\": \"Whether function call is supported by the model\"\n\"DisplayName\": \"Function Call\"\n            },\n            {\n                \"CapabilityName\": \"StructOutput\",\n                \"CapabilityValue\": \"true\",\n\"Description\": \"Whether structured output is supported for the model\"\n\"DisplayName\": \"Structured output\"\n            },\n            {\n                \"CapabilityName\": \"Cache\",\n                \"CapabilityValue\": \"true\",\n\"Description\": \"Whether the model cache is supported\"\n\"DisplayName\": \"cache\"\n            },\n            {\n                \"CapabilityName\": \"WebSearch\",\n                \"CapabilityValue\": \"true\",\n\"Description\": \"Whether the model supports network search\"\n\"DisplayName\": \"Network Search\"\n            },\n            {\n                \"CapabilityName\": \"RolePlay\",\n                \"CapabilityValue\": \"true\",\n\"Description\": \"Whether the model supports role-playing\"\n\"DisplayName\": \"Role Play\"\n            },\n            {\n                \"CapabilityName\": \"InputText\",\n                \"CapabilityValue\": \"true\",\n\"Description\": \"Whether the model supports text input\"\n\"DisplayName\": \"Text input\"\n            },\n            {\n                \"CapabilityName\": \"OutputText\",\n                \"CapabilityValue\": \"true\",\n\"Description\": \"Whether the model supports text output\"\n\"DisplayName\": \"Text output\"\n            },\n            {\n                \"CapabilityName\": \"CompletionsAPI\",\n                \"CapabilityValue\": \"true\",\n\"Description\": \"Support OpenAI-compatible Chat Completions API calls\"\n                \"DisplayName\": \"Completions API\"\n            },\n            {\n                \"CapabilityName\": \"TextGeneration\",\n                \"CapabilityValue\": \"true\",\n\"Description\": \"Whether text generation is supported\",\n\"DisplayName\": \"Text generation\"\n            },\n            {\n                \"CapabilityName\": \"VisualUnderstanding\",\n                \"CapabilityValue\": \"true\",\n\"Description\": \"Whether vision understanding is supported\"\n\"DisplayName\": \"Vision Understanding\"\n            }\n        ],\n        \"RequestId\": \"573c1c3a-a2b3-4429-aed3-8a0ebe58b553\",\n        \"TotalCount\": 14\n    }\n}",
+        "title": "DescribeModelCapabilityList"
+      }
+    ],
+    "DescribeModelEndpointList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tokenhub.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeModelEndpointList\n<Common request parameters>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"ModelEndpointSet\": [\n            {\n                \"ModelId\": \"hunyuan-role-latest\",\n                \"ModelName\": \"Hunyuan-role\",\n                \"PaymentEnabled\": false,\n                \"ServiceType\": \"TEXT_GENERATION\",\n                \"Status\": \"INACTIVE\"\n            },\n            {\n                \"ModelId\": \"minimax-m2.5\",\n                \"ModelName\": \"MiniMax-M2.5\",\n                \"PaymentEnabled\": false,\n                \"ServiceType\": \"TEXT_GENERATION\",\n                \"Status\": \"INACTIVE\"\n            },\n            {\n                \"ModelId\": \"glm-5\",\n                \"ModelName\": \"GLM-5\",\n                \"PaymentEnabled\": false,\n                \"ServiceType\": \"TEXT_GENERATION\",\n                \"Status\": \"INACTIVE\"\n            },\n            {\n                \"ModelId\": \"kimi-k2.5\",\n                \"ModelName\": \"kimi-k2.5\",\n                \"PaymentEnabled\": false,\n                \"ServiceType\": \"TEXT_GENERATION\",\n                \"Status\": \"INACTIVE\"\n            },\n            {\n                \"ModelId\": \"deepseek-v3.2\",\n                \"ModelName\": \"Deepseek-v3.2\",\n                \"PaymentEnabled\": false,\n                \"ServiceType\": \"TEXT_GENERATION\",\n                \"Status\": \"INACTIVE\"\n            },\n            {\n                \"ModelId\": \"hunyuan-2.0-instruct-20251111\",\n                \"ModelName\": \"HY 2.0 Instruct\",\n                \"PaymentEnabled\": false,\n                \"ServiceType\": \"TEXT_GENERATION\",\n                \"Status\": \"INACTIVE\"\n            },\n            {\n                \"ModelId\": \"hunyuan-2.0-thinking-20251109\",\n                \"ModelName\": \"HY 2.0 Think\",\n                \"PaymentEnabled\": false,\n                \"ServiceType\": \"TEXT_GENERATION\",\n                \"Status\": \"INACTIVE\"\n            },\n            {\n                \"ModelId\": \"kimi-k2-thinking-turbo\",\n                \"ModelName\": \"kimi-k2-thinking-turbo\",\n                \"PaymentEnabled\": false,\n                \"ServiceType\": \"TEXT_GENERATION\",\n                \"Status\": \"INACTIVE\"\n            },\n            {\n                \"ModelId\": \"deepseek-v3.1-terminus\",\n                \"ModelName\": \"Deepseek-v3.1\",\n                \"PaymentEnabled\": false,\n                \"ServiceType\": \"TEXT_GENERATION\",\n                \"Status\": \"INACTIVE\"\n            },\n            {\n                \"ModelId\": \"kimi-k2-turbo-preview\",\n                \"ModelName\": \"kimi-k2-turbo-preview\",\n                \"PaymentEnabled\": false,\n                \"ServiceType\": \"TEXT_GENERATION\",\n                \"Status\": \"INACTIVE\"\n            },\n            {\n                \"ModelId\": \"deepseek-r1-0528\",\n                \"ModelName\": \"Deepseek-r1-0528\",\n                \"PaymentEnabled\": false,\n                \"ServiceType\": \"TEXT_GENERATION\",\n                \"Status\": \"INACTIVE\"\n            },\n            {\n                \"ModelId\": \"deepseek-v3-0324\",\n                \"ModelName\": \"Deepseek-v3-0324\",\n                \"PaymentEnabled\": false,\n                \"ServiceType\": \"TEXT_GENERATION\",\n                \"Status\": \"INACTIVE\"\n            }\n        ],\n        \"RequestId\": \"96f7a35a-31fe-47c1-b481-ff9c95f716ee\",\n        \"TotalCount\": 12\n    }\n}",
+        "title": "Successful Example"
+      }
+    ],
+    "DescribeModelList": [
+      {
+        "document": "Query the model list, support filtering by model ID, model name, model capability, and other conditions, and support pagination and sorting.",
+        "input": "POST / HTTP/1.1\nHost: tokenhub.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeModelList\n<Common request parameters>\n\n{\n    \"ModelIds\": [\n        \"deepseek-v3.2\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"ModelSet\": [\n            {\n                \"Brand\": \"DeepSeek\",\n                \"CreatedAt\": \"2026-03-29T20:56:43.565+08:00\",\n\"Description\": \"DeepSeek-V3.2 is a 685B-parameter MoE model. Its sparse attention architecture enables improved efficiency in long text processing, and it reaches GPT-5 level in reasoning evaluation.\"\n                \"DisplayName\": \"Deepseek-v3.2\",\n                \"FreeTrialInfo\": {\n                    \"CapacitySize\": 500000,\n                    \"RecommendWeight\": 7,\n                    \"Unit\": \"token\"\n                },\n                \"ModelAccessInfo\": {\n                    \"ModelSiteRegions\": [\n                        {\n                            \"Regions\": [\n                                \"ap-singapore\"\n                            ],\n                            \"Site\": \"domestic\"\n                        },\n                        {\n                            \"Regions\": [\n                                \"ap-singapore\"\n                            ],\n                            \"Site\": \"international\"\n                        }\n                    ]\n                },\n                \"ModelChargingInfo\": [\n                    {\n\"InputOutputUnit\": \"million tokens\"\n                        \"InputPrice\": \"2\",\n                        \"Name\": \"\",\n                        \"OutputPrice\": \"3\",\n                        \"Type\": \"Uniform\"\n                    }\n                ],\n                \"ModelId\": \"deepseek-v3.2\",\n                \"ModelImage\": {\n                    \"Url\": \"https://qcloudimg.tencent-cloud.cn/raw/eb73bf9964b1e5a67cd798270fc55ce4.png\"\n                },\n                \"ModelName\": \"Deepseek-v3.2\",\n                \"ModelSeries\": \"deepseek-v3\",\n                \"ModelSpec\": {\n                    \"ContextLength\": \"128k\",\n                    \"MaxInputToken\": \"96k\",\n                    \"MaxOutputToken\": \"32k\",\n                    \"QPM\": \"15000\",\n                    \"TPM\": \"30w\"\n                },\n                \"ModelType\": \"Text\",\n\"Provider\": \"third-party\",\n                \"RecommendSection\": \"Featured\",\n                \"RecommendWeight\": 21,\n                \"ReleaseAt\": \"2025-12-02T00:00:00+08:00\",\n                \"Status\": \"online\",\n                \"Tags\": [\nDeep thinking\ntext generation\n                ],\n                \"UpdatedAt\": \"2026-04-03T17:52:57.492+08:00\"\n            }\n        ],\n        \"RequestId\": \"319fc5ca-3fed-44a4-9a71-36bd0f6899fc\",\n        \"TotalCount\": 1\n    }\n}",
+        "title": "DescribeModelList"
+      }
+    ],
+    "DescribeModelQuota": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tokenhub.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeModelQuota\n<Common request parameters>\n\n{\n    \"ModelId\": \"glm-5.2\"\n}",
+        "output": "{\n    \"Response\": {\n        \"ModelId\": \"glm-5.2\",\n        \"RPMLimit\": 601,\n        \"RequestId\": \"cfa39e4e-d23a-409b-9488-1a4de77a16e2\",\n        \"TPMInputQuotaLimit\": 20000000,\n        \"TPMInputReserveLimit\": 10000000,\n        \"TPMLimit\": 5000000,\n        \"TPMOutputQuotaLimit\": 2000000,\n        \"TPMOutputReserveLimit\": 1000000\n    }\n}",
+        "title": "Normal Request"
       }
     ],
     "DescribeTokenPlan": [
@@ -152,35 +200,51 @@
         "title": "DescribeTokenPlanList"
       }
     ],
+    "DescribeTokenPlanPersonalPackage": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tokenhub.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeTokenPlanPersonalPackage\n<Common request parameters>\n\n{\n    \"ProductType\": \"personal\"\n}",
+        "output": "{\n    \"Response\": {\n        \"AutoRenewFlag\": 1,\n        \"CurrentCycle\": 3,\n        \"CycleCredits\": \"5000000\",\n        \"ExpireTime\": \"2027-03-15T10:30:00Z\",\n        \"PackageStatus\": \"active\",\n        \"PeriodEndDate\": \"2026-07-15T00:00:00Z\",\n        \"ProductType\": \"personal\",\n        \"RemainCycles\": 9,\n        \"StartTime\": \"2026-03-15T10:30:00Z\",\n        \"TotalCredits\": \"50000000\",\n        \"TotalCycles\": 12,\n        \"TotalUsed\": \"8362150\",\n        \"RequestId\": \"b78bc4eb-e3e8-4bfe-91f7-e92d83b5d030\",\n        \"ResourceId\": \"pre-tp-gz-personal-202611020090241********\"\n    }\n}",
+        "title": "Successful Call"
+      }
+    ],
     "DescribeUsageRankList": [
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: tokenhub.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeUsageRankList\n<Common request parameters>\n\n{\n    \"Dimension\": \"apikey\",\n    \"StartTime\": \"2026-04-09T00:00:00+08:00\",\n    \"EndTime\": \"2026-05-09T00:00:00+08:00\",\n    \"Period\": 86400,\n    \"Target\": \"ak-20260618-**************************\"\n}",
-        "output": "{\n    \"Response\": {\n        \"Dimension\": \"apikey\",\n        \"EndTime\": \"2026-05-09T00:00:00+08:00\",\n        \"Limit\": 0,\n        \"MetricKeys\": [\n            \"TotalToken\",\n            \"InputTotalToken\",\n            \"OutputTotalToken\"\n        ],\n        \"MetricType\": \"tokens\",\n        \"Offset\": 0,\n        \"PageStats\": {\n            \"InputTotalToken\": 0,\n            \"OutputTotalToken\": 0,\n            \"TotalToken\": 0\n        },\n        \"Period\": 86400,\n        \"RequestId\": \"1568bc1c-946b-4c2b-b69f-6ba93f2bb258\",\n        \"StartTime\": \"2026-04-09T00:00:00+08:00\",\n        \"Timestamps\": [],\n        \"TopList\": [],\n        \"Total\": 0,\n        \"TotalStats\": {\n            \"InputTotalToken\": 0,\n            \"OutputTotalToken\": 0,\n            \"TotalToken\": 0\n        },\n        \"ViewName\": \"tokenhub_uin_apikeyid\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"Dimension\": \"apikey\",\n        \"EndTime\": \"2026-05-09T00:00:00+08:00\",\n        \"Limit\": 0,\n        \"MetricKeys\": [\n            \"TotalToken\",\n            \"InputTotalToken\",\n            \"OutputTotalToken\"\n        ],\n        \"MetricType\": \"tokens\",\n        \"Offset\": 0,\n        \"PageStats\": {\n            \"InputTotalToken\": 0,\n            \"OutputTotalToken\": 0,\n            \"TotalToken\": 0\n        },\n        \"Period\": 86400,\n        \"RequestId\": \"1568bc1c-946b-4c2b-b69f-6ba93f2bb258\",\n        \"StartTime\": \"2026-04-09T00:00:00+08:00\",\n        \"Timestamps\": [],\n        \"TopList\": [],\n        \"Total\": 0,\n        \"TotalStats\": {\n            \"InputTotalToken\": 0,\n            \"OutputTotalToken\": 0,\n            \"TotalToken\": 0\n        },\n        \"ViewName\": \"tokenhub_uin_apikeyid\",\n        \"SortKey\": \"TotalToken\"\n    }\n}",
         "title": "DescribeUsageRankList"
+      }
+    ],
+    "ModifyApiKeyBindings": [
+      {
+        "document": "Update the binding type `BindType` of the API key to `all` and set `Bindings` to empty, which selects all models and services.",
+        "input": "POST / HTTP/1.1\nHost: tokenhub.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyApiKeyBindings\n<Common request parameters>\n\n{\n    \"ApiKeyId\": \"ak-20260323-xxxxxx\",\n    \"Platform\": \"maas\",\n    \"BindType\": \"all\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"396579c9-cfee-479b-9475-76b2614cc3c0\"\n    }\n}",
+        "title": "Update an API Key Binding"
       }
     ],
     "ModifyApiKeyInfo": [
       {
-        "document": "Update the API key remark information to \"test-new-remark\".",
-        "input": "POST / HTTP/1.1\nHost: tokenhub.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyApiKeyInfo\n<Common request parameters>\n\n{}",
+        "document": "Update the API key remark information to \"test-new-remark\"",
+        "input": "POST / HTTP/1.1\nHost: tokenhub.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyApiKeyInfo\n<Common request parameters>\n\n{\n    \"ApiKeyId\": \"ak-20260320-a1b2c3d4\",\n    \"Platform\": \"maas\",\n    \"Remark\": \"test-new-remark\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"abcdaaab-2aa3-4e03-87fb-795cf37b2079\"\n    }\n}",
-        "title": "ModifyApiKeyInfo Update API Key Remark Information"
+        "title": "ModifyApiKeyInfo update API key remark information"
       }
     ],
     "ModifyApiKeyStatus": [
       {
         "document": "Update the API key status to disabled",
-        "input": "POST / HTTP/1.1\nHost: tokenhub.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyApiKeyStatus\n<Common request parameters>\n\n{}",
+        "input": "POST / HTTP/1.1\nHost: tokenhub.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyApiKeyStatus\n<Common request parameters>\n\n{\n    \"ApiKeyId\": \"ak-20260325-xxxxxx\",\n    \"Platform\": \"maas\",\n    \"Status\": \"disable\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"0f2e294c-6c10-4ff6-8165-c25b3c5d21e0\"\n    }\n}",
-        "title": "Updating API Key Status to Disabled"
+        "title": "Update the API key status to disabled"
       }
     ],
     "ModifyGlossaryEntries": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: tokenhub.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyGlossaryEntries\n<Common request parameters>\n\n{\n    \"GlossaryId\": \"c5a3fa588af94ddaa50ca896ae6392e5\",\n    \"Entries\": [\n        {\n            \"EntryId\": \"bfbc15bbefa2dfcec068372c774ef45c\",\n\"SourceTerm\": \"Cloud server-modified\"\n            \"TargetTerm\": \"Cloud Server-new\"\n        }\n    ]\n}",
-        "output": "{\n    \"Response\": {\n        \"Entries\": [\n            {\n                \"EntryId\": \"bfbc15bbefa2dfcec068372c774ef45c\",\n                \"SourceTerm\": \"Cloud server - modified\",\n                \"TargetTerm\": \"Cloud Server-new\",\n                \"UpdatedAt\": 1780024696\n            }\n        ],\n        \"RequestId\": \"1ed04a04-e786-43eb-a7c4-4b14ea4abd1d\"\n    }\n}",
+        "input": "POST / HTTP/1.1\nHost: tokenhub.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyGlossaryEntries\n<Common request parameters>\n\n{\n    \"GlossaryId\": \"c5a3fa588af94ddaa50ca896ae6392e5\",\n    \"Entries\": [\n        {\n            \"EntryId\": \"bfbc15bbefa2dfcec068372c774ef45c\",\n            \"SourceTerm\": \"Cloud Virtual Machine - modified\",\n            \"TargetTerm\": \"Cloud Server-new\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Entries\": [\n            {\n                \"EntryId\": \"bfbc15bbefa2dfcec068372c774ef45c\",\n                \"SourceTerm\": \"Cloud Virtual Machine - modified\",\n                \"TargetTerm\": \"Cloud Server-new\",\n                \"UpdatedAt\": 1780024696\n            }\n        ],\n        \"RequestId\": \"1ed04a04-e786-43eb-a7c4-4b14ea4abd1d\"\n    }\n}",
         "title": "ModifyGlossaryEntries"
       }
     ],

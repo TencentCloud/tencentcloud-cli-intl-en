@@ -1,94 +1,136 @@
 {
   "actions": {
     "CreateApiKey": {
-      "document": "Create an API key.\n\nCreate a new API key. Upon successful creation, return the API Key ID. Specify the platform kind, binding method, and initial state.",
+      "document": "Create an API key.\n\nCreate an API key. The API Key ID will be returned upon success. Specify the platform type, binding method, and initial status.",
       "input": "CreateApiKeyRequest",
       "name": "Create an API key",
       "output": "CreateApiKeyResponse",
       "status": "online"
     },
     "CreateGlossary": {
-      "document": "Create a Termbase.\n\nCreate a new Termbase in this application for custom definition source to target language terminology mapping. Return the Termbase ID upon success, which can be used to carry out other management operations on terminology entries.",
+      "document": "This API is used to create a termbase. A single user can create up to 50 termbases by default.\n\nCreate a new translation termbase in this application to map terms from a custom source language to a target language. Return the termbase ID upon success. You can use this ID to carry out other management operations on terminology entries.",
       "input": "CreateGlossaryRequest",
-      "name": "Create a termbase",
+      "name": "Creates a termbase",
       "output": "CreateGlossaryResponse",
       "status": "online"
     },
     "CreateGlossaryEntries": {
-      "document": "Create terminology entries in batches.\n\nCreate terminology entries in batches under the designated Termbase. You can create up to 100 entries at a time.",
+      "document": "Batch create terminology entries.\n\nBatch create terminology entries in a specified termbase. Up to 100 entries can be created at a time.\nA termbase can contain up to 10,000 term pairs by default.",
       "input": "CreateGlossaryEntriesRequest",
       "name": "Batch create terminology entries",
       "output": "CreateGlossaryEntriesResponse",
       "status": "online"
     },
     "CreateTokenPlanApiKeys": {
-      "document": "Batch create TokenPlan API Keys.\n\nImport a name prefix and quantity to automatically generate names in the `{Api Key Name}-{serial number}` format (for example, aaa-1, aaa-2). Duplicate names are allowed. Partial success is supported for up to 100 entries.",
+      "document": "This API is used to create TokenPlan API keys in batches.\n\nImport a name prefix and quantity to automatically generate names in the `{Api Key Name}-{serial number}` format (for example, aaa-1, aaa-2). Duplicate names are allowed. Partial success is supported for up to 100 entries.",
       "input": "CreateTokenPlanApiKeysRequest",
       "name": "Batch creates API Keys for the Token Plan package",
       "output": "CreateTokenPlanApiKeysResponse",
       "status": "online"
     },
     "CreateTokenPlanTeamOrderAndBuy": {
-      "document": "Purchase a package (This API is also used to reactivate and renew expired packages. The teamId of the expired package is required. After the renewal is successful, the total cycle count of the package will include historical cycles. The actual effective cycle of the package is determined by the effective time and expiration time.)\n\nInitiate an order for a TokenPlan package and complete payment. Return the order ID and associated sub-orders and resource information upon success.",
+      "document": "Purchase a package (reactivating an expired package renewal is also implemented through this API, and the expired package teamId is required. Note: after the renewal is successful, the total cycle count (TotalCycles) of the package will include historical cycles. The actual effective cycle of the package is based on the effective time (StartTime) and expiration time (ExpireTime)).\n\nInitiate an order for a TokenPlan package and complete payment. Return the order ID and associated sub-orders and resource information upon success.",
       "input": "CreateTokenPlanTeamOrderAndBuyRequest",
       "name": "Creates or reactivates a Token Plan package",
       "output": "CreateTokenPlanTeamOrderAndBuyResponse",
       "status": "online"
     },
     "DeleteApiKey": {
-      "document": "This API is used to delete specified api keys and clean up associated model binding relationships.",
+      "document": "Delete the specified API key and clean up associated model binding relationships.",
       "input": "DeleteApiKeyRequest",
-      "name": "Delete an API key",
+      "name": "Deletes an API key",
       "output": "DeleteApiKeyResponse",
       "status": "online"
     },
+    "DeleteEndpoint": {
+      "document": "This API is used to delete an inference service.\n\nThis API is used to delete a specified reasoning server endpoint. This operation is irreversible. After calling the API, if the corresponding endpoint cannot be queried through the DescribeEndpoint API, it indicates successful deletion.",
+      "input": "DeleteEndpointRequest",
+      "name": "Deletes an inference service",
+      "output": "DeleteEndpointResponse",
+      "status": "online"
+    },
     "DeleteGlossary": {
-      "document": "Delete a termbase.\n\nThis API is used to delete specified Termbase and ALL terminology entries under it. The deletion is idempotent and returns a successful result for non-existing Termbase. After calling the API, if the corresponding Termbase cannot be found via DescribeGlossaries, it indicates successful deletion.",
+      "document": "Delete a termbase.\n\nDeletes a specified Termbase and all its terminology entries. The deletion is idempotent and returns success for a non-existing Termbase. After calling the API, if the corresponding Termbase cannot be queried through the DescribeGlossaries API, it indicates successful deletion.",
       "input": "DeleteGlossaryRequest",
-      "name": "Delete a termbase",
+      "name": "Deletes a termbase",
       "output": "DeleteGlossaryResponse",
       "status": "online"
     },
     "DeleteGlossaryEntries": {
-      "document": "Delete terminology entries in batches.\n\nDelete terminology entries in batches under the specified Termbase. You can delete up to 200 entries at a time. If the Termbase is nonexistent or NOT_IN this application, it returns a ResourceNotFound error.",
+      "document": "Delete terminology entries in batches.\n\nDelete terminology entries in batches under a specified termbase. Delete up to 200 entries at a time. If the termbase does not exist or is not within this application, a ResourceNotFound error is returned.",
       "input": "DeleteGlossaryEntriesRequest",
-      "name": "Delete terminology entries in batches",
+      "name": "Deletes terminology entries in batches",
       "output": "DeleteGlossaryEntriesResponse",
       "status": "online"
     },
     "DeleteTokenPlanApiKey": {
-      "document": "Delete the Token Plan API key.\n\nSimultaneously delete the limit center sub-limit package and notify the Notification Gateway to purge cache.",
+      "document": "Delete the TokenPlan API key.\n\nSimultaneously delete the limit center sub-limit package and notify the Notification Gateway to purge cache.",
       "input": "DeleteTokenPlanApiKeyRequest",
       "name": "Deletes the API Key of the Token Plan package",
       "output": "DeleteTokenPlanApiKeyResponse",
       "status": "online"
     },
     "DescribeApiKey": {
-      "document": "This API is used to query API Key details based on API Key ID or key value, and return the plaintext key. At least one of ApiKeyId and ApiKey must be input, with priority given to ApiKeyId.",
+      "document": "This API is used to query the details of an API key by API Key ID or key value and return the plaintext key. You need to import at least one of ApiKeyId and ApiKey, preferentially use ApiKeyId.",
       "input": "DescribeApiKeyRequest",
-      "name": "Query the details of the specified CMK",
+      "name": "Queries API key details",
       "output": "DescribeApiKeyResponse",
       "status": "online"
     },
     "DescribeApiKeyList": {
-      "document": "Query API key list.\n\nQuery the API key list of the current user with key values in masking display. Support pagination, filtering, and sorting.",
+      "document": "Query the API key list.\n\nThis API is used to check the current user's API key list with masking display of key values. Pagination, filtering, and sorting are supported.",
       "input": "DescribeApiKeyListRequest",
-      "name": "Query the API key list",
+      "name": "Queries the API key list",
       "output": "DescribeApiKeyListResponse",
       "status": "online"
     },
+    "DescribeEndpoint": {
+      "document": "Query inference service details.\n\nThis API is used to query detailed information of an inference service by its ID, including billing information, free quota, and API call address.",
+      "input": "DescribeEndpointRequest",
+      "name": "Queries the reasoning service details",
+      "output": "DescribeEndpointResponse",
+      "status": "online"
+    },
     "DescribeGlossaries": {
-      "document": "Query the terminology repository list.\n\nQuery the Termbase list under this application. Support paginate, filter, and sort.",
+      "document": "Query the terminology repository list.\n\nQuery the termbase list under this application. Pagination, filtering, and sorting are supported.",
       "input": "DescribeGlossariesRequest",
-      "name": "Query the Termbase list",
+      "name": "Queries the Termbase list",
       "output": "DescribeGlossariesResponse",
       "status": "online"
     },
     "DescribeGlossaryEntries": {
-      "document": "Query the terminology entry list.\n\nQuery specified entries in a Termbase. Support pagination.",
+      "document": "Query the terminology entry list.\n\nQuery specified terminology entries in a termbase. Pagination is supported.",
       "input": "DescribeGlossaryEntriesRequest",
-      "name": "Query a terminology entry list",
+      "name": "Queries the terminology entry list",
       "output": "DescribeGlossaryEntriesResponse",
+      "status": "online"
+    },
+    "DescribeModelCapabilityList": {
+      "document": "Queries the model capability list.\n\nThis API is used to query the ability list of all models or a specified model with pagination.",
+      "input": "DescribeModelCapabilityListRequest",
+      "name": "Queries the model ability list",
+      "output": "DescribeModelCapabilityListResponse",
+      "status": "online"
+    },
+    "DescribeModelEndpointList": {
+      "document": "This API is used to query the model access point list.\n\nDisplay an overview of access points for all online text type models based on the model, support conditional filtering by status, billing mode, and Create Source, and use Offset/Limit for pagination.",
+      "input": "DescribeModelEndpointListRequest",
+      "name": "Queries the access point list of a model",
+      "output": "DescribeModelEndpointListResponse",
+      "status": "online"
+    },
+    "DescribeModelList": {
+      "document": "Queries the model list.\n\nSupport filtering by model ID, model name, and other conditions, with pagination and sorting.",
+      "input": "DescribeModelListRequest",
+      "name": "Queries the model list",
+      "output": "DescribeModelListResponse",
+      "status": "online"
+    },
+    "DescribeModelQuota": {
+      "document": "Query the TPM and QPM quota upper limits of a specified model.",
+      "input": "DescribeModelQuotaRequest",
+      "name": "Queries model quota",
+      "output": "DescribeModelQuotaResponse",
       "status": "online"
     },
     "DescribeTokenPlan": {
@@ -120,56 +162,70 @@
       "status": "online"
     },
     "DescribeTokenPlanApiKeyUsageDetail": {
-      "document": "Query the Token Plan APIKey call detail.\n\nThis API is used to query call details under a package from CLS log service, filter by team_id, and support cursor-based pagination.",
+      "document": "Query the API call details of TokenPlan APIKey.\n\nThis API is used to query call details under a package from CLS log service, filter by team_id, and support cursor-based pagination.",
       "input": "DescribeTokenPlanApiKeyUsageDetailRequest",
       "name": "Queries the call details of the Token Plan enterprise edition API Key",
       "output": "DescribeTokenPlanApiKeyUsageDetailResponse",
       "status": "online"
     },
     "DescribeTokenPlanList": {
-      "document": "Query the list of Token Plan package options.\n\nSupports pagination, filtering, and sorting. Root accounts can view all packages, while sub-accounts can only view packages created by themselves. Returned results include the main limit package details associated with each package in the limit center.",
+      "document": "Query the list of TokenPlan package options.\n\nSupports pagination, filtering, and sorting. Root accounts can view all packages, while sub-accounts can only view packages created by themselves. Returned results include the main limit package details associated with each package in the limit center.",
       "input": "DescribeTokenPlanListRequest",
       "name": "Queries the list of Token Plan package options",
       "output": "DescribeTokenPlanListResponse",
       "status": "online"
     },
+    "DescribeTokenPlanPersonalPackage": {
+      "document": "Query the details of a personal edition plan.\n\nQueries the status, limit, and renewal information of the personal edition Token Plan package for a specified product type.",
+      "input": "DescribeTokenPlanPersonalPackageRequest",
+      "name": "Queries TokenPlan personal plan details",
+      "output": "DescribeTokenPlanPersonalPackageResponse",
+      "status": "online"
+    },
     "DescribeUsageRankList": {
-      "document": "Query the usage ranking list.\n\nMetric family (MetricType)\n- `tokens` (default): Token usage statistics. Supports Dimension = apikey / endpoint / model.\nMetrics returned: TotalToken (total) / InputTotalToken (input) / OutputTotalToken (output) / CacheTotalToken (read cache).\n- `search`: [To be launched] Online search usage statistics. Supports Dimension = apikey / endpoint / model.\nReturns metrics: SearchRequestCount (search request count)/SearchCount (search engine call count).\n\ncontent\n-The MetricType field is used to switch metric families. The response echoes back MetricType and MetricKeys.\n-TotalStats: The aggregated value of all objects over the entire time window.\n-PageStats: The aggregated value of objects on the current page.\n- TopList: A list of objects sorted by MetricKeys[0] in descending order, including the aggregated value over the entire period and point-in-time curves.",
+      "document": "Query the usage ranking list.\n\nMetric type\n- `tokens` (default): Token usage statistics. Supports Dimension = apikey / endpoint / model.\nReturned metrics: TotalToken (total) / InputTotalToken (input) / OutputTotalToken (output) / CacheTotalToken (read cache).\n- `search`: Online search usage statistics. Supports Dimension = apikey / endpoint / model.\nReturns metrics: SearchRequestCount (search request count) / SearchCount (search engine call count).\n- `apikey_usage`: APIKey anchored usage statistics (unfolded by model or access point under an APIKey). Supports Dimension = endpoint / model.\nReturned metrics: TotalToken (total tokens) / InputTotalToken (input tokens) / OutputTotalToken (output tokens) / CacheTotalToken (read cache) / RequestCount (request count) / SuccessCount (number of successes).\n\ncontent\n-The MetricType field is used to switch metric families, and the response echoes back MetricType and MetricKeys.\n-TotalStats: The aggregated value of all objects within the time window.\n-PageStats: The aggregated value of the entire segment of objects on the current page.\n- TopList: A list of objects sorted by MetricKeys[0] in descending order, including the aggregated value for the entire period and the curve at each time point.",
       "input": "DescribeUsageRankListRequest",
       "name": "Queries usage ranking list",
       "output": "DescribeUsageRankListResponse",
       "status": "online"
     },
+    "ModifyApiKeyBindings": {
+      "document": "Update API key binding.\n\nUpdate the binding relationship and binding type of an API key. When BindType is all, Bindings must be empty. When BindType includes custom, Bindings is the bound list.",
+      "input": "ModifyApiKeyBindingsRequest",
+      "name": "Updates API key binding",
+      "output": "ModifyApiKeyBindingsResponse",
+      "status": "online"
+    },
     "ModifyApiKeyInfo": {
-      "document": "Refresh API key information.\n\nThis API is used to update the remark information, IP allowlist and Token quota of an API key (recommended to use QuotaDesired parameter for quota modification). Passing no optional parameters means no modification.",
+      "document": "Update API key information.\n\nThis API is used to update the remark information, IP allowlist, and Token quota of an API key. To modify the quota, the QuotaDesired parameter is recommended. If all optional parameters are not passed, no modification is made.",
       "input": "ModifyApiKeyInfoRequest",
-      "name": "Refresh API key information",
+      "name": "Updates API key information",
       "output": "ModifyApiKeyInfoResponse",
       "status": "online"
     },
     "ModifyApiKeyStatus": {
-      "document": "This API is used to enable or disable the status of an api key.",
+      "document": "Update the enable or disable status of an API key.",
       "input": "ModifyApiKeyStatusRequest",
-      "name": "Update the API key status",
+      "name": "Updates the API key status",
       "output": "ModifyApiKeyStatusResponse",
       "status": "online"
     },
     "ModifyGlossaryEntries": {
-      "document": "Batch modify terminology entries.\n\nThis API is used to batch modify terminology entries in a designated Termbase. You can modify up to 200 entries at a time.",
+      "document": "Batch modify terminology entries.\n\nBatch modify terminology entries in a specified termbase. Up to 200 entries can be modified at a time.",
       "input": "ModifyGlossaryEntriesRequest",
-      "name": "Batch modify terminology entries",
+      "name": "Batch modifies terminology entries",
       "output": "ModifyGlossaryEntriesResponse",
       "status": "online"
     },
     "ModifyTokenPlanApiKey": {
-      "document": "Modify the Token Plan APIKey configuration (field that the gateway focuses on).\n\nAfter modification, automatically notify the gateway to update the cache and sync the limit center.",
+      "document": "Modify the TokenPlan APIKey configuration (gateway focus field).\n\nAfter modification, automatically notify the gateway to update the cache and sync the limit center.",
       "input": "ModifyTokenPlanApiKeyRequest",
       "name": "Modifies the API Key configuration of the Token Plan package",
       "output": "ModifyTokenPlanApiKeyResponse",
       "status": "online"
     },
     "ModifyTokenPlanApiKeySecret": {
-      "document": "Reset the TokenPlan API Key.\n\nRegenerate the key value. The key version increments and the old key expires immediately. The API Key ID remains unchanged. After resetting, the new key can be queried through DescribeTokenPlanApiKeySecret.",
+      "document": "Reset the TokenPlan APIKey.\n\nRegenerate the key value. The key version increments and the old key expires immediately. The API Key ID remains unchanged. After resetting, the new key can be queried through DescribeTokenPlanApiKeySecret.",
       "input": "ModifyTokenPlanApiKeySecretRequest",
       "name": "Reset the API Key of the Token Plan package",
       "output": "ModifyTokenPlanApiKeySecretResponse",
@@ -197,7 +253,7 @@
   },
   "objects": {
     "ApiKeyDetail": {
-      "document": "Details of the specified API key",
+      "document": "API key details",
       "members": [
         {
           "disabled": false,
@@ -221,7 +277,7 @@
         },
         {
           "disabled": false,
-          "document": "API key value. The API response contains the masking value.",
+          "document": "API key value. The API returns a masked value.",
           "example": "sk-abc***defg",
           "member": "string",
           "name": "ApiKey",
@@ -241,7 +297,7 @@
         },
         {
           "disabled": false,
-          "document": "Platform type. Currently supported values: maas.",
+          "document": "Platform type. Currently supported value: maas",
           "example": "maas",
           "member": "string",
           "name": "Platform",
@@ -281,7 +337,7 @@
         },
         {
           "disabled": false,
-          "document": "Binding type. Value: all (all models and services), model_all_endpoint_custom (all models + custom service), model_custom_endpoint_all (custom model + all services), model_custom_endpoint_custom (custom model + custom service).",
+          "document": "Binding type. Valid values: all (all models and services), model_all_endpoint_custom (all models + custom services), model_custom_endpoint_all (custom models + all services), model_custom_endpoint_custom (custom models + custom services).",
           "example": "all",
           "member": "string",
           "name": "BindType",
@@ -301,7 +357,7 @@
         },
         {
           "disabled": false,
-          "document": "Last update time. Format: YYYY-MM-DD HH:mm:ss.",
+          "document": "Update time. Format: YYYY-MM-DD HH:mm:ss.",
           "example": "2026-03-01 00:00:00",
           "member": "string",
           "name": "UpdateTime",
@@ -311,7 +367,7 @@
         },
         {
           "disabled": false,
-          "document": "App ID.",
+          "document": "Application ID.",
           "example": "1300000001",
           "member": "string",
           "name": "AppId",
@@ -331,7 +387,7 @@
         },
         {
           "disabled": false,
-          "document": "List of bound resources, case-sensitive for endpoint and model kind.",
+          "document": "List of bound resources. Distinguishes between endpoint and model types.",
           "example": "无",
           "member": "BindingItem",
           "name": "BindingItems",
@@ -341,7 +397,7 @@
         },
         {
           "disabled": false,
-          "document": "IP allowlist. Supports IPv4 and CIDR format. Empty array indicates no restriction.",
+          "document": "IP allowlist. IPv4 and CIDR formats are supported. An empty array indicates no IP restriction.",
           "example": "[\"1.1.1.1\"]",
           "member": "string",
           "name": "IpWhitelist",
@@ -351,7 +407,7 @@
         },
         {
           "disabled": false,
-          "document": "This field is empty when Platform is maas.",
+          "document": "When Platform is maas, this field is empty.",
           "example": "张三",
           "member": "string",
           "name": "Creator",
@@ -361,7 +417,7 @@
         },
         {
           "disabled": false,
-          "document": "Multi-dimensional list of Token quota information. This field is not returned when unconfigured.",
+          "document": "Token quota information in multiple dimensions. This field is not returned if no quota is configured.",
           "example": "无",
           "member": "QuotaInfo",
           "name": "QuotaSet",
@@ -371,7 +427,7 @@
         },
         {
           "disabled": false,
-          "document": "Token quota status. An empty string means no configuration. active means configured with current availability. inactive means configured but quota exhausted.",
+          "document": "Token quota status. An empty string means no quota package is configured. `active` means configured and currently available. `inactive` means configured but quota exhausted.",
           "example": "active",
           "member": "string",
           "name": "QuotaStatus",
@@ -419,11 +475,11 @@
       "usage": "out"
     },
     "BindingItem": {
-      "document": "Bind Resource",
+      "document": "Bind a resource item",
       "members": [
         {
           "disabled": false,
-          "document": "Resource ID (model ID or service ID).",
+          "document": "<p>Resource ID (model ID or service ID).</p>",
           "example": "ep-xxx",
           "member": "string",
           "name": "ResourceId",
@@ -434,7 +490,7 @@
         },
         {
           "disabled": false,
-          "document": "Resource type. Value: endpoint (service), model (model).",
+          "document": "<p>Resource type. Value: endpoint (inference service), model. It is recommended to bind endpoint. Binding model is about to go offline. API keys already bound to model are still usable, but the console will not show the model bound list.</p><p>Enumeration values:</p><ul><li>endpoint: bind to endpoint (default inference service or custom inference service)</li></ul>",
           "example": "endpoint",
           "member": "string",
           "name": "ResourceType",
@@ -445,7 +501,7 @@
         },
         {
           "disabled": false,
-          "document": "Resource status",
+          "document": "<p>Resource status</p>",
           "example": "pre-offline",
           "member": "string",
           "name": "Status",
@@ -459,12 +515,95 @@
     },
     "CreateApiKeyRequest": {
       "document": "CreateApiKey request structure.",
-      "members": [],
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>API key name. It cannot be modified after creation.</p>",
+          "example": "my-api-key",
+          "member": "string",
+          "name": "ApiKeyName",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Platform type. Value: maas</p>",
+          "example": "maas",
+          "member": "string",
+          "name": "Platform",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Binding type. Value: all (all models and access points), model_custom_endpoint_custom (custom model + custom access point).</p><p>Enumeration values:</p><ul><li>all: All models and access points</li><li>model_custom_endpoint_custom: Custom model + custom access point</li></ul>",
+          "example": "all",
+          "member": "string",
+          "name": "BindType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Remark information.</p>",
+          "example": "remark",
+          "member": "string",
+          "name": "Remark",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Initial status. Valid values: enable, disable. Default if not passed: enable.</p>",
+          "example": "enable",
+          "member": "string",
+          "name": "Status",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Resource bound list (mix of model and endpoint). Each item requires explicitly specifying ResourceType. Leave it empty when BindType is all; required when BindType is model_custom_endpoint_custom.</p>",
+          "example": "无",
+          "member": "BindingItem",
+          "name": "Bindings",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>IP allowlist. Supports IPv4 (for example, 1.2.3.4) and CIDR (for example, 10.0.0.0/24) formats. IPv6 is not currently supported. Up to 50 entries, duplicates not supported. Passing no value or an empty array indicates no IP restriction.</p>",
+          "example": "[\"1.2.3.4\"]",
+          "member": "string",
+          "name": "IpWhitelist",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Token quota configuration dimension list. Optional. If not passed, quota is disabled.</p>",
+          "example": "无",
+          "member": "QuotaCreateItem",
+          "name": "Quotas",
+          "required": false,
+          "type": "list"
+        }
+      ],
       "type": "object"
     },
     "CreateApiKeyResponse": {
       "document": "CreateApiKey response structure.",
       "members": [
+        {
+          "disabled": false,
+          "document": "<p>apikey id</p>",
+          "example": "ak-20260624-39f1918de39ec5a7abc48f7a99c4e1a3",
+          "member": "string",
+          "name": "ApiKeyId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
         {
           "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
           "member": "string",
@@ -495,7 +634,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Termbase ID. Obtain through the API DescribeGlossaries.",
+          "document": "Termbase ID. You can obtain it through the DescribeGlossaries API.",
           "example": "aa5efee60bd5275d0ebc4bdf528eebb4",
           "member": "string",
           "name": "GlossaryId",
@@ -504,7 +643,7 @@
         },
         {
           "disabled": false,
-          "document": "Terminology entry list. At a time 100.",
+          "document": "Terminology entry list. Up to 100 at a time.",
           "example": "无",
           "member": "GlossaryEntryInput",
           "name": "Entries",
@@ -519,7 +658,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "List of successfully created terminology entries.",
+          "document": "Entry list of successfully created terminology.",
           "example": "无",
           "member": "GlossaryEntryItem",
           "name": "Entries",
@@ -550,7 +689,7 @@
         },
         {
           "disabled": false,
-          "document": "Source language code. Maximum 16 characters, such as zh (Chinese), en (English).",
+          "document": "Source language code. Maximum 16 characters. For example: zh (Chinese), en (English).",
           "example": "zh",
           "member": "string",
           "name": "Source",
@@ -559,7 +698,7 @@
         },
         {
           "disabled": false,
-          "document": "Target language code. Maximum 16 characters, such as zh (Chinese), en (English).",
+          "document": "Code of the target language. Maximum 16 characters. For example: zh (Chinese), en (English).",
           "example": "en",
           "member": "string",
           "name": "Target",
@@ -568,7 +707,7 @@
         },
         {
           "disabled": false,
-          "document": "Termbase description. Maximum 255 characters.",
+          "document": "Terminology repository description. Maximum length: 255 characters.",
           "example": "test glossary",
           "member": "string",
           "name": "Description",
@@ -593,7 +732,7 @@
         },
         {
           "disabled": false,
-          "document": "Terminology repository name.",
+          "document": "Termbase name.",
           "example": "my-glossary",
           "member": "string",
           "name": "Name",
@@ -625,7 +764,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Package ID. You can obtain it through the DescribeTokenPlanList API.",
+          "document": "<p>Package ID. You can obtain it through the DescribeTokenPlanList API.</p>",
           "example": "tp-ent-a1b2c3d4",
           "member": "string",
           "name": "TeamId",
@@ -634,7 +773,7 @@
         },
         {
           "disabled": false,
-          "document": "API key name, up to 128 characters. If the number of API keys created exceeds 1, the actual name format is {ApiKeyName}-{serial number} (for example, mykey-1, mykey-2).",
+          "document": "<p>API key name, up to 128 characters. If the number of API keys created exceeds 1, the actual name format is {ApiKeyName}-{serial number} (for example, mykey-1, mykey-2).</p>",
           "example": "生产Key",
           "member": "string",
           "name": "ApiKeyName",
@@ -643,7 +782,7 @@
         },
         {
           "disabled": false,
-          "document": "Number of creations. Value range: 1–10.",
+          "document": "<p>Number of creations. Value range: 1–10.</p>",
           "example": "5",
           "member": "int64",
           "name": "Count",
@@ -652,7 +791,7 @@
         },
         {
           "disabled": false,
-          "document": "List of available models. If the package type is the enterprise edition professional package, you can specify a model or pass in \"all\". \"all\" means all models supported by the package are available for use. To specify specific models, pass in Model IDs. \"all\" and specific Model IDs cannot be specified at the same time. If not provided, it indicates the API Key does not support any models, thereby impacting normal use of the API Key. If the package type is the enterprise edition lite package, this field will be force overwritten to [\"auto\"] regardless of whether it is provided and what value is passed in.",
+          "document": "<p>List of available models. If the package type is the enterprise edition professional package, this field is required. You can specify a Model or pass in \"all\". \"all\" means all models supported by the package are available for use. To specify specific models, pass in Model IDs. \"all\" and specific Model IDs cannot be specified at the same time. If the package type is the enterprise edition lite package, this field will be force overwritten to [\"auto\"] regardless of whether it is provided and what value is passed in.</p>",
           "example": "[\"glm-5\",\"kimi-k2.5\"]",
           "member": "string",
           "name": "AllowedModels",
@@ -661,7 +800,7 @@
         },
         {
           "disabled": false,
-          "document": "Exclusive reserved quota. If not passed in, the value is `0`, which means no exclusive reserved quota is assigned to the API Key. Measurement units are as follows:\n-Package type is professional, unit value is points;\n-Package type is lite package, and the measurement unit is token.",
+          "document": "<p>Exclusive reserved quota. If not passed in, the value is `0`, which means no exclusive reserved quota is assigned to the API Key. Measurement units are as follows:</p><ul><li>If the package type is professional, the unit is point;</li><li>If the package type is lite, the unit is token.</li></ul>",
           "example": "500000",
           "member": "int64",
           "name": "ExclusiveQuota",
@@ -670,7 +809,7 @@
         },
         {
           "disabled": false,
-          "document": "Total credit limit. -1 means unlimited. It must be -1 or greater than or equal to the current ExclusiveQuota of the API Key. If not passed, no upper limit is set. The units are as follows:\n-Package type is professional, unit value is points;\n-Package type is lite package, and the measurement unit is token.",
+          "document": "<p>Total credit limit. -1 means unlimited. It must be -1 or greater than or equal to the current ExclusiveQuota of the API Key. If not passed, no upper limit is set. The units are as follows:</p><ul><li>For the professional package type, the unit is points;</li><li>For the lite package type, the unit is tokens.</li></ul>",
           "example": "-1",
           "member": "int64",
           "name": "TotalQuota",
@@ -679,12 +818,30 @@
         },
         {
           "disabled": false,
-          "document": "TPM (Tokens Per Minute) limit. If not passed, the plan-level TPM is used. Must be >= 0 and <= the package TPM.",
+          "document": "<p>TPM (Tokens Per Minute) limit. If not passed, the plan-level TPM is used. Must be >= 0 and <= the package TPM.</p>",
           "example": "4400",
           "member": "int64",
           "name": "TPM",
           "required": false,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>IP allowlist. Supports IPv4 single address (for example, 1.2.3.4) and IPv4 CIDR (for example, 10.0.0.0/24) formats. Up to 50 entries, duplicates not allowed; IPv6 and IP range are not supported. If not passed or an empty array is passed, no restriction is applied. During batch creation, all APIKeys share the same allowlist.</p>",
+          "example": "[\"1.2.3.4\",\"10.0.0.0/24\"]",
+          "member": "string",
+          "name": "IpWhitelist",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to enable excess pay-as-you-go billing. The default value is false. Once enabled, if the APIKey usage reaches the total credit limit and the used model has pay-as-you-go billing enabled, it will automatically switch to pay-as-you-go billing mode. This part will be billed additionally based on the pay-as-you-go price of the used model. If not enabled, calls will report an error after the usage reaches the limit.</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "OverageEnabled",
+          "required": false,
+          "type": "bool"
         }
       ],
       "type": "object"
@@ -694,7 +851,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Item list of successful creation.",
+          "document": "<p>List of successfully created items.</p>",
           "example": "无",
           "member": "CreateApiKeysResultItem",
           "name": "Items",
@@ -704,7 +861,7 @@
         },
         {
           "disabled": false,
-          "document": "Item list that failed to be created.",
+          "document": "<p>Item list that failed to be created.</p>",
           "example": "无",
           "member": "BatchCreateFailedItem",
           "name": "FailedItems",
@@ -805,11 +962,47 @@
     },
     "DeleteApiKeyRequest": {
       "document": "DeleteApiKey request structure.",
-      "members": [],
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>API Key ID.</p>",
+          "example": "ak-20260710-d41f81de4bb89ae10384b856c5692519",
+          "member": "string",
+          "name": "ApiKeyId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Platform type. Value: maas.</p>",
+          "example": "maas",
+          "member": "string",
+          "name": "Platform",
+          "required": true,
+          "type": "string"
+        }
+      ],
       "type": "object"
     },
     "DeleteApiKeyResponse": {
       "document": "DeleteApiKey response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteEndpointRequest": {
+      "document": "DeleteEndpoint request structure.",
+      "members": [],
+      "type": "object"
+    },
+    "DeleteEndpointResponse": {
+      "document": "DeleteEndpoint response structure.",
       "members": [
         {
           "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
@@ -825,7 +1018,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Termbase ID. Obtain through the API DescribeGlossaries.",
+          "document": "Termbase ID. You can obtain it through the DescribeGlossaries API.",
           "example": "glossary-a1b2c3d4",
           "member": "string",
           "name": "GlossaryId",
@@ -834,7 +1027,7 @@
         },
         {
           "disabled": false,
-          "document": "Terminology entry list to be deleted. At a time 200.",
+          "document": "Terminology entry list to be deleted. Up to 200 at a time.",
           "example": "无",
           "member": "DeleteGlossaryEntryInput",
           "name": "Entries",
@@ -857,11 +1050,11 @@
       "type": "object"
     },
     "DeleteGlossaryEntryInput": {
-      "document": "Delete terminology entry",
+      "document": "Delete a terminology entry",
       "members": [
         {
           "disabled": false,
-          "document": "Terminology entry ID. Obtain through the API DescribeGlossaryEntries.",
+          "document": "Term entry ID. You can obtain it through the DescribeGlossaryEntries API.",
           "example": "0b93af68c6cdc928b99d5b3fed6a3f93",
           "member": "string",
           "name": "EntryId",
@@ -876,7 +1069,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Termbase ID. Obtain through the API DescribeGlossaries.",
+          "document": "Termbase ID. You can obtain it through the DescribeGlossaries API.",
           "example": "glossary-a1b2c3d4",
           "member": "string",
           "name": "GlossaryId",
@@ -930,7 +1123,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Platform type. Currently supported values: maas.",
+          "document": "Platform type. Currently supported value: maas.",
           "example": "maas",
           "member": "string",
           "name": "Platform",
@@ -939,7 +1132,7 @@
         },
         {
           "disabled": false,
-          "document": "Number of returned results, defaults to 20, maximum value 100.",
+          "document": "Number of returned results. Default value: 20. Maximum value: 100.",
           "example": "20",
           "member": "int64",
           "name": "Limit",
@@ -957,7 +1150,7 @@
         },
         {
           "disabled": false,
-          "document": "Filter condition list. Supported filter fields: apikeyId (API Key ID), apiKeyName (name), platform (platform type), status (status), bindType (binding type).",
+          "document": "Filter criteria list. Supported filter fields: apikeyId (API Key ID), apiKeyName (name), platform (platform type), status (status), bindType (binding type).",
           "example": "无",
           "member": "RequestFilter",
           "name": "Filters",
@@ -966,7 +1159,7 @@
         },
         {
           "disabled": false,
-          "document": "Sorting condition list. Supported sorting field: apiKeyName",
+          "document": "List of sorting conditions. Supported sorting fields: apiKeyName.",
           "example": "无",
           "member": "RequestSort",
           "name": "Sorts",
@@ -981,7 +1174,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "API Key List.",
+          "document": "API key list.",
           "example": "无",
           "member": "ApiKeyDetail",
           "name": "ApiKeySet",
@@ -1013,7 +1206,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Platform type. Currently supported values: maas.",
+          "document": "Platform type. Currently supported value: maas",
           "example": "maas",
           "member": "string",
           "name": "Platform",
@@ -1022,7 +1215,7 @@
         },
         {
           "disabled": false,
-          "document": "API Key ID. At least one of this or ApiKey is required. Prioritize ApiKeyId.",
+          "document": "API Key ID. Either this or ApiKey must be imported, with ApiKeyId prioritized.",
           "example": "ak-20260320-a1b2c3d4",
           "member": "string",
           "name": "ApiKeyId",
@@ -1031,7 +1224,7 @@
         },
         {
           "disabled": false,
-          "document": "API key plaintext. At least one of it and ApiKeyId must be imported.",
+          "document": "API key plaintext. Either this parameter or ApiKeyId must be passed in.",
           "example": "sk-xxx",
           "member": "string",
           "name": "ApiKey",
@@ -1066,7 +1259,7 @@
         },
         {
           "disabled": false,
-          "document": "API Key value (plaintext).",
+          "document": "API key value (plaintext).",
           "example": "sk-abcdefghijklmnopqrstuvwxyz123456",
           "member": "string",
           "name": "ApiKey",
@@ -1086,7 +1279,7 @@
         },
         {
           "disabled": false,
-          "document": "Platform type. Enumerate: maas.",
+          "document": "Platform type. Enumerated values: maas",
           "example": "maas",
           "member": "string",
           "name": "Platform",
@@ -1126,7 +1319,7 @@
         },
         {
           "disabled": false,
-          "document": "Binding type. Value: all (all models and access points), model_all_endpoint_custom (all models + custom access point), model_custom_endpoint_all (custom model + all access points), model_custom_endpoint_custom (custom model + custom access point).",
+          "document": "Binding type. Valid values: all (all models and access points), model_all_endpoint_custom (all models + custom access points), model_custom_endpoint_all (custom models + all access points), model_custom_endpoint_custom (custom models + custom access points).",
           "example": "all",
           "member": "string",
           "name": "BindType",
@@ -1146,7 +1339,7 @@
         },
         {
           "disabled": false,
-          "document": "Last update time. Format: YYYY-MM-DD HH:mm:ss.",
+          "document": "Update time. Format: YYYY-MM-DD HH:mm:ss.",
           "example": "2026-03-01 00:00:00",
           "member": "string",
           "name": "UpdateTime",
@@ -1156,7 +1349,7 @@
         },
         {
           "disabled": false,
-          "document": "App ID.",
+          "document": "Application ID.",
           "example": "1300000001",
           "member": "string",
           "name": "AppId",
@@ -1176,7 +1369,7 @@
         },
         {
           "disabled": false,
-          "document": "List of bound resources, case-sensitive for endpoint and model kind.",
+          "document": "List of bound resources. Distinguishes between endpoint and model types.",
           "example": "无",
           "member": "BindingItem",
           "name": "BindingItems",
@@ -1186,7 +1379,7 @@
         },
         {
           "disabled": false,
-          "document": "IP allowlist. Supports IPv4 and CIDR format. Empty array indicates no restriction.",
+          "document": "IP allowlist. IPv4 and CIDR formats are supported. An empty array indicates no IP restriction.",
           "example": "[\"1.1.1.1\"]",
           "member": "string",
           "name": "IpWhitelist",
@@ -1206,7 +1399,7 @@
         },
         {
           "disabled": false,
-          "document": "Multi-dimensional information of Token quota. This field is not returned when unconfigured.",
+          "document": "Token quota multidimensional information. This field is not returned if no quota is configured.",
           "example": "无",
           "member": "QuotaInfo",
           "name": "QuotaSet",
@@ -1216,7 +1409,7 @@
         },
         {
           "disabled": false,
-          "document": "Token quota status. An empty string means no configuration. active means configured with current availability. inactive means configured but quota exhausted.",
+          "document": "Token quota status. An empty string means no quota package is configured. `active` means configured and currently available. `inactive` means configured but quota exhausted.",
           "example": "active",
           "member": "string",
           "name": "QuotaStatus",
@@ -1233,12 +1426,49 @@
       ],
       "type": "object"
     },
+    "DescribeEndpointRequest": {
+      "document": "DescribeEndpoint request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Inference service ID. You can obtain it through the DescribeEndpointList API.</p>",
+          "example": "ep-abcd123",
+          "member": "string",
+          "name": "EndpointId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeEndpointResponse": {
+      "document": "DescribeEndpoint response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Inference service detail.</p>",
+          "example": "无",
+          "member": "EndpointDetail",
+          "name": "Endpoint",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeGlossariesRequest": {
       "document": "DescribeGlossaries request structure.",
       "members": [
         {
           "disabled": false,
-          "document": "Number of returned results. Defaults to 20, maximum value is 100.",
+          "document": "Number of returned results. Default value: 20. Maximum value: 100.",
           "example": "20",
           "member": "int64",
           "name": "Limit",
@@ -1256,7 +1486,7 @@
         },
         {
           "disabled": false,
-          "document": "Filter condition list. Supported filter fields: GlossaryId (Termbase ID), Name, Source (source language code), Target (target language code).",
+          "document": "Filter criteria list. Supported filter fields: GlossaryId (Termbase ID), Name (name), Source (source language code), Target (target language code).",
           "example": "无",
           "member": "RequestFilter",
           "name": "Filters",
@@ -1265,7 +1495,7 @@
         },
         {
           "disabled": false,
-          "document": "Sorting condition list. Supported sorting fields: CreatedTime (creation time), UpdatedTime (last update time).",
+          "document": "List of sorting criteria. Supported sorting fields: CreatedTime (creation time) and UpdatedTime (update time).",
           "example": "无",
           "member": "RequestSort",
           "name": "Sorts",
@@ -1290,7 +1520,7 @@
         },
         {
           "disabled": false,
-          "document": "Total number of eligible terminology repositories.",
+          "document": "Total number of eligible terminology databases.",
           "example": "10",
           "member": "int64",
           "name": "TotalCount",
@@ -1310,7 +1540,7 @@
         },
         {
           "disabled": false,
-          "document": "Size per page",
+          "document": "Size per page.",
           "example": "20",
           "member": "int64",
           "name": "PageSize",
@@ -1332,7 +1562,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Termbase ID. Obtain through the API DescribeGlossaries.",
+          "document": "Termbase ID. You can obtain it through the DescribeGlossaries API.",
           "example": "glossary-a1b2c3d4",
           "member": "string",
           "name": "GlossaryId",
@@ -1341,7 +1571,7 @@
         },
         {
           "disabled": false,
-          "document": "Page number. Default is 1.",
+          "document": "Page number. Default value: 1.",
           "example": "1",
           "member": "int64",
           "name": "Page",
@@ -1350,7 +1580,7 @@
         },
         {
           "disabled": false,
-          "document": "Size per page. The default value is 20, and the maximum value is 200.",
+          "document": "Size per page. Default value: 20. Maximum value: 200.",
           "example": "20",
           "member": "int64",
           "name": "PageSize",
@@ -1395,11 +1625,386 @@
         },
         {
           "disabled": false,
-          "document": "Size per page",
+          "document": "Size per page.",
           "example": "20",
           "member": "int64",
           "name": "PageSize",
           "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeModelCapabilityListRequest": {
+      "document": "DescribeModelCapabilityList request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>API source. Value: Model (model plaza), ApiKey (inference service). Default value: Model.</p>",
+          "example": "Model",
+          "member": "string",
+          "name": "Source",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Model ID. If not passed, query all capabilities. If passed, query the capability of the specified model. You can obtain it through the DescribeModelList API.</p>",
+          "example": "glm-5.3",
+          "member": "string",
+          "name": "ModelId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of returned results. Default value: 20. Maximum value: 100.</p>",
+          "example": "20",
+          "member": "int64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Offset. Default value: 0.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter criteria list. Supported filter field: CapabilityName.</p>",
+          "example": "无",
+          "member": "RequestFilter",
+          "name": "Filters",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Sorting criteria list.</p>",
+          "example": "无",
+          "member": "RequestSort",
+          "name": "Sorts",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeModelCapabilityListResponse": {
+      "document": "DescribeModelCapabilityList response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Ability list.</p>",
+          "example": "无",
+          "member": "ModelCapability",
+          "name": "CapabilitySet",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total number of eligible capacities.</p>",
+          "example": "10",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeModelEndpointListRequest": {
+      "document": "DescribeModelEndpointList request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Offset, starts from 0. Default value: 0.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of results per page. Default value: 20. Maximum value: 100.</p>",
+          "example": "100",
+          "member": "int64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter criteria list. Supported filter fields: Status (status, parameter value ACTIVE/INACTIVE), ChargeType (billing mode, parameter value FREE/TOKEN), RequestSource (create source, parameter value MC/GW), ModelName (model name), ModelId (model ID), PaymentEnabled (whether postpaid mode is enabled, parameter value true/false).</p>",
+          "example": "无",
+          "member": "RequestFilter",
+          "name": "Filters",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of sorting conditions. Supported sorting fields: CreatedTime, UpdatedTime. The default sorting rule is used when not specified.</p>",
+          "example": "无",
+          "member": "RequestSort",
+          "name": "Sorts",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeModelEndpointListResponse": {
+      "document": "DescribeModelEndpointList response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Model access point list.</p>",
+          "example": "无",
+          "member": "ModelEndpointView",
+          "name": "ModelEndpointSet",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total number of qualified instances.</p>",
+          "example": "543",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeModelListRequest": {
+      "document": "DescribeModelList request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Model ID list. Supports up to 10, duplicates not supported.</p>",
+          "example": "[\"hy3\"]",
+          "member": "string",
+          "name": "ModelIds",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Model name list. A maximum of 10, duplicates not supported.</p>",
+          "example": "[\"Hy3\"]",
+          "member": "string",
+          "name": "ModelNames",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Model type list, filter models of the specified type. A maximum of 10, no support for duplicates. Values: Text, Vision, Multimodal, Speech, Embedding.</p>",
+          "example": "[\"Text\"]",
+          "member": "string",
+          "name": "ModelTypes",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Model tag</p>",
+          "example": "[\"深度思考\"]",
+          "member": "string",
+          "name": "Tags",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of returned results. Default value: 20. Maximum value: 100.</p>",
+          "example": "20",
+          "member": "int64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Offset. Default value: 0.</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeModelListResponse": {
+      "document": "DescribeModelList response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Model list.</p>",
+          "example": "无",
+          "member": "Model",
+          "name": "ModelSet",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total number of eligible models.</p>",
+          "example": "20",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeModelQuotaRequest": {
+      "document": "DescribeModelQuota request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Model ID. You can obtain it through DescribeModelList.</p>",
+          "example": "deepseek-v3.2",
+          "member": "string",
+          "name": "ModelId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeModelQuotaResponse": {
+      "document": "DescribeModelQuota response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Model ID.</p>",
+          "example": "deepseek-v3.2",
+          "member": "string",
+          "name": "ModelId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>TPM limit (Tokens Per Minute). This field will not be returned if the model has no quota configured.</p>",
+          "example": "5000000",
+          "member": "int64",
+          "name": "TPMLimit",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>RPM limit (Request Per Minute). This field will not be returned if the model has no quota configured.</p>",
+          "example": "601",
+          "member": "int64",
+          "name": "RPMLimit",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>TPM assurance package input quota</p>",
+          "example": "20000000",
+          "member": "int64",
+          "name": "TPMInputQuotaLimit",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>TPM assurance package output quota</p>",
+          "example": "2000000",
+          "member": "int64",
+          "name": "TPMOutputQuotaLimit",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>TPM reserved input quota</p>",
+          "example": "10000000",
+          "member": "int64",
+          "name": "TPMInputReserveLimit",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>TPM reservation output quota</p>",
+          "example": "1000000",
+          "member": "int64",
+          "name": "TPMOutputReserveLimit",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>TPM reservation postpaid input quota</p>",
+          "example": "1000000",
+          "member": "int64",
+          "name": "TPMInputReservePostPaidLimit",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>TPM reservation postpaid output quota</p>",
+          "example": "1000000",
+          "member": "int64",
+          "name": "TPMOutputReservePostPaidLimit",
+          "output_required": false,
           "type": "int",
           "value_allowed_null": false
         },
@@ -1680,6 +2285,193 @@
       ],
       "type": "object"
     },
+    "DescribeTokenPlanPersonalPackageRequest": {
+      "document": "DescribeTokenPlanPersonalPackage request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Product type. Parameter values: personal (personal edition), personal-hunyuan (personal edition Hunyuan).</p>",
+          "example": "personal",
+          "member": "string",
+          "name": "ProductType",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeTokenPlanPersonalPackageResponse": {
+      "document": "DescribeTokenPlanPersonalPackage response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Product type.</p>",
+          "example": "personal",
+          "member": "string",
+          "name": "ProductType",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Package status. Valid values: active, processing, failed, isolated, destroyed, used_up, stopped, unpurchased.</p>",
+          "example": "active",
+          "member": "string",
+          "name": "PackageStatus",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Billing resource ID</p>",
+          "example": "pre-tp-gz-personal-202611020090241********",
+          "member": "string",
+          "name": "ResourceId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total quota.</p>",
+          "example": "780",
+          "member": "string",
+          "name": "TotalCredits",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Used quota.</p>",
+          "example": "32.613264",
+          "member": "string",
+          "name": "TotalUsed",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Single period limit.</p>",
+          "example": "780",
+          "member": "string",
+          "name": "CycleCredits",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total number of periods.</p>",
+          "example": "12",
+          "member": "int64",
+          "name": "TotalCycles",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Serial number in the current cycle.</p>",
+          "example": "3",
+          "member": "int64",
+          "name": "CurrentCycle",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Remaining cycles.</p>",
+          "example": "9",
+          "member": "int64",
+          "name": "RemainCycles",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Package activation time in ISO 8601 format.</p>",
+          "example": "2026-11-02 17:02:19",
+          "member": "string",
+          "name": "StartTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Package expiration time in ISO 8601 format.</p>",
+          "example": "2027-03-15 10:30:00",
+          "member": "string",
+          "name": "ExpireTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Expiration date in the current cycle, in ISO 8601 format.</p>",
+          "example": "2026-07-15",
+          "member": "string",
+          "name": "PeriodEndDate",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Auto-renewal flag. Value: 0 (not enabled), 1 (enabled).</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "AutoRenewFlag",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of output tokens</p><p>Unit: tokens</p>",
+          "example": "123",
+          "member": "int64",
+          "name": "OutputToken",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of input tokens</p><p>Unit: token</p>",
+          "example": "123",
+          "member": "int64",
+          "name": "InputToken",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Cache hit token count</p><p>Unit: token</p>",
+          "example": "12345",
+          "member": "int64",
+          "name": "CacheToken",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeTokenPlanRequest": {
       "document": "DescribeTokenPlan request structure.",
       "members": [
@@ -1899,10 +2691,19 @@
         },
         {
           "disabled": false,
-          "document": "<p>Metric family switch field.</p><ul><li>tokens (default): Token consumption chart (statistics=sum), supports Dimension = apikey/endpoint/model</li><li>search [to be launched]: Online search call count (statistics=sum), only supports Dimension = model</li><li>Other values return InvalidParameter.</li></ul><p>Enum values:</p><ul><li>tokens: tokens</li></ul>",
+          "document": "<p>Metric family switch field.</p><ul><li>tokens (default): Token consumption (statistics=sum), supports Dimension = apikey/endpoint/model</li><li>search: Online search call count (statistics=sum), only supports Dimension = model</li><li>apikey_usage: APIKey anchored usage statistics (unfolded by model or access point under an APIKey) (statistics=sum), supports Dimension = endpoint/model</li><li>Other values return InvalidParameter.</li></ul>",
           "example": "tokens",
           "member": "string",
           "name": "MetricType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Anchor object, used to narrow down the statistical scope \"within which specific object\". Required when MetricType is apikey_usage.<br>For whether/how to use Anchor for each MetricType, see the MetricType field description.</p>",
+          "example": "ak-20260618-**************************",
+          "member": "string",
+          "name": "Anchor",
           "required": false,
           "type": "string"
         },
@@ -1941,6 +2742,15 @@
           "name": "ShowAll",
           "required": false,
           "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Sorting index key (selectable). For specific values, see MetricKeys in the response. If empty, sort in descending order by <code>MetricKeys[0]</code> (TotalToken for tokens/apikey_usage family, SearchRequestCount for search family). Illegal value returns InvalidParameter.</p>",
+          "example": "TotalToken",
+          "member": "string",
+          "name": "SortKey",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -1960,7 +2770,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Metrics family of the backfill request: tokens / search.</p>",
+          "document": "<p>Metrics family of the backfill request: The value is the same as the input parameter MetricType (tokens / search / apikey_usage)</p><p>Enumeration values:</p><ul><li>tokens: tokens</li></ul>",
           "example": "tokens",
           "member": "string",
           "name": "MetricType",
@@ -1970,7 +2780,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>List of metric keys actually included in Stats / Series / PageStats / TotalStats in this response, case-sensitive by MetricType: tokens=[Total,Input,Output,Cache], search=[SearchRequestCount,SearchCount]</p>",
+          "document": "<p>List of metric keys actually included in Stats / Series / PageStats / TotalStats in this response, case-sensitive by MetricType:<br>tokens=[TotalToken, InputTotalToken, OutputTotalToken, CacheTotalToken]<br>search=[SearchRequestCount,SearchCount]<br>apikey_usage=[TotalToken, InputTotalToken, OutputTotalToken, CacheTotalToken, RequestCount, RequestFailCount]</p>",
           "example": "[\"TotalToken\",\"InputTotalToken\",\"OutputTotalToken\"]",
           "member": "string",
           "name": "MetricKeys",
@@ -2060,7 +2870,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Object ranking list, sorted by <code>MetricKeys[0]</code> in descending order. When ShowAll=false, it is the 10 objects on the current page (including Series); when ShowAll=true, it is all objects (excluding Series, used for CSV export).</p>",
+          "document": "<p>Object ranking list, sorted by SortKey in descending order. When ShowAll=false, it shows 10 objects on the current page (including Series); when ShowAll=true, it shows all objects (excluding Series, for CSV export).</p>",
           "example": "无",
           "member": "UsageRankItem",
           "name": "TopList",
@@ -2089,6 +2899,16 @@
           "value_allowed_null": false
         },
         {
+          "disabled": false,
+          "document": "<p>Sorting index key</p>",
+          "example": "TotalToken",
+          "member": "string",
+          "name": "SortKey",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
           "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
           "member": "string",
           "name": "RequestId",
@@ -2097,12 +2917,188 @@
       ],
       "type": "object"
     },
-    "GlossaryEntryInput": {
-      "document": "Create terminology entry",
+    "EndpointDetail": {
+      "document": "Inference service details.",
       "members": [
         {
           "disabled": false,
-          "document": "Source language terminology. Maximum 1000 characters.",
+          "document": "<p>Inference service ID.</p>",
+          "example": "ep-abcd123",
+          "member": "string",
+          "name": "EndpointId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Affiliated enterprise Space ID.</p>",
+          "example": "ws-a1b2c3d4",
+          "member": "string",
+          "name": "WorkspaceId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Original inference service ID when unfolded across spaces; same as EndpointId when not unfolded.</p>",
+          "example": "ep-abcd123",
+          "member": "string",
+          "name": "OriginEndpointId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Service name.</p>",
+          "example": "测试推理服务",
+          "member": "string",
+          "name": "EndpointName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Model name.</p>",
+          "example": "deepseek-v4-pro",
+          "member": "string",
+          "name": "ModelName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Model ID.</p>",
+          "example": "deepseek",
+          "member": "string",
+          "name": "ModelId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Status. Valid values: ACTIVE (in use), INACTIVE (stopping).</p>",
+          "example": "ACTIVE",
+          "member": "string",
+          "name": "Status",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Service type. Parameter Value: TEXT_GENERATION (text generation), IMAGE_GENERATION (image generation), VIDEO_GENERATION (video generation).</p>",
+          "example": "TEXT_GENERATION",
+          "member": "string",
+          "name": "ServiceType",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Billing mode. Value: FREE (FREE trial), TOKEN (billing by TOKEN)</p><p>Enumeration values:</p><ul><li>FREE: FREE trial</li><li>TOKEN: billing by TOKEN</li></ul>",
+          "example": "TOKEN",
+          "member": "string",
+          "name": "ChargeType",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether paid billing is enabled. true means the paid resource package is enabled, and false means use only the free quota.</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "PaymentEnabled",
+          "output_required": true,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Billing detail info, JSON format string. Different ChargeType corresponds to different JSON structures:</p><ul><li>Free quota info (may be included in all types): {&quot;FreeQuota&quot;: {&quot;TotalQuota&quot;: 200, &quot;UsedQuota&quot;: 56, &quot;UsagePercent&quot;: 28, &quot;ExpireTime&quot;: &quot;2026-06-15T00:00:00Z&quot;}}</li><li>TPM type additionally includes: {&quot;Tpm&quot;: {&quot;TpmInputLimit&quot;: 1000, &quot;TpmOutputLimit&quot;: 1000}}</li><li>Other types: reserved for expansion.</li></ul>",
+          "example": "\"{}\"",
+          "member": "string",
+          "name": "ChargeDetail",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Stop reason. It is returned when the status is INACTIVE. Value: FREE_QUOTA_EXHAUSTED (free quota exhausted), NO_FREE_PACKAGE (no available free package), INSUFFICIENT_BALANCE (insufficient balance, format: INSUFFICIENT_BALANCE:&lt;resource ID to be paid&gt;), BILLING_ISOLATED (account arrears isolation), INTERNAL_ERROR (internal error). When the value is INSUFFICIENT_BALANCE, the TPM package resource ID to be paid is attached after the colon. The frontend can guide users to go to the corresponding order page to complete payment.</p>",
+          "example": "FREE_QUOTA_EXHAUSTED",
+          "member": "string",
+          "name": "StopReason",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>TPM (tokens per minute traffic throttling). If not set individually for the inference service, falls back to the default TPM value of the associated model.</p>",
+          "example": "1000000",
+          "member": "int64",
+          "name": "TPM",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Automatic quota adjustment</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "AutoAdjustQuota",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>RPM (traffic throttling by request count per minute). If no individual setting is configured for the inference service, the default RPM value of the associated model is used.</p>",
+          "example": "100",
+          "member": "int64",
+          "name": "RPM",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Model status</p><p>Enumeration values:</p><ul><li>online: online</li><li>pre-offline: pre-offline</li><li>discontinued: stop new purchases</li><li>maintenance: maintenance</li><li>offline: offline</li></ul>",
+          "example": "online",
+          "member": "string",
+          "name": "ModelStatus",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to participate in nighttime discounts. true means the access point participates in nighttime period discount pricing, and false means it does not.</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "NightDiscountEnabled",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "GlossaryEntryInput": {
+      "document": "Create a terminology entry",
+      "members": [
+        {
+          "disabled": false,
+          "document": "Terminology of the source language. Maximum length: 1000 characters.",
           "example": "云服务器",
           "member": "string",
           "name": "SourceTerm",
@@ -2111,7 +3107,7 @@
         },
         {
           "disabled": false,
-          "document": "Target language terminology. Maximum 1000 characters.",
+          "document": "Terminology of the target language. Maximum length: 1000 characters.",
           "example": "Cloud Server",
           "member": "string",
           "name": "TargetTerm",
@@ -2122,7 +3118,7 @@
       "usage": "in"
     },
     "GlossaryEntryItem": {
-      "document": "Terminology entry detail",
+      "document": "Terminology entry details",
       "members": [
         {
           "disabled": false,
@@ -2136,7 +3132,7 @@
         },
         {
           "disabled": false,
-          "document": "Source language terminology.",
+          "document": "Terminology in the source language.",
           "example": "云服务器",
           "member": "string",
           "name": "SourceTerm",
@@ -2146,7 +3142,7 @@
         },
         {
           "disabled": false,
-          "document": "Target language terminology.",
+          "document": "Terminology in the target language.",
           "example": "Cloud Server",
           "member": "string",
           "name": "TargetTerm",
@@ -2156,7 +3152,7 @@
         },
         {
           "disabled": false,
-          "document": "Last update time. Unix timestamp (ms).",
+          "document": "Update time. Unix timestamp (ms).",
           "example": "1780561971",
           "member": "int64",
           "name": "UpdatedAt",
@@ -2168,7 +3164,7 @@
       "usage": "out"
     },
     "GlossaryItem": {
-      "document": "Termbase detail",
+      "document": "Termbase description",
       "members": [
         {
           "disabled": false,
@@ -2182,7 +3178,7 @@
         },
         {
           "disabled": false,
-          "document": "Terminology repository name.",
+          "document": "Termbase name.",
           "example": "my-glossary",
           "member": "string",
           "name": "Name",
@@ -2192,7 +3188,7 @@
         },
         {
           "disabled": false,
-          "document": "Repository description.",
+          "document": "Terminology repository description.",
           "example": "test glossary",
           "member": "string",
           "name": "Description",
@@ -2243,9 +3239,908 @@
       ],
       "usage": "out"
     },
+    "Model": {
+      "document": "Model information",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Model name.</p>",
+          "example": "Hy3 preview",
+          "member": "string",
+          "name": "ModelName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Model ID.</p>",
+          "example": "hy3-preview",
+          "member": "string",
+          "name": "ModelId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Model id alias list</p>",
+          "example": "[\"deepseek\"]",
+          "member": "string",
+          "name": "ExtraModelIds",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Model display name.</p>",
+          "example": "Hy3 preview",
+          "member": "string",
+          "name": "DisplayName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Model description.</p>",
+          "example": "混元 Hy3 preview 面向 Agent 工作负载设计，采用 295B/21B 激活的 MoE 架构。",
+          "member": "string",
+          "name": "Description",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Model overview.</p>",
+          "example": "代码生成、长上下文与 Agent 能力扎实，适合 Coding Agent、文档自动化及多步工具调用工作流",
+          "member": "string",
+          "name": "Summary",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Model type. Parameter values: Text, Vision, Multimodal, Speech, Embedding.</p><p>Enumeration values:</p><ul><li>Text: language model</li><li>Vision: vision model</li><li>Multimodal: multimodal model</li></ul>",
+          "example": "Text",
+          "member": "string",
+          "name": "ModelType",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Model brand.</p>",
+          "example": "混元",
+          "member": "string",
+          "name": "Brand",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Model icon.</p>",
+          "example": "无",
+          "member": "ModelImage",
+          "name": "ModelImage",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Model provider.</p>",
+          "example": "腾讯云",
+          "member": "string",
+          "name": "Provider",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Model provider details of markdown native content</p>",
+          "example": "# 模型提供方 - 杭州深度求索人工智能基础技术研究有限公司",
+          "member": "string",
+          "name": "ProviderIntroduction",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Model status. Value: online, offline.</p><p>Enumeration values:</p><ul><li>online: online</li><li>pre-offline: pre-offline</li><li>discontinued: stop new purchases</li><li>maintenance: maintaining</li></ul>",
+          "example": "online",
+          "member": "string",
+          "name": "Status",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Tag list.</p>",
+          "example": "[                             \"深度思考\",                             \"文本生成\"                         ]",
+          "member": "string",
+          "name": "Tags",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Billing information list.</p>",
+          "example": "无",
+          "member": "ModelChargingInfo",
+          "name": "ModelChargingInfo",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Model specification.</p>",
+          "example": "无",
+          "member": "ModelSpec",
+          "name": "ModelSpec",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Release time.</p>",
+          "example": "2026-04-23T00:00:00+08:00",
+          "member": "datetime_iso",
+          "name": "ReleaseAt",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Recommended sequence. A smaller value indicates a higher position.</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "RecommendWeight",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Model access information, including the availability configuration of the model in each site and region. If empty, it means no regional information is configured and the model is unavailable.</p>",
+          "example": "无",
+          "member": "ModelAccessInfo",
+          "name": "ModelAccessInfo",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Trial package information.</p>",
+          "example": "无",
+          "member": "ModelFreeTrialInfo",
+          "name": "FreeTrialInfo",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Model decommissioning time. When Status=pre-offline, the model decommissioning time will be configured.</p>",
+          "example": "2026-05-02T00:00:00Z",
+          "member": "datetime_iso",
+          "name": "OfflineAt",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Cessation of purchase time</p>",
+          "example": "2026-05-02T00:00:00Z",
+          "member": "datetime_iso",
+          "name": "DiscontinuedAt",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "ModelAccessInfo": {
+      "document": "Model access information",
+      "members": [
+        {
+          "disabled": false,
+          "document": "List of regional availability for each site. If empty, it means no regional information is configured and the model is unavailable.",
+          "example": "无",
+          "member": "ModelSiteRegion",
+          "name": "ModelSiteRegions",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "ModelCapability": {
+      "document": "Model capability information",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Capability flag.</p><p>Enumeration values:</p><ul><li>DeepThink: Deep thinking</li><li>StructOutput: Structured output</li><li>WebSearch: Online search</li><li>FunctionCall: Function Calling</li><li>InputText: Text input</li><li>InputImage: Image input</li><li>InputVideo: Video input</li><li>InputAudio: Audio input</li><li>Input3DModelFile: 3D model file input</li><li>InputFile: File input</li><li>OutputText: Text output</li><li>OutputImage: Image output</li><li>OutputVideo: Video output</li><li>OutputAudio: Audio output</li><li>Output3DModelFile: 3D model file output</li><li>CompletionsAPI: Completions API</li><li>AnthropicAPI: Anthropic API</li><li>ResponsesAPI: Response API</li></ul>",
+          "example": "DeepThink",
+          "member": "string",
+          "name": "CapabilityName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Capacity value.</p><p>Enumeration values:</p><ul><li>true: support</li></ul>",
+          "example": "true",
+          "member": "string",
+          "name": "CapabilityValue",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Capacity display name.</p>",
+          "example": "深度思考",
+          "member": "string",
+          "name": "DisplayName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Capability description.</p>",
+          "example": "模型是否支持深度思考",
+          "member": "string",
+          "name": "Description",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "ModelChargingInfo": {
+      "document": "Billing information of the model",
+      "members": [
+        {
+          "disabled": false,
+          "document": "Billing type. Valid values: Uniform (unified billing), Tiered (tiered billing).",
+          "example": "Tiered",
+          "member": "string",
+          "name": "Type",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Billing item name. For tiered billing, it indicates the interval flag. For unified billing, it is empty.",
+          "example": "0<=输入<32k",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Billing scenario, used to distinguish billing for different features of the same product.",
+          "example": "在线推理",
+          "member": "string",
+          "name": "Scenario",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Billing entry list. The sequence is the frontend display order.",
+          "example": "无",
+          "member": "ModelChargingItem",
+          "name": "ChargingItems",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Billing unit. Values: TOKEN, COUNT, CREDIT, PICTURE.",
+          "example": "TOKEN",
+          "member": "string",
+          "name": "ChargeUnit",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Billing reference link.",
+          "example": "https://cloud.tencent.com/document/product/1804/123461#7aff517a-9178-43a0-9093-9f822dc07739",
+          "member": "string",
+          "name": "Reference",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "ModelChargingItem": {
+      "document": "Billing entry",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Price dimension flag. Values: Input, Output, Cache, Thinking, BatchInput, BatchOutput, BatchCache, ImageInput, ImageOutput, Search.</p>",
+          "example": "Input",
+          "member": "string",
+          "name": "PriceName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "",
+          "example": "输入",
+          "member": "string",
+          "name": "DisplayName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Price value.</p>",
+          "example": "1",
+          "member": "string",
+          "name": "Price",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Price unit. The backend directly provides text in the current language (for example, CNY/million tokens, CNY/image, points/time).</p>",
+          "example": "元/百万tokens",
+          "member": "string",
+          "name": "PriceUnit",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Peak price. Being empty indicates no peak pricing</p>",
+          "example": "1",
+          "member": "string",
+          "name": "PeakPrice",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Specifications description. For example, vision/speech models have values (such as with reference video 540P, image-to-video first frame 720P, action control 1080P, audio - unspecified timbre). Other models are empty.</p>",
+          "example": "有参考视频 540P",
+          "member": "string",
+          "name": "Specification",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Token amount description. For example, vision/speech models have a value (such as 62,500 Tokens for the first second, and 15,625 Tokens per second subsequently), while other models are empty.</p>",
+          "example": "第1秒 62,500 Tokens，后续每秒 15,625 Tokens",
+          "member": "string",
+          "name": "Usage",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Reference/estimated charge description. For example, vision/speech models have values (such as 0.625 CNY for the first second, 0.15625 CNY for each subsequent second). Other models are empty.</p>",
+          "example": "第1秒 0.625 元，后续每秒 0.15625 元",
+          "member": "string",
+          "name": "ReferencePrice",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "ModelEndpointView": {
+      "document": "Overview information of model access points",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Inference service ID. The default gateway creation ID is identical to the model ID; console custom inference services start with ep-.</p>",
+          "example": "ep-abcd123",
+          "member": "string",
+          "name": "EndpointId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Inference service name. It is the same as ModelId when inactive.</p>",
+          "example": "测试推理服务",
+          "member": "string",
+          "name": "EndpointName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Model ID.</p>",
+          "example": "deepseek-v4-pro",
+          "member": "string",
+          "name": "ModelId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Model id alias list</p>",
+          "example": "[\"deepseek\"]",
+          "member": "string",
+          "name": "ExtraModelIds",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Model name.</p>",
+          "example": "deepseek-v4-pro",
+          "member": "string",
+          "name": "ModelName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Status. Valid values: ACTIVE (running), INACTIVE (stopped).</p>",
+          "example": "ACTIVE",
+          "member": "string",
+          "name": "Status",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Model status</p><p>Enumeration values:</p><ul><li>online: online</li><li>pre-offline: pre-offline</li><li>discontinued: stop new purchases</li><li>maintenance: maintaining</li><li>offline: offline</li></ul>",
+          "example": "online",
+          "member": "string",
+          "name": "ModelStatus",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Model billing unit (model dimension attribute, different from billing mode ChargeType). Values: TOKEN, COUNT, CREDIT, PICTURE. Empty when inactive.</p>",
+          "example": "TOKEN",
+          "member": "string",
+          "name": "ModelChargeUnit",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Service type. Fixed as TEXT_GENERATION (text generation).</p>",
+          "example": "TEXT_GENERATION",
+          "member": "string",
+          "name": "ServiceType",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Billing mode. Parameter Value: FREE (FREE trial), TOKEN (billing by TOKEN). Empty when inactive.</p>",
+          "example": "FREE",
+          "member": "string",
+          "name": "ChargeType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether postpaid mode is enabled. true means enabled, and false means not enabled. false when inactive.</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "PaymentEnabled",
+          "output_required": true,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Billing detailed information, JSON format string, including free quota amount and other information. Empty when inactive.</p>",
+          "example": "{\"FreeQuota\":{\"TotalQuota\":1000000,\"UsedQuota\":27,\"UsagePercent\":0,\"ExpireTime\":\"2026-08-12T11:03:44Z\"}}",
+          "member": "string",
+          "name": "ChargeDetail",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Stop reason. Returned when the status is INACTIVE. Values: FREE_QUOTA_EXHAUSTED (free quota exhausted), NO_FREE_PACKAGE (no available free package), INSUFFICIENT_BALANCE (insufficient balance), BILLING_ISOLATED (account arrears isolation), INTERNAL_ERROR (internal error).</p>",
+          "example": "FREE_QUOTA_EXHAUSTED",
+          "member": "string",
+          "name": "StopReason",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>rpm limit of the inference service. If not set, it is shown based on the model-dimensional rpm limit.</p>",
+          "example": "60",
+          "member": "int64",
+          "name": "RPM",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>tpm limit of the inference service. If not set, it is shown based on the model dimension tpm limit.</p>",
+          "example": "1000000",
+          "member": "int64",
+          "name": "TPM",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Model icon.</p>",
+          "example": "无",
+          "member": "ModelImage",
+          "name": "ModelImage",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Model decommissioning time. When Status=pre-offline, the model decommissioning time will be configured.</p>",
+          "example": "2026-05-02T00:00:00Z",
+          "member": "datetime_iso",
+          "name": "OfflineAt",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Cessation of purchase time</p>",
+          "example": "2026-05-02T00:00:00Z",
+          "member": "datetime_iso",
+          "name": "DiscontinuedAt",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to participate in nighttime discounts. true means the access point participates in nighttime period discount pricing, and false means it does not.</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "NightDiscountEnabled",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "ModelFreeTrialInfo": {
+      "document": "Model experience package information",
+      "members": [
+        {
+          "disabled": false,
+          "document": "Recommended sequence. A smaller value indicates a higher position. If empty, the default model weight is used.",
+          "example": "1",
+          "member": "int64",
+          "name": "RecommendWeight",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Experience package capacity.",
+          "example": "1000000",
+          "member": "int64",
+          "name": "CapacitySize",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Capacity unit. Value: token.",
+          "example": "token",
+          "member": "string",
+          "name": "Unit",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Validity period in days (for example, 90 days). Being empty indicates no deadline.",
+          "example": "90",
+          "member": "int64",
+          "name": "ValidityDays",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "ModelImage": {
+      "document": "Model icon information",
+      "members": [
+        {
+          "disabled": false,
+          "document": "Icon URL.",
+          "example": "https://qcloudimg.tencent-cloud.cn/raw/672552a315809509bda19ecb65230671.png",
+          "member": "string",
+          "name": "Url",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "ModelSiteRegion": {
+      "document": "Site and regional information of the online model",
+      "members": [
+        {
+          "disabled": false,
+          "document": "Site identifier. Values: domestic (domestic site), international (international site).",
+          "example": "domestic",
+          "member": "string",
+          "name": "Site",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "List of available regions under this site, following Tencent Cloud standard region codes (for example, ap-guangzhou, ap-beijing, ap-singapore, na-siliconvalley). An empty array means no available regions for this site.",
+          "example": "[\"ap-guangzhou\"]",
+          "member": "string",
+          "name": "Regions",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "ModelSpec": {
+      "document": "Model specification information",
+      "members": [
+        {
+          "disabled": false,
+          "document": "Tokens processed Per Minute.",
+          "example": "1000k",
+          "member": "string",
+          "name": "TPM",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Queries Per Minute.",
+          "example": "60",
+          "member": "string",
+          "name": "QPM",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Maximum input Token length.",
+          "example": "192k",
+          "member": "string",
+          "name": "MaxInputToken",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Maximum output Token length.",
+          "example": "128k",
+          "member": "string",
+          "name": "MaxOutputToken",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Context window length.",
+          "example": "256k",
+          "member": "string",
+          "name": "ContextLength",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Number of concurrencies.",
+          "example": "10",
+          "member": "string",
+          "name": "Concurrency",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Input requirement description.",
+          "example": "图片分辨率不超过4k (4096*2160)，视频分辨率不超过2k (2048*1080)",
+          "member": "string",
+          "name": "InputDescription",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "ModifyApiKeyBindingsRequest": {
+      "document": "ModifyApiKeyBindings request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "API Key ID.",
+          "example": "ak-xxx",
+          "member": "string",
+          "name": "ApiKeyId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "Platform type. Value: maas.",
+          "example": "maas",
+          "member": "string",
+          "name": "Platform",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "Binding type. Valid values: all (all models and access points), model_all_endpoint_custom (all models + custom access points), model_custom_endpoint_all (custom models + all access points), model_custom_endpoint_custom (custom models + custom access points).",
+          "example": "model_custom_endpoint_custom： 自定义模型+自定义接入点",
+          "member": "string",
+          "name": "BindType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "List of models or service bindings of the API key after modification",
+          "example": "无",
+          "member": "BindingItem",
+          "name": "Bindings",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyApiKeyBindingsResponse": {
+      "document": "ModifyApiKeyBindings response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "ModifyApiKeyInfoRequest": {
       "document": "ModifyApiKeyInfo request structure.",
-      "members": [],
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>API Key ID.</p>",
+          "example": "ak-20260624-39f1918de39ec5a7abc48f7a99c4e1a3",
+          "member": "string",
+          "name": "ApiKeyId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Platform type. Value: maas.</p>",
+          "example": "maas",
+          "member": "string",
+          "name": "Platform",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>API key name. Maximum 128 characters. Not passing it means no modification.</p>",
+          "example": "apikey-new-name",
+          "member": "string",
+          "name": "ApiKeyName",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Remarks.</p>",
+          "example": "remark",
+          "member": "string",
+          "name": "Remark",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>IP allowlist. Supports IPv4 (for example, 1.2.3.4) and CIDR (for example, 10.0.0.0/24) formats. IPv6 is not currently supported. Up to 50 entries, duplicates not supported. Pass an empty array to clear the allowlist (no IP limit). If not passed, no modification is made.</p>",
+          "example": "[\"1.2.3.4\"]",
+          "member": "string",
+          "name": "IpWhitelist",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>[To modify the quota, the QuotaDesired parameter is recommended] Desired state of Token quota. Optional. If not passed, no modification is made. Passing an empty array means clearing. It is mutually exclusive with the Quotas (Token quota configuration) field and cannot be passed at the same time.</p>",
+          "example": "无",
+          "member": "QuotasDesired",
+          "name": "QuotasDesired",
+          "required": false,
+          "type": "list"
+        }
+      ],
       "type": "object"
     },
     "ModifyApiKeyInfoResponse": {
@@ -2262,7 +4157,35 @@
     },
     "ModifyApiKeyStatusRequest": {
       "document": "ModifyApiKeyStatus request structure.",
-      "members": [],
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>API Key ID.</p>",
+          "example": "ak-20260710-d41f81de4bb89ae10384b856c5692519",
+          "member": "string",
+          "name": "ApiKeyId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Platform type. Value: maas.</p>",
+          "example": "maas",
+          "member": "string",
+          "name": "Platform",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Status. Valid values: enable, disable.</p>",
+          "example": "enable",
+          "member": "string",
+          "name": "Status",
+          "required": true,
+          "type": "string"
+        }
+      ],
       "type": "object"
     },
     "ModifyApiKeyStatusResponse": {
@@ -2282,7 +4205,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Termbase ID. Obtain through the API DescribeGlossaries.",
+          "document": "Termbase ID. You can obtain it through the DescribeGlossaries API.",
           "example": "glossary-a1b2c3d4",
           "member": "string",
           "name": "GlossaryId",
@@ -2291,7 +4214,7 @@
         },
         {
           "disabled": false,
-          "document": "Terminology entry list. At a time 200.",
+          "document": "Terminology entry list. Up to 200 at a time.",
           "example": "无",
           "member": "ModifyGlossaryEntryInput",
           "name": "Entries",
@@ -2306,7 +4229,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Terminology entry list after modification.",
+          "document": "List of terminology entries after modification.",
           "example": "无",
           "member": "GlossaryEntryItem",
           "name": "Entries",
@@ -2324,11 +4247,11 @@
       "type": "object"
     },
     "ModifyGlossaryEntryInput": {
-      "document": "Modify terminology entry",
+      "document": "Modify a terminology entry",
       "members": [
         {
           "disabled": false,
-          "document": "Terminology entry ID. Obtain through the API DescribeGlossaryEntries.",
+          "document": "Term entry ID. You can obtain it through the DescribeGlossaryEntries API.",
           "example": "3a82012132f4da00ab3cf623b43a6aa1",
           "member": "string",
           "name": "EntryId",
@@ -2337,7 +4260,7 @@
         },
         {
           "disabled": false,
-          "document": "Source language terminology. Maximum 1000 characters. If not passed, remain unchanged.",
+          "document": "Terminology of the source language. Maximum length: 1000 characters. If not specified, it remains unchanged.",
           "example": "云服务器",
           "member": "string",
           "name": "SourceTerm",
@@ -2346,7 +4269,7 @@
         },
         {
           "disabled": false,
-          "document": "Target language terminology. Maximum 1000 characters. Remain unchanged if not passed.",
+          "document": "Terminology of the target language. Maximum length: 1000 characters. If not passed, it remains unchanged.",
           "example": "cloud server",
           "member": "string",
           "name": "TargetTerm",
@@ -2361,7 +4284,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "API Key ID.",
+          "document": "<p>API Key ID.</p>",
           "example": "ak-tp-20260401-a1b2c3d4",
           "member": "string",
           "name": "ApiKeyId",
@@ -2370,7 +4293,7 @@
         },
         {
           "disabled": false,
-          "document": "Available model list. If this parameter is not specified, no modification is made.\n\n- If the package type is enterprise professional:\n1) Input \"all\": use all models supported by the package\n2) Import Model ID: specify a specific model. \"all\" and a specific Model ID cannot be specified at the same time.\n\n-If the package type is enterprise lightweight edition, do not pass in this parameter.",
+          "document": "<p>List of available models. If not provided, no modification is made.</p><ul><li><p>If the package type is the enterprise edition professional package:<br>1) Pass in \"all\": use all models supported by the package.<br>2) Pass in a Model ID: specify a specific model. \"all\" and specific Model IDs cannot be specified at the same time.</p></li><li><p>If the package type is the enterprise edition lite package, this parameter is not allowed.</p></li></ul>",
           "example": "[\"glm-5\",\"kimi-k2.5\"]",
           "member": "string",
           "name": "AllowedModels",
@@ -2379,7 +4302,7 @@
         },
         {
           "disabled": false,
-          "document": "Dedicated limit. If this parameter is not specified, no modification will be made. Unit:\n\n-Package type: professional. Measurement unit: point.\n- Package type is lite package, and the measurement unit is token.",
+          "document": "<p>Exclusive limit. If not passed, no modification will be made. Measurement units:</p><ul><li>If the package type is professional, the measurement unit is point;</li><li>If the package type is enterprise-auto, the measurement unit is token.</li></ul>",
           "example": "500000",
           "member": "int64",
           "name": "ExclusiveQuota",
@@ -2388,7 +4311,7 @@
         },
         {
           "disabled": false,
-          "document": "Total credit limit. -1 means unlimited. It must be -1 or greater than or equal to the current ExclusiveQuota of the API Key. If not passed, no modification is made. Measurement units are as follows:\n-Package type: professional. Measurement unit: point.\n- Package type is lite package, and the measurement unit is token.",
+          "document": "<p>Total credit limit. -1 means unlimited. It must be -1 or greater than or equal to the current ExclusiveQuota of the API Key. If not passed, no modification is made. Measurement units are as follows:</p><ul><li>If the package type is professional, the measurement unit is point;</li><li>If the package type is enterprise-auto, the measurement unit is token.</li></ul>",
           "example": "-1",
           "member": "int64",
           "name": "TotalQuota",
@@ -2397,7 +4320,7 @@
         },
         {
           "disabled": false,
-          "document": "Whether to enable the API Key. Values: enable (enable), disable (disable). If not passed, no modification is made.",
+          "document": "<p>Whether to enable the API Key. Values: enable (enable), disable (disable). If not passed, no modification is made.</p>",
           "example": "enable",
           "member": "string",
           "name": "UseStatus",
@@ -2406,12 +4329,21 @@
         },
         {
           "disabled": false,
-          "document": "TPM (Tokens Per Minute) limit. If not passed, no modification will be made. Must be >= 0 and <= the package TPM.",
+          "document": "<p>TPM (Tokens Per Minute) limit. If not passed, no modification will be made. Must be >= 0 and <= the package TPM.</p>",
           "example": "4400",
           "member": "int64",
           "name": "TPM",
           "required": false,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>IP allowlist. If not passed, no modification is made. An empty array means clearing (no IP restriction). A non-empty array means overwriting. IPv4 single addresses (for example, 1.2.3.4) and IPv4 CIDR (for example, 10.0.0.0/24) formats are supported, with up to 50 entries. The name must be unique. IPv6 and IP ranges are not supported.</p>",
+          "example": "[\"1.2.3.4\",\"10.0.0.0/24\"]",
+          "member": "string",
+          "name": "IpWhitelist",
+          "required": false,
+          "type": "list"
         }
       ],
       "type": "object"
@@ -2475,6 +4407,39 @@
       ],
       "type": "object"
     },
+    "QuotaCreateItem": {
+      "document": "Token quota configuration item (used when creating an API key)",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Quota cycle. Value: d (by day), m (by month), lifetime (total quota, no reset).</p>",
+          "example": "m",
+          "member": "string",
+          "name": "CycleUnit",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Dimensional current quota total amount (number of tokens) cannot be greater than 10 trillion. Use a string to avoid precision loss for large numbers.</p>",
+          "example": "1000",
+          "member": "string",
+          "name": "CycleCredits",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Monthly quota start date. Selectable when CycleUnit is m. Value range: 1-31. Default: 1. For shorter months (for example, February), the downstream automatically uses the last day of the month.</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "MonthStartDay",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "usage": "in"
+    },
     "QuotaInfo": {
       "document": "Token quota information",
       "members": [
@@ -2490,7 +4455,7 @@
         },
         {
           "disabled": false,
-          "document": "Package status. Value: 1 (normal), 3 (exhausted), 4 (terminated).",
+          "document": "Quota package status. Value: 1 (normal), 3 (exhausted), 4 (terminated).",
           "example": "1",
           "member": "int64",
           "name": "Status",
@@ -2500,7 +4465,7 @@
         },
         {
           "disabled": false,
-          "document": "Quota period. Value: d (by day), m (monthly), lifetime (total quota, no reset).",
+          "document": "Quota cycle. Value: d (by day), m (by month), lifetime (total quota, no reset).",
           "example": "d",
           "member": "string",
           "name": "CycleUnit",
@@ -2510,7 +4475,7 @@
         },
         {
           "disabled": false,
-          "document": "Dimensional quota total amount (number of tokens). Use string to avoid precision loss.",
+          "document": "Dimensional quota for the current period (total number of tokens). Use a string to avoid precision loss for large numbers.",
           "example": "1000",
           "member": "string",
           "name": "CycleCredits",
@@ -2520,7 +4485,7 @@
         },
         {
           "disabled": false,
-          "document": "Dimensional used amount (number of tokens). Use string literal to avoid precision loss.",
+          "document": "Used amount in the current period for the dimension (number of tokens). Use a string to avoid precision loss for large numbers.",
           "example": "0",
           "member": "string",
           "name": "CycleUsed",
@@ -2551,12 +4516,51 @@
       ],
       "usage": "out"
     },
+    "QuotasDesired": {
+      "document": "Expected Token quota status",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Quota cycle, required. Value: d (by day), m (by month), lifetime (total quota).</p>",
+          "example": "m",
+          "member": "string",
+          "name": "CycleUnit",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Single period limit (number of tokens), required, cannot be greater than 10 trillion. Use a string to avoid precision loss for large numbers. If the same dimension is different from the current one, it is deemed as an upgrade/downgrade.</p>",
+          "example": "1000",
+          "member": "string",
+          "name": "CycleCredits",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Monthly quota start date. Selectable when CycleUnit=m, 1-31, default 1. For shorter months (for example, February), the downstream automatically uses the last day of the month. If a monthly quota package already exists, updating the monthly start date is deemed as a period window switch. The old package will be deleted and a new package added, and the cumulative quota will reset</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "MonthStartDay",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "RenewTokenPlanTeamOrderRequest": {
       "document": "RenewTokenPlanTeamOrder request structure.",
       "members": [
         {
           "disabled": false,
-          "document": "Package ID, which can be obtained through the DescribeTokenPlanList API.",
+          "document": "Package ID. You can obtain it through the DescribeTokenPlanList API.",
           "example": "tp-ent-abcdefgh",
           "member": "string",
           "name": "TeamId",
@@ -2620,7 +4624,7 @@
         },
         {
           "disabled": false,
-          "document": "Filter value list. Supports up to 10.",
+          "document": "Filter value list. A maximum of 10 supported.",
           "example": "[\"model\"]",
           "member": "string",
           "name": "Values",
@@ -2644,7 +4648,7 @@
         },
         {
           "disabled": false,
-          "document": "Sorting order. Value: ASC (ascending), DESC (descending).",
+          "document": "Sorting order. Value: `ASC` (ascending) or `DESC` (descending).",
           "example": "DESC",
           "member": "string",
           "name": "Order",
@@ -2659,7 +4663,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Dedicated limit. Units are as follows:\n-Package type: professional. Measurement unit: point.\n- Package type is lite package, and the measurement unit is token.",
+          "document": "<p>Exclusive limit. Measurement units are as follows:</p><ul><li>If the package type is professional, the measurement unit is point;</li><li>If the package type is enterprise-auto, the measurement unit is token.</li></ul>",
           "example": "500000",
           "member": "string",
           "name": "ExclusiveQuota",
@@ -2669,7 +4673,7 @@
         },
         {
           "disabled": false,
-          "document": "Used amount of the dedicated limit. The measurement units are as follows:\n-Package type: professional. Measurement unit: point.\n- Package type is lite package, and the measurement unit is token.",
+          "document": "<p>Used amount of the dedicated limit. The measurement units are as follows:</p><ul><li>If the package type is professional, the measurement unit is point;</li><li>If the package type is lite, the measurement unit is token.</li></ul>",
           "example": "100000",
           "member": "string",
           "name": "ExclusiveUsed",
@@ -2679,7 +4683,7 @@
         },
         {
           "disabled": false,
-          "document": "Remaining exclusive quota. Units are as follows:\n-Package type: professional. Measurement unit: point.\n-Package type: lite package. Measurement unit: token.",
+          "document": "<p>Remaining exclusive quota. Units are as follows:</p><ul><li>For the Professional package type, the unit is points;</li><li>For the Light package type, the unit is tokens.</li></ul>",
           "example": "400000",
           "member": "string",
           "name": "ExclusiveRemain",
@@ -2689,7 +4693,7 @@
         },
         {
           "disabled": false,
-          "document": "Shared credit limit. -1 means unlimited. Measurement units are as follows:\n-Package type is professional package, measurement unit value is point;\n-Package type: lite package. Measurement unit: token.",
+          "document": "<p>Shared quota limit. -1 means unlimited. Measurement units are as follows:</p><ul><li>If the package type is professional, the measurement unit is point;</li><li>If the package type is enterprise-auto, the measurement unit is token.</li></ul>",
           "example": "-1",
           "member": "string",
           "name": "SharedQuota",
@@ -2699,7 +4703,7 @@
         },
         {
           "disabled": false,
-          "document": "Used amount of the shared quota. Measurement units are as follows:\n-Package type is professional package, measurement unit value is point;\n-Package type: lite package. Measurement unit: token.",
+          "document": "<p>Used amount of the shared quota. The measurement units are as follows:</p><ul><li>If the package type is professional, the measurement unit is point;</li><li>If the package type is lite, the measurement unit is token.</li></ul>",
           "example": "50000",
           "member": "string",
           "name": "SharedUsed",
@@ -2709,7 +4713,7 @@
         },
         {
           "disabled": false,
-          "document": "Remaining shared quota. Units are described as follows:\n-Package type is professional package, measurement unit value is point;\n-Package type: lite package. Measurement unit: token.",
+          "document": "<p>Remaining shared quota. Units are as follows:</p><ul><li>For the Professional package type, the unit is points;</li><li>For the Light package type, the unit is tokens.</li></ul>",
           "example": "-1",
           "member": "string",
           "name": "SharedRemain",
@@ -2719,7 +4723,17 @@
         },
         {
           "disabled": false,
-          "document": "API Key package status. Valid values: 0 (normal), 1 (exhausted).",
+          "document": "<p>Total used capacity in the current cycle: exclusive_used + shared_used + overflow_used</p>",
+          "example": "50000",
+          "member": "string",
+          "name": "TotalUsed",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>API Key quota package status. Value: 0 (normal), 1 (exhausted).</p>",
           "example": "0",
           "member": "int64",
           "name": "Status",
@@ -3243,7 +5257,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Total quota. The unit is determined by the package type: credits for the Enterprise Professional package and tokens for the Enterprise auto package.",
+          "document": "Total quota. The unit varies by package type: credits (Enterprise Edition Professional), tokens (Enterprise Edition auto).",
           "example": "1000000",
           "member": "string",
           "name": "TotalQuota",
@@ -3343,7 +5357,7 @@
         },
         {
           "disabled": false,
-          "document": "Current period limit. The unit varies by package type: credits (Enterprise Edition Professional), tokens (Enterprise Edition auto).",
+          "document": "Current quota. The unit is determined by the package type: credits for the Enterprise Professional package and tokens for the Enterprise auto package.",
           "example": "1000000",
           "member": "string",
           "name": "CycleQuota",
@@ -3553,7 +5567,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>Amount of total tokens used within a time period in JSON string form, for example, <code>&quot;[12,null,15]&quot;</code>.</p>",
+          "document": "<p>[tokens / apikey_usage family] Total token amount within a time period in JSON string form, for example <code>&quot;[12,null,15]&quot;</code>.</p>",
           "example": "[12,null,15]",
           "member": "string",
           "name": "TotalToken",
@@ -3563,7 +5577,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Amount of input tokens used within a time period in JSON string form, for example, <code>&quot;[7,null,9]&quot;</code>.</p>",
+          "document": "<p>[tokens / apikey_usage family] Token input amount within a time period in JSON string form, for example <code>&quot;[7,null,9]&quot;</code>.</p>",
           "example": "[7,null,9]",
           "member": "string",
           "name": "InputTotalToken",
@@ -3573,7 +5587,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Amount of output tokens used within a time period in JSON string form, for example, <code>&quot;[5,null,6]&quot;</code>.</p>",
+          "document": "<p>[tokens / apikey_usage family] Output token amount within a time period in JSON string form, for example <code>&quot;[5,null,6]&quot;</code>.</p>",
           "example": "[5,null,6]",
           "member": "string",
           "name": "OutputTotalToken",
@@ -3583,7 +5597,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Read cache token count usage of the tokens family in JSON string form within a time period, for example, <code>&quot;[5,null,6]&quot;</code>.</p>",
+          "document": "<p>[tokens / apikey_usage family] Read cache token amount within a time period in JSON string form, for example <code>&quot;[5,null,6]&quot;</code>.</p>",
           "example": "[5,null,6]",
           "member": "string",
           "name": "CacheTotalToken",
@@ -3610,16 +5624,36 @@
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>[apikey_usage family] Request count within a time period in JSON string form, for example <code>&quot;[12,null,15]&quot;</code>.</p>",
+          "example": "[5,null,6]",
+          "member": "string",
+          "name": "RequestCount",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>[apikey_usage family] Failed requests within a time period in JSON string form, for example &quot;[12,null,15]&quot;.</p>",
+          "example": "[5,null,6]",
+          "member": "string",
+          "name": "RequestFailCount",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
     },
     "UsageStats": {
-      "document": "Statistical aggregate values within a time period (indexed by metric key). Declares that both the tokens and search field families are in this schema, with values obtained based on the actual MetricKeys returned. See the top-level `MetricKeys` field in the response.",
+      "document": "Statistics aggregated value within a time period. The actual return value is based on `MetricKeys`. See the top-level `MetricKeys` field in the response.",
       "members": [
         {
           "disabled": false,
-          "document": "<p>Total tokens accumulated within a time period.</p>",
+          "document": "<p>[tokens / apikey_usage family] Total tokens within a time period.</p>",
           "example": "1834000",
           "member": "int64",
           "name": "TotalToken",
@@ -3629,7 +5663,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>[tokens family] Total input tokens within a time period.</p>",
+          "document": "<p>[tokens / apikey_usage family] Total input tokens within a time period.</p>",
           "example": "1100000",
           "member": "int64",
           "name": "InputTotalToken",
@@ -3639,7 +5673,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>[tokens family] Total output tokens within a time period.</p>",
+          "document": "<p>[tokens / apikey_usage family] Total output tokens within a time period.</p>",
           "example": "734000",
           "member": "int64",
           "name": "OutputTotalToken",
@@ -3649,7 +5683,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>[token family] Cumulative number of tokens read from the cache within a time period (cache hit part)</p>",
+          "document": "<p>[tokens / apikey_usage family] Cumulative read cache tokens within a time period (cache hit part). Note: CacheTotalToken is a subset of InputTotalToken (included).</p>",
           "example": "120000",
           "member": "int64",
           "name": "CacheTotalToken",
@@ -3659,7 +5693,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Total online search requests in the [search group]</p>",
+          "document": "<p>Cumulative online search requests within a time period [search family]</p>",
           "example": "100",
           "member": "int64",
           "name": "SearchRequestCount",
@@ -3669,10 +5703,30 @@
         },
         {
           "disabled": false,
-          "document": "<p>[search family] Total search engine calls</p>",
+          "document": "<p>Cumulative search engine call count within a time period</p>",
           "example": "100",
           "member": "int64",
           "name": "SearchCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Cumulative request count within a time period [apikey_usage family]</p>",
+          "example": "100",
+          "member": "int64",
+          "name": "RequestCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Cumulative failed requests within a time period [apikey_usage family]</p>",
+          "example": "10",
+          "member": "int64",
+          "name": "RequestFailCount",
           "output_required": false,
           "type": "int",
           "value_allowed_null": false
