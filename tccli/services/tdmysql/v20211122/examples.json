@@ -448,6 +448,20 @@
         "title": "Modify the maintenance time window"
       }
     ],
+    "ModifyPasswordComplexity": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tdmysql.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyPasswordComplexity\n<Common request parameters>\n\n{\n    \"InstanceId\": \"tdsql3-lxnnxf7nmhrx\",\n    \"Enable\": false\n}",
+        "output": "{\n    \"Response\": {\n        \"FlowId\": 80038,\n        \"RequestId\": \"8791ae28-b459-4649-83db-9f1c954eca5d\"\n    }\n}",
+        "title": "Disabling Password Complexity"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tdmysql.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyPasswordComplexity\n<Common request parameters>\n\n{\n    \"InstanceId\": \"tdsql3-lxnnxf7nmhrx\",\n    \"Enable\": true,\n    \"MixedCaseCount\": 2,\n    \"NumberCount\": 2,\n    \"SpecialCharCount\": 2,\n    \"Length\": 20\n}",
+        "output": "{\n    \"Response\": {\n        \"FlowId\": 80039,\n        \"RequestId\": \"1b6f5c82-58dc-4bee-97f3-b62d4a0d724d\"\n    }\n}",
+        "title": "Enabling Password Complexity"
+      }
+    ],
     "ModifyUserPrivileges": [
       {
         "document": " ",

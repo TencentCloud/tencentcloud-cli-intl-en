@@ -3701,7 +3701,7 @@
         },
         {
           "disabled": false,
-          "document": "Comparison result of the passed-in face image and the portrait photo recognized by NFC. \n\n0: Same person (similarity equal to or greater than 70 points) \n1: Not the same person (similarity less than 70 points) \n2: Comparison failed (the input image quality is too low) \n3: Comparison failed (the input image contains no human face, an incomplete face, or multiple faces) \n4: Comparison failed (input image too large or too small) \n5: Comparison failed (NFC cannot read the portrait photo) \n6: Comparison failed (no input image data) \n7: Comparison failed (other reason)",
+          "document": "Comparison result of the passed-in face image and the portrait photo recognized by NFC. \n\n0: Same person (similarity equal to or greater than 70 points) \n1: Not the same person (similarity less than 70 points) \n6: Comparison failed (no input image data) \n7: Comparison failed (other reason)",
           "example": "0",
           "member": "string",
           "name": "PictureCompareResult",
