@@ -60,3 +60,58 @@ Compliance Notice
 =================
 
 Please prioritize using the ​default domain names configured in the SDK for each product. If using other domains, note that ​overseas domains may pose ​data compliance risks.
+
+SSO Login and Shared Session Cache
+==================================
+
+TCCLI supports obtaining temporary access credentials via Tencent Cloud Organization SSO.
+
+1. Basic usage (default mode; each profile signs in independently):
+
+.. code-block:: sh
+
+    # Configure the SSO authentication URL
+    tccli sso configure --url https://your-sso-domain.com [--profile my-profile]
+
+    # Sign in to obtain temporary credentials (optional: --uin, --rolename, --duration)
+    tccli sso login [--profile my-profile] [--uin <UIN>] [--rolename <RoleName>] [--duration 7200]
+
+    # Log out and delete the temporary credentials for the current profile
+    tccli sso logout [--profile my-profile]
+
+2. Enable shared SSO session cache mode (avoid repeated browser sign-in across profiles/accounts):
+
+Disabled by default. Set the environment variable ``TCCLI_SSO_SESSION_CACHE`` to ``1``, ``true``, ``yes``, or ``on`` (case-insensitive) to enable it:
+
+.. code-block:: sh
+
+    # Linux / macOS
+    export TCCLI_SSO_SESSION_CACHE=1
+
+    # Windows (CMD)
+    set TCCLI_SSO_SESSION_CACHE=1
+
+Behavior when enabled:
+
+- **Share one sign-in across profiles**: After the first browser sign-in for a given ``authUrl``, subsequent ``tccli sso login`` commands for other profiles or different ``--uin``/``--rolename`` values automatically reuse the cached session while it remains valid, without opening the browser again.
+- **Automatic stale-cache cleanup**: If the cached session expires early on the server, the stale cache is cleared automatically upon error so running ``tccli sso login`` again initiates a fresh browser sign-in.
+- **Logout behavior**: Running ``tccli sso logout`` removes the current profile's credential file and clears the shared session cache for its ``authUrl``. Existing temporary credentials of other profiles remain usable until they expire, after which they will no longer auto-refresh.
+
+Multi-profile example:
+
+.. code-block:: sh
+
+    # Enable shared session cache
+    export TCCLI_SSO_SESSION_CACHE=1
+
+    # Initialize base settings and SSO URL for two profiles
+    tccli configure set region ap-guangzhou output json --profile p1
+    tccli configure set region ap-guangzhou output json --profile p2
+    tccli sso configure --url https://your-sso-domain.com --profile p1
+    tccli sso configure --url https://your-sso-domain.com --profile p2
+
+    # First sign-in for p1 (opens browser once and populates the shared session cache)
+    tccli sso login --profile p1 --uin <UIN_1> --rolename <Role_1>
+
+    # Sign in for p2 (reuses the shared session cache and issues temporary credentials directly)
+    tccli sso login --profile p2 --uin <UIN_2> --rolename <Role_2>
