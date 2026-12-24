@@ -10667,6 +10667,28 @@
           "required": true,
           "type": "int",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Start time</p><p>Measurement unit: unix second-level timestamp</p><p>Required when DataScope=2</p>",
+          "example": "1796745600",
+          "member": "uint64",
+          "name": "StartTime",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>End time. If not specified, continuous delivery applies.</p><p>Unit: unix second-level timestamp</p>",
+          "example": "2",
+          "member": "uint64",
+          "name": "EndTime",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"

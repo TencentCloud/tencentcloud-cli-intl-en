@@ -1,0 +1,1069 @@
+{
+  "actions": {
+    "AddCloudNativeAPIGatewayConsumerGroupAuth": [
+      {
+        "document": "This example shows you how to authorize a consumer group to access model APIs.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: AddCloudNativeAPIGatewayConsumerGroupAuth\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-1b59c523\",\n    \"ResourceType\": \"ModelAPI\",\n    \"ResourceId\": \"e3aa4fe271c24bb4aa7cca41db5a4e75\",\n    \"ConsumerGroupIds\": [\n        \"cg-d4fbcc88676d50\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"45b34a9a-57f7-4c8d-8fb2-150256f637f1\"\n    }\n}",
+        "title": "Authorizing a Consumer Group to Access a Model API"
+      }
+    ],
+    "AddCloudNativeAPIGatewayConsumerInGroup": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: AddCloudNativeAPIGatewayConsumerInGroup\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-4e588095\",\n    \"ConsumerGroupId\": \"cg-9a130aba0f747c\",\n    \"ConsumerIds\": [\n        \"c31f5dd7-eab5-4e77-ac18-31add3c94a9d\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"828b6c28-24d2-4988-97d7-e12e4fa8acef\",\n        \"Result\": true\n    }\n}",
+        "title": "Adding a Consumer to a Group"
+      }
+    ],
+    "ApplyCloudNativeAPIGatewayLLMCache": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ApplyCloudNativeAPIGatewayLLMCache\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-4eeb0d55\",\n    \"ResourceType\": \"ModelAPI\",\n    \"ResourceId\": \"4896c4fa22b242a4b1ae3839f2698496\",\n    \"Enable\": true,\n    \"ExactCache\": {\n        \"Enable\": true,\n        \"TTL\": 3600,\n        \"CacheKeyStrategy\": \"LastMessage\",\n        \"MaxChainDepth\": 10,\n        \"RedisConfig\": {\n            \"Host\": \"redis.example.com\",\n            \"Port\": 6379,\n            \"Username\": \"aigw\",\n            \"Password\": \"******\"\n        }\n    },\n    \"SemanticCache\": {\n        \"Enable\": true,\n        \"SimilarityThreshold\": 0.85,\n        \"MaxTokenDistance\": 50,\n        \"TTL\": 600,\n        \"VDBConfig\": {\n            \"Host\": \"vdb.example.com\",\n            \"ApiKey\": \"Zc8PCYWzMOoQrIimUTAuQzjOvl3X7bxhy0a1lJo5\",\n            \"Database\": \"aigw\",\n            \"Account\": \"root\"\n        }\n    },\n    \"EnableCacheIsolation\": true,\n    \"CacheIsolationDimension\": \"Consumer\",\n    \"CacheOnlySuccess\": true,\n    \"CacheHeaderIndicator\": true\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"Success\": true\n        },\n        \"RequestId\": \"8ac91e40-fa93-4643-8c71-e27feab8a9d6\"\n    }\n}",
+        "title": "Applying Cache Configuration"
+      }
+    ],
+    "BindCloudNativeAPIGatewaySecretKey": [
+      {
+        "document": "This example shows you how to use consumer credentials, where only one resource ID can be passed in ResourceIds.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: BindCloudNativeAPIGatewaySecretKey\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-c7fb18e4\",\n    \"ResourceType\": \"Consumer\",\n    \"ResourceIds\": [\n        \"c31f5dd7-eab5-4e77-ac18-31add3c94a9d\"\n    ],\n    \"SecretKeyId\": \"secret-3bc27fec\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"2c3f37e8-5bc2-416b-b2e1-14c3775fd24c\",\n        \"Result\": true\n    }\n}",
+        "title": "Adding Consumer Credentials"
+      }
+    ],
+    "CheckCloudNativeAPIGatewayAIQuotaConflict": [
+      {
+        "document": "This example shows you how to check whether the submitted quota conflicts with existing quotas for the same sub-resource in terms of uniqueness when creating or editing a single quota.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CheckCloudNativeAPIGatewayAIQuotaConflict\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-01f976d0\",\n    \"ResourceType\": \"Consumer\",\n    \"ResourceId\": \"6353c1c3-296b-4572-8669-6bec7d4273b8\",\n    \"QuotaType\": \"RequestCount\",\n    \"PeriodUnit\": \"Day\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": true,\n        \"RequestId\": \"94270342-808e-428f-a8cf-6f1904f760a9\"\n    }\n}",
+        "title": "Checking Whether a Quota Has a Uniqueness Conflict"
+      }
+    ],
+    "CheckCloudNativeAPIGatewayMCPRouteMatch": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CheckCloudNativeAPIGatewayMCPRouteMatch\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-46a97dc8\",\n    \"ServerId\": \"f8d4b985-641f-4010-a202-4559af81df6d\",\n    \"Path\": \"/mcpserver\",\n    \"PathMatchType\": \"Exact\",\n    \"Methods\": [\n        \"GET\"\n    ],\n    \"HeaderMatch\": [\n        {\n            \"Key\": \"X-Tenant\",\n            \"MatchType\": \"Exact\",\n            \"Value\": \"tenant-a\"\n        }\n    ],\n    \"ExcludeRouteId\": \"791a27f9-0431-4d71-87e3-511a650cc760\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"IsConflict\": false\n        },\n        \"RequestId\": \"17bb3715-d66e-4885-b50b-385e5b55bbef\"\n    }\n}",
+        "title": "Querying Conflicts"
+      }
+    ],
+    "CheckCloudNativeAPIGatewayMCPToolVersionExist": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CheckCloudNativeAPIGatewayMCPToolVersionExist\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-46a97dc8\",\n    \"ServerId\": \"18845314-b041-4364-b091-af9ee6086c54\",\n    \"ToolId\": \"9bc61b25-7eec-4812-b81a-d39457e2980d\",\n    \"ToolVersion\": \"1387463\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": false,\n        \"RequestId\": \"08c7cd4a-4d0c-43b9-b0be-2f5ed4929e44\"\n    }\n}",
+        "title": "test"
+      }
+    ],
+    "CompareCloudNativeAPIGatewayMCPToolVersion": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CompareCloudNativeAPIGatewayMCPToolVersion\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-46a97dc8\",\n    \"ServerId\": \"18845314-b041-4364-b091-af9ee6086c54\",\n    \"ToolId\": \"9bc61b25-7eec-4812-b81a-d39457e2980d\",\n    \"BaseVersion\": \"20260527\",\n    \"TargetVersion\": \"2026052757\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"Breaking\": 0,\n            \"Compatible\": 1\n        },\n        \"RequestId\": \"94708a04-9fd3-403c-9cd3-28231e658475\"\n    }\n}",
+        "title": "test"
+      }
+    ],
+    "CreateAIGWCustomGuardrailPolicy": [
+      {
+        "document": "This example shows you how to display the request parameters and corresponding response structure supported by 1.0.7. Replace the gateway and resource ID in the example with actual values when making the call.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAIGWCustomGuardrailPolicy\nX-TC-Version: 2023-04-18\n\n{\n    \"GatewayId\": \"gateway-12345678\",\n    \"Name\": \"mcp-custom-audit\",\n    \"Description\": \"MCP Streamable HTTP input review\",\n    \"Enabled\": true,\n    \"ServiceConfig\": {\n        \"AddressMode\": \"manual\",\n        \"Endpoint\": \"https://audit.example.com/v2/audit\",\n        \"SSLVerify\": true,\n        \"QueryPassthroughEnabled\": false,\n        \"HeaderAllowList\": []\n    },\n    \"AuthConfig\": {\n        \"AuthType\": \"none\"\n    },\n    \"DecisionConfig\": {\n        \"ContractMode\": \"field_mapping\",\n        \"BlockMessageMode\": \"response\",\n        \"BlockMessage\": \"Your request may contain unsafe content and has been blocked by the security policy. Please modify it and try again.\",\n        \"RewriteEnabled\": false,\n        \"FieldMapping\": {\n            \"HitFieldPath\": \"decision\",\n            \"HitValue\": \"\\\"block\\\"\",\n            \"MessageFieldPath\": \"message\"\n        }\n    },\n    \"BehaviorConfig\": {\n        \"Direction\": \"input\",\n        \"HandleAction\": \"block\",\n        \"TimeoutMs\": 5000,\n        \"FailureMode\": \"closed\"\n    },\n    \"FilterConfig\": {\n        \"RequestStreamMode\": \"all\",\n        \"ResponseStreamMode\": \"all\",\n        \"RequestKeywords\": [],\n        \"ResponseKeywords\": [],\n        \"KeywordMatchMode\": \"any\",\n        \"KeywordCaseSensitive\": false,\n        \"SamplingEnabled\": false,\n        \"RequestSamplingRate\": 1,\n        \"ResponseSamplingRate\": 1\n    },\n    \"Scope\": {\n        \"BindType\": \"resource\",\n        \"Resources\": [\n            {\n                \"ResourceType\": \"model_api\",\n                \"ResourceId\": \"example-model-api-id\"\n            }\n        ]\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"Success\": true,\n            \"PolicyId\": \"11111111-1111-4111-8111-111111111111\",\n            \"AddedResources\": [\n                {\n                    \"ResourceType\": \"mcp_server\",\n                    \"ResourceId\": \"22222222-2222-4222-8222-222222222222\"\n                }\n            ],\n            \"FailedResources\": [],\n            \"SyncStatus\": \"synced\"\n        },\n        \"RequestId\": \"00000000-0000-4000-8000-000000000107\"\n    }\n}",
+        "title": "1.0.7 Normal Request and Successful Response"
+      },
+      {
+        "document": "This example shows you how to trigger a hit when the review engine returns {\"decision\":\"block\",\"message\":\"sample risk warning\"} and not trigger a hit when it returns {\"decision\":\"allow\"}. Fail-close and 5000 ms are both explicit example values.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAIGWCustomGuardrailPolicy\nX-TC-Version: 2023-04-18\nX-TC-Region: ap-guangzhou\n<Other common request parameters and TC3 signature>\n\n{\n    \"GatewayId\": \"gateway-12345678\",\n    \"Name\": \"mcp-custom-audit\",\n    \"Description\": \"MCP Streamable HTTP input review\",\n    \"Enabled\": true,\n    \"ServiceConfig\": {\n        \"AddressMode\": \"manual\",\n        \"Endpoint\": \"https://audit.example.com/v2/audit\",\n        \"SSLVerify\": true,\n        \"QueryPassthroughEnabled\": false,\n        \"HeaderAllowList\": []\n    },\n    \"AuthConfig\": {\n        \"AuthType\": \"none\"\n    },\n    \"DecisionConfig\": {\n        \"ContractMode\": \"field_mapping\",\n        \"BlockMessageMode\": \"response\",\n        \"BlockMessage\": \"Your request may contain unsafe content and has been blocked by the security policy. Please modify it and try again.\",\n        \"RewriteEnabled\": false,\n        \"FieldMapping\": {\n            \"HitFieldPath\": \"decision\",\n            \"HitValue\": \"\\\"block\\\"\",\n            \"MessageFieldPath\": \"message\"\n        }\n    },\n    \"BehaviorConfig\": {\n        \"Direction\": \"input\",\n        \"HandleAction\": \"block\",\n        \"TimeoutMs\": 5000,\n        \"FailureMode\": \"closed\"\n    },\n    \"FilterConfig\": {\n        \"RequestStreamMode\": \"all\",\n        \"ResponseStreamMode\": \"all\",\n        \"RequestKeywords\": [],\n        \"ResponseKeywords\": [],\n        \"KeywordMatchMode\": \"any\",\n        \"KeywordCaseSensitive\": false,\n        \"SamplingEnabled\": false,\n        \"RequestSamplingRate\": 1,\n        \"ResponseSamplingRate\": 1\n    },\n    \"Scope\": {\n        \"BindType\": \"resource\",\n        \"Resources\": [\n            {\n                \"ResourceType\": \"mcp_server\",\n                \"ResourceId\": \"22222222-2222-4222-8222-222222222222\"\n            }\n        ]\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"Success\": true,\n            \"PolicyId\": \"11111111-1111-4111-8111-111111111111\",\n            \"AddedResources\": [\n                {\n                    \"ResourceType\": \"mcp_server\",\n                    \"ResourceId\": \"22222222-2222-4222-8222-222222222222\"\n                }\n            ],\n            \"FailedResources\": [],\n            \"SyncStatus\": \"synced\"\n        },\n        \"RequestId\": \"77777777-7777-4777-8777-777777777777\"\n    }\n}",
+        "title": "Creating an MCP Input Review Policy (Custom Mapping, No Authentication)"
+      },
+      {
+        "document": "This example shows you how to review input and stream output. If the engine returns content.body during output review, the value should be the complete SSE event text, replacing the current review batch; it is not meant to treat any natural language string directly as a model response.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAIGWCustomGuardrailPolicy\nX-TC-Version: 2023-04-18\nX-TC-Region: ap-guangzhou\n<Other common request parameters and TC3 signature>\n\n{\n    \"GatewayId\": \"gateway-12345678\",\n    \"Name\": \"llm-stream-audit\",\n    \"Description\": \"Model SSE response review\",\n    \"Enabled\": true,\n    \"ServiceConfig\": {\n        \"AddressMode\": \"manual\",\n        \"Endpoint\": \"https://audit.example.com/v2/audit\",\n        \"SSLVerify\": true,\n        \"QueryPassthroughEnabled\": false,\n        \"HeaderAllowList\": []\n    },\n    \"AuthConfig\": {\n        \"AuthType\": \"none\"\n    },\n    \"DecisionConfig\": {\n        \"ContractMode\": \"field_mapping\",\n        \"BlockMessageMode\": \"response\",\n        \"BlockMessage\": \"Your request may contain unsafe content and has been blocked by the security policy. Please modify it and try again.\",\n        \"RewriteEnabled\": true,\n        \"FieldMapping\": {\n            \"HitFieldPath\": \"decision\",\n            \"HitValue\": \"\\\"block\\\"\",\n            \"MessageFieldPath\": \"message\",\n            \"RewriteFieldPath\": \"content.body\"\n        }\n    },\n    \"BehaviorConfig\": {\n        \"Direction\": \"both\",\n        \"HandleAction\": \"block\",\n        \"TimeoutMs\": 5000,\n        \"FailureMode\": \"closed\"\n    },\n    \"FilterConfig\": {\n        \"RequestStreamMode\": \"all\",\n        \"ResponseStreamMode\": \"streaming\",\n        \"RequestKeywords\": [],\n        \"ResponseKeywords\": [],\n        \"KeywordMatchMode\": \"any\",\n        \"KeywordCaseSensitive\": false,\n        \"SamplingEnabled\": false,\n        \"RequestSamplingRate\": 1,\n        \"ResponseSamplingRate\": 1\n    },\n    \"Scope\": {\n        \"BindType\": \"resource\",\n        \"Resources\": [\n            {\n                \"ResourceType\": \"model_api\",\n                \"ResourceId\": \"66666666666646668666666666666666\"\n            }\n        ]\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"Success\": true,\n            \"PolicyId\": \"11111111-1111-4111-8111-111111111111\",\n            \"AddedResources\": [\n                {\n                    \"ResourceType\": \"model_api\",\n                    \"ResourceId\": \"66666666666646668666666666666666\"\n                }\n            ],\n            \"FailedResources\": [],\n            \"SyncStatus\": \"synced\"\n        },\n        \"RequestId\": \"77777777-7777-4777-8777-777777777777\"\n    }\n}",
+        "title": "Creating a Model Streaming Output Review Policy"
+      },
+      {
+        "document": "This example shows you how to configure the service path as the review API path. When the engine responds normally with content.body, the output direction prioritizes replacement; the input direction only determines whether to block based on hit rules. The Bearer value uses the review engine's own token, not the gateway client secret.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAIGWCustomGuardrailPolicy\nX-TC-Version: 2023-04-18\nX-TC-Region: ap-guangzhou\n<Other common request parameters and TC3 signature>\n\n{\n    \"GatewayId\": \"gateway-12345678\",\n    \"Name\": \"a2a-custom-audit\",\n    \"Description\": \"A2A input and output review\",\n    \"Enabled\": true,\n    \"ServiceConfig\": {\n        \"AddressMode\": \"service\",\n        \"ServiceId\": \"33333333-3333-4333-8333-333333333333\",\n        \"SSLVerify\": true\n    },\n    \"AuthConfig\": {\n        \"AuthType\": \"api_key\",\n        \"HeaderName\": \"Authorization\",\n        \"ApiKey\": \"Bearer <AUDIT_ENGINE_TOKEN>\"\n    },\n    \"DecisionConfig\": {\n        \"ContractMode\": \"field_mapping\",\n        \"BlockMessageMode\": \"response\",\n        \"BlockMessage\": \"Your request may contain unsafe content and has been blocked by the security policy. Please modify it and try again.\",\n        \"RewriteEnabled\": true,\n        \"FieldMapping\": {\n            \"HitFieldPath\": \"decision\",\n            \"HitValue\": \"\\\"block\\\"\",\n            \"MessageFieldPath\": \"message\",\n            \"RewriteFieldPath\": \"content.body\"\n        }\n    },\n    \"BehaviorConfig\": {\n        \"Direction\": \"both\",\n        \"HandleAction\": \"block\",\n        \"TimeoutMs\": 5000,\n        \"FailureMode\": \"closed\"\n    },\n    \"FilterConfig\": {\n        \"RequestStreamMode\": \"all\",\n        \"ResponseStreamMode\": \"all\",\n        \"RequestKeywords\": [],\n        \"ResponseKeywords\": [],\n        \"KeywordMatchMode\": \"any\",\n        \"KeywordCaseSensitive\": false,\n        \"SamplingEnabled\": false,\n        \"RequestSamplingRate\": 1,\n        \"ResponseSamplingRate\": 1\n    },\n    \"Scope\": {\n        \"BindType\": \"resource\",\n        \"Resources\": [\n            {\n                \"ResourceType\": \"agent_api\",\n                \"ResourceId\": \"55555555-5555-4555-8555-555555555555\"\n            }\n        ]\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"Success\": true,\n            \"PolicyId\": \"11111111-1111-4111-8111-111111111111\",\n            \"AddedResources\": [\n                {\n                    \"ResourceType\": \"agent_api\",\n                    \"ResourceId\": \"55555555-5555-4555-8555-555555555555\"\n                }\n            ],\n            \"FailedResources\": [],\n            \"SyncStatus\": \"synced\"\n        },\n        \"RequestId\": \"77777777-7777-4777-8777-777777777777\"\n    }\n}",
+        "title": "Referencing a Configured Review Service to Create A2A Bidirectional Review and Output Rewriting"
+      }
+    ],
+    "CreateAIGWLLMAutoRouteRecommendation": [
+      {
+        "document": "This example shows you how to submit a recommendation task and return the task ID.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAIGWLLMAutoRouteRecommendation\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-a1b2c3d4\",\n    \"ModelServiceIds\": [\n        \"svc-coder\",\n        \"svc-fast\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"req-8c1a0b39\",\n        \"Result\": {\n            \"Success\": true,\n            \"ID\": \"task-8c1a0b39\"\n        }\n    }\n}",
+        "title": "Creating an AUTO Route Recommendation"
+      }
+    ],
+    "CreateAIGWMAG": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAIGWMAG\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-9a766f25\",\n    \"Name\": \"claude-mag\",\n    \"ModelNames\": [\n        \"claude-haiku-4-5\"\n    ],\n    \"Description\": \"Claude Model Access Group\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"ID\": \"mag-05ea3f4452bb51bc\",\n            \"Success\": true\n        },\n        \"RequestId\": \"9dd1d841-1512-44a5-8221-b83d0930105f\"\n    }\n}",
+        "title": "Creating a MAG Example"
+      }
+    ],
+    "CreateCloudNativeAPIGatewayAIQuota": [
+      {
+        "document": "This example shows you how to configure quota rules for all model dimensions and set the overage percentage.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGatewayAIQuota\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-4a133c03\",\n    \"ResourceType\": \"Consumer\",\n    \"ResourceId\": \"71a775c5-e634-41ad-b329-15f6eac47f33\",\n    \"QuotaType\": \"RequestCount\",\n    \"PeriodUnit\": \"Day\",\n    \"QuotaLimit\": 10,\n    \"Enabled\": true\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"ID\": \"c4db7b5c-6de3-4597-a03f-b3ee9de5be2d\",\n            \"Success\": true\n        },\n        \"RequestId\": \"239379cd-4bf6-41ac-ab0c-ff98b9793577\"\n    }\n}",
+        "title": "Creating an AI Gateway Quota"
+      },
+      {
+        "document": "This example shows you how to configure quota rules for a specified model service authorized for consumers.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGatewayAIQuota\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-a1dbcacf\",\n    \"ResourceType\": \"Consumer\",\n    \"ResourceId\": \"fd2fc7a2-badb-4508-8080-4e416ba42225\",\n    \"QuotaType\": \"RequestCount\",\n    \"PeriodUnit\": \"Day\",\n    \"Enabled\": true,\n    \"QuotaLimit\": 0,\n    \"ExceedAction\": \"Reject\",\n    \"CacheHitStat\": \"Full\",\n    \"Scope\": \"Specified\",\n    \"SubResourceType\": \"ModelService\",\n    \"SubResources\": [\n        {\n            \"SubResourceId\": \"ae6ecdc754e34ef59718f3160b8e664b\",\n            \"QuotaLimit\": 10\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"ID\": \"d4160abf-c0c3-460f-aecc-cc448acc344e\",\n            \"Success\": true\n        },\n        \"RequestId\": \"a6c39168-6167-4038-b593-fe3e7fea654e\"\n    }\n}",
+        "title": "Creating an AI Gateway Quota with Quota Rule Configuration for a Specified Model Service"
+      },
+      {
+        "document": "This example shows you how to enable the month-end carryover feature and set the month-end carryover quota limit when creating quotas for all model services as a consumer.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGatewayAIQuota\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-9457e787\",\n    \"ResourceType\": \"Consumer\",\n    \"ResourceId\": \"3235db64-91eb-4222-a5df-66de456ad22f\",\n    \"Scope\": \"All\",\n    \"SubResourceType\": \"ModelService\",\n    \"QuotaType\": \"RequestCount\",\n    \"PeriodUnit\": \"Month\",\n    \"QuotaLimit\": 150,\n    \"Enabled\": true,\n    \"QuotaCarryOverEnabled\": true,\n    \"QuotaCarryOverLimit\": 50\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"Success\": true,\n            \"ID\": \"5bab1241-9d6b-431c-abdb-d493a6e948ab\"\n        },\n        \"RequestId\": \"399c1c87-3f28-41f0-8066-0a2afac35ac2\"\n    }\n}",
+        "title": "Creating an AI Gateway Quota with Monthly Quota Carryover Configuration for All Model Services for Consumers"
+      }
+    ],
+    "CreateCloudNativeAPIGatewayAIServiceSource": [
+      {
+        "document": "This example shows you how to create an internal Polaris service source.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGatewayAIServiceSource\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-4e588095\",\n    \"SourceName\": \"Default Access Point\",\n    \"SourceType\": \"Registry\",\n    \"SourceProduct\": \"InnerPolaris\",\n    \"Description\": \"Default access point\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"ID\": \"source-18fe1a4d31f51d6014ac\",\n            \"Success\": true\n        },\n        \"RequestId\": \"f8b5d177-d4c7-4fbd-8318-fbfdb2880cb3\"\n    }\n}",
+        "title": "Creating an Internal Polaris Service Source"
+      }
+    ],
+    "CreateCloudNativeAPIGatewayConsumer": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGatewayConsumer\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-xxx\",\n    \"Name\": \"Consumer\",\n    \"Description\": \"Consumer description\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"3575b458-81a9-49ea-8a49-64432fe22ed0\",\n        \"Result\": {\n            \"ID\": \"consumer-6021c8b0\",\n            \"Success\": true\n        }\n    }\n}",
+        "title": "Creating a Consumer"
+      }
+    ],
+    "CreateCloudNativeAPIGatewayConsumerGroup": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGatewayConsumerGroup\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-73a0405d\",\n    \"Name\": \"testgroup\",\n    \"Status\": \"Enable\",\n    \"Description\": \"Create a consumer group\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"ID\": \"cg-3bb9e0c9cb9df4\",\n            \"Success\": true\n        },\n        \"RequestId\": \"48345f8b-601f-492c-8643-25566660dd01\"\n    }\n}",
+        "title": "Creating a Consumer Group"
+      }
+    ],
+    "CreateCloudNativeAPIGatewayLLMModelAPI": [
+      {
+        "document": "This example shows you how to display the request parameters and corresponding response structure supported by 1.0.7. Replace the gateway and resource ID in the example with actual values when making the call.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGatewayLLMModelAPI\nX-TC-Version: 2023-04-18\n\n{\n    \"GatewayId\": \"gateway-bb346e76\",\n    \"Name\": \"modelapi\",\n    \"SceneType\": \"Chat\",\n    \"RequestProtocol\": \"openai\",\n    \"ListModelServiceId\": [\n        \"c6549138344a463a87ae091127471bbe\"\n    ],\n    \"RouteList\": [\n        {\n            \"Name\": \"base\",\n            \"Methods\": [\n                \"POST\"\n            ],\n            \"Paths\": [\n                \"/v1/chat/completions\"\n            ]\n        }\n    ],\n    \"BasePath\": \"/basepath\",\n    \"ModelServiceRoute\": {\n        \"SelectedTypes\": [\n            \"ModelName\"\n        ],\n        \"ModelNameConfig\": [\n            {\n                \"ModelServiceId\": \"c6549138344a463a87ae091127471bbe\",\n                \"MatchModelName\": \"hunyuan-turbos-latest\"\n            }\n        ]\n    },\n    \"MatchHeaders\": [],\n    \"EnableCrossServiceFallback\": false,\n    \"LogConfig\": {\n        \"EnableRequestLogPayloads\": false,\n        \"EnableResponseLogPayloads\": false\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"ModelAPIId\": \"cae62c8faa894a93b48c4dcfe4a8c80e\",\n        \"Result\": true,\n        \"RequestId\": \"00000000-0000-4000-8000-000000000107\"\n    }\n}",
+        "title": "1.0.7 Normal Request and Successful Response"
+      },
+      {
+        "document": "This example shows you how to create a model API on a specified gateway by specifying the model service, request protocol, access path, and routing policy.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGatewayLLMModelAPI\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-bb346e76\",\n    \"Name\": \"modelapi\",\n    \"SceneType\": \"Chat\",\n    \"RequestProtocol\": \"openai\",\n    \"ListModelServiceId\": [\n        \"c6549138344a463a87ae091127471bbe\"\n    ],\n    \"RouteList\": [\n        {\n            \"Name\": \"base\",\n            \"Methods\": [\n                \"POST\"\n            ],\n            \"Paths\": [\n                \"/v1/chat/completions\"\n            ]\n        }\n    ],\n    \"BasePath\": \"/basepath\",\n    \"ModelServiceRoute\": {\n        \"SelectedTypes\": [\n            \"ModelName\"\n        ],\n        \"ModelNameConfig\": [\n            {\n                \"ModelServiceId\": \"c6549138344a463a87ae091127471bbe\",\n                \"MatchModelName\": \"hunyuan-turbos-latest\"\n            }\n        ]\n    },\n    \"MatchHeaders\": [],\n    \"EnableCrossServiceFallback\": false,\n    \"LogConfig\": {\n        \"EnableRequestLogPayloads\": false,\n        \"EnableResponseLogPayloads\": false\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"ModelAPIId\": \"cae62c8faa894a93b48c4dcfe4a8c80e\",\n        \"Result\": true,\n        \"RequestId\": \"19c52064-af4e-477e-8353-9fc2cc6a0df7\"\n    }\n}",
+        "title": "Creating a Model API"
+      }
+    ],
+    "CreateCloudNativeAPIGatewayLLMModelPrice": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGatewayLLMModelPrice\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-demo0001\",\n    \"CatalogId\": \"6370f585f0c24310875d77de83aafd53\",\n    \"CatalogVersion\": 2,\n    \"Provider\": \"vidu\",\n    \"ModelName\": \"viduq2\",\n    \"SceneType\": \"Video\",\n    \"PriceType\": \"Fixed\",\n    \"PriceUnit\": \"PerCredit\",\n    \"Currency\": \"CNY\",\n    \"PriceItems\": [\n        {\n            \"ItemCode\": \"output_credits\",\n            \"Price\": \"0.03125\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"11111111-1111-4111-8111-111111111111\",\n        \"Result\": {\n            \"Success\": true,\n            \"ModelPriceId\": \"22222222222242228222222222222222\"\n        }\n    }\n}",
+        "title": "Creating a Credit-Based Unit Price for a Video Model"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGatewayLLMModelPrice\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-f634c3b0\",\n    \"Provider\": \"custom\",\n    \"ModelName\": \"test-model\",\n    \"PriceType\": \"Tiered\",\n    \"PriceUnit\": \"Per1MTokens\",\n    \"Currency\": \"CNY\",\n    \"CustomProviderName\": \"my_custom_service\",\n    \"Tiers\": [\n        {\n            \"TierIndex\": 1,\n            \"MinPromptTokens\": 0,\n            \"InputPrice\": \"1.0\",\n            \"OutputPrice\": \"2.0\",\n            \"MaxPromptTokens\": 100,\n            \"CachedInputPrice\": \"0.5\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"ModelPriceId\": \"29e9f2bcd5084f83b034f296c631a987\",\n            \"Success\": true\n        },\n        \"RequestId\": \"7c413090-94ba-409d-a046-93825a66cd4a\"\n    }\n}",
+        "title": "Model Unit Price Configuration Created Successfully"
+      }
+    ],
+    "CreateCloudNativeAPIGatewayLLMModelService": [
+      {
+        "document": "This example shows you how to create an LLM model service in pass-through mode with ModelSelector set to PassThrough and model parameter validation enabled.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGatewayLLMModelService\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-aeb0be15\",\n    \"Name\": \"openai-service\",\n    \"ServiceType\": \"LLMService\",\n    \"ModelProvider\": \"OpenAI\",\n    \"ModelProtocol\": \"OpenAI/v1\",\n    \"ModelSelector\": \"PassThrough\",\n    \"SecretKeyIds\": [\n        \"secret-f4e97d19d1e876\"\n    ],\n    \"EnableModelParamCheck\": true,\n    \"ModelParamCheckRule\": {\n        \"AllowModelList\": [\n            \"gpt-5.1\",\n            \"gpt-5-mini\"\n        ],\n        \"ModelValidationFailureStrategy\": \"Return404\"\n    },\n    \"Description\": \"OpenAI PassThrough Model Service\",\n    \"UpstreamURL\": \"https://api.openai.com\",\n    \"ConnectTimeout\": 10000,\n    \"WriteTimeout\": 60000,\n    \"ReadTimeout\": 60000,\n    \"Retries\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": true,\n        \"ModelServiceId\": \"ms-84cnfq44\",\n        \"RequestId\": \"550e8400-e29b-41d4-a716-446655440000\"\n    }\n}",
+        "title": "Creating an LLM Model Service in PassThrough Mode"
+      },
+      {
+        "document": "This example shows you how to create an LLM model service in a specified model mode, configure the default model, and set model fallback rules.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGatewayLLMModelService\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-aeb0be15\",\n    \"Name\": \"anthropic-claude-service\",\n    \"ServiceType\": \"LLMService\",\n    \"ModelProvider\": \"Anthropic\",\n    \"ModelProtocol\": \"Anthropic/v1\",\n    \"ModelSelector\": \"Specify\",\n    \"DefaultModel\": \"claude-sonnet-4-20250514\",\n    \"EnableModelFallback\": true,\n    \"ModelFallbackRule\": {\n        \"FallbackModels\": [\n            \"claude-3-5-haiku-20241022\",\n            \"claude-opus-4-20250514\"\n        ]\n    },\n    \"Description\": \"Claude Model Service\",\n    \"UpstreamURL\": \"https://api.anthropic.com\",\n    \"ConnectTimeout\": 10000,\n    \"WriteTimeout\": 60000,\n    \"ReadTimeout\": 60000,\n    \"Retries\": 1,\n    \"QuotaLimit\": {\n        \"RPMLimit\": 0,\n        \"TPMLimit\": 0,\n        \"ConcurrentCountLimit\": 20\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": true,\n        \"ModelServiceId\": \"ms-abcdef123456\",\n        \"RequestId\": \"6ba7b810-9dad-11d1-80b4-00c04fd430c8\"\n    }\n}",
+        "title": "Creating an LLM Model Service in Specify Mode (with Model Fallback)"
+      },
+      {
+        "document": "This example shows you how to create an LLM model service for deepseek with a specified model and request an uncompressed response from the upstream.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGatewayLLMModelService\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-aeb0be15\",\n    \"Name\": \"deepseek-sse\",\n    \"ServiceType\": \"LLMService\",\n    \"ModelProvider\": \"deepseek\",\n    \"ModelProtocol\": \"OpenAI/V1\",\n    \"ModelSelector\": \"Specify\",\n    \"DefaultModel\": \"deepseek-chat\",\n    \"UpstreamURL\": \"https://api.deepseek.com\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": true,\n        \"ModelServiceId\": \"model-service-123\",\n        \"RequestId\": \"req-123\"\n    }\n}",
+        "title": "Creating a Model Service and Disabling Upstream Compression Negotiation"
+      },
+      {
+        "document": "This example shows you how to display the request parameters and corresponding response structure supported by 1.0.7. Replace the gateway and resource ID in the example with actual values when making the call.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGatewayLLMModelService\nX-TC-Version: 2023-04-18\n\n{\n    \"GatewayId\": \"gateway-aeb0be15\",\n    \"Name\": \"openai-service\",\n    \"ServiceType\": \"LLMService\",\n    \"ModelProvider\": \"OpenAI\",\n    \"ModelProtocol\": \"OpenAI/v1\",\n    \"ModelSelector\": \"PassThrough\",\n    \"SecretKeyIds\": [\n        \"secret-f4e97d19d1e876\"\n    ],\n    \"EnableModelParamCheck\": true,\n    \"ModelParamCheckRule\": {\n        \"AllowModelList\": [\n            \"gpt-5.1\",\n            \"gpt-5-mini\"\n        ],\n        \"ModelValidationFailureStrategy\": \"Return404\"\n    },\n    \"Description\": \"OpenAI PassThrough Model Service\",\n    \"UpstreamURL\": \"https://api.openai.com\",\n    \"ConnectTimeout\": 10000,\n    \"WriteTimeout\": 60000,\n    \"ReadTimeout\": 60000,\n    \"Retries\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": true,\n        \"ModelServiceId\": \"ms-84cnfq44\",\n        \"RequestId\": \"00000000-0000-4000-8000-000000000107\"\n    }\n}",
+        "title": "1.0.7 Normal Request and Successful Response"
+      }
+    ],
+    "CreateCloudNativeAPIGatewayMCPRoute": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGatewayMCPRoute\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-46a97dc8\",\n    \"ServerId\": \"f8d4b985-641f-4010-a202-4559af81df6d\",\n    \"Name\": \"route-mcp\",\n    \"Path\": \"/mcpserver\",\n    \"PathMatchType\": \"Exact\",\n    \"Methods\": [\n        \"GET\"\n    ],\n    \"HeaderMatch\": [\n        {\n            \"Key\": \"X-Tenant\",\n            \"MatchType\": \"Exact\",\n            \"Value\": \"tenant-a\"\n        }\n    ],\n    \"Description\": \"mcp-route\",\n    \"Priority\": 3000\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"RouteId\": \"9f63826c-cf7b-4658-ac67-6fd96df49944\",\n            \"Success\": true\n        },\n        \"RequestId\": \"a67b4ce3-40a8-4178-afbb-ae3c4f56276c\"\n    }\n}",
+        "title": "Creating"
+      }
+    ],
+    "CreateCloudNativeAPIGatewayMCPServer": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGatewayMCPServer\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-27268511\",\n    \"Name\": \"test-virtual-mcp-2\",\n    \"DisplayName\": \"Virtual MCP\",\n    \"ServerType\": \"Rest2MCP\",\n    \"Transport\": \"StreamableHttp\",\n    \"UpstreamType\": \"VirtualMCPServer\",\n    \"Timeout\": 3000,\n    \"RetryCount\": 3,\n    \"Description\": \"Virtual MCP service\",\n    \"EnableHealthCheck\": false\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"ID\": \"deae9637-1fb1-46cf-8c14-cab71114a2b9\",\n            \"Success\": true\n        },\n        \"RequestId\": \"aacffe14-af80-4969-90ff-d945cfe44464\"\n    }\n}",
+        "title": "Creating an MCP Server"
+      }
+    ],
+    "CreateCloudNativeAPIGatewayMCPTool": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGatewayMCPTool\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-99761825\",\n    \"ServerId\": \"5483b23c-690f-494b-949c-a2a969e02561\",\n    \"Name\": \"echo_500\",\n    \"Description\": \"echo tool for echo_500\",\n    \"Method\": \"POST\",\n    \"Path\": \"/echo500\",\n    \"ContentType\": \"application/json\",\n    \"InputParams\": [\n        {\n            \"Name\": \"note\",\n            \"Type\": \"string\",\n            \"Required\": false,\n            \"Position\": \"query\",\n            \"Description\": \"optional note\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"Success\": true,\n            \"ID\": \"7fae6228-c9c6-4d8a-9a63-8b4cd678f3f4\"\n        },\n        \"RequestId\": \"09f1adda-fdfd-4cb7-848d-5d6dfdeb2819\"\n    }\n}",
+        "title": "Creating an MCP Tool"
+      }
+    ],
+    "CreateCloudNativeAPIGatewaySecretKey": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGatewaySecretKey\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-xxx\",\n    \"SecretType\": \"ApiKey\",\n    \"Name\": \"KMS Key Example\",\n    \"GenerateType\": \"KMS\",\n    \"ResourceType\": \"Consumer\",\n    \"KmsKeyName\": \"kms-key-example\",\n    \"KmsKeyVersion\": \"v1\",\n    \"Description\": \"Test key\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"3f6008b8-249c-4b5c-a5ea-09bedb2a5b3b\",\n        \"Result\": {\n            \"ID\": \"secret-30859974\",\n            \"Success\": true\n        }\n    }\n}",
+        "title": "Creating a KMS Key"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGatewaySecretKey\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-c7fb18e4\",\n    \"SecretType\": \"ApiKey\",\n    \"Name\": \"Test System Key\",\n    \"GenerateType\": \"System\",\n    \"ResourceType\": \"Consumer\",\n    \"Description\": \"Key\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"f0edc69d-f575-44da-ba7a-b40656fcf878\",\n        \"Result\": {\n            \"ID\": \"secret-152eb264\",\n            \"Success\": true\n        }\n    }\n}",
+        "title": "Creating an Auto-generated Key"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGatewaySecretKey\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-c7fb18e4\",\n    \"SecretType\": \"ApiKey\",\n    \"Name\": \"Test Custom Key\",\n    \"GenerateType\": \"Custom\",\n    \"ResourceType\": \"Consumer\",\n    \"SecretValue\": \"sk-xxxxxxxx\",\n    \"Description\": \"Test key\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"173ebf7b-7beb-442d-bc4f-7a66eebd8264\",\n        \"Result\": {\n            \"ID\": \"secret-c3966447\",\n            \"Success\": true\n        }\n    }\n}",
+        "title": "Creating a Custom Key"
+      }
+    ],
+    "CreateOrModifyCloudNativeAPIGatewayIPRestriction": [
+      {
+        "document": "This example shows you how to create or edit cloud-native gateway access control.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGatewayServiceRateLimit\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-2f2e3c40\",\n    \"SourceType\": \"route\",\n    \"SourceId\": \"31f3bf99-f289-4b6e-8edc-5e09d9d8ce4e\",\n    \"Enabled\": \"true\",\n    \"RestrictionType\": \"whiteList\",\n    \"AddressList\": [\n        \"1.1.1.1\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"741e4e82-371d-48de-a843-867c69ff114d\"\n    }\n}",
+        "title": "Creating or Editing Cloud-Native Gateway Access Control"
+      }
+    ],
+    "DeleteAIGWCustomGuardrailPolicy": [
+      {
+        "document": "This example shows you how to delete only the policy while retaining the business service. This is an illustrative example, and no actual resource operations are performed. The response fields are subject to the version actually deployed in the target environment.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteAIGWCustomGuardrailPolicy\nX-TC-Version: 2023-04-18\nX-TC-Region: ap-guangzhou\n<Other common request parameters and TC3 signature>\n\n{\n    \"GatewayId\": \"gateway-12345678\",\n    \"PolicyId\": \"11111111-1111-4111-8111-111111111111\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"Success\": true,\n            \"FailedResources\": []\n        },\n        \"RequestId\": \"77777777-7777-4777-8777-777777777777\"\n    }\n}",
+        "title": "Deleting a Policy and Its Plugin Projections"
+      }
+    ],
+    "DeleteAIGWLLMCustomModel": [
+      {
+        "document": "This example shows you how to delete a custom model under a specified gateway instance.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteAIGWLLMCustomModel\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-a1b2c3d4\",\n    \"CustomModelId\": \"cm-7c2e9a10\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"req-8c1a0b35\"\n    }\n}",
+        "title": "Deleting a Custom AI Gateway Model"
+      }
+    ],
+    "DeleteAIGWMAG": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteAIGWMAG\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-9a766f25\",\n    \"MagId\": \"mag-05ea3f4452bb51bc\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"b92ed082-d4ff-4029-9794-e2b71a727ec2\"\n    }\n}",
+        "title": "Deleting a MAG Example"
+      }
+    ],
+    "DeleteCloudNativeAPIGatewayAIQuota": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCloudNativeAPIGatewayAIQuota\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-4a133c03\",\n    \"Id\": \"c4db7b5c-6de3-4597-a03f-b3ee9de5be2d\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"1988c390-02cb-47e1-bad6-b4cce9293d11\"\n    }\n}",
+        "title": "Deleting an AI Gateway Quota"
+      }
+    ],
+    "DeleteCloudNativeAPIGatewayAIServiceSource": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCloudNativeAPIGatewayAIServiceSource\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-9a766f25\",\n    \"SourceId\": \"ins-f334b584\",\n    \"SourceType\": \"Registry\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"331d4e0d-d950-4640-bf72-285efa8995da\"\n    }\n}",
+        "title": "Deleting a Cloud-Native Gateway Service Source"
+      }
+    ],
+    "DeleteCloudNativeAPIGatewayConsumer": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCloudNativeAPIGatewayConsumer\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-c7fb18e4\",\n    \"ConsumerId\": \"50ec02a9-3e96-47b4-a275-22f402e15e21\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"33b25c73-4050-4a52-bc18-8586bd900fb5\"\n    }\n}",
+        "title": "Deleting a Consumer"
+      }
+    ],
+    "DeleteCloudNativeAPIGatewayConsumerGroup": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCloudNativeAPIGatewayConsumerGroup\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-c7fb18e4\",\n    \"ConsumerGroupId\": \"cg-6021c8b0\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"905b39a5-5165-4d80-a338-1a1b63f28f34\"\n    }\n}",
+        "title": "Deleting a Consumer Group"
+      }
+    ],
+    "DeleteCloudNativeAPIGatewayIPRestriction": [
+      {
+        "document": "This example shows you how to delete cloud-native gateway access control.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGatewayServiceRateLimit\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-2f2e3c42\",\n    \"SourceType\": \"route\",\n    \"SourceId\": \"31f3bf99-f289-4b6e-8edc-5e09d9d8ce4e\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"741e4e82-371d-48de-a843-867c69ff114d\"\n    }\n}",
+        "title": "Deleting Cloud-Native Gateway Access Control"
+      }
+    ],
+    "DeleteCloudNativeAPIGatewayLLMCache": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCloudNativeAPIGatewayLLMCache\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-4eeb0d55\",\n    \"ResourceType\": \"ModelAPI\",\n    \"ResourceId\": \"4896c4fa22b242a4b1ae3839f2698496\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"2cba8231-e383-48e9-b4f9-e7f7587d4487\"\n    }\n}",
+        "title": "Deleting an AI Cache Configuration"
+      }
+    ],
+    "DeleteCloudNativeAPIGatewayLLMModelAPI": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCloudNativeAPIGatewayLLMModelAPI\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-04b00666\",\n    \"ModelAPIId\": \"9ab0f08a1bab42699c85839fda1461c1\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"810f49bf-aad4-4380-9be3-7b90045f375c\",\n        \"Result\": true\n    }\n}",
+        "title": "Deleting LLM Model API Information"
+      }
+    ],
+    "DeleteCloudNativeAPIGatewayLLMModelPrice": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCloudNativeAPIGatewayLLMModelPrice\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-a7a69551\",\n    \"ModelPriceId\": \"c0abd916ef69452a969ab54fd924be51\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"a10e6c21-b42e-427a-a12d-74a81f956672\"\n    }\n}",
+        "title": "Model Unit Price Configuration Deleted Successfully"
+      }
+    ],
+    "DeleteCloudNativeAPIGatewayLLMModelService": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCloudNativeAPIGatewayLLMModelService\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-04b00666\",\n    \"ModelServiceId\": \"03e9cb42c0944d98afcacd55066fa667\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"bf341b99-089f-4a43-a705-957db92979da\",\n        \"Result\": true\n    }\n}",
+        "title": "Deleting LLM Model Service Information"
+      }
+    ],
+    "DeleteCloudNativeAPIGatewayMCPRoute": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCloudNativeAPIGatewayMCPRoute\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-46a97dc8\",\n    \"ServerId\": \"f8d4b985-641f-4010-a202-4559af81df6d\",\n    \"RouteId\": \"9a6acc8d-4d36-4554-a3e4-ec7bfbd1c1dc\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"aceb44a5-5e0f-47ce-9114-8b2dfd84d841\"\n    }\n}",
+        "title": "Deleting"
+      }
+    ],
+    "DeleteCloudNativeAPIGatewayMCPServer": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCloudNativeAPIGatewayMCPServer\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-545fe799\",\n    \"ServerId\": \"06d46e56-ff98-4745-861d-66f61742e3fd\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"96948475-ab6e-4926-84c2-25512cbc6976\"\n    }\n}",
+        "title": "Deleting an MCP Server"
+      }
+    ],
+    "DeleteCloudNativeAPIGatewayMCPTool": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCloudNativeAPIGatewayMCPTool\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-545fe799\",\n    \"ToolId\": \"1ce6bcd3-c9dd-432a-8207-6f479d74fa1e\",\n    \"ServerId\": \"7c01f858-6444-472c-862f-2c9fba063958\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"04662c46-1fdf-4be5-8d8a-9b9f6c9711e5\"\n    }\n}",
+        "title": "Deleting an MCP Tool"
+      }
+    ],
+    "DeleteCloudNativeAPIGatewayMCPToolVersion": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCloudNativeAPIGatewayMCPToolVersion\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-46a97dc8\",\n    \"ServerId\": \"18845314-b041-4364-b091-af9ee6086c54\",\n    \"ToolId\": \"9bc61b25-7eec-4812-b81a-d39457e2980d\",\n    \"ToolVersion\": \"axsw\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": true,\n        \"RequestId\": \"a9a4cd28-d41a-4704-be65-f54be070572a\"\n    }\n}",
+        "title": "test"
+      }
+    ],
+    "DeleteCloudNativeAPIGatewaySecretKey": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCloudNativeAPIGatewaySecretKey\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-xxx\",\n    \"SecretKeyId\": \"secret-xxx\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"01dd9245-3f77-48d0-aac5-1cd5b9a524b0\"\n    }\n}",
+        "title": "Deleting a Key"
+      }
+    ],
+    "DescribeAIGWConsumerGroupAIQuotaAllocation": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAIGWConsumerGroupAIQuotaAllocation\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-example\",\n    \"ConsumerGroupId\": \"00000000-0000-4000-8000-000000000012\",\n    \"QuotaType\": \"TotalToken\",\n    \"PeriodUnit\": \"Month\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"AllocatedQuota\": 200\n        },\n        \"RequestId\": \"00000000-0000-0000-0000-000000000001\"\n    }\n}",
+        "title": "No Valid Quota Ancestor, No Upper Limit for the Requested Quota"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAIGWConsumerGroupAIQuotaAllocation\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-example\",\n    \"ConsumerGroupId\": \"00000000-0000-4000-8000-000000000012\",\n    \"QuotaType\": \"TotalToken\",\n    \"PeriodUnit\": \"Month\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"AllocatedQuota\": 200,\n            \"SuggestedQuotaLimit\": 500\n        },\n        \"RequestId\": \"00000000-0000-0000-0000-000000000001\"\n    }\n}",
+        "title": "Querying Quota Allocation Suggestions for a Consumer Group"
+      }
+    ],
+    "DescribeAIGWConsumerGroupAIQuotaList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAIGWConsumerGroupAIQuotaList\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-example\",\n    \"ConsumerGroupId\": \"00000000-0000-4000-8000-000000000012\",\n    \"RelationType\": \"CurrentAndAncestors\",\n    \"Offset\": 0,\n    \"Limit\": 20\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"TotalCount\": 0,\n            \"DataList\": [],\n            \"AlarmStatistics\": {\n                \"ExceededCount\": 0,\n                \"NearLimitCount\": 0,\n                \"WarningCount\": 0,\n                \"TotalAlarmCount\": 0\n            },\n            \"OrganizationRevision\": \"revision-example\"\n        },\n        \"RequestId\": \"00000000-0000-0000-0000-000000000001\"\n    }\n}",
+        "title": "Querying the List of Quotas Associated with a Consumer Group"
+      }
+    ],
+    "DescribeAIGWCustomGuardrailBindableResources": [
+      {
+        "document": "This example shows you how to handle the case where Supported=true but Occupied=true, and direct rebinding is still not allowed. This is an illustrative example, and no actual resource operations are performed. The response fields are subject to the actual deployed version in the target environment.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAIGWCustomGuardrailBindableResources\nX-TC-Version: 2023-04-18\nX-TC-Region: ap-guangzhou\n<Other common request parameters and TC3 signature>\n\n{\n    \"GatewayId\": \"gateway-12345678\",\n    \"ResourceType\": \"agent_api\",\n    \"Offset\": 0,\n    \"Limit\": 20\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"TotalCount\": 1,\n            \"DataList\": [\n                {\n                    \"ResourceType\": \"agent_api\",\n                    \"ResourceId\": \"55555555-5555-4555-8555-555555555555\",\n                    \"ResourceName\": \"Sample A2A Service\",\n                    \"Path\": \"/agents/example\",\n                    \"Protocol\": \"a2a\",\n                    \"RouteIds\": [\n                        \"44444444-4444-4444-8444-444444444444\"\n                    ],\n                    \"Occupied\": true,\n                    \"Supported\": true,\n                    \"OccupiedBy\": \"Existing review policy (11111111-1111-4111-8111-111111111111)\"\n                }\n            ]\n        },\n        \"RequestId\": \"77777777-7777-4777-8777-777777777777\"\n    }\n}",
+        "title": "Viewing A2A Resources Occupied by Other Policies"
+      },
+      {
+        "document": "This example shows you how to use PolicyId to exclude the occupation by the current policy itself, not to remove occupation by other policies. This is an illustrative example, and no actual resource operations are performed. The response fields are subject to the version actually deployed in the target environment.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAIGWCustomGuardrailBindableResources\nX-TC-Version: 2023-04-18\nX-TC-Region: ap-guangzhou\n<Other common request parameters and TC3 signature>\n\n{\n    \"GatewayId\": \"gateway-12345678\",\n    \"ResourceType\": \"mcp_server\",\n    \"PolicyId\": \"11111111-1111-4111-8111-111111111111\",\n    \"Offset\": 0,\n    \"Limit\": 20\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"TotalCount\": 1,\n            \"DataList\": [\n                {\n                    \"ResourceType\": \"mcp_server\",\n                    \"ResourceId\": \"22222222-2222-4222-8222-222222222222\",\n                    \"ResourceName\": \"Sample MCP Service\",\n                    \"Path\": \"/mcp/example\",\n                    \"Protocol\": \"mcp\",\n                    \"RouteIds\": [\n                        \"44444444-4444-4444-8444-444444444444\"\n                    ],\n                    \"Occupied\": false,\n                    \"Supported\": true\n                }\n            ]\n        },\n        \"RequestId\": \"77777777-7777-4777-8777-777777777777\"\n    }\n}",
+        "title": "Querying Bindable MCP Resources During Editing"
+      }
+    ],
+    "DescribeAIGWCustomGuardrailCapabilities": [
+      {
+        "document": "This example shows you how to use the default timeout of 500 ms for the capability. Do not use the Limits in this example as Create/Modify input parameters. This is an illustrative example and does not perform actual resource operations. The response fields are subject to the version actually deployed in the target environment.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAIGWCustomGuardrailCapabilities\nX-TC-Version: 2023-04-18\nX-TC-Region: ap-guangzhou\n<Other common request parameters and TC3 signature>\n\n{\n    \"GatewayId\": \"gateway-12345678\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"MinGatewayVersion\": \"3.9.6\",\n            \"SupportedResourceTypes\": [\n                \"model_api\",\n                \"mcp_server\",\n                \"agent_api\"\n            ],\n            \"SupportedProtocols\": [\n                \"openai\",\n                \"anthropic\",\n                \"a2a\",\n                \"mcp\"\n            ],\n            \"SupportedDirections\": [\n                \"input\",\n                \"both\"\n            ],\n            \"SupportsStreaming\": true,\n            \"SupportsFieldMapping\": true,\n            \"DefaultBlockMessage\": \"Your request may contain unsafe content and has been blocked by the security policy. Please modify it and try again.\",\n            \"MaxBlockMessageLength\": 512,\n            \"Limits\": {\n                \"MaxHeaderAllowList\": 64,\n                \"MaxKeywordsPerDirection\": 64,\n                \"InlineBodyBytes\": 1048576,\n                \"MaxAcceptedBodyBytes\": 33554432,\n                \"TransferChunkBytes\": 262144,\n                \"MaxTransferChunkBytes\": 4194304,\n                \"TransferTargetMaxChunks\": 32,\n                \"MaxResponseBodyBytes\": 10485760,\n                \"MaxStreamEventBytes\": 262144,\n                \"StreamRelayMaxConcurrentRequests\": 512,\n                \"MinTimeoutMs\": 50,\n                \"MaxTimeoutMs\": 5000,\n                \"DefaultTimeoutMs\": 500\n            }\n        },\n        \"RequestId\": \"77777777-7777-4777-8777-777777777777\"\n    }\n}",
+        "title": "Querying Supported Capabilities and Default Limits"
+      }
+    ],
+    "DescribeAIGWCustomGuardrailHits": [
+      {
+        "document": "This example shows you how to use a fixed time range for demonstration purposes. Replace it with the actual request time and ensure that logs are delivered to CLS. This is an illustrative example and does not perform actual resource operations. The response fields are subject to the version actually deployed in the target environment.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAIGWCustomGuardrailHits\nX-TC-Version: 2023-04-18\nX-TC-Region: ap-guangzhou\n<Other common request parameters and TC3 signature>\n\n{\n    \"GatewayId\": \"gateway-12345678\",\n    \"StartTime\": 1788832800,\n    \"EndTime\": 1788836400,\n    \"Filters\": [\n        {\n            \"Name\": \"PolicyId\",\n            \"Values\": [\n                \"11111111-1111-4111-8111-111111111111\"\n            ]\n        },\n        {\n            \"Name\": \"Direction\",\n            \"Values\": [\n                \"response\"\n            ]\n        }\n    ],\n    \"Offset\": 0,\n    \"Limit\": 20\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"TotalCount\": 1,\n            \"Hits\": [\n                {\n                    \"RequestId\": \"77777777-7777-4777-8777-777777777777\",\n                    \"Timestamp\": 1788833100123,\n                    \"GatewayId\": \"gateway-12345678\",\n                    \"PolicyId\": \"11111111-1111-4111-8111-111111111111\",\n                    \"PolicyName\": \"mcp-custom-audit\",\n                    \"ResourceType\": \"mcp_server\",\n                    \"ResourceId\": \"22222222-2222-4222-8222-222222222222\",\n                    \"RouteId\": \"44444444-4444-4444-8444-444444444444\",\n                    \"Protocol\": \"mcp-streamable-http\",\n                    \"Direction\": \"response\",\n                    \"Streaming\": true,\n                    \"Final\": false,\n                    \"Decision\": \"block\",\n                    \"ConfiguredAction\": \"block\",\n                    \"EffectiveAction\": \"block\",\n                    \"Rewritten\": false,\n                    \"Blocked\": true,\n                    \"Downgraded\": false,\n                    \"ProviderStatusCode\": 200,\n                    \"LatencyMs\": 52.3\n                }\n            ],\n            \"Truncated\": false\n        },\n        \"RequestId\": \"77777777-7777-4777-8777-777777777777\"\n    }\n}",
+        "title": "Paginated Query of Response Moderation Records"
+      }
+    ],
+    "DescribeAIGWCustomGuardrailPolicy": [
+      {
+        "document": "This example shows you how to use a policy directly as the Result, with AuthConfig displaying only HasApiKey. This is an illustrative example, and no actual resource operations are performed. The response fields are subject to the version actually deployed in the target environment.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAIGWCustomGuardrailPolicy\nX-TC-Version: 2023-04-18\nX-TC-Region: ap-guangzhou\n<Other common request parameters and TC3 signature>\n\n{\n    \"GatewayId\": \"gateway-12345678\",\n    \"PolicyId\": \"11111111-1111-4111-8111-111111111111\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"PolicyId\": \"11111111-1111-4111-8111-111111111111\",\n            \"Name\": \"mcp-custom-audit\",\n            \"Description\": \"MCP Streamable HTTP input review\",\n            \"Enabled\": true,\n            \"EffectiveEnabled\": true,\n            \"ServiceConfig\": {\n                \"AddressMode\": \"manual\",\n                \"Endpoint\": \"https://audit.example.com/v2/audit\",\n                \"SSLVerify\": true,\n                \"QueryPassthroughEnabled\": false,\n                \"HeaderAllowList\": []\n            },\n            \"AuthConfig\": {\n                \"AuthType\": \"none\",\n                \"HasApiKey\": false\n            },\n            \"DecisionConfig\": {\n                \"ContractMode\": \"field_mapping\",\n                \"BlockMessageMode\": \"response\",\n                \"BlockMessage\": \"Your request may contain unsafe content and has been blocked by the security policy. Please modify it and try again.\",\n                \"RewriteEnabled\": false,\n                \"FieldMapping\": {\n                    \"HitFieldPath\": \"decision\",\n                    \"HitValue\": \"\\\"block\\\"\",\n                    \"MessageFieldPath\": \"message\"\n                }\n            },\n            \"BehaviorConfig\": {\n                \"Direction\": \"input\",\n                \"HandleAction\": \"block\",\n                \"TimeoutMs\": 5000,\n                \"FailureMode\": \"closed\"\n            },\n            \"FilterConfig\": {\n                \"RequestStreamMode\": \"all\",\n                \"ResponseStreamMode\": \"all\",\n                \"RequestKeywords\": [],\n                \"ResponseKeywords\": [],\n                \"KeywordMatchMode\": \"any\",\n                \"KeywordCaseSensitive\": false,\n                \"SamplingEnabled\": false,\n                \"RequestSamplingRate\": 1,\n                \"ResponseSamplingRate\": 1\n            },\n            \"Scope\": {\n                \"BindType\": \"resource\",\n                \"Resources\": [\n                    {\n                        \"ResourceType\": \"mcp_server\",\n                        \"ResourceId\": \"22222222-2222-4222-8222-222222222222\"\n                    }\n                ]\n            },\n            \"Bindings\": [\n                {\n                    \"ResourceType\": \"mcp_server\",\n                    \"ResourceId\": \"22222222-2222-4222-8222-222222222222\",\n                    \"ResourceName\": \"Sample MCP Service\",\n                    \"Path\": \"/mcp/example\",\n                    \"Protocol\": \"mcp\",\n                    \"RouteId\": \"44444444-4444-4444-8444-444444444444\",\n                    \"PluginId\": \"88888888-8888-4888-8888-888888888888\",\n                    \"SyncStatus\": \"synced\"\n                }\n            ],\n            \"SyncStatus\": \"synced\",\n            \"CreateTime\": \"2026-09-08 10:00:00\",\n            \"ModificationTime\": \"2026-09-08 10:00:00\"\n        },\n        \"RequestId\": \"77777777-7777-4777-8777-777777777777\"\n    }\n}",
+        "title": "Querying Policy and Resource Bindings"
+      }
+    ],
+    "DescribeAIGWCustomGuardrailPolicyList": [
+      {
+        "document": "This example shows you how to use Filters.Values as a string array and increment Offset for subsequent queries. This is an illustrative example, and no actual resource operations are performed. The response fields are subject to the version actually deployed in the target environment.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAIGWCustomGuardrailPolicyList\nX-TC-Version: 2023-04-18\nX-TC-Region: ap-guangzhou\n<Other common request parameters and TC3 signature>\n\n{\n    \"GatewayId\": \"gateway-12345678\",\n    \"Limit\": 20,\n    \"Offset\": 0,\n    \"Keyword\": \"mcp\",\n    \"Filters\": [\n        {\n            \"Name\": \"Enabled\",\n            \"Values\": [\n                \"true\"\n            ]\n        },\n        {\n            \"Name\": \"SyncStatus\",\n            \"Values\": [\n                \"synced\"\n            ]\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"TotalCount\": 1,\n            \"DataList\": [\n                {\n                    \"PolicyId\": \"11111111-1111-4111-8111-111111111111\",\n                    \"Name\": \"mcp-custom-audit\",\n                    \"Description\": \"MCP Streamable HTTP input review\",\n                    \"Enabled\": true,\n                    \"EffectiveEnabled\": true,\n                    \"ServiceConfig\": {\n                        \"AddressMode\": \"manual\",\n                        \"Endpoint\": \"https://audit.example.com/v2/audit\",\n                        \"SSLVerify\": true,\n                        \"QueryPassthroughEnabled\": false,\n                        \"HeaderAllowList\": []\n                    },\n                    \"AuthConfig\": {\n                        \"AuthType\": \"none\",\n                        \"HasApiKey\": false\n                    },\n                    \"DecisionConfig\": {\n                        \"ContractMode\": \"field_mapping\",\n                        \"BlockMessageMode\": \"response\",\n                        \"BlockMessage\": \"Your request may contain unsafe content and has been blocked by the security policy. Modify it and try again.\",\n                        \"RewriteEnabled\": false,\n                        \"FieldMapping\": {\n                            \"HitFieldPath\": \"decision\",\n                            \"HitValue\": \"\\\"block\\\"\",\n                            \"MessageFieldPath\": \"message\"\n                        }\n                    },\n                    \"BehaviorConfig\": {\n                        \"Direction\": \"input\",\n                        \"HandleAction\": \"block\",\n                        \"TimeoutMs\": 5000,\n                        \"FailureMode\": \"closed\"\n                    },\n                    \"FilterConfig\": {\n                        \"RequestStreamMode\": \"all\",\n                        \"ResponseStreamMode\": \"all\",\n                        \"RequestKeywords\": [],\n                        \"ResponseKeywords\": [],\n                        \"KeywordMatchMode\": \"any\",\n                        \"KeywordCaseSensitive\": false,\n                        \"SamplingEnabled\": false,\n                        \"RequestSamplingRate\": 1,\n                        \"ResponseSamplingRate\": 1\n                    },\n                    \"Scope\": {\n                        \"BindType\": \"resource\",\n                        \"Resources\": [\n                            {\n                                \"ResourceType\": \"mcp_server\",\n                                \"ResourceId\": \"22222222-2222-4222-8222-222222222222\"\n                            }\n                        ]\n                    },\n                    \"Bindings\": [\n                        {\n                            \"ResourceType\": \"mcp_server\",\n                            \"ResourceId\": \"22222222-2222-4222-8222-222222222222\",\n                            \"ResourceName\": \"Sample MCP Service\",\n                            \"Path\": \"/mcp/example\",\n                            \"Protocol\": \"mcp\",\n                            \"RouteId\": \"44444444-4444-4444-8444-444444444444\",\n                            \"PluginId\": \"88888888-8888-4888-8888-888888888888\",\n                            \"SyncStatus\": \"synced\"\n                        }\n                    ],\n                    \"SyncStatus\": \"synced\",\n                    \"CreateTime\": \"2026-09-08 10:00:00\",\n                    \"ModificationTime\": \"2026-09-08 10:00:00\"\n                }\n            ]\n        },\n        \"RequestId\": \"77777777-7777-4777-8777-777777777777\"\n    }\n}",
+        "title": "Paginated Query of Enabled and Successfully Synced Policies"
+      }
+    ],
+    "DescribeAIGWLLMModelAPIIPRestriction": [
+      {
+        "document": "This example shows you how to query model APIs with configured allowlists or blocklists, and return the current enablement status, list type, and address list.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAIGWLLMModelAPIIPRestriction\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-bb346e76\",\n    \"ModelAPIId\": \"7e01bc3d338148728ab02e9b854b911e\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"AddressList\": [\n                \"1**.*.*.*/24\"\n            ],\n            \"Enable\": true,\n            \"RestrictionType\": \"whiteList\"\n        },\n        \"RequestId\": \"5effbd06-bff2-42af-8776-9e4c51bba866\"\n    }\n}",
+        "title": "Querying"
+      },
+      {
+        "document": "This example shows you how to return Enable=false and AddressList=[], and omit RestrictionType when no IP allowlist or blocklist is configured or the gateway does not support this capability in a management and control version that supports empty list responses.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAIGWLLMModelAPIIPRestriction\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-bb346e76\",\n    \"ModelAPIId\": \"7e01bc3d338148728ab02e9b854b911e\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"Enable\": false,\n            \"AddressList\": []\n        },\n        \"RequestId\": \"00000000-0000-4000-8000-000000000001\"\n    }\n}",
+        "title": "Querying a Model API with No Allowlist or Blocklist Configured"
+      }
+    ],
+    "DescribeAIGWLLMModelBillingCatalogs": [
+      {
+        "document": "This example shows you how to return an empty list when no catalog has been accepted and enabled, and include PriceUnits and PriceItemDefinitions after it is enabled.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAIGWLLMModelBillingCatalogs\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-demo0001\",\n    \"Provider\": \"qwen\",\n    \"SceneTypes\": [\n        \"Embedding\"\n    ],\n    \"Limit\": 20,\n    \"Offset\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"11111111-1111-4111-8111-111111111111\",\n        \"Result\": {\n            \"Items\": [],\n            \"TotalCount\": 0\n        }\n    }\n}",
+        "title": "Querying the Enabled Vector Model Billing Catalog"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAIGWLLMModelBillingCatalogs\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-demo0001\",\n    \"Provider\": \"vidu\",\n    \"SceneTypes\": [\n        \"Video\"\n    ],\n    \"Limit\": 20,\n    \"Offset\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"11111111-1111-4111-8111-111111111111\",\n        \"Result\": {\n            \"Items\": [\n                {\n                    \"CatalogId\": \"6370f585f0c24310875d77de83aafd53\",\n                    \"CatalogVersion\": 2,\n                    \"Provider\": \"vidu\",\n                    \"ModelName\": \"viduq2\",\n                    \"SceneType\": \"Video\",\n                    \"DisplayName\": \"viduq2\",\n                    \"PriceUnits\": [\n                        \"PerCredit\"\n                    ],\n                    \"SupportedOperations\": [\n                        \"text2video\",\n                        \"reference2video\"\n                    ],\n                    \"PriceItemDefinitions\": [\n                        {\n                            \"ItemCode\": \"output_credits\",\n                            \"DisplayName\": \"Task Credit Consumption\"\n                        }\n                    ],\n                    \"MinGatewayVersion\": \"3.9.9\",\n                    \"Available\": true\n                }\n            ],\n            \"TotalCount\": 1\n        }\n    }\n}",
+        "title": "Querying the Catalog of Video Models That Support Credit-Based Pricing"
+      }
+    ],
+    "DescribeAIGWMAG": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAIGWMAG\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-9a766f25\",\n    \"MagId\": \"mag-ba1a8bd0bada106d\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"MagInfo\": {\n                \"CreatedAt\": \"2026-08-02T16:38:53+08:00\",\n                \"Description\": \"Claude Model Access Group\",\n                \"MagId\": \"mag-ba1a8bd0bada106d\",\n                \"ModelCount\": 2,\n                \"ModelNames\": [\n                    \"claude-haiku-4-5\"\n                ],\n                \"Name\": \"claude-mag\",\n                \"ReferencedByCount\": 0,\n                \"UpdatedAt\": \"2026-08-02T16:38:53+08:00\"\n            }\n        },\n        \"RequestId\": \"558a2dd7-86ec-4746-98f3-29e5c16f5eef\"\n    }\n}",
+        "title": "Querying the MAG Example"
+      }
+    ],
+    "DescribeAIGWMAGList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAIGWMAGList\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-9a766f25\",\n    \"Limit\": 10,\n    \"Offset\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"MagList\": [\n                {\n                    \"CreatedAt\": \"2026-08-02T16:38:53+08:00\",\n                    \"Description\": \"Claude Model Access Group\",\n                    \"MagId\": \"mag-ba1a8bd0bada106d\",\n                    \"ModelCount\": 2,\n                    \"ModelNames\": [\n                        \"claude-haiku-4-5\"\n                    ],\n                    \"Name\": \"claude-mag\",\n                    \"ReferencedByCount\": 0,\n                    \"UpdatedAt\": \"2026-08-02T16:38:53+08:00\"\n                }\n            ],\n            \"TotalCount\": 1\n        },\n        \"RequestId\": \"1349390d-1626-491e-a114-93e15ae4f73f\"\n    }\n}",
+        "title": "Querying the MAG List Example"
+      }
+    ],
+    "DescribeCNGWServicesWithRoutes": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCNGWServicesWithRoutes\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-2c8a4896\",\n    \"Limit\": 10,\n    \"Offset\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"ServiceList\": [\n                {\n                    \"RouteHasMore\": false,\n                    \"RouteTotalCount\": 1,\n                    \"Routes\": [\n                        {\n                            \"CreatedTime\": \"2026-07-25 16:26:52\",\n                            \"DestinationPorts\": [],\n                            \"ForceHttps\": false,\n                            \"Headers\": [],\n                            \"Hosts\": null,\n                            \"HttpsRedirectStatusCode\": 426,\n                            \"ID\": \"0a6919f3-0d86-4413-9cac-1bc6af54ace3\",\n                            \"Methods\": [\n                                \"ANY\"\n                            ],\n                            \"Name\": \"mirror\",\n                            \"Paths\": [\n                                \"/mirror\"\n                            ],\n                            \"PreserveHost\": false,\n                            \"Protocols\": [\n                                \"http\"\n                            ],\n                            \"RegexPriority\": 0,\n                            \"RequestBuffering\": true,\n                            \"ResponseBuffering\": true,\n                            \"ServiceID\": \"092cf1ac-a840-4359-bc6b-448318ee6361\",\n                            \"ServiceName\": \"mirror\",\n                            \"StripPath\": true\n                        }\n                    ],\n                    \"Service\": {\n                        \"CreatedTime\": \"2026-07-25 16:24:33\",\n                        \"Editable\": true,\n                        \"ID\": \"092cf1ac-a840-4359-bc6b-448318ee6361\",\n                        \"Name\": \"mirror\",\n                        \"Path\": \"/\",\n                        \"Tags\": [\n                            \"TSE-Service-Type:Kubernetes\"\n                        ],\n                        \"UpstreamInfo\": {\n                            \"Algorithm\": \"round-robin\",\n                            \"HealthStatus\": \"HEALTHCHECKS_OFF\",\n                            \"Namespace\": \"traffic-mirror-test\",\n                            \"Port\": 8889,\n                            \"RealSourceType\": \"EKS\",\n                            \"ServiceName\": \"mirror-target\",\n                            \"SourceID\": \"cls-koqdd0fq\",\n                            \"SourceName\": \"[Do Not Delete] tre-Stress Test\",\n                            \"SourceType\": \"EKS\",\n                            \"Targets\": [\n                                {\n                                    \"CreatedTime\": \"2026-07-27 18:53:10\",\n                                    \"Health\": \"HEALTHCHECKS_OFF\",\n                                    \"Host\": \"10.0.20.81\",\n                                    \"Port\": 8889,\n                                    \"Source\": \"\",\n                                    \"Weight\": 100\n                                }\n                            ]\n                        },\n                        \"UpstreamType\": \"Kubernetes\"\n                    }\n                }\n            ],\n            \"TotalCount\": 2\n        },\n        \"RequestId\": \"fb110fc8-a91c-4db6-89cd-5a7327245292\"\n    }\n}",
+        "title": "Querying the List of Cloud-Native Gateway Services and Routes"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayAIQuota": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayAIQuota\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-4a133c03\",\n    \"Id\": \"c4db7b5c-6de3-4597-a03f-b3ee9de5be2d\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"CreateTime\": \"2026-05-13 15:49:29\",\n            \"Enabled\": true,\n            \"Id\": \"c4db7b5c-6de3-4597-a03f-b3ee9de5be2d\",\n            \"ModifyTime\": \"2026-05-13 16:27:20\",\n            \"PeriodUnit\": \"Day\",\n            \"QuotaLimit\": 10,\n            \"QuotaType\": \"RequestCount\",\n            \"ResourceId\": \"71a775c5-e634-41ad-b329-15f6eac47f33\",\n            \"ResourceName\": \"j********t\",\n            \"ResourceType\": \"Consumer\",\n            \"UsageRate\": -1,\n            \"Used\": -1\n        },\n        \"RequestId\": \"2ffb26d8-409a-4651-8096-41092fc752ea\"\n    }\n}",
+        "title": "Querying AI Gateway Quota Details"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayAIQuotaList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayAIQuotaList\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-b6ec1f87\",\n    \"Offset\": 0,\n    \"Limit\": 10,\n    \"Filters\": [\n        {\n            \"Name\": \"cg-xxx\",\n            \"Values\": [\n                \"cg-xxx\"\n            ]\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"DataList\": [\n                {\n                    \"CreateTime\": \"2026-06-15 19:58:50\",\n                    \"Enabled\": true,\n                    \"Id\": \"701ece40-76a6-43ab-9477-888ab248c1f5\",\n                    \"ModifyTime\": \"2026-06-15 20:11:02\",\n                    \"PeriodUnit\": \"Month\",\n                    \"QuotaLimit\": 8000000,\n                    \"QuotaType\": \"TotalToken\",\n                    \"ResourceId\": \"08727499-7d9d-41bd-86d1-9a9305ed1fc6\",\n                    \"ResourceName\": \"even-2\",\n                    \"ResourceType\": \"Consumer\",\n                    \"Source\": \"Manual\"\n                }\n            ],\n            \"TotalCount\": 1\n        },\n        \"RequestId\": \"6e8f07de-b0e4-45c3-9cd8-63887c310e35\"\n    }\n}",
+        "title": "Filtering Quota Rules by Consumer Id"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayAIServiceSourceList": [
+      {
+        "document": "This example shows you how to query the AI service source list.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayAIServiceSourceList\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-4e588095\",\n    \"Limit\": 20,\n    \"Offset\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"DataList\": [\n                {\n                    \"CreateTime\": \"2026-03-02 20:34:01\",\n                    \"Description\": \"Default access point\",\n                    \"SourceId\": \"source-18fe1a4d31f51d6014ac\",\n                    \"SourceInfo\": {},\n                    \"SourceName\": \"Default Access Point\",\n                    \"SourceProduct\": \"InnerPolaris\",\n                    \"SourceType\": \"Registry\",\n                    \"UpdateTime\": \"2026-03-02 20:34:01\"\n                }\n            ],\n            \"TotalCount\": 1\n        },\n        \"RequestId\": \"6eb4b0b4-cd2f-4c8b-bee1-f40fcdfc7065\"\n    }\n}",
+        "title": "Querying the AI Service Source List"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayConsumer": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayConsumer\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-c7fb18e4\",\n    \"ConsumerId\": \"c31f5dd7-eab5-4e77-ac18-31add3c94a9d\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"e6bfe546-a077-4935-905b-b97ba97fef2f\",\n        \"Result\": {\n            \"ConsumerGroups\": [\n                {\n                    \"ConsumerGroupId\": \"cg-5070cb47\",\n                    \"CreateTime\": \"2025-11-20 09:53:12\",\n                    \"Description\": \"Group description\",\n                    \"ModifyTime\": \"2025-11-20 09:53:12\",\n                    \"Name\": \"Group 3\",\n                    \"Status\": \"Enable\"\n                },\n                {\n                    \"ConsumerGroupId\": \"cg-6021c8b0\",\n                    \"CreateTime\": \"2025-11-19 16:55:08\",\n                    \"Description\": \"Consumer group description\",\n                    \"ModifyTime\": \"2025-11-20 10:26:35\",\n                    \"Name\": \"Consumer Group\",\n                    \"Status\": \"Disable\"\n                }\n            ],\n            \"ConsumerId\": \"c31f5dd7-eab5-4e77-ac18-31add3c94a9d\",\n            \"CreateTime\": \"2025-11-19 16:58:43\",\n            \"Description\": \"Consumer 1\",\n            \"ModifyTime\": \"2025-11-19 16:58:43\",\n            \"Name\": \"Consumer 1\"\n        }\n    }\n}",
+        "title": "Viewing Details"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayConsumerGroup": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayConsumerGroup\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-c7fb18e4\",\n    \"ConsumerGroupId\": \"cg-2cd91a00\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"0379d5e4-6a1e-4baf-bb92-6cd11cbe197a\",\n        \"Result\": {\n            \"ConsumerGroupId\": \"cg-2cd91a00\",\n            \"CreateTime\": \"2025-11-11 11:11:11\",\n            \"Description\": \"Group description\",\n            \"ModifyTime\": \"2025-11-11 11:11:11\",\n            \"Name\": \"Group 1\",\n            \"Status\": \"Enable\"\n        }\n    }\n}",
+        "title": "Querying Group Details"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayIPRestriction": [
+      {
+        "document": "This example shows you how to query cloud-native gateway access control.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGatewayServiceRateLimit\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-2f2e3c40\",\n    \"SourceType\": \"route\",\n    \"SourceId\": \"31f3bf99-f289-4b6e-8edc-5e09d9d8ce4f\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"741e4e82-371d-48de-a843-867c69ff114d\",\n        \"Result\": {\n            \"SourceType\": \"route\",\n            \"SourceId\": \"31f3bf99-f289-4b6e-8edc-5e09d9d8ce4f\",\n            \"Enabled\": true,\n            \"RestrictionType\": \"whiteList\",\n            \"AddressList\": [\n                \"1.1.1.1\"\n            ]\n        }\n    }\n}",
+        "title": "Querying Cloud-Native Gateway Access Control"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayLLMCache": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayLLMCache\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-4eeb0d55\",\n    \"ResourceType\": \"ModelAPI\",\n    \"ResourceId\": \"4896c4fa22b242a4b1ae3839f2698496\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"CacheHeaderIndicator\": true,\n            \"CacheIsolationDimension\": \"Consumer\",\n            \"CacheOnlySuccess\": true,\n            \"Enable\": true,\n            \"EnableCacheIsolation\": true,\n            \"ExactCache\": {\n                \"CacheKeyStrategy\": \"LastMessage\",\n                \"Enable\": true,\n                \"MaxChainDepth\": 10,\n                \"RedisConfig\": {\n                    \"Host\": \"redis.example.com\",\n                    \"Password\": \"******\",\n                    \"Port\": 6379,\n                    \"Username\": \"aigw\"\n                },\n                \"TTL\": 3600\n            },\n            \"GatewayId\": \"gateway-4eeb0d55\",\n            \"ResourceId\": \"4896c4fa22b242a4b1ae3839f2698496\",\n            \"ResourceType\": \"ModelAPI\",\n            \"SemanticCache\": {\n                \"Enable\": true,\n                \"MaxTokenDistance\": 50,\n                \"SimilarityThreshold\": 0.85,\n                \"TTL\": 600,\n                \"VDBConfig\": {\n                    \"Account\": \"root\",\n                    \"ApiKey\": \"******\",\n                    \"Database\": \"aigw\",\n                    \"Host\": \"vdb.example.com\"\n                }\n            }\n        },\n        \"RequestId\": \"163e43e5-caa7-4f22-8270-345a4b2ec1a6\"\n    }\n}",
+        "title": "Querying AI Cache"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayLLMCacheList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayLLMCacheList\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-4eeb0d55\",\n    \"Offset\": 0,\n    \"Limit\": 10\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"DataList\": [\n                {\n                    \"CacheHeaderIndicator\": true,\n                    \"CacheIsolationDimension\": \"Consumer\",\n                    \"CacheOnlySuccess\": true,\n                    \"CacheTypes\": [\n                        \"ExactCache\"\n                    ],\n                    \"CreateTime\": \"2026-04-22 17:02:54\",\n                    \"Enable\": true,\n                    \"EnableCacheIsolation\": true,\n                    \"ExactCache\": {\n                        \"CacheKeyStrategy\": \"last_message\",\n                        \"Enable\": true,\n                        \"MaxChainDepth\": 10,\n                        \"RedisConfig\": {\n                            \"Host\": \"10.0.2.193\",\n                            \"Port\": 6379,\n                            \"Username\": \"aigw\"\n                        },\n                        \"TTL\": 3600\n                    },\n                    \"GatewayId\": \"gateway-4eeb0d55\",\n                    \"ModifyTime\": \"2026-04-22 17:02:55\",\n                    \"ResourceId\": \"a084d3874a434ecba110250d2bf69d64\",\n                    \"ResourceName\": \"ds-chat\",\n                    \"ResourceType\": \"ModelAPI\",\n                    \"SemanticCache\": {\n                        \"Enable\": false,\n                        \"MaxTokenDistance\": 0,\n                        \"SimilarityThreshold\": 0,\n                        \"TTL\": 0,\n                        \"VDBConfig\": null\n                    }\n                }\n            ],\n            \"TotalCount\": 2\n        },\n        \"RequestId\": \"628d000f-99c3-4adb-86b6-0af7297cb19b\"\n    }\n}",
+        "title": "Querying the Cache Configuration List"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayLLMCacheOverview": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayLLMCacheOverview\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-4eeb0d55\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"EnabledCount\": 2,\n            \"ExactCacheCount\": 2,\n            \"SemanticCacheCount\": 1,\n            \"TotalCount\": 2\n        },\n        \"RequestId\": \"f72015ca-9a31-4924-adac-3af1310588b4\"\n    }\n}",
+        "title": "Querying AI Cache Configuration Summary Data"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayLLMModelAPI": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayLLMModelAPI\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-4eb46023\",\n    \"ModelAPIId\": \"a1b2c3d4e5f6789012345678901234ab\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"Id\": \"a1b2c3d4e5f6789012345678901234ab\",\n            \"CreateTime\": \"2026-05-19T15:00:00+08:00\",\n            \"ModifyTime\": \"2026-05-19T15:00:00+08:00\",\n            \"Name\": \"openai_chat\",\n            \"SceneType\": \"Chat\",\n            \"RequestProtocol\": \"openai\",\n            \"RouteList\": [\n                {\n                    \"Name\": \"openai_chat_route_1\",\n                    \"Methods\": [\n                        \"POST\"\n                    ],\n                    \"Paths\": [\n                        \"/v1/chat/completions\"\n                    ]\n                }\n            ],\n            \"BasePath\": \"/v1/openai\",\n            \"StripPath\": false,\n            \"Description\": \"Unified LLM Chat API\",\n            \"ModelServiceId\": \"d0742b86605340438a8018c658156622\",\n            \"ModelServiceName\": \"openai_test\",\n            \"MatchHeaders\": [],\n            \"EnableCrossServiceFallback\": false\n        },\n        \"RequestId\": \"f1234567-89ab-cdef-0123-456789abcdef\"\n    }\n}",
+        "title": "This API is used to query the information of a single LLM ModelAPI."
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayLLMModelAPIs": [
+      {
+        "document": "This example shows you how to query all LLM model APIs under a gateway, with support for fuzzy search by name and filtering.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayLLMModelAPIs\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-04b00666\",\n    \"Limit\": 10,\n    \"Offset\": 0,\n    \"Filters\": [\n        {\n            \"Name\": \"Name\",\n            \"Values\": [\n                \"openai\"\n            ]\n        }\n    ],\n    \"Keyword\": \"openai\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"959caf3b-f74c-4cd1-9260-3b7713e55604\",\n        \"Result\": {\n            \"DataList\": [\n                {\n                    \"BasePath\": \"\",\n                    \"CreateTime\": \"2025-11-26 10:16:59\",\n                    \"Description\": \"OpenAI-format model API\",\n                    \"Id\": \"gpt4-model-api-id-xxxxxxxxxx\",\n                    \"ModifyTime\": \"2025-11-26 10:16:59\",\n                    \"Name\": \"openai_chat_gpt4\",\n                    \"RequestProtocol\": \"OpenAI\",\n                    \"RouteList\": [\n                        {\n                            \"Name\": \"base\",\n                            \"Paths\": [\n                                \"/v1/chat/completions\"\n                            ]\n                        }\n                    ],\n                    \"SceneType\": \"Chat\",\n                    \"StripPath\": false\n                },\n                {\n                    \"BasePath\": \"/base\",\n                    \"CreateTime\": \"2025-11-26 10:16:16\",\n                    \"Description\": \"OpenAI-format model API\",\n                    \"Id\": \"claude-model-api-id-xxxxxxxxxx\",\n                    \"ModifyTime\": \"2025-11-26 10:16:16\",\n                    \"Name\": \"openai_chat_claude\",\n                    \"RequestProtocol\": \"OpenAI\",\n                    \"RouteList\": [\n                        {\n                            \"Name\": \"base\",\n                            \"Paths\": [\n                                \"/v1/chat/completions\"\n                            ]\n                        }\n                    ],\n                    \"SceneType\": \"Chat\",\n                    \"StripPath\": true\n                },\n                {\n                    \"BasePath\": \"\",\n                    \"CreateTime\": \"2025-11-26 10:15:18\",\n                    \"Description\": \"OpenAI-format model API\",\n                    \"Id\": \"gemini-model-api-id-xxxxxxxxxx\",\n                    \"ModifyTime\": \"2025-11-26 10:15:18\",\n                    \"Name\": \"openai_chat_gemini\",\n                    \"RequestProtocol\": \"OpenAI\",\n                    \"RouteList\": [\n                        {\n                            \"Name\": \"base\",\n                            \"Paths\": [\n                                \"/v1/chat/completions\"\n                            ]\n                        }\n                    ],\n                    \"SceneType\": \"Chat\",\n                    \"StripPath\": false\n                },\n                {\n                    \"BasePath\": \"\",\n                    \"CreateTime\": \"2025-11-26 10:13:16\",\n                    \"Description\": \"OpenAI-format model API\",\n                    \"Id\": \"deepseek-model-api-id-xxxxxxxxxx\",\n                    \"ModifyTime\": \"2025-11-26 10:13:16\",\n                    \"Name\": \"openai_chat_deepseek\",\n                    \"RequestProtocol\": \"OpenAI\",\n                    \"RouteList\": [\n                        {\n                            \"Name\": \"base\",\n                            \"Paths\": [\n                                \"/v1/chat/completions\"\n                            ]\n                        }\n                    ],\n                    \"SceneType\": \"Chat\",\n                    \"StripPath\": false\n                }\n            ],\n            \"TotalCount\": 4\n        }\n    }\n}",
+        "title": "This API is used to query the list of LLM ModelAPIs."
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayLLMModelPriceList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayLLMModelPriceList\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-demo0001\",\n    \"Filters\": [\n        {\n            \"Name\": \"SceneType\",\n            \"Values\": [\n                \"Video\"\n            ]\n        }\n    ],\n    \"OnlyApplicableOfficialPrice\": false,\n    \"Limit\": 20,\n    \"Offset\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"11111111-1111-4111-8111-111111111111\",\n        \"Result\": {\n            \"DataList\": [\n                {\n                    \"CatalogId\": \"6370f585f0c24310875d77de83aafd53\",\n                    \"CatalogVersion\": 2,\n                    \"Provider\": \"vidu\",\n                    \"ModelName\": \"viduq2\",\n                    \"SceneType\": \"Video\",\n                    \"PriceType\": \"Fixed\",\n                    \"PriceUnit\": \"PerCredit\",\n                    \"Currency\": \"CNY\",\n                    \"PriceItems\": [\n                        {\n                            \"ItemCode\": \"output_credits\",\n                            \"Price\": \"0.03125\"\n                        }\n                    ],\n                    \"ModelPriceId\": \"22222222222242228222222222222222\",\n                    \"ProviderName\": \"Vidu\",\n                    \"InputPrice\": \"\",\n                    \"OutputPrice\": \"\",\n                    \"CreateTime\": \"2026-11-04 10:00:00\",\n                    \"UpdateTime\": \"2026-11-04 10:00:00\"\n                }\n            ],\n            \"TotalCount\": 1,\n            \"ProviderList\": [\n                {\n                    \"Provider\": \"vidu\",\n                    \"ProviderName\": \"Vidu\"\n                }\n            ]\n        }\n    }\n}",
+        "title": "Querying Video Model Unit Prices by Scenario"
+      },
+      {
+        "document": "This example shows you how to filter by entering the model provider's type value.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayLLMModelPriceList\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-********\",\n    \"Filters\": [\n        {\n            \"Name\": \"Provider\",\n            \"Values\": [\n                \"openai\"\n            ]\n        }\n    ],\n    \"Limit\": 10,\n    \"Offset\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"DataList\": [\n                {\n                    \"ModelPriceId\": \"modelprice-id\",\n                    \"CachedInputPrice\": null,\n                    \"CreateTime\": \"2026-05-13 10:39:49\",\n                    \"Currency\": \"CNY\",\n                    \"InputPrice\": \"0.036000\",\n                    \"ModelName\": \"gpt-3.5-turbo\",\n                    \"OutputPrice\": \"0.107000\",\n                    \"PriceType\": \"Fixed\",\n                    \"PriceUnit\": \"Per1KTokens\",\n                    \"ProviderName\": \"OpenAI\",\n                    \"UpdateTime\": \"2026-05-13 10:39:49\"\n                }\n            ],\n            \"TotalCount\": 4\n        },\n        \"RequestId\": \"de73cd9c-dd76-4605-b49a-8918ae247cc7\"\n    }\n}",
+        "title": "Filtering by Model Provider"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayLLMModelService": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayLLMModelService\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-4eb46023\",\n    \"ModelServiceId\": \"d0742b86605340438a8018c658156622\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"Id\": \"d0742b86605340438a8018c658156622\",\n            \"Name\": \"openai_test\",\n            \"CreateTime\": \"2026-05-19T15:00:00+08:00\",\n            \"ModifyTime\": \"2026-05-19T15:00:00+08:00\",\n            \"ServiceType\": \"LLMService\",\n            \"ModelProvider\": \"openai\",\n            \"ModelProtocol\": \"OpenAI/V1\",\n            \"UpstreamURL\": \"\",\n            \"ModelSelector\": \"Specify\",\n            \"DefaultModel\": \"gpt-5.1\",\n            \"EnableModelFallback\": true,\n            \"ModelFallbackRule\": {\n                \"FallbackModels\": [\n                    \"gpt-5.2\",\n                    \"gpt-5-mini\"\n                ]\n            },\n            \"EnableModelParamCheck\": false,\n            \"Description\": \"OpenAI Model Service\",\n            \"ConnectTimeout\": 10000,\n            \"WriteTimeout\": 60000,\n            \"ReadTimeout\": 60000,\n            \"Retries\": 0,\n            \"UpstreamUrlMode\": \"AutoConcat\",\n            \"SNI\": \"\"\n        },\n        \"RequestId\": \"bb67a5c6-44c2-4ad7-acb4-bffdd4aa68fe\"\n    }\n}",
+        "title": "This API is used to query the list of a single LLM ModelService."
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayLLMModelServices": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayLLMModelServices\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-0703606b\",\n    \"Limit\": 20,\n    \"Offset\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"DataList\": [\n                {\n                    \"ConnectTimeout\": 10000,\n                    \"CreateTime\": \"2026-05-18 09:02:49\",\n                    \"Description\": \"\",\n                    \"EnableModelParamCheck\": false,\n                    \"Id\": \"d0742b86605340438a8018c658156622\",\n                    \"ModelProtocol\": \"OpenAI-Custom\",\n                    \"ModelProvider\": \"custom\",\n                    \"ModelSelector\": \"PassThrough\",\n                    \"ModifyTime\": \"2026-05-18 09:02:49\",\n                    \"Name\": \"custom\",\n                    \"ReadTimeout\": 60000,\n                    \"Retries\": 0,\n                    \"SNI\": \"generativelanguage.googleapis.com\",\n                    \"ServiceType\": \"LLMService\",\n                    \"UpstreamURL\": \"https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent\",\n                    \"UpstreamUrlMode\": \"FixedPath\",\n                    \"WriteTimeout\": 60000\n                }\n            ],\n            \"TotalCount\": 2\n        },\n        \"RequestId\": \"faeffc01-bda7-4fec-8407-7d8198b0bda9\"\n    }\n}",
+        "title": "Querying Model Services"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayLLMTokenUsageList": [
+      {
+        "document": "This example shows you how to aggregate Token usage by consumer group (organization node). This applies to gateway version 3.9.8 or later.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayLLMTokenUsageList\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-0663f44f\",\n    \"StartTime\": 1789603200,\n    \"EndTime\": 1789689600,\n    \"Dimension\": \"ConsumerGroup\",\n    \"Limit\": 20,\n    \"Offset\": 0,\n    \"Filters\": [\n        {\n            \"Name\": \"ConsumerGroupId\",\n            \"Values\": [\n                \"00000000-0000-0000-0000-000000000012\"\n            ]\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"DataList\": [\n                {\n                    \"ConsumerId\": \"\",\n                    \"ConsumerName\": \"\",\n                    \"ConsumerGroups\": [],\n                    \"ModelServiceId\": \"\",\n                    \"ModelServiceName\": \"\",\n                    \"DimensionList\": [\n                        {\n                            \"Key\": \"ConsumerGroupId\",\n                            \"Values\": [\n                                \"00000000-0000-0000-0000-000000000012\"\n                            ]\n                        },\n                        {\n                            \"Key\": \"ConsumerGroupName\",\n                            \"Values\": [\n                                \"Platform group\"\n                            ]\n                        },\n                        {\n                            \"Key\": \"MemberCount\",\n                            \"Values\": [\n                                \"3\"\n                            ]\n                        },\n                        {\n                            \"Key\": \"ConsumerGroupPath\",\n                            \"Values\": [\n                                \"Custom organizational structure / R&D Department / Platform group\"\n                            ]\n                        }\n                    ],\n                    \"InputTokens\": 10000,\n                    \"CacheReadInputTokens\": 2000,\n                    \"OutputTokens\": 3000,\n                    \"TotalTokens\": 13000,\n                    \"RequestCount\": 10,\n                    \"Currency\": \"CNY\"\n                }\n            ],\n            \"TotalCount\": 1,\n            \"OrgAttributionIncomplete\": false\n        },\n        \"RequestId\": \"request-example\"\n    }\n}",
+        "title": "Success - Consumer Group (Organization Node) Dimension"
+      },
+      {
+        "document": "This example shows you how to return a two-dimensional list of consumers and model services when Dimension is not passed. Starting from 3.9.8, consumer group information includes the current organization path.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayLLMTokenUsageList\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-0663f44f\",\n    \"StartTime\": 1779638400,\n    \"EndTime\": 1779690592,\n    \"Filters\": [\n        {\n            \"Name\": \"ConsumerId\",\n            \"Values\": [\n                \"2e36f421-e08f-4e9e-a610-1b1f84c9cb6d\"\n            ]\n        }\n    ],\n    \"Limit\": 20,\n    \"Offset\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"DataList\": [\n                {\n                    \"CacheReadInputTokens\": 0,\n                    \"ConsumerGroups\": [\n                        {\n                            \"ConsumerGroupId\": \"cg-3155bd3c9fd0df\",\n                            \"Name\": \"test-consumer-group-1\"\n                        }\n                    ],\n                    \"ConsumerId\": \"2e36f421-e08f-4e9e-a610-1b1f84c9cb6d\",\n                    \"ConsumerName\": \"test-consumer-2\",\n                    \"Cost\": \"0.00\",\n                    \"Currency\": \"CNY\",\n                    \"InputTokens\": 45,\n                    \"ModelServiceId\": \"b97facfd14724ccea64358fd1769b784\",\n                    \"ModelServiceName\": \"qwen\",\n                    \"OutputTokens\": 11,\n                    \"RequestCount\": 2,\n                    \"TotalTokens\": 56\n                }\n            ],\n            \"TotalCount\": 1\n        },\n        \"RequestId\": \"79a1003e-8d6f-4b14-a61e-b04c4f9e004b\"\n    }\n}",
+        "title": "Filtering by Consumer"
+      },
+      {
+        "document": "This example shows you how to filter by the legacy consumer group ID. When Dimension is not passed, filtering is still performed by the current member.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayLLMTokenUsageList\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-0663f44f\",\n    \"StartTime\": 1779638400,\n    \"EndTime\": 1779690592,\n    \"Filters\": [\n        {\n            \"Name\": \"ConsumerGroupId\",\n            \"Values\": [\n                \"cg-6e111dd2fc5cee\"\n            ]\n        }\n    ],\n    \"Limit\": 20,\n    \"Offset\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"DataList\": [\n                {\n                    \"CacheReadInputTokens\": 0,\n                    \"ConsumerGroups\": [\n                        {\n                            \"ConsumerGroupId\": \"cg-6e111dd2fc5cee\",\n                            \"Name\": \"test-consumer-group-2\"\n                        }\n                    ],\n                    \"ConsumerId\": \"2e36f421-e08f-4e9e-a610-1b1f84c9cb6d\",\n                    \"ConsumerName\": \"test-consumer-2\",\n                    \"Cost\": \"0.00\",\n                    \"Currency\": \"CNY\",\n                    \"InputTokens\": 45,\n                    \"ModelServiceId\": \"b97facfd14724ccea64358fd1769b784\",\n                    \"ModelServiceName\": \"qwen\",\n                    \"OutputTokens\": 11,\n                    \"RequestCount\": 2,\n                    \"TotalTokens\": 56\n                }\n            ],\n            \"TotalCount\": 1\n        },\n        \"RequestId\": \"dff1a641-28ea-4c7f-91cc-c89467dc70ef\"\n    }\n}",
+        "title": "Filtering by Consumer Group"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayLLMTokenUsageStatistics": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayLLMTokenUsageStatistics\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-********\",\n    \"StartTime\": 1777996800,\n    \"EndTime\": 1778688000\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"Currency\": \"CNY\",\n            \"TopConsumers\": [\n                {\n                    \"ConsumerName\": \"test-consumer-1\",\n                    \"TotalTokens\": 2685\n                }\n            ],\n            \"TotalCachedReadInputTokens\": 0,\n            \"TotalCost\": \"0.077996\",\n            \"TotalInputTokens\": 222,\n            \"TotalOutputTokens\": 3262,\n            \"TotalRequestCount\": 19\n        },\n        \"RequestId\": \"46f2429e-db7f-48f3-a028-634d7f861ee5\"\n    }\n}",
+        "title": "Success - Querying All Consumers and Consumer Groups"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayLLMTokenUsageStatistics\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-0663f44f\",\n    \"StartTime\": 1779638400,\n    \"EndTime\": 1779690592,\n    \"Filters\": [\n        {\n            \"Name\": \"ConsumerGroupId\",\n            \"Values\": [\n                \"cg-6e111dd2fc5cee\"\n            ]\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"Currency\": \"CNY\",\n            \"TopConsumers\": [\n                {\n                    \"ConsumerId\": \"2e36f421-e08f-4e9e-a610-1b1f84c9cb6d\",\n                    \"ConsumerName\": \"test-consumer-2\",\n                    \"TotalTokens\": 56\n                }\n            ],\n            \"TotalCachedReadInputTokens\": 0,\n            \"TotalCost\": \"0.0\",\n            \"TotalInputTokens\": 45,\n            \"TotalOutputTokens\": 11,\n            \"TotalRequestCount\": 2\n        },\n        \"RequestId\": \"6ac1d99b-58a9-42df-82a0-78d53c63aa31\"\n    }\n}",
+        "title": "Success - Filtering by Consumer Group"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayLLMTokenUsageStatistics\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-0663f44f\",\n    \"StartTime\": 1777996800,\n    \"EndTime\": 1778774400,\n    \"Filters\": [\n        {\n            \"Name\": \"ConsumerId\",\n            \"Values\": [\n                \"2e36f421-e08f-4e9e-a610-1b1f84c9cb6d\"\n            ]\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"Currency\": \"CNY\",\n            \"TopConsumers\": [\n                {\n                    \"ConsumerName\": \"test-consumer-2\",\n                    \"TotalTokens\": 619\n                }\n            ],\n            \"TotalCachedReadInputTokens\": 0,\n            \"TotalCost\": \"0.006118\",\n            \"TotalInputTokens\": 48,\n            \"TotalOutputTokens\": 571,\n            \"TotalRequestCount\": 3\n        },\n        \"RequestId\": \"36ffccea-99cc-4cc0-97ef-f9dd0b45c377\"\n    }\n}",
+        "title": "Success - Filtering by Consumer"
+      },
+      {
+        "document": "This example shows you how to summarize Token usage by consumer group (organization node). This applies to gateway version 3.9.8 or later.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayLLMTokenUsageStatistics\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-0663f44f\",\n    \"StartTime\": 1789603200,\n    \"EndTime\": 1789689600,\n    \"Dimension\": \"ConsumerGroup\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"TotalRequestCount\": 10,\n            \"TotalInputTokens\": 10000,\n            \"TotalOutputTokens\": 3000,\n            \"TotalCachedReadInputTokens\": 2000,\n            \"TotalTokens\": 13000,\n            \"Currency\": \"CNY\",\n            \"TopConsumers\": [],\n            \"OrgAttributionIncomplete\": false\n        },\n        \"RequestId\": \"request-example\"\n    }\n}",
+        "title": "Success - Consumer Group (Organization Node) Dimension"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayMCPRouteList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayMCPRouteList\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-46a97dc8\",\n    \"ServerId\": \"f8d4b985-641f-4010-a202-4559af81df6d\",\n    \"Offset\": 0,\n    \"Limit\": 10\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"DataList\": [\n                {\n                    \"CreateTime\": \"2026-07-03T14:49:00+08:00\",\n                    \"Expression\": \"http.headers.x_tenant == \\\"tenant-a\\\"\",\n                    \"HeaderMatch\": [\n                        {\n                            \"Key\": \"X-Tenant\",\n                            \"MatchType\": \"Exact\",\n                            \"Value\": \"tenant-a\"\n                        }\n                    ],\n                    \"IsDefault\": false,\n                    \"Methods\": [],\n                    \"Name\": \"route-with-preserve-host\",\n                    \"Path\": \"\",\n                    \"PathMatchType\": \"\",\n                    \"Priority\": 2000,\n                    \"RouteId\": \"791a27f9-0431-4d71-87e3-511a650cc760\",\n                    \"Status\": \"Disabled\"\n                }\n            ],\n            \"TotalCount\": 3\n        },\n        \"RequestId\": \"146775a2-b638-43d0-8a7b-906d0bc408d5\"\n    }\n}",
+        "title": "Querying"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayMCPServer": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayMCPServer\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-545fe799\",\n    \"ServerId\": \"667065f5-6796-4430-b987-9a8b43c3d5b1\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"CreateTime\": \"2026-04-15 16:50:50\",\n            \"Description\": \"\",\n            \"DisplayName\": \"giteeasd\",\n            \"MCPEndpoint\": \"/mcpservers/gitee/mcp\",\n            \"Name\": \"gitee\",\n            \"RetryCount\": 3,\n            \"ServerId\": \"667065f5-6796-4430-b987-9a8b43c3d5b1\",\n            \"ServerType\": \"MCP\",\n            \"Timeout\": 3000,\n            \"Transport\": \"StreamableHttp\",\n            \"UpdateTime\": \"2026-04-15 16:54:34\",\n            \"UpstreamInfo\": {\n                \"Host\": \"api.gitee.com\",\n                \"MCPEndpoint\": \"/mcp\",\n                \"Port\": 443,\n                \"Protocol\": \"https\"\n            },\n            \"UpstreamType\": \"HostIP\"\n        },\n        \"RequestId\": \"98535882-57b3-4f26-a506-a3ce68d2269b\"\n    }\n}",
+        "title": "Viewing MCP Server Details"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayMCPServerACL": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayMCPServerACL\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-********\",\n    \"ServerId\": \"********-****-****-****-************\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"ACLConsumerGroups\": [\n                {\n                    \"Id\": \"cg-**************\",\n                    \"Name\": \"Default Consumer Group\"\n                }\n            ],\n            \"ACLConsumers\": [\n                {\n                    \"Id\": \"********-****-****-****-************\",\n                    \"Name\": \"****\"\n                }\n            ],\n            \"ACLType\": \"Deny\",\n            \"AuthType\": \"None\"\n        },\n        \"RequestId\": \"e392e2bd-d7dd-469e-b04f-f33d774e27e0\"\n    }\n}",
+        "title": "Viewing MCP Service Allowlist and Blocklist Authentication Rules"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayMCPServerAuth": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayMCPServerAuth\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-********\",\n    \"ServerId\": \"204f2888-7b53-4499-9061-24e623b2bdbd\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"AuthType\": \"ApiKey\"\n        },\n        \"RequestId\": \"7ff301e6-8ac5-4c8d-b117-986b71b708c9\"\n    }\n}",
+        "title": "Querying the MCP Service Authentication Configuration"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayMCPServerList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayMCPServerList\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-9a766f25\",\n    \"Limit\": 10,\n    \"Offset\": 0,\n    \"SecretKeyId\": \"secret-f60091e9e0a43e\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"DataList\": [\n                {\n                    \"ConflictStrategy\": \"\",\n                    \"CreateTime\": \"2026-08-14 17:45:15\",\n                    \"Description\": \"\",\n                    \"DisplayName\": \"Test Test\",\n                    \"EnableHealthCheck\": false,\n                    \"HealthCheck\": null,\n                    \"MCPEndpoint\": \"/mcpservers/testtest/mcp\",\n                    \"MarketStatus\": \"None\",\n                    \"Name\": \"testtest\",\n                    \"PreserveHost\": false,\n                    \"RetryCount\": 3,\n                    \"ServerId\": \"c11e82a4-15f3-4107-83d3-a655e2213790\",\n                    \"ServerType\": \"MCP\",\n                    \"SessionConfig\": {\n                        \"SessionStorage\": \"memory\"\n                    },\n                    \"Status\": \"Online\",\n                    \"Timeout\": 3000,\n                    \"ToolCountLimit\": 0,\n                    \"Transport\": \"StreamableHttp\",\n                    \"UpdateTime\": \"2026-08-14 17:45:15\",\n                    \"UpstreamInfo\": {\n                        \"Host\": \"www.tencent.com\",\n                        \"MCPEndpoint\": \"/mcp\",\n                        \"Port\": 8997,\n                        \"Protocol\": \"https\",\n                        \"TLSConfig\": {\n                            \"ClientCertId\": \"bf6ff0bf-737e-49ef-85ab-2ee71c45ac14\",\n                            \"TLSVerify\": true,\n                            \"UpstreamCACertIds\": [\n                                \"c4b5d580-1a93-4747-a120-5b6eef6682f7\"\n                            ]\n                        }\n                    },\n                    \"UpstreamType\": \"HostIP\"\n                }\n            ],\n            \"TotalCount\": 1\n        },\n        \"RequestId\": \"b55b1ad0-9452-4ae0-befa-23d3d9701a03\"\n    }\n}",
+        "title": "Querying the MCP Server List"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayMCPTool": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayMCPTool\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-545fe799\",\n    \"ServerId\": \"865e3a7d-54da-469c-82eb-a63b09d8f47f\",\n    \"ToolId\": \"3aab6316-69bb-4610-b10c-479c9320f1b0\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"28fc33b6-4ad0-43e1-923b-4c011e563026\"\n    }\n}",
+        "title": "Querying MCP Tool Details"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayMCPToolACLList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayMCPToolACLList\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-********\",\n    \"ServerId\": \"********-****-****-****-************\",\n    \"Limit\": 10,\n    \"Offset\": 0,\n    \"Keyword\": \"mcp\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"ACLType\": \"Deny\",\n            \"DataList\": [],\n            \"TotalCount\": 0\n        },\n        \"RequestId\": \"92ba1ffc-4c82-47fd-9272-e3d75bfa866b\"\n    }\n}",
+        "title": "Viewing the MCP Server Tool ACL List"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayMCPToolImportTask": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayMCPToolImportTask\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-6fa655a5\",\n    \"MCPServerId\": \"2dd8373d-16e9-4f43-9808-5aa75fcfc097\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"FailedCount\": 0,\n            \"ProcessedCount\": 1,\n            \"SuccessCount\": 1,\n            \"TaskEndTime\": \"2026-04-15 16:19:26\",\n            \"TaskId\": \"task-c93d9ca5\",\n            \"TaskStartTime\": \"2026-04-15 16:19:22\",\n            \"TaskStatus\": \"End\",\n            \"ToolsImportResult\": [\n                {\n                    \"FailedMessage\": null,\n                    \"Method\": \"POST\",\n                    \"Name\": \"createPet-3\",\n                    \"Path\": \"/anything\",\n                    \"Status\": \"Success\",\n                    \"UpstreamUrl\": \"\"\n                }\n            ],\n            \"TotalCount\": 1\n        },\n        \"RequestId\": \"941cb4db-6f8c-4f36-b4ac-19d3476cd7b6\"\n    }\n}",
+        "title": "Querying the Progress of an MCP Tools Import Task"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayMCPToolList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayMCPToolList\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-545fe799\",\n    \"ServerId\": \"865e3a7d-54da-469c-82eb-a63b09d8f47f\",\n    \"Limit\": 20,\n    \"Offset\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"DataList\": [\n                {\n                    \"ContentType\": \"application/json\",\n                    \"CreateTime\": \"2026-04-15 09:44:41\",\n                    \"Description\": \"Create Order\",\n                    \"DisplayName\": \"Create Order\",\n                    \"InputParams\": [\n                        {\n                            \"Description\": \"id\",\n                            \"Name\": \"id\",\n                            \"Position\": \"query\",\n                            \"Required\": true,\n                            \"Type\": \"string\"\n                        }\n                    ],\n                    \"Method\": \"POST\",\n                    \"Name\": \"create_order\",\n                    \"Path\": \"/api/orders\",\n                    \"ServiceId\": \"\",\n                    \"ToolId\": \"3aab6316-69bb-4610-b10c-479c9320f1b0\",\n                    \"UpdateTime\": \"2026-04-15 09:46:32\"\n                }\n            ],\n            \"TotalCount\": 1\n        },\n        \"RequestId\": \"d0351c51-ab4a-4d08-b262-20029c1b6b10\"\n    }\n}",
+        "title": "Querying the MCP Tool List"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayMCPToolVersion": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayMCPToolVersion\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-46a97dc8\",\n    \"ServerId\": \"18845314-b041-4364-b091-af9ee6086c54\",\n    \"ToolId\": \"9bc61b25-7eec-4812-b81a-d39457e2980d\",\n    \"ToolVersion\": \"20260506193820\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": \"{\\\"name\\\":\\\"test\\\",\\\"display_name\\\":\\\"xx\\\",\\\"description\\\":\\\"descasssas\\\",\\\"method\\\":\\\"POST\\\",\\\"path\\\":\\\"/asx\\\",\\\"content_type\\\":\\\"application/json\\\",\\\"input_params\\\":[{\\\"Name\\\":\\\"param1\\\",\\\"Type\\\":\\\"string\\\",\\\"Description\\\":\\\"a\\\",\\\"Required\\\":true,\\\"Position\\\":\\\"body\\\"}]}\",\n        \"RequestId\": \"2b246710-9119-429c-a49b-3dd702f069d4\"\n    }\n}",
+        "title": "test"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayMCPToolVersionList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayMCPToolVersionList\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-46a97dc8\",\n    \"ServerId\": \"18845314-b041-4364-b091-af9ee6086c54\",\n    \"ToolId\": \"9bc61b25-7eec-4812-b81a-d39457e2980d\",\n    \"Offset\": 0,\n    \"Limit\": 10\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"MCPToolVersions\": [\n                {\n                    \"CreateTime\": \"2026-05-27 11:44:28\",\n                    \"Creator\": \"100020293116\",\n                    \"IsActive\": true,\n                    \"TotalParam\": 0,\n                    \"Version\": \"2026052757\"\n                }\n            ],\n            \"TotalCount\": 5\n        },\n        \"RequestId\": \"dce4c2f7-fb3e-4f5f-b07c-8624006a3613\"\n    }\n}",
+        "title": "test"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayMCPToolsFromFile": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayMCPToolsFromFile\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-6fa655a5\",\n    \"MCPServerId\": \"a610d9b2-1b7d-4240-9af0-7761791b3ba1\",\n    \"Content\": \"{\\\"openapi\\\":\\\"3.0.0\\\",\\\"info\\\":{\\\"title\\\":\\\"Petstore\\\",\\\"version\\\":\\\"1.0.0\\\"},\\\"servers\\\":[{\\\"url\\\":\\\"http://petstore.example.com/v1\\\"}],\\\"paths\\\":{\\\"/pets\\\":{\\\"get\\\":{\\\"operationId\\\":\\\"listPets\\\",\\\"summary\\\":\\\"List all pets\\\",\\\"parameters\\\":[{\\\"name\\\":\\\"limit\\\",\\\"in\\\":\\\"query\\\",\\\"required\\\":false,\\\"schema\\\":{\\\"type\\\":\\\"integer\\\"}}]},\\\"post\\\":{\\\"operationId\\\":\\\"createPet\\\",\\\"summary\\\":\\\"Create a pet\\\",\\\"requestBody\\\":{\\\"required\\\":true,\\\"content\\\":{\\\"application/json\\\":{\\\"schema\\\":{\\\"type\\\":\\\"object\\\",\\\"required\\\":[\\\"name\\\"],\\\"properties\\\":{\\\"name\\\":{\\\"type\\\":\\\"string\\\",\\\"description\\\":\\\"Pet name\\\"},\\\"tag\\\":{\\\"type\\\":\\\"string\\\",\\\"description\\\":\\\"Pet tag\\\"}}}}}}}},\\\"/pets/{petId}\\\":{\\\"get\\\":{\\\"operationId\\\":\\\"showPetById\\\",\\\"summary\\\":\\\"Info for a specific pet\\\",\\\"parameters\\\":[{\\\"name\\\":\\\"petId\\\",\\\"in\\\":\\\"path\\\",\\\"required\\\":true,\\\"schema\\\":{\\\"type\\\":\\\"string\\\"}}]}}}}\",\n    \"Format\": \"JSON\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"DataList\": [\n                {\n                    \"ContentType\": \"application/json\",\n                    \"Description\": \"List all pets\",\n                    \"InputParams\": [\n                        {\n                            \"Description\": \"\",\n                            \"Name\": \"limit\",\n                            \"Position\": \"query\",\n                            \"Required\": false,\n                            \"Type\": \"integer\"\n                        }\n                    ],\n                    \"Method\": \"GET\",\n                    \"Name\": \"listPets\",\n                    \"Path\": \"/pets\",\n                    \"Status\": \"Valid\",\n                    \"StatusMessage\": \"\",\n                    \"UpstreamUrl\": \"http://petstore.example.com/v1/pets\"\n                }\n            ],\n            \"TotalCount\": 3\n        },\n        \"RequestId\": \"9c38917a-a5e2-4507-b775-89e52053a426\"\n    }\n}",
+        "title": "Importing MCP Tools from an OpenAPI File"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewaySecretKey": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewaySecretKey\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-xxx\",\n    \"SecretKeyId\": \"secret-xxx\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"8edcd3b9-68fd-42a9-bba3-d38e17ee4777\",\n        \"Result\": {\n            \"BindCount\": 0,\n            \"CreateTime\": \"2025-11-19 10:39:44\",\n            \"Description\": \"Key description\",\n            \"GenerateType\": \"System\",\n            \"KmsKeyName\": \"\",\n            \"KmsKeyVersion\": \"\",\n            \"ModifyTime\": \"2025-11-19 16:04:39\",\n            \"Name\": \"Key 11\",\n            \"ResourceType\": \"Consumer\",\n            \"SecretKeyId\": \"secret-xxxx\",\n            \"SecretType\": \"ApiKey\",\n            \"SecretValue\": \"sk-****ptz\",\n            \"Status\": \"Enable\"\n        }\n    }\n}",
+        "title": "Querying Key Details"
+      },
+      {
+        "document": "This example only shows the relevant fields; the actual response retains the original fields. When IncludeCreationInfo is omitted or set to false, the three creation source fields are not added. The example ID is not an actual resource.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewaySecretKey\nX-TC-Version: 2023-04-18\nX-TC-Region: ap-guangzhou\n<Other common request parameters and TC3 signature>\n\n{\n    \"GatewayId\": \"gateway-example\",\n    \"SecretKeyId\": \"secret-example\",\n    \"IncludeCreationInfo\": true\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"SecretKeyId\": \"secret-example\",\n            \"Name\": \"auto-team-a1B2\",\n            \"ResourceType\": \"Consumer\",\n            \"SecretType\": \"ApiKey\",\n            \"GenerateType\": \"System\",\n            \"Status\": \"Enable\",\n            \"SecretValue\": \"sk-****123\",\n            \"CreateTime\": \"2026-09-28 16:00:00\",\n            \"ModifyTime\": \"2026-09-28 16:00:00\",\n            \"CredentialGenerateType\": \"System\",\n            \"CreationSource\": \"Batch\",\n            \"BatchId\": \"keybatch-example\"\n        },\n        \"RequestId\": \"req-example\"\n    }\n}",
+        "title": "Querying Key Details and Returning Creation Source Information"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewaySecretKeyList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewaySecretKeyList\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-657ece23\",\n    \"Limit\": 20,\n    \"Offset\": 0,\n    \"ResourceType\": \"Consumer\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"TotalCount\": 8,\n            \"SecretKeys\": [\n                {\n                    \"Name\": \"yoyo\",\n                    \"SecretKeyId\": \"secret-24de766980fe83\",\n                    \"SecretValue\": \"yoy****est\",\n                    \"Status\": \"Enable\",\n                    \"SecretType\": \"ApiKey\",\n                    \"ResourceType\": \"Consumer\",\n                    \"SourceType\": \"Private\",\n                    \"SyncedVersion\": \"v0\",\n                    \"GenerateType\": \"Custom\",\n                    \"Description\": \"\",\n                    \"KmsKeyName\": \"\",\n                    \"KmsKeyVersion\": \"\",\n                    \"Provider\": \"\",\n                    \"BindCount\": 0,\n                    \"CreateTime\": \"2026-09-09 14:24:32\",\n                    \"ModifyTime\": \"2026-09-09 14:24:32\"\n                }\n            ]\n        },\n        \"RequestId\": \"e16cd828-c7f0-4201-9630-8b3efa03c3f2\"\n    }\n}",
+        "title": "This API is used to query key lists."
+      },
+      {
+        "document": "This example only shows the relevant fields; the actual response retains the original fields. When IncludeCreationInfo is omitted or set to false, the three creation source fields are not added. The example ID is not an actual resource.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewaySecretKeyList\nX-TC-Version: 2023-04-18\nX-TC-Region: ap-guangzhou\n<Other common request parameters and TC3 signature>\n\n{\n    \"GatewayId\": \"gateway-example\",\n    \"ResourceType\": \"Consumer\",\n    \"IncludeCreationInfo\": true,\n    \"Filters\": [\n        {\n            \"Name\": \"CreationSource\",\n            \"Values\": [\n                \"Batch\"\n            ]\n        },\n        {\n            \"Name\": \"CredentialGenerateType\",\n            \"Values\": [\n                \"System\"\n            ]\n        }\n    ],\n    \"Limit\": 20,\n    \"Offset\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"TotalCount\": 1,\n            \"SecretKeys\": [\n                {\n                    \"SecretKeyId\": \"secret-example\",\n                    \"Name\": \"auto-team-a1B2\",\n                    \"ResourceType\": \"Consumer\",\n                    \"SecretType\": \"ApiKey\",\n                    \"GenerateType\": \"System\",\n                    \"Status\": \"Enable\",\n                    \"SecretValue\": \"sk-****123\",\n                    \"CreateTime\": \"2026-09-28 16:00:00\",\n                    \"ModifyTime\": \"2026-09-28 16:00:00\",\n                    \"CredentialGenerateType\": \"System\",\n                    \"CreationSource\": \"Batch\",\n                    \"BatchId\": \"keybatch-example\"\n                }\n            ]\n        },\n        \"RequestId\": \"req-example\"\n    }\n}",
+        "title": "Querying Batch Keys and Returning Creation Source Information"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewaySecretKeyValue": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewaySecretKeyValue\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-c7fb18e4\",\n    \"SecretKeyId\": \"secret-c75001b1\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"07313ba2-08a8-4933-9cd6-00052ffdd79a\",\n        \"Result\": \"sk-xxxxxxxx\"\n    }\n}",
+        "title": "Querying the Key Value"
+      }
+    ],
+    "ExportAIGWCustomGuardrailHits": [
+      {
+        "document": "This example shows you how to decode Content with Base64 to obtain a JSON array. Do not access Content as a URL. This is an illustrative example and does not perform actual resource operations. The response fields are subject to the version actually deployed in the target environment.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ExportAIGWCustomGuardrailHits\nX-TC-Version: 2023-04-18\nX-TC-Region: ap-guangzhou\n<Other common request parameters and TC3 signature>\n\n{\n    \"GatewayId\": \"gateway-12345678\",\n    \"StartTime\": 1788832800,\n    \"EndTime\": 1788836400,\n    \"Filters\": [\n        {\n            \"Name\": \"PolicyId\",\n            \"Values\": [\n                \"11111111-1111-4111-8111-111111111111\"\n            ]\n        },\n        {\n            \"Name\": \"Direction\",\n            \"Values\": [\n                \"response\"\n            ]\n        }\n    ],\n    \"Format\": \"json\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"Format\": \"json\",\n            \"RowCount\": 1,\n            \"Truncated\": false,\n            \"Content\": \"W3siUmVxdWVzdElkIjoiNzc3Nzc3NzctNzc3Ny00Nzc3LTg3NzctNzc3Nzc3Nzc3Nzc3IiwiVGltZXN0YW1wIjoxNzg4ODMzMTAwMTIzLCJHYXRld2F5SWQiOiJnYXRld2F5LTEyMzQ1Njc4IiwiUG9saWN5SWQiOiIxMTExMTExMS0xMTExLTQxMTEtODExMS0xMTExMTExMTExMTEiLCJQb2xpY3lOYW1lIjoibWNwLWN1c3RvbS1hdWRpdCIsIlJlc291cmNlVHlwZSI6Im1jcF9zZXJ2ZXIiLCJSZXNvdXJjZUlkIjoiMjIyMjIyMjItMjIyMi00MjIyLTgyMjItMjIyMjIyMjIyMjIyIiwiUm91dGVJZCI6IjQ0NDQ0NDQ0LTQ0NDQtNDQ0NC04NDQ0LTQ0NDQ0NDQ0NDQ0NCIsIlByb3RvY29sIjoibWNwLXN0cmVhbWFibGUtaHR0cCIsIkRpcmVjdGlvbiI6InJlc3BvbnNlIiwiU3RyZWFtaW5nIjp0cnVlLCJGaW5hbCI6ZmFsc2UsIkRlY2lzaW9uIjoiYmxvY2siLCJDb25maWd1cmVkQWN0aW9uIjoiYmxvY2siLCJFZmZlY3RpdmVBY3Rpb24iOiJibG9jayIsIlJld3JpdHRlbiI6ZmFsc2UsIkJsb2NrZWQiOnRydWUsIkRvd25ncmFkZWQiOmZhbHNlLCJQcm92aWRlclN0YXR1c0NvZGUiOjIwMCwiTGF0ZW5jeU1zIjo1Mi4zfV0=\"\n        },\n        \"RequestId\": \"77777777-7777-4777-8777-777777777777\"\n    }\n}",
+        "title": "Exporting JSON Moderation Records"
+      }
+    ],
+    "ModifyAIGWCustomGuardrailPolicy": [
+      {
+        "document": "This example shows you how to display the request parameters and corresponding response structure supported by 1.0.7. Replace the gateway and resource ID in the example with actual values when making the call.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyAIGWCustomGuardrailPolicy\nX-TC-Version: 2023-04-18\n\n{\n    \"GatewayId\": \"gateway-12345678\",\n    \"PolicyId\": \"11111111-1111-4111-8111-111111111111\",\n    \"AuthConfig\": {\n        \"AuthType\": \"none\",\n        \"ClearApiKey\": true\n    },\n    \"Scope\": {\n        \"BindType\": \"resource\",\n        \"Resources\": [\n            {\n                \"ResourceType\": \"model_api\",\n                \"ResourceId\": \"example-model-api-id\"\n            }\n        ]\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"Success\": true,\n            \"Policy\": {\n                \"PolicyId\": \"11111111-1111-4111-8111-111111111111\",\n                \"Name\": \"mcp-custom-audit\",\n                \"Description\": \"MCP Streamable HTTP input moderation\",\n                \"Enabled\": true,\n                \"EffectiveEnabled\": true,\n                \"ServiceConfig\": {\n                    \"AddressMode\": \"manual\",\n                    \"Endpoint\": \"https://audit.example.com/v2/audit\",\n                    \"SSLVerify\": true,\n                    \"QueryPassthroughEnabled\": false,\n                    \"HeaderAllowList\": []\n                },\n                \"AuthConfig\": {\n                    \"AuthType\": \"none\",\n                    \"HasApiKey\": false\n                },\n                \"DecisionConfig\": {\n                    \"ContractMode\": \"field_mapping\",\n                    \"BlockMessageMode\": \"response\",\n                    \"BlockMessage\": \"Your request may contain unsafe content and has been blocked by the security policy. Modify it and try again.\",\n                    \"RewriteEnabled\": false,\n                    \"FieldMapping\": {\n                        \"HitFieldPath\": \"decision\",\n                        \"HitValue\": \"\\\"block\\\"\",\n                        \"MessageFieldPath\": \"message\"\n                    }\n                },\n                \"BehaviorConfig\": {\n                    \"Direction\": \"input\",\n                    \"HandleAction\": \"block\",\n                    \"TimeoutMs\": 5000,\n                    \"FailureMode\": \"closed\"\n                },\n                \"FilterConfig\": {\n                    \"RequestStreamMode\": \"all\",\n                    \"ResponseStreamMode\": \"all\",\n                    \"RequestKeywords\": [],\n                    \"ResponseKeywords\": [],\n                    \"KeywordMatchMode\": \"any\",\n                    \"KeywordCaseSensitive\": false,\n                    \"SamplingEnabled\": false,\n                    \"RequestSamplingRate\": 1,\n                    \"ResponseSamplingRate\": 1\n                },\n                \"Scope\": {\n                    \"BindType\": \"resource\",\n                    \"Resources\": [\n                        {\n                            \"ResourceType\": \"mcp_server\",\n                            \"ResourceId\": \"22222222-2222-4222-8222-222222222222\"\n                        }\n                    ]\n                },\n                \"Bindings\": [\n                    {\n                        \"ResourceType\": \"mcp_server\",\n                        \"ResourceId\": \"22222222-2222-4222-8222-222222222222\",\n                        \"ResourceName\": \"Sample MCP Service\",\n                        \"Path\": \"/mcp/example\",\n                        \"Protocol\": \"mcp\",\n                        \"RouteId\": \"44444444-4444-4444-8444-444444444444\",\n                        \"PluginId\": \"88888888-8888-4888-8888-888888888888\",\n                        \"SyncStatus\": \"synced\"\n                    }\n                ],\n                \"SyncStatus\": \"synced\",\n                \"CreateTime\": \"2026-09-08 10:00:00\",\n                \"ModificationTime\": \"2026-09-08 10:00:00\"\n            },\n            \"AddedResources\": [\n                {\n                    \"ResourceType\": \"mcp_server\",\n                    \"ResourceId\": \"22222222-2222-4222-8222-222222222222\"\n                }\n            ],\n            \"RemovedCount\": 0,\n            \"FailedResources\": [],\n            \"SyncStatus\": \"synced\"\n        },\n        \"RequestId\": \"00000000-0000-4000-8000-000000000107\"\n    }\n}",
+        "title": "1.0.7 Normal Request and Successful Response"
+      },
+      {
+        "document": "This example shows you how to modify only the authentication of the gateway access moderation engine without disabling the authentication for client access to the gateway.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyAIGWCustomGuardrailPolicy\nX-TC-Version: 2023-04-18\nX-TC-Region: ap-guangzhou\n<Other common request parameters and TC3 signature>\n\n{\n    \"GatewayId\": \"gateway-12345678\",\n    \"PolicyId\": \"11111111-1111-4111-8111-111111111111\",\n    \"AuthConfig\": {\n        \"AuthType\": \"none\",\n        \"ClearApiKey\": true\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"Success\": true,\n            \"Policy\": {\n                \"PolicyId\": \"11111111-1111-4111-8111-111111111111\",\n                \"Name\": \"mcp-custom-audit\",\n                \"Description\": \"MCP Streamable HTTP input moderation\",\n                \"Enabled\": true,\n                \"EffectiveEnabled\": true,\n                \"ServiceConfig\": {\n                    \"AddressMode\": \"manual\",\n                    \"Endpoint\": \"https://audit.example.com/v2/audit\",\n                    \"SSLVerify\": true,\n                    \"QueryPassthroughEnabled\": false,\n                    \"HeaderAllowList\": []\n                },\n                \"AuthConfig\": {\n                    \"AuthType\": \"none\",\n                    \"HasApiKey\": false\n                },\n                \"DecisionConfig\": {\n                    \"ContractMode\": \"field_mapping\",\n                    \"BlockMessageMode\": \"response\",\n                    \"BlockMessage\": \"Your request may contain unsafe content and has been blocked by the security policy. Modify it and try again.\",\n                    \"RewriteEnabled\": false,\n                    \"FieldMapping\": {\n                        \"HitFieldPath\": \"decision\",\n                        \"HitValue\": \"\\\"block\\\"\",\n                        \"MessageFieldPath\": \"message\"\n                    }\n                },\n                \"BehaviorConfig\": {\n                    \"Direction\": \"input\",\n                    \"HandleAction\": \"block\",\n                    \"TimeoutMs\": 5000,\n                    \"FailureMode\": \"closed\"\n                },\n                \"FilterConfig\": {\n                    \"RequestStreamMode\": \"all\",\n                    \"ResponseStreamMode\": \"all\",\n                    \"RequestKeywords\": [],\n                    \"ResponseKeywords\": [],\n                    \"KeywordMatchMode\": \"any\",\n                    \"KeywordCaseSensitive\": false,\n                    \"SamplingEnabled\": false,\n                    \"RequestSamplingRate\": 1,\n                    \"ResponseSamplingRate\": 1\n                },\n                \"Scope\": {\n                    \"BindType\": \"resource\",\n                    \"Resources\": [\n                        {\n                            \"ResourceType\": \"mcp_server\",\n                            \"ResourceId\": \"22222222-2222-4222-8222-222222222222\"\n                        }\n                    ]\n                },\n                \"Bindings\": [\n                    {\n                        \"ResourceType\": \"mcp_server\",\n                        \"ResourceId\": \"22222222-2222-4222-8222-222222222222\",\n                        \"ResourceName\": \"Sample MCP Service\",\n                        \"Path\": \"/mcp/example\",\n                        \"Protocol\": \"mcp\",\n                        \"RouteId\": \"44444444-4444-4444-8444-444444444444\",\n                        \"PluginId\": \"88888888-8888-4888-8888-888888888888\",\n                        \"SyncStatus\": \"synced\"\n                    }\n                ],\n                \"SyncStatus\": \"synced\",\n                \"CreateTime\": \"2026-09-08 10:00:00\",\n                \"ModificationTime\": \"2026-09-08 10:00:00\"\n            },\n            \"AddedResources\": [\n                {\n                    \"ResourceType\": \"mcp_server\",\n                    \"ResourceId\": \"22222222-2222-4222-8222-222222222222\"\n                }\n            ],\n            \"RemovedCount\": 0,\n            \"FailedResources\": [],\n            \"SyncStatus\": \"synced\"\n        },\n        \"RequestId\": \"77777777-7777-4777-8777-777777777777\"\n    }\n}",
+        "title": "Disabling Moderation Engine Authentication and Clearing Old Keys"
+      },
+      {
+        "document": "With the existing field_mapping policy as the prerequisite, the audit address, hit fields, and other configurations that are not passed in are retained.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyAIGWCustomGuardrailPolicy\nX-TC-Version: 2023-04-18\nX-TC-Region: ap-guangzhou\n<Other common request parameters and TC3 signature>\n\n{\n    \"GatewayId\": \"gateway-12345678\",\n    \"PolicyId\": \"11111111-1111-4111-8111-111111111111\",\n    \"BehaviorConfig\": {\n        \"Direction\": \"both\"\n    },\n    \"DecisionConfig\": {\n        \"RewriteEnabled\": true,\n        \"FieldMapping\": {\n            \"RewriteFieldPath\": \"content.body\"\n        }\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"Success\": true,\n            \"Policy\": {\n                \"PolicyId\": \"11111111-1111-4111-8111-111111111111\",\n                \"Name\": \"mcp-custom-audit\",\n                \"Description\": \"MCP Streamable HTTP input review\",\n                \"Enabled\": true,\n                \"EffectiveEnabled\": true,\n                \"ServiceConfig\": {\n                    \"AddressMode\": \"manual\",\n                    \"Endpoint\": \"https://audit.example.com/v2/audit\",\n                    \"SSLVerify\": true,\n                    \"QueryPassthroughEnabled\": false,\n                    \"HeaderAllowList\": []\n                },\n                \"AuthConfig\": {\n                    \"AuthType\": \"none\",\n                    \"HasApiKey\": false\n                },\n                \"DecisionConfig\": {\n                    \"ContractMode\": \"field_mapping\",\n                    \"BlockMessageMode\": \"response\",\n                    \"BlockMessage\": \"Your request may contain unsafe content and has been blocked by the security policy. Please modify it and try again.\",\n                    \"RewriteEnabled\": true,\n                    \"FieldMapping\": {\n                        \"HitFieldPath\": \"decision\",\n                        \"HitValue\": \"\\\"block\\\"\",\n                        \"MessageFieldPath\": \"message\",\n                        \"RewriteFieldPath\": \"content.body\"\n                    }\n                },\n                \"BehaviorConfig\": {\n                    \"Direction\": \"both\",\n                    \"HandleAction\": \"block\",\n                    \"TimeoutMs\": 5000,\n                    \"FailureMode\": \"closed\"\n                },\n                \"FilterConfig\": {\n                    \"RequestStreamMode\": \"all\",\n                    \"ResponseStreamMode\": \"all\",\n                    \"RequestKeywords\": [],\n                    \"ResponseKeywords\": [],\n                    \"KeywordMatchMode\": \"any\",\n                    \"KeywordCaseSensitive\": false,\n                    \"SamplingEnabled\": false,\n                    \"RequestSamplingRate\": 1,\n                    \"ResponseSamplingRate\": 1\n                },\n                \"Scope\": {\n                    \"BindType\": \"resource\",\n                    \"Resources\": [\n                        {\n                            \"ResourceType\": \"mcp_server\",\n                            \"ResourceId\": \"22222222-2222-4222-8222-222222222222\"\n                        }\n                    ]\n                },\n                \"Bindings\": [\n                    {\n                        \"ResourceType\": \"mcp_server\",\n                        \"ResourceId\": \"22222222-2222-4222-8222-222222222222\",\n                        \"ResourceName\": \"Sample MCP Service\",\n                        \"Path\": \"/mcp/example\",\n                        \"Protocol\": \"mcp\",\n                        \"RouteId\": \"44444444-4444-4444-8444-444444444444\",\n                        \"PluginId\": \"88888888-8888-4888-8888-888888888888\",\n                        \"SyncStatus\": \"synced\"\n                    }\n                ],\n                \"SyncStatus\": \"synced\",\n                \"CreateTime\": \"2026-09-08 10:00:00\",\n                \"ModificationTime\": \"2026-09-08 10:00:00\"\n            },\n            \"AddedResources\": [\n                {\n                    \"ResourceType\": \"mcp_server\",\n                    \"ResourceId\": \"22222222-2222-4222-8222-222222222222\"\n                }\n            ],\n            \"RemovedCount\": 0,\n            \"FailedResources\": [],\n            \"SyncStatus\": \"synced\"\n        },\n        \"RequestId\": \"77777777-7777-4777-8777-777777777777\"\n    }\n}",
+        "title": "Enabling Response Audit and Content Rewriting"
+      },
+      {
+        "document": "This example shows you how to configure a gateway that currently has only the sample MCP as a supported resource and is not occupied by other policies. The global resource list is left empty, and a sampling rate of 0.1 means 10%, with unsampled content not sent for review.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyAIGWCustomGuardrailPolicy\nX-TC-Version: 2023-04-18\nX-TC-Region: ap-guangzhou\n<Other common request parameters and TC3 signature>\n\n{\n    \"GatewayId\": \"gateway-12345678\",\n    \"PolicyId\": \"11111111-1111-4111-8111-111111111111\",\n    \"Scope\": {\n        \"BindType\": \"global\",\n        \"Resources\": []\n    },\n    \"FilterConfig\": {\n        \"SamplingEnabled\": true,\n        \"RequestSamplingRate\": 0.1,\n        \"ResponseSamplingRate\": 0.1\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"Success\": true,\n            \"Policy\": {\n                \"PolicyId\": \"11111111-1111-4111-8111-111111111111\",\n                \"Name\": \"mcp-custom-audit\",\n                \"Description\": \"MCP Streamable HTTP input review\",\n                \"Enabled\": true,\n                \"EffectiveEnabled\": true,\n                \"ServiceConfig\": {\n                    \"AddressMode\": \"manual\",\n                    \"Endpoint\": \"https://audit.example.com/v2/audit\",\n                    \"SSLVerify\": true,\n                    \"QueryPassthroughEnabled\": false,\n                    \"HeaderAllowList\": []\n                },\n                \"AuthConfig\": {\n                    \"AuthType\": \"none\",\n                    \"HasApiKey\": false\n                },\n                \"DecisionConfig\": {\n                    \"ContractMode\": \"field_mapping\",\n                    \"BlockMessageMode\": \"response\",\n                    \"BlockMessage\": \"Your request may contain unsafe content and has been blocked by the security policy. Please modify it and try again.\",\n                    \"RewriteEnabled\": false,\n                    \"FieldMapping\": {\n                        \"HitFieldPath\": \"decision\",\n                        \"HitValue\": \"\\\"block\\\"\",\n                        \"MessageFieldPath\": \"message\"\n                    }\n                },\n                \"BehaviorConfig\": {\n                    \"Direction\": \"input\",\n                    \"HandleAction\": \"block\",\n                    \"TimeoutMs\": 5000,\n                    \"FailureMode\": \"closed\"\n                },\n                \"FilterConfig\": {\n                    \"RequestStreamMode\": \"all\",\n                    \"ResponseStreamMode\": \"all\",\n                    \"RequestKeywords\": [],\n                    \"ResponseKeywords\": [],\n                    \"KeywordMatchMode\": \"any\",\n                    \"KeywordCaseSensitive\": false,\n                    \"SamplingEnabled\": true,\n                    \"RequestSamplingRate\": 0.1,\n                    \"ResponseSamplingRate\": 0.1\n                },\n                \"Scope\": {\n                    \"BindType\": \"global\",\n                    \"Resources\": []\n                },\n                \"Bindings\": [\n                    {\n                        \"ResourceType\": \"mcp_server\",\n                        \"ResourceId\": \"22222222-2222-4222-8222-222222222222\",\n                        \"ResourceName\": \"Sample MCP Service\",\n                        \"Path\": \"/mcp/example\",\n                        \"Protocol\": \"mcp\",\n                        \"RouteId\": \"44444444-4444-4444-8444-444444444444\",\n                        \"PluginId\": \"88888888-8888-4888-8888-888888888888\",\n                        \"SyncStatus\": \"synced\"\n                    }\n                ],\n                \"SyncStatus\": \"synced\",\n                \"CreateTime\": \"2026-09-08 10:00:00\",\n                \"ModificationTime\": \"2026-09-08 10:00:00\"\n            },\n            \"AddedResources\": [\n                {\n                    \"ResourceType\": \"mcp_server\",\n                    \"ResourceId\": \"22222222-2222-4222-8222-222222222222\"\n                }\n            ],\n            \"RemovedCount\": 0,\n            \"FailedResources\": [],\n            \"SyncStatus\": \"synced\"\n        },\n        \"RequestId\": \"77777777-7777-4777-8777-777777777777\"\n    }\n}",
+        "title": "Setting the Global Resource Scope and 10% Sampling"
+      }
+    ],
+    "ModifyAIGWLLMModelAPIIPRestriction": [
+      {
+        "document": "This example shows you how to configure an IP allowlist or blocklist for a specified model API. Select the list type through RestrictionType and enter addresses in AddressList.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyAIGWLLMModelAPIIPRestriction\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-bb346e76\",\n    \"ModelAPIId\": \"7e01bc3d338148728ab02e9b854b911e\",\n    \"Enable\": true,\n    \"RestrictionType\": \"whiteList\",\n    \"AddressList\": [\n        \"1**.*.*.*/24\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": true,\n        \"RequestId\": \"d347cd02-0b53-49e9-ac98-6137f5c8dbb2\"\n    }\n}",
+        "title": "Modifying"
+      }
+    ],
+    "ModifyAIGWMAG": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyAIGWMAG\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-9a766f25\",\n    \"MagId\": \"mag-05ea3f4452bb51bc\",\n    \"Name\": \"claude-mag-v2\",\n    \"ModelNames\": [\n        \"claude-haiku-4-5\"\n    ],\n    \"Description\": \"Updated Claude Model Access Group\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"3f913edc-7e98-473a-8bf5-cb1d9c06972d\"\n    }\n}",
+        "title": " Modifying a MAG Example"
+      }
+    ],
+    "ModifyCloudNativeAPIGatewayAIQuota": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGatewayAIQuota\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-4a133c03\",\n    \"Id\": \"c4db7b5c-6de3-4597-a03f-b3ee9de5be2d\",\n    \"QuotaType\": \"RequestCount\",\n    \"PeriodUnit\": \"Day\",\n    \"QuotaLimit\": 10,\n    \"Enabled\": true\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"73c4a476-f2b8-4a8f-8312-f51cb886a232\"\n    }\n}",
+        "title": "Modifying an AI Gateway Quota"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGatewayAIQuota\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-a1dbcacf\",\n    \"Id\": \"f029162c-a7aa-450b-95a9-fb9431d99dbd\",\n    \"QuotaType\": \"TotalToken\",\n    \"PeriodUnit\": \"Day\",\n    \"QuotaLimit\": 0,\n    \"Enabled\": true,\n    \"ExceedAction\": \"Reject\",\n    \"CacheHitStat\": \"Full\",\n    \"Scope\": \"Specified\",\n    \"SubResourceType\": \"ModelService\",\n    \"SubResources\": [\n        {\n            \"SubResourceId\": \"ae6ecdc754e34ef59718f3160b8e664b\",\n            \"QuotaLimit\": 30\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"SourceChanged\": false,\n            \"Success\": true\n        },\n        \"RequestId\": \"60a47df3-979d-4e93-9bb3-ca7976540194\"\n    }\n}",
+        "title": "Modifying Quota Information for a Specified Sub-Resource of an AI Gateway Quota"
+      },
+      {
+        "document": "This example shows you how to modify the month-end carryover switch and the month-end carryover quota limit for all model service quotas as a consumer.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGatewayAIQuota\n<Common request parameters>\n\n{\n    \"CacheHitStat\": \"Full\",\n    \"Enabled\": true,\n    \"ExceedAction\": \"Reject\",\n    \"GatewayId\": \"gateway-5e877ccd\",\n    \"Id\": \"66534b0d-d605-4c27-aec7-43a30c7e4312\",\n    \"PeriodUnit\": \"Month\",\n    \"QuotaCarryOverEnabled\": true,\n    \"QuotaCarryOverLimit\": 100,\n    \"QuotaLimit\": 800,\n    \"QuotaType\": \"TotalToken\",\n    \"Scope\": \"All\",\n    \"SubResourceType\": \"ModelService\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"Success\": true,\n            \"SourceChanged\": false\n        },\n        \"RequestId\": \"020e0d80-3958-474b-b03e-4ab279286add\"\n    }\n}",
+        "title": "Modifying the Month-End Carryover Configuration for AI Gateway Quotas"
+      }
+    ],
+    "ModifyCloudNativeAPIGatewayAIServiceSource": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGatewayAIServiceSource\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-9a766f25\",\n    \"SourceName\": \"nacos-registry2\",\n    \"SourceType\": \"Registry\",\n    \"SourceId\": \"ins-f334b584\",\n    \"Description\": \"Standard registry\",\n    \"SourceInfo\": {\n        \"InstanceId\": \"ins-f334b584\",\n        \"Auth\": {\n            \"Username\": \"*****\",\n            \"Password\": \"********\"\n        }\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"47a9fed1-76ae-46f8-bc10-dde0763e718d\"\n    }\n}",
+        "title": "Updating an AI Service Source"
+      }
+    ],
+    "ModifyCloudNativeAPIGatewayConsumer": [
+      {
+        "document": "This example shows you how to modify consumer information.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGatewayConsumer\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-e0e9a565\",\n    \"ConsumerId\": \"c31f5dd7-eab5-4e77-ac18-31add3c94a9d\",\n    \"Name\": \"Consumer 1\",\n    \"Description\": \"Consumer description\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"2d793cfa-f682-47f8-b92d-0cb656c75c42\"\n    }\n}",
+        "title": "Modifying Consumer Information"
+      }
+    ],
+    "ModifyCloudNativeAPIGatewayConsumerGroup": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGatewayConsumerGroup\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-c7fb18e4\",\n    \"ConsumerGroupId\": \"cg-6021c8b0\",\n    \"Name\": \"Consumer Group\",\n    \"Description\": \"Consumer group description\",\n    \"Status\": \"Disable\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"905b39a5-5165-4d80-a338-1a1b63f28f34\"\n    }\n}",
+        "title": "Modifying a Consumer Group"
+      }
+    ],
+    "ModifyCloudNativeAPIGatewayLLMModelAPI": [
+      {
+        "document": "This example shows you how to display the request parameters and corresponding response structure supported by 1.0.7. Replace the gateway and resource ID in the example with actual values when making the call.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGatewayLLMModelAPI\nX-TC-Version: 2023-04-18\n\n{\n    \"GatewayId\": \"gateway-bb346e76\",\n    \"ModelAPIId\": \"cae62c8faa894a93b48c4dcfe4a8c80e\",\n    \"Name\": \"modelapi\",\n    \"BasePath\": \"/basepath2\",\n    \"Description\": \"\",\n    \"ListModelServiceId\": [\n        \"c6549138344a463a87ae091127471bbe\"\n    ],\n    \"ModelServiceRoute\": {\n        \"SelectedTypes\": [\n            \"ModelName\"\n        ],\n        \"ModelNameConfig\": [\n            {\n                \"ModelServiceId\": \"c6549138344a463a87ae091127471bbe\",\n                \"MatchModelName\": \"hunyuan-turbos-latest\"\n            }\n        ]\n    },\n    \"MatchHeaders\": [],\n    \"EnableCrossServiceFallback\": false,\n    \"LogConfig\": {\n        \"EnableRequestLogPayloads\": false,\n        \"EnableResponseLogPayloads\": false\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": true,\n        \"RequestId\": \"00000000-0000-4000-8000-000000000107\"\n    }\n}",
+        "title": "1.0.7 Normal Request and Successful Response"
+      },
+      {
+        "document": "This example shows you how to update the access path and routing configuration of a model API by ModelAPIId on a specified gateway. This example passes in both the model service list and the routing policy.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGatewayLLMModelAPI\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-bb346e76\",\n    \"ModelAPIId\": \"cae62c8faa894a93b48c4dcfe4a8c80e\",\n    \"Name\": \"modelapi\",\n    \"BasePath\": \"/basepath2\",\n    \"Description\": \"\",\n    \"ListModelServiceId\": [\n        \"c6549138344a463a87ae091127471bbe\"\n    ],\n    \"ModelServiceRoute\": {\n        \"SelectedTypes\": [\n            \"ModelName\"\n        ],\n        \"ModelNameConfig\": [\n            {\n                \"ModelServiceId\": \"c6549138344a463a87ae091127471bbe\",\n                \"MatchModelName\": \"hunyuan-turbos-latest\"\n            }\n        ]\n    },\n    \"MatchHeaders\": [],\n    \"EnableCrossServiceFallback\": false,\n    \"LogConfig\": {\n        \"EnableRequestLogPayloads\": false,\n        \"EnableResponseLogPayloads\": false\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": true,\n        \"RequestId\": \"a8f3bd5a-253a-45c8-b208-e8e13d96f580\"\n    }\n}",
+        "title": "Modifying a Model API"
+      }
+    ],
+    "ModifyCloudNativeAPIGatewayLLMModelPrice": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGatewayLLMModelPrice\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-demo0001\",\n    \"ModelPriceId\": \"22222222222242228222222222222222\",\n    \"PriceItems\": [\n        {\n            \"ItemCode\": \"output_credits\",\n            \"Price\": \"0.035\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"11111111-1111-4111-8111-111111111111\"\n    }\n}",
+        "title": "Modifying the Credit Unit Price of a Video Model"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGatewayLLMModelPrice\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-9cbe2ff0\",\n    \"ModelPriceId\": \"36df308a83e942599faa61c3a9a40f81\",\n    \"InputPrice\": \"1\",\n    \"OutputPrice\": \"2\",\n    \"PriceType\": \"Fixed\",\n    \"PriceUnit\": \"Per1MTokens\",\n    \"Currency\": \"CNY\",\n    \"Provider\": \"custom\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"2859e53e-1f19-46d4-92aa-b1d877edc853\"\n    }\n}",
+        "title": "Model Unit Price Edited Successfully"
+      }
+    ],
+    "ModifyCloudNativeAPIGatewayLLMModelService": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGatewayLLMModelService\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-01f976d0\",\n    \"ModelServiceId\": \"843a043a19d445a8a27e5be0fd182a0c\",\n    \"Name\": \"qwen\",\n    \"ModelSelector\": \"PassThrough\",\n    \"EnableModelParamCheck\": false,\n    \"Description\": \"\",\n    \"UpstreamURL\": \"https://dashscope.aliyuncs.com\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": true,\n        \"RequestId\": \"ec1c252b-1306-42d5-9ad1-368f76aade3f\"\n    }\n}",
+        "title": "Modifying Model Services"
+      },
+      {
+        "document": "This example shows you how to set DisableUpstreamCompression of a specified model service to false to restore the original upstream request headers. If this field is not passed, the original value is retained.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGatewayLLMModelService\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-aeb0be15\",\n    \"ModelServiceId\": \"model-service-123\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": true,\n        \"RequestId\": \"req-124\"\n    }\n}",
+        "title": "Modifying Upstream Compression Negotiation for a Model Service"
+      }
+    ],
+    "ModifyCloudNativeAPIGatewayMCPRoute": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGatewayMCPRoute\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-46a97dc8\",\n    \"ServerId\": \"f8d4b985-641f-4010-a202-4559af81df6d\",\n    \"RouteId\": \"9f63826c-cf7b-4658-ac67-6fd96df49944\",\n    \"Path\": \"/tmps\",\n    \"PathMatchType\": \"Regex\",\n    \"Methods\": [\n        \"GET\"\n    ],\n    \"HeaderMatch\": [\n        {\n            \"Key\": \"X-Tenant\",\n            \"MatchType\": \"Exact\",\n            \"Value\": \"tenant-a\"\n        }\n    ],\n    \"Description\": \"modify\",\n    \"Priority\": 2500\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"94abf96b-b3b0-4152-96c5-846ac59e056a\"\n    }\n}",
+        "title": "Modifying"
+      }
+    ],
+    "ModifyCloudNativeAPIGatewayMCPRouteStatus": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGatewayMCPRouteStatus\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-46a97dc8\",\n    \"ServerId\": \"f8d4b985-641f-4010-a202-4559af81df6d\",\n    \"RouteId\": \"791a27f9-0431-4d71-87e3-511a650cc760\",\n    \"Status\": \"Disabled\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": true,\n        \"RequestId\": \"d252a8ab-6d43-4fb5-a5d9-0edb5f2d31e2\"\n    }\n}",
+        "title": "Disabling"
+      }
+    ],
+    "ModifyCloudNativeAPIGatewayMCPServer": [
+      {
+        "document": "This example shows you how to locate an MCP service by ServerId and update its display name, upstream configuration, timeout, and retry count.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGatewayMCPServer\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-c67671ec\",\n    \"DisplayName\": \"dev\",\n    \"ServerId\": \"d49b1959-f847-4012-8af8-e286aa360ee8\",\n    \"UpstreamType\": \"HostIP\",\n    \"Timeout\": 3000,\n    \"RetryCount\": 3,\n    \"UpstreamInfo\": {\n        \"ServiceId\": \"4e141ac6-f0cd-4d35-80f0-75e47f5d56a6\"\n    },\n    \"Description\": \"Development mcp\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"f3d825c4-8ef1-4209-accf-f18e615c3923\"\n    }\n}",
+        "title": "Modifying an MCP Service"
+      }
+    ],
+    "ModifyCloudNativeAPIGatewayMCPServerACL": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGatewayMCPServerACL\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-********\",\n    \"ServerId\": \"********-****-****-****-************\",\n    \"ACLType\": \"Deny\",\n    \"ACLConsumerIds\": [\n        \"********-****-****-****-************\"\n    ],\n    \"ACLConsumerGroupIds\": [\n        \"cg-**************\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"f6d1ce10-18d7-441e-a80e-75c82e8e1758\"\n    }\n}",
+        "title": "Updating MCP Service Allowlist and Blocklist Authentication Rules"
+      }
+    ],
+    "ModifyCloudNativeAPIGatewayMCPServerAuth": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGatewayMCPServerAuth\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-aeb0be15\",\n    \"ServerId\": \"412b0a7c-f2f6-42f7-8a65-ec5e708b637f\",\n    \"AuthType\": \"ApiKey\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"9345ec58-3656-4882-9282-29ede7fc8c5c\"\n    }\n}",
+        "title": "Modifying the MCP Service Authentication Configuration"
+      }
+    ],
+    "ModifyCloudNativeAPIGatewayMCPServerStatus": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGatewayMCPServerStatus\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-46a97dc8\",\n    \"ServerId\": \"18845314-b041-4364-b091-af9ee6086c54\",\n    \"Status\": \"Offline\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": true,\n        \"RequestId\": \"1f1fbc53-f4c3-4498-8009-6af6c59f73f2\"\n    }\n}",
+        "title": "test"
+      }
+    ],
+    "ModifyCloudNativeAPIGatewayMCPTool": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGatewayMCPTool\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-46a97dc8\",\n    \"ServerId\": \"18845314-b041-4364-b091-af9ee6086c54\",\n    \"ToolId\": \"9bc61b25-7eec-4812-b81a-d39457e2980d\",\n    \"Name\": \"talent\",\n    \"Path\": \"/get\",\n    \"ContentType\": \"application/json\",\n    \"Method\": \"GET\",\n    \"DisplayName\": \"Display\",\n    \"Description\": \"What a genius\",\n    \"ToolVersion\": \"2026052757\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"05a48f1c-5c3d-4dcc-b2f2-4e673ac35f2a\"\n    }\n}",
+        "title": "test"
+      }
+    ],
+    "ModifyCloudNativeAPIGatewayMCPToolACL": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGatewayMCPToolACL\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-********\",\n    \"ServerId\": \"204f2888-7b53-4499-9061-24e623b2bdbd\",\n    \"ToolId\": \"f15f49c3-4c99-4930-bd4b-7284f74dda0d\",\n    \"ACLType\": \"Allow\",\n    \"ACLConsumerIds\": [\n        \"ef504000-a818-4e95-97e2-563e236fa26f\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"18e46cf4-3129-4dc5-84f5-f27f88e6bfff\"\n    }\n}",
+        "title": "Modifying MCP Tool Authentication Configuration"
+      }
+    ],
+    "ModifyCloudNativeAPIGatewayMCPToolStatus": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGatewayMCPToolStatus\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-46a97dc8\",\n    \"ServerId\": \"18845314-b041-4364-b091-af9ee6086c54\",\n    \"Status\": \"Enable\",\n    \"ToolId\": \"9bc61b25-7eec-4812-b81a-d39457e2980d\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": true,\n        \"RequestId\": \"c9f70c79-35ca-462c-aa8f-45e89c6c67ff\"\n    }\n}",
+        "title": "test"
+      }
+    ],
+    "ModifyCloudNativeAPIGatewaySecretKey": [
+      {
+        "document": "This example shows you how to modify a key.",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGatewaySecretKey\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-xxx\",\n    \"Name\": \"Key 11\",\n    \"SecretKeyId\": \"secret-xxx\",\n    \"Description\": \"Key description\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"09b30d12-03bf-4631-aa09-4d5a1a4c18e0\"\n    }\n}",
+        "title": "Modifying a Key"
+      }
+    ],
+    "RemoveCloudNativeAPIGatewayConsumerGroupAuth": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: RemoveCloudNativeAPIGatewayConsumerGroupAuth\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-1b59c523\",\n    \"ResourceType\": \"ModelAPI\",\n    \"ResourceId\": \"e3aa4fe271c24bb4aa7cca41db5a4e75\",\n    \"ConsumerGroupIds\": [\n        \"cg-d4fbcc88676d50\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"2eb7e299-cd5c-4aaf-bbb2-b02ca61a5d49\"\n    }\n}",
+        "title": "Revoking Group Authorization from a Model API"
+      }
+    ],
+    "RemoveCloudNativeAPIGatewayConsumerInGroup": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: RemoveCloudNativeAPIGatewayConsumerInGroup\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-c7fb18e4\",\n    \"ConsumerGroupId\": \"cg-6021c8b0\",\n    \"ConsumerIds\": [\n        \"consumer-d6cdf6af\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"14e46e9e-fa3d-4bdc-86bc-b73a8a69239c\"\n    }\n}",
+        "title": "Removing a Consumer from a Consumer Group"
+      }
+    ],
+    "RollbackCloudNativeAPIGatewayMCPToolVersion": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: RollbackCloudNativeAPIGatewayMCPToolVersion\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-46a97dc8\",\n    \"ServerId\": \"18845314-b041-4364-b091-af9ee6086c54\",\n    \"ToolId\": \"9bc61b25-7eec-4812-b81a-d39457e2980d\",\n    \"ToolVersion\": \"20260506193116\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": true,\n        \"RequestId\": \"72581fa5-53e4-4e33-b4d3-02cd8c798f71\"\n    }\n}",
+        "title": "test"
+      }
+    ],
+    "UnbindCloudNativeAPIGatewaySecretKey": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCloudNativeAPIGatewaySecretKeyRef\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-c7fb18e4\",\n    \"ResourceType\": \"Consumer\",\n    \"ResourceIds\": [\n        \"c31f5dd7-eab5-4e77-ac18-31add3c94a9d\"\n    ],\n    \"SecretKeyId\": \"secret-3bc27fec\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"fe5e247d-cab5-4ddc-a02c-4b50e0966fed\"\n    }\n}",
+        "title": "Unbinding a Key"
+      }
+    ],
+    "UpdateCloudNativeAPIGatewayMCPTools": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: UpdateCloudNativeAPIGatewayMCPTools\n<Common request parameters>\n\n{\n    \"GatewayId\": \"gateway-6fa655a5\",\n    \"MCPServerId\": \"a610d9b2-1b7d-4240-9af0-7761791b3ba1\",\n    \"Tools\": [\n        {\n            \"Name\": \"createPet\",\n            \"DisplayName\": \"createPet\",\n            \"Method\": \"POST\",\n            \"Description\": \"Create a pet\",\n            \"Path\": \"/anything\",\n            \"InputParams\": [\n                {\n                    \"Name\": \"name\",\n                    \"Type\": \"string\",\n                    \"Required\": true,\n                    \"Position\": \"body\",\n                    \"Description\": \"Pet name\"\n                }\n            ]\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": \"task-cc6ddf7e\",\n        \"RequestId\": \"a99ba0dc-68fe-4951-b41b-36a0ccf6ea61\"\n    }\n}",
+        "title": "Batch Importing MCP Tools"
+      }
+    ]
+  },
+  "version": "1.0"
+}

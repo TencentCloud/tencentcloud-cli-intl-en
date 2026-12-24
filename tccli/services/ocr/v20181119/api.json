@@ -183,9 +183,9 @@
       "status": "online"
     },
     "RecognizePhilippinesSssIDOCR": {
-      "document": "This API is used to recognize a Philippine SSSID/UMID card.",
+      "document": "This API is used to recognize a Philippine SSSID card.",
       "input": "RecognizePhilippinesSssIDOCRRequest",
-      "name": "Recognizes a Philippine SSSID/UMID card",
+      "name": "Recognizes a Philippine SSSID card",
       "output": "RecognizePhilippinesSssIDOCRResponse",
       "status": "online"
     },
@@ -445,7 +445,7 @@
         },
         {
           "disabled": false,
-          "document": "Document type. Supported values: ID_CARD, PASSPORT, DRIVING_LICENSE, RESIDENCE_PERMIT (only supported in certain countries/regions, including Australia, Canada, Germany, New Zealand, Nigeria, Singapore).",
+          "document": "Document type. Supported values: ID_CARD, PASSPORT, DRIVING_LICENSE, RESIDENCE_PERMIT",
           "example": "ID_CARD",
           "member": "string",
           "name": "CardType",
@@ -2435,6 +2435,16 @@
           "value_allowed_null": true
         },
         {
+          "disabled": false,
+          "document": "Card Warning Information\n\n-9101 Alarm for covered certificate\n-9102 Alarm for photocopied certificate\n-9103 Alarm for photographed certificate\n-9104 Alarm for tamper certificate\n-9107 Alarm for reflective certificate\n-9108 Alarm for blurry certificate ",
+          "example": "[-9107]",
+          "member": "int64",
+          "name": "WarnCardInfos",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
           "disabled": true,
           "document": "Country or region of the document.\nNote: This field may return null, indicating that no valid values can be obtained.",
           "example": "PHL",
@@ -3371,7 +3381,7 @@
         },
         {
           "disabled": false,
-          "document": "Certificate type: \n- MyKad: ID card \n- MyPR: Permanent resident card \n- MyTentera: Military identity card \n- MyKAS: Temporary ID card \n- POLIS: Police card \n- IKAD: Work permit \n- MyKid: Child ID card",
+          "document": "Certificate type: \n- MyKad: ID card\n- MyPR: Permanent resident card\n- MyTentera: Military identity card\n- MyKAS: Temporary ID card\n- MyKid: Child ID card",
           "example": "MyKad",
           "member": "string",
           "name": "Type",
@@ -3401,7 +3411,7 @@
         },
         {
           "disabled": false,
-          "document": "Card Warning Information\n\n-9101 Alarm for covered certificate,\n-9102 Alarm for photocopied certificate,\n-9103 Alarm for photographed certificate,\n-9104 Alarm for PS certificate,\n-9107 Alarm for reflective certificate,\n-9108 Alarm for blurry image,\n-9109 This capability is not enabled.",
+          "document": "Card Warning Information\n\n-9101 Alarm for covered certificate\n-9102 Alarm for photocopied certificate\n-9103 Alarm for photographed certificate\n-9104 Alarm for tamper certificate\n-9107 Alarm for reflective certificate\n-9108 Alarm for blurry certificate \n-9109 This capability is not enabled. Please contact customer support to activate the alert service.",
           "example": "[-9101]",
           "member": "int64",
           "name": "WarnCardInfos",
@@ -3848,11 +3858,11 @@
       "type": "object"
     },
     "MainlandTravelPermitBackInfos": {
-      "document": "",
+      "document": "Back side fields of Mainland Travel Permits for Hong Kong, Macao and Taiwan Residents",
       "members": [
         {
           "disabled": false,
-          "document": "",
+          "document": "String ID Type, e.g., Mainland Travel Permit for Taiwan Residents, Mainland Travel Permit for Hong Kong and Macao Residents",
           "example": "无",
           "member": "string",
           "name": "Type",
@@ -3862,7 +3872,7 @@
         },
         {
           "disabled": false,
-          "document": "",
+          "document": "Chinese Name on the back side of the card",
           "example": "无",
           "member": "string",
           "name": "Name",
@@ -3872,7 +3882,7 @@
         },
         {
           "disabled": false,
-          "document": "",
+          "document": "ID Number on the back side of the card",
           "example": "无",
           "member": "string",
           "name": "IDNumber",
@@ -3882,7 +3892,7 @@
         },
         {
           "disabled": false,
-          "document": "",
+          "document": "Previous Permit Number",
           "example": "无",
           "member": "string",
           "name": "HistoryNumber",
@@ -4419,7 +4429,7 @@
         {
           "disabled": false,
           "document": "The coordinates of the upper-left vertex.",
-          "example": "20",
+          "example": "无",
           "member": "Coord",
           "name": "LeftTop",
           "output_required": true,
@@ -4429,7 +4439,7 @@
         {
           "disabled": false,
           "document": "The coordinates of the upper-right vertex.",
-          "example": "20",
+          "example": "无",
           "member": "Coord",
           "name": "RightTop",
           "output_required": true,
@@ -4439,7 +4449,7 @@
         {
           "disabled": false,
           "document": "The coordinates of the lower-left vertex.",
-          "example": "80",
+          "example": "无",
           "member": "Coord",
           "name": "RightBottom",
           "output_required": true,
@@ -4449,7 +4459,7 @@
         {
           "disabled": false,
           "document": "The coordinates of the lower-right vertex.",
-          "example": "80",
+          "example": "无",
           "member": "Coord",
           "name": "LeftBottom",
           "output_required": true,
@@ -7404,7 +7414,7 @@
         },
         {
           "disabled": false,
-          "document": "Card Warning Information\n\n-9101 Alarm for covered certificate,\n-9102 Alarm for photocopied certificate,\n-9103 Alarm for photographed certificate,\n-9104 Alarm for PS certificate,\n-9107 Alarm for reflective certificate,\n-9108 Alarm for blurry image,\n-9109 This capability is not enabled.",
+          "document": "Card Warning Information\n\n-9101 Alarm for covered certificate\n-9102 Alarm for photocopied certificate\n-9103 Alarm for photographed certificate\n-9104 Alarm for tamper certificate\n-9107 Alarm for reflective certificate\n-9108 Alarm for blurry certificate \n-9109 This capability is not enabled. Please contact customer support to activate the alert service.",
           "example": "[-9101]",
           "member": "int64",
           "name": "WarnCardInfos",
@@ -7743,7 +7753,7 @@
         {
           "disabled": false,
           "document": "ID number",
-          "example": " 00 8401 ****** 9",
+          "example": "00 8401 ****** 9",
           "member": "string",
           "name": "IDNumber",
           "output_required": false,
@@ -7813,7 +7823,7 @@
         {
           "disabled": false,
           "document": "Address in Thai",
-          "example": " 8/102 หมู่ที่ 2 ต.ครี********",
+          "example": "8/102 หมู่ที่ 2 ต.ครี********",
           "member": "string",
           "name": "ThaiAddress",
           "output_required": false,
@@ -7833,7 +7843,7 @@
         {
           "disabled": false,
           "document": "Date of issue in English",
-          "example": " 10 Aug. 2022",
+          "example": "10 Aug. 2022",
           "member": "string",
           "name": "DateOfIssue",
           "output_required": false,
@@ -7843,7 +7853,7 @@
         {
           "disabled": false,
           "document": "Expiration date in Thai",
-          "example": " 9 ส.ค. 2575",
+          "example": "9 ส.ค. 2575",
           "member": "string",
           "name": "ThaiDateOfExpiry",
           "output_required": false,
@@ -7863,7 +7873,7 @@
         {
           "disabled": false,
           "document": "Issuing agency",
-          "example": " (นายธนาคม จงจิระ) ผู้อำนวยการทะเบียนกลาง",
+          "example": "(นายธนาคม จงจิระ) ผู้อำนวยการทะเบียนกลาง",
           "member": "string",
           "name": "IssuingAgency",
           "output_required": false,
@@ -7873,7 +7883,7 @@
         {
           "disabled": false,
           "document": "Ref number",
-          "example": " (CI) CC7444457",
+          "example": "(CI) CC7444457",
           "member": "string",
           "name": "RefNumber",
           "output_required": false,
@@ -7883,7 +7893,7 @@
         {
           "disabled": true,
           "document": "This field is deprecated and will always return \"1\". Usage is not recommended.",
-          "example": "无",
+          "example": "1",
           "member": "string",
           "name": "AdvancedInfo",
           "output_required": false,
@@ -7902,7 +7912,7 @@
         },
         {
           "disabled": false,
-          "document": "Card Warning Information\n\n-9101 Alarm for covered certificate,\n-9102 Alarm for photocopied certificate,\n-9103 Alarm for photographed certificate,\n-9107 Alarm for reflective certificate,\n-9108 Alarm for blurry image,\n-9109 This capability is not enabled.",
+          "document": "Card Warning Information\n\n-9101 Alarm for covered certificate\n-9102 Alarm for photocopied certificate\n-9103 Alarm for photographed certificate\n-9107 Alarm for reflective certificate\n-9108 Alarm for blurry certificate \n-9109 This capability is not enabled. Please contact customer support to activate the alert service.",
           "example": "[-9101]",
           "member": "int64",
           "name": "WarnCardInfos",

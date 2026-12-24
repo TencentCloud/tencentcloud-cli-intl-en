@@ -19,9 +19,9 @@
     "AddImageRegistry": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: AddImageRegistry\n<Common request parameters>\n\n{\n    \"Name\": \"Testing environment private network harbor\",\n    \"Username\": \"admin\",\n    \"Password\": \"Har********\",\n    \"Url\": \"http://172.16.0.25\",\n    \"RegistryType\": \"harbor\",\n    \"NetType\": \"public\",\n    \"RegistryVersion\": \"1.0\",\n    \"RegistryRegion\": \"ap-guangzhou\",\n    \"SpeedLimit\": 50,\n    \"Insecure\": 1,\n    \"NeedScan\": false,\n    \"SyncMode\": 0,\n    \"InstanceId\": \"harbor-instance\",\n    \"ConnectivityDetectConfig\": [\n        {\n            \"Quuid\": \"2d85debe-8049-****-****-2f29000a6a23\",\n            \"Uuid\": \"2d85debe-8049-****-****-2f29000a6a23\"\n        }\n    ]\n}",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: AddImageRegistry\n<Common request parameters>\n\n{\n    \"Name\": \"harbor on the private network in the testing environment\",\n    \"Username\": \"admin\",\n    \"Password\": \"Har********\",\n    \"Url\": \"http://172.16.0.25\",\n    \"RegistryType\": \"harbor\",\n    \"NetType\": \"public\",\n    \"RegistryVersion\": \"1.0\",\n    \"RegistryRegion\": \"ap-guangzhou\",\n    \"SpeedLimit\": 50,\n    \"Insecure\": 1,\n    \"NeedScan\": false,\n    \"SyncMode\": 0,\n    \"InstanceId\": \"harbor-instance\",\n    \"ConnectivityDetectConfig\": [\n        {\n            \"Quuid\": \"2d85debe-8049-****-****-2f29000a6a23\",\n            \"Uuid\": \"2d85debe-8049-****-****-2f29000a6a23\"\n        }\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"RegistryId\": 33,\n        \"RequestId\": \"cff2e236-e654-4db3-baf5-3f97e4c891ba\"\n    }\n}",
-        "title": "Add Mirror Repository Information"
+        "title": "Add mirror repository information"
       }
     ],
     "AddLoginWhiteLists": [
@@ -61,7 +61,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: BatchModifyImageRegistryTimedScanTaskConfig\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Id\": [\n        5\n    ],\n    \"Enable\": false,\n    \"ScanType\": [\n        \"VUL\"\n    ],\n    \"Schedule\": {\n        \"CycleType\": \"DAILY\",\n        \"CycleDays\": [\n            2\n        ],\n        \"StartTime\": \"12:00\",\n        \"Timezone\": \"Asia/Shanghai\"\n    },\n    \"Timeout\": 3600\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"96918abb-84c4-4eba-ba93-9cce36777935\"\n    }\n}",
-        "title": "Batch modify scheduled scan task configuration of the mirror repository"
+        "title": "Batch Modify Scheduled Scan Task Configurations for Mirror Repository"
       }
     ],
     "BatchModifyImageSensitiveWhitelist": [
@@ -69,7 +69,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: BatchModifyImageSensitiveWhitelist\n<Common request parameters>\n\n{\n    \"RuleId\": [\n        89\n    ],\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Status\": 1\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"0359f603-5888-4dd4-aa34-1e3e3433114d\"\n    }\n}",
-        "title": "Batch Modify Sensitive Information Allowlist for Container Images"
+        "title": "Batch modify the sensitive information allowlist for container images"
       }
     ],
     "BatchModifyImageVirusWhitelist": [
@@ -77,7 +77,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: BatchModifyImageVirusWhitelist\n<Common request parameters>\n\n{\n    \"RuleId\": [\n        7\n    ],\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Status\": 1\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"c95b245d-bd76-45a0-b846-59fb568b6ac5\"\n    }\n}",
-        "title": "Batch modify the image Trojan whitelist"
+        "title": "Batch modify the Trojan whitelist of a mirror"
       }
     ],
     "BatchModifyImageVulWhitelist": [
@@ -85,7 +85,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: BatchModifyImageVulWhitelist\n<Common request parameters>\n\n{\n    \"RuleId\": [\n        120\n    ],\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Status\": 1\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"696d0201-24ce-4785-88a1-613c078eb32f\"\n    }\n}",
-        "title": "Batch Modify Vulnerability Allowlist for Container Images"
+        "title": "Batch Modify Container Image Vulnerability Allowlist"
       }
     ],
     "CancelEdrAlertIgnore": [
@@ -189,7 +189,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAssetComponentRelatedImageListExportJob\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Id\": \"10\",\n    \"Save\": 1,\n    \"ExportName\": \"asset_component\"\n}",
         "output": "{\n    \"Response\": {\n        \"JobID\": \"a80fbb1d-77bf-416d-a076-47875f2fb283\",\n        \"RequestId\": \"6c6c6d41-0fd0-4749-ba49-b4827725088a\"\n    }\n}",
-        "title": "Create Mirror Repository Component Associated Image List Export Task"
+        "title": "Create an image repository component associated image list export task"
       }
     ],
     "CreateAssetFilterView": [
@@ -405,7 +405,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateDspmApproveHistoryExportJob\n<Common request parameters>\n\n{}",
         "output": "{\n    \"Response\": {\n        \"JobID\": \"job-21c491y9\",\n        \"RequestId\": \"cf839eee-b651-4ff3-9b49-173f9f55733f\"\n    }\n}",
-        "title": "Creating a Dspm Approval History Export Task"
+        "title": "Create a Dspm Approval History Export Task"
       }
     ],
     "CreateDspmAssetAccessTopologyExportJob": [
@@ -653,7 +653,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateImageAssetListExportJob\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Save\": 1,\n    \"ExportName\": \"asset_list\"\n}",
         "output": "{\n    \"Response\": {\n        \"JobID\": \"8a487ee1-f811-40a1-91f8-53cd45c408c7\",\n        \"RequestId\": \"67baed5c-a947-47e9-b5f7-4259e6f8de0e\"\n    }\n}",
-        "title": "Creating an Image Asset List Export Task"
+        "title": "Create an image asset list export task"
       }
     ],
     "CreateImageAssociatedContainerListExportJob": [
@@ -661,7 +661,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateImageAssociatedContainerListExportJob\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Id\": 30,\n    \"Save\": 1,\n    \"ExportName\": \"container_list\"\n}",
         "output": "{\n    \"Response\": {\n        \"JobID\": \"3af9e46b-2be3-40a3-90eb-6621619ab965\",\n        \"RequestId\": \"9d379630-c358-4453-8086-162e6a558c2a\"\n    }\n}",
-        "title": "Create an Image Associated Container Asset Export Task"
+        "title": "Create an Image Association Container Asset Export Task"
       }
     ],
     "CreateImageAssociatedHostListExportJob": [
@@ -685,13 +685,13 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateImageLayerVulListExportJob\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Id\": \"100\",\n    \"Save\": 1,\n    \"ExportName\": \"vul_list\"\n}",
         "output": "{\n    \"Response\": {\n        \"JobID\": \"db1857b1-8dcd-47e8-9ab3-6a762064bbdf\",\n        \"RequestId\": \"b3a8fcf3-2bf2-4f1d-a3a1-8c2ddeffbb6e\"\n    }\n}",
-        "title": "Create image layer vulnerability list export task"
+        "title": "Create an image layer vulnerability list export task"
       }
     ],
     "CreateImageRegistryConnectivityTask": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateImageRegistryConnectivityTask\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"RegistryName\": \"Test mirror repository\",\n    \"RegistryRegion\": \"ap-guangzhou\",\n    \"RegistryType\": \"tcr\",\n    \"ApiVersion\": \"1.0\",\n    \"UserName\": \"default-user\",\n    \"Password\": \"default-password\",\n    \"Url\": \"ccr.ccs.tencentyun.com\",\n    \"Params\": [\n        {\n            \"InstanceUuid\": \"backend\",\n            \"Region\": \"ap-guangzhou\",\n            \"Quuid\": \"backend\"\n        }\n    ]\n}",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateImageRegistryConnectivityTask\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"RegistryName\": \"Test Mirror Repository\",\n    \"RegistryRegion\": \"ap-guangzhou\",\n    \"RegistryType\": \"tcr\",\n    \"ApiVersion\": \"1.0\",\n    \"UserName\": \"default-user\",\n    \"Password\": \"default-password\",\n    \"Url\": \"ccr.ccs.tencentyun.com\",\n    \"Params\": [\n        {\n            \"InstanceUuid\": \"backend\",\n            \"Region\": \"ap-guangzhou\",\n            \"Quuid\": \"backend\"\n        }\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"TaskId\": \"5a19ab3b-66a0-4f57-bad9-72c5cc17fc2f\",\n        \"RequestId\": \"317f9a9e-7db9-4955-ba70-3f558e479f11\"\n    }\n}",
         "title": "Create a mirror repository connectivity check task"
       }
@@ -701,7 +701,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateImageRegistryListExportJob\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Save\": 1,\n    \"ExportName\": \"registry_list\"\n}",
         "output": "{\n    \"Response\": {\n        \"JobID\": \"b6643d91-8fff-4aed-af2e-798df35d85fd\",\n        \"RequestId\": \"02ec7957-1e1c-41df-bca7-37ad9d9f0e4e\"\n    }\n}",
-        "title": "Create mirror repository list export task"
+        "title": "Create an image repository list export task"
       }
     ],
     "CreateImageRegistryScanTask": [
@@ -717,7 +717,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateImageRegistryTimedScanTaskConfig\n<Common request parameters>\n\n{\n    \"Name\": \"Manual scheduled task 1\",\n    \"Enable\": false,\n    \"ScanType\": [\n        \"0\"\n    ],\n    \"Schedule\": {\n        \"CycleType\": \"DAILY\",\n        \"CycleDays\": [\n            3\n        ],\n        \"StartTime\": \"16:00\",\n        \"Timezone\": \"Asia/Shanghai\"\n    },\n    \"Target\": {\n        \"Mode\": \"AUTO_MATCH\",\n        \"ExcludeImages\": [\n            \"1\"\n        ],\n        \"Images\": [\n            \"2\"\n        ],\n        \"AutoMatch\": {\n            \"Modes\": [\n                \"BY_CLUSTER\"\n            ],\n            \"Clusters\": [\n                \"cls-ed8yg8pq\"\n            ]\n        }\n    },\n    \"Timeout\": 600\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"7c5c2594-1c4e-4717-93cf-8571534dfc59\"\n    }\n}",
-        "title": "Create a mirror repository image scanning task configuration"
+        "title": "Create Mirror Repository Image Scanning Task Configuration"
       }
     ],
     "CreateImageSensitiveInfoListExportJob": [
@@ -725,7 +725,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateImageSensitiveInfoListExportJob\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Save\": 1,\n    \"ExportName\": \"info_list\"\n}",
         "output": "{\n    \"Response\": {\n        \"JobID\": \"b9f8665d-bc76-4308-93fe-9096012c3c5e\",\n        \"RequestId\": \"2a204d72-0110-4c44-b837-a890e559f11d\"\n    }\n}",
-        "title": "Create image sensitive information list export task"
+        "title": "Creating Image Sensitive Information List Export Task"
       }
     ],
     "CreateImageSensitiveWhitelist": [
@@ -733,7 +733,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateImageSensitiveWhitelist\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Behavior\": 1,\n    \"ImageIds\": [\n        \"1\"\n    ],\n    \"Scope\": 0,\n    \"Status\": 0,\n    \"Remark\": \"Sensitive information allowlist\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"09dda0d0-697e-484b-b33d-8b141d148f6f\"\n    }\n}",
-        "title": "Creating a Sensitive Information Allowlist for Container Images"
+        "title": "Create a Container Image Sensitive Information Allowlist"
       }
     ],
     "CreateImageVirusListExportJob": [
@@ -741,13 +741,13 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateImageVirusListExportJob\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Save\": 1,\n    \"ExportName\": \"virus_list\"\n}",
         "output": "{\n    \"Response\": {\n        \"JobID\": \"58054077-87e9-46a7-b73b-6a7ff9cddb67\",\n        \"RequestId\": \"bd413208-7500-42d9-b0ad-154e68f3fda1\"\n    }\n}",
-        "title": "Creating Image Trojan Virus List Export Task"
+        "title": "Create Image Trojan Virus List Export Task"
       }
     ],
     "CreateImageVirusWhitelist": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateImageVirusWhitelist\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Md5List\": [\n        \"B8C*******************9559EBB996\"\n    ],\n    \"Scope\": 1,\n    \"ImageIds\": [\n        1\n    ],\n    \"Remark\": \"Trojan whitelist\",\n    \"VirusId\": [\n        1\n    ],\n    \"Name\": \"Trojan whitelist 0629\"\n}",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateImageVirusWhitelist\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Md5List\": [\n        \"B8C*******************9559EBB996\"\n    ],\n    \"Scope\": 1,\n    \"ImageIds\": [\n        1\n    ],\n    \"Remark\": \"Trojan whitelist\",\n    \"VirusId\": [\n        1\n    ],\n    \"Name\": \"Trojan allowlist 0629\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"e86e6fbc-461c-4334-b44e-eb09e9f6a752\"\n    }\n}",
         "title": "Creating an Image Trojan Whitelist"
       }
@@ -765,7 +765,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateImageVulSummaryListExportJob\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Save\": 1,\n    \"ExportName\": \"summary_list\"\n}",
         "output": "{\n    \"Response\": {\n        \"JobID\": \"6bbbc6fe-1b9f-466f-be68-9a55fc591f69\",\n        \"RequestId\": \"5cf47934-8d9b-4287-9e4d-2ae60f221429\"\n    }\n}",
-        "title": "Creating an Image Vulnerability Overview List Export Task"
+        "title": "Create an Image Vulnerability Overview List Export Task"
       }
     ],
     "CreateImageVulWhitelist": [
@@ -773,7 +773,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateImageVulWhitelist\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"PocId\": [\n        \"tvd736\"\n    ],\n    \"ImageIds\": [\n        \"1\"\n    ],\n    \"Scope\": 1,\n    \"Status\": 1,\n    \"Remark\": \"tvd allowlist\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"21b05fc7-5807-4786-89c4-8b292e1c5d81\"\n    }\n}",
-        "title": "Creating a Vulnerability Allowlist for Container Images"
+        "title": "Creating a Container Mirror Vulnerability Allowlist"
       }
     ],
     "CreatePodContainerListExportJob": [
@@ -885,7 +885,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateVulFixTask\n<Common request parameters>\n\n{\n    \"FixItems\": [\n        {\n            \"VulId\": 10001,\n            \"InstanceIds\": [\n                \"ins-a1b2c3d4\"\n            ]\n        },\n        {\n            \"KBId\": 20001,\n            \"InstanceIds\": [\n                \"ins-e5f6g7h8\",\n                \"ins-i9j0k1l2\"\n            ]\n        }\n    ],\n    \"Timeout\": 3600,\n    \"CreateSnapshot\": false,\n    \"MemberId\": [\n        \"mem-tencent-6f**************\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"TaskId\": 10001,\n        \"RequestId\": \"xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\"\n    }\n}",
-        "title": "Submit a vulnerability fix task"
+        "title": "Submitting a Vulnerability Fix Task"
       }
     ],
     "CreateVulFixedExportJob": [
@@ -1205,7 +1205,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteImageRegistryScanTask\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"TaskId\": [\n        2040\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"db96a033-5628-4ad2-8aa2-b6a3bf1507e9\"\n    }\n}",
-        "title": "Delete an Image Repository Scan Task"
+        "title": "Delete Image Repository Scan Task"
       }
     ],
     "DeleteImageRegistryTimedScanTaskConfig": [
@@ -1213,7 +1213,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteImageRegistryTimedScanTaskConfig\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Ids\": [\n        2\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"1bfffa6f-0e0f-4495-a0d8-ab77b4249b74\"\n    }\n}",
-        "title": "Delete Scheduled Scan Task Configuration of Image Repository"
+        "title": "Delete scheduled scan task configuration of image repository"
       }
     ],
     "DeleteImageSensitiveWhitelist": [
@@ -1360,6 +1360,22 @@
         "title": "Calling the API"
       }
     ],
+    "DescribeAIAgentHostList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAIAgentHostList\n<Common request parameters>\n\n{\n    \"Filter\": {\n        \"Limit\": 10,\n        \"Offset\": 0\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"HostList\": [\n            {\n                \"UUID\": \"e10adc39-9ba3-4b2a-8f6c-0a1b2c3d4e5f\",\n                \"InstanceID\": \"ins-7xdsd8tg\",\n                \"InstanceName\": \"web-server-01\",\n                \"AgentList\": [\n                    {\n                        \"AgentName\": \"********\",\n                        \"AgentModel\": [\n                            \"***********\"\n                        ],\n                        \"IdentityTimeFirst\": \"2026-05-12T16:49:59Z\"\n                    },\n                    {\n                        \"AgentName\": \"**********\",\n                        \"AgentModel\": [\n                            \"***************\"\n                        ],\n                        \"IdentityTimeFirst\": \"2026-05-15T09:30:00Z\"\n                    }\n                ],\n                \"MetadataRiskList\": [\n                    \"AK_TMP\"\n                ],\n                \"IdentityTimeFirst\": \"2026-05-12T16:49:59Z\",\n                \"IdentityTimeLast\": \"2026-05-20T10:00:00Z\",\n                \"IdentityMethod\": \"ASSET\",\n                \"SandboxStat\": {\n                    \"TrafficPluginInstallStatus\": \"INSTALLED\",\n                    \"TrafficPluginActivityTime\": \"2026-11-10T08:00:00Z\",\n                    \"TrafficPluginStatus\": \"SUCCESS\",\n                    \"TrafficPluginMessage\": \"Installed successfully.\",\n                    \"CommandPluginInstallStatus\": \"INSTALLED\",\n                    \"AutoHookEnable\": false,\n                    \"ModuleStat\": [\n                        {\n                            \"Name\": \"ACL\",\n                            \"Status\": \"ON\",\n                            \"RuleCount\": 2,\n                            \"AlertCount\": 1\n                        },\n                        {\n                            \"Name\": \"DLP\",\n                            \"Status\": \"OFF\",\n                            \"RuleCount\": 0,\n                            \"AlertCount\": 0\n                        },\n                        {\n                            \"Name\": \"LLM_AUDIT\",\n                            \"Status\": \"ON\",\n                            \"RuleCount\": 1,\n                            \"AlertCount\": 0\n                        }\n                    ]\n                },\n                \"SkillStat\": {\n                    \"AlertCount\": 1\n                },\n                \"PayStatus\": \"PRO\",\n                \"MachineInfo\": {\n                    \"MachineType\": \"CVM\",\n                    \"WanIP\": \"203.0.113.10\",\n                    \"PrivateIP\": \"10.0.0.12\",\n                    \"TagItems\": [\n                        {\n                            \"ID\": 1,\n                            \"TagKey\": \"prod-web\",\n                            \"TagKeyEn\": \"prod-web\",\n                            \"TagValue\": \"Production\",\n                            \"TagValueEn\": \"online\",\n                            \"Description\": \"\",\n                            \"Color\": \"blue\"\n                        }\n                    ],\n                    \"Quuid\": \"5a3f2b8c-1d4e-4f6a-9b2c-0d8e7f6a5b4c\",\n                    \"RegionId\": 1\n                }\n            }\n        ],\n        \"TotalCount\": 5,\n        \"RequestId\": \"9d9a9182-3c03-4e36-9fcf-3021a3af27ba\"\n    }\n}",
+        "title": "Calling the API"
+      }
+    ],
+    "DescribeAIAgentOverview": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAIAgentOverview\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-tencent-90*************0\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"AIAgentStat\": [\n            {\n                \"Name\": \"********\",\n                \"Count\": 12\n            },\n            {\n                \"Name\": \"**********\",\n                \"Count\": 3\n            }\n        ],\n        \"SandboxStat\": [\n            {\n                \"Name\": \"ACL\",\n                \"RuleEnabledCount\": 2,\n                \"RuleCount\": 3,\n                \"AssetEnabledCount\": 8,\n                \"AssetCount\": 12,\n                \"AlertCount\": 5,\n                \"AlertNewCount\": 1\n            },\n            {\n                \"Name\": \"DLP\",\n                \"RuleEnabledCount\": 1,\n                \"RuleCount\": 1,\n                \"AssetEnabledCount\": 4,\n                \"AssetCount\": 12,\n                \"AlertCount\": 2,\n                \"AlertNewCount\": 0\n            },\n            {\n                \"Name\": \"LLM_AUDIT\",\n                \"RuleEnabledCount\": 0,\n                \"RuleCount\": 0,\n                \"AssetEnabledCount\": 0,\n                \"AssetCount\": 12,\n                \"AlertCount\": 0,\n                \"AlertNewCount\": 0\n            }\n        ],\n        \"SkillScanStat\": {\n            \"AlertCount\": 2,\n            \"AlertNewCount\": 1,\n            \"AssetCount\": 12\n        },\n        \"CredStat\": {\n            \"LocalCount\": 6,\n            \"EscrowCount\": 2\n        },\n        \"RequestId\": \"9d9a9182-3c03-4e36-9fcf-3021a3af27ba\"\n    }\n}",
+        "title": "Calling the API"
+      }
+    ],
     "DescribeAIAgentSkillList": [
       {
         "document": "",
@@ -1452,7 +1468,7 @@
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAIScheduleTaskList\n<Common request parameters>\n\n{\n    \"ScheduleId\": \"sched-a1b2c3d4\",\n    \"Offset\": 0,\n    \"Limit\": 20\n}",
-        "output": "{\n    \"Response\": {\n        \"TaskSet\": [\n            {\n                \"CreateTime\": 1775719256484,\n                \"EndTime\": 1775719286484,\n\"Result\": \"Today's data report generated, sales revenue increased by 12% month-on-month\"\n                \"ScheduleId\": \"sched-mock-001\",\n                \"ScheduledTime\": 1775719256484,\n                \"SessionId\": \"session-mock-001\",\n                \"StartTime\": 1775719256984,\n                \"Status\": 3,\n                \"TaskId\": \"task-mock-001\",\n                \"TriggerId\": \"trigger-mock-001\",\n                \"UpdateTime\": 1775719286484\n            }\n        ],\n        \"TotalCount\": 2,\n        \"RequestId\": \"90a726f6-de57-4d6c-8ea5-edd0e195461e\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"TaskSet\": [\n            {\n                \"CreateTime\": 1775719256484,\n                \"EndTime\": 1775719286484,\n                \"Result\": \"Today's data report has been generated, with sales up 12% month over month.\",\n                \"ScheduleId\": \"sched-mock-001\",\n                \"ScheduledTime\": 1775719256484,\n                \"SessionId\": \"session-mock-001\",\n                \"StartTime\": 1775719256984,\n                \"Status\": 3,\n                \"TaskId\": \"task-mock-001\",\n                \"TriggerId\": \"trigger-mock-001\",\n                \"UpdateTime\": 1775719286484\n            }\n        ],\n        \"TotalCount\": 2,\n        \"RequestId\": \"90a726f6-de57-4d6c-8ea5-edd0e195461e\"\n    }\n}",
         "title": "Scheduled Task Execution Records"
       }
     ],
@@ -1560,11 +1576,27 @@
         "title": "View the user client running mode configuration"
       }
     ],
+    "DescribeAgentRunModePolicy": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAgentRunModePolicy\n<Common request parameters>\n\n{\n    \"AdvanceLimit\": 1,\n    \"BasicLimit\": 1,\n    \"CustomLimit\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"AdvanceMachines\": [\n            {\n                \"Quuid\": \"b59c0a2b-6a3f-5e22-b7ef-1b38b9680580\",\n                \"InstanceId\": \"ins-ph00005605\",\n                \"InstanceName\": \"perfhost-20261017-005605\",\n                \"PrivateIp\": \"10.0.21.229\",\n                \"PublicIp\": \"119.91.136.178\"\n            }\n        ],\n        \"AdvanceTotalCount\": 312298,\n        \"BasicMachines\": [\n            {\n                \"Quuid\": \"b55d8b65-cf49-4233-962d-63fbc6deb1ed\",\n                \"InstanceId\": \"ins-rz2cu91e\",\n                \"InstanceName\": \"VM-16-8-tencentos\",\n                \"PrivateIp\": \"172.16.16.8\",\n                \"PublicIp\": \"119.91.136.178\"\n            }\n        ],\n        \"BasicTotalCount\": 34702,\n        \"CustomMachines\": [\n            {\n                \"Quuid\": \"00423f45-db7b-5083-9a08-600bf92d8dd8\",\n                \"InstanceId\": \"ins-ph00348331\",\n                \"InstanceName\": \"perfhost-20261017-348331\",\n                \"PrivateIp\": \"10.5.80.171\",\n                \"PublicIp\": \"119.91.136.178\"\n            }\n        ],\n        \"CustomPolicy\": {\n            \"Cpu\": 30,\n            \"Memory\": 0,\n            \"NetworkPps\": 100000\n        },\n        \"CustomTotalCount\": 3000,\n        \"RequestId\": \"68711953-4b14-4e6b-b5f1-4f8a3de6fd88\"\n    }\n}",
+        "title": "Querying"
+      }
+    ],
     "DescribeAgentRunPolicy": [
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAgentRunPolicy\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-tencent-54213b157ddf7170\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"AdvanceModeInstanceIDs\": [\n            \"ins-0votwsua\"\n        ],\n        \"AdvancePolicy\": {\n            \"Cpu\": 30,\n            \"Memory\": 0,\n            \"NetworkPps\": 100000\n        },\n        \"BasicPolicy\": {\n            \"Cpu\": 10,\n            \"Memory\": 0,\n            \"NetworkPps\": 30000\n        },\n        \"CustomModeInstanceIDs\": [],\n        \"CustomPolicy\": {\n            \"Cpu\": 30,\n            \"Memory\": 0,\n            \"NetworkPps\": 100000\n        },\n        \"RequestId\": \"0913b989-bf43-40e5-a36e-6cea2c4b58a8\"\n    }\n}",
+        "title": "Querying"
+      }
+    ],
+    "DescribeAgentSecurityConfig": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAgentSecurityConfig\n<Common request parameters>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"AssetSelectionType\": \"all\",\n        \"EnhanceLogMode\": 0,\n        \"ExcludeInstanceIDs\": [],\n        \"InstanceIDs\": [],\n        \"LogCollectSettings\": [],\n        \"MalwarePocMode\": 0,\n        \"ReportSourcePort\": 0,\n        \"TagIds\": [],\n        \"RequestId\": \"6117f149-b8d5-4910-bc70-ed72a4a3dcdb\"\n    }\n}",
         "title": "Querying"
       }
     ],
@@ -1597,7 +1629,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAssetComponentRelatedImageList\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Id\": \"1\"\n}",
         "output": "{\n    \"Response\": {\n        \"ImageList\": [\n            {\n                \"CriticalLevelVulCnt\": 0,\n                \"HighLevelVulCnt\": 0,\n                \"Id\": \"802\",\n                \"ImageCreateTime\": \"2026-04-07T11:07:15+08:00\",\n                \"ImageDigest\": \"sha256:0074e38a3b63c1768b964b7dfd194cae98a528aafb71b870a230ea23470e1503\",\n                \"ImageId\": \"sha256:048a5bc1641e14f0884742973c842a640e4010883491c5ef79723a8de6fce388\",\n                \"ImageName\": \"yancyw\",\n                \"ImageRepoAddress\": \"ccr.ccs.tencentyun.com/****/******\",\n                \"ImageSize\": 125067215,\n                \"ImageTag\": \"qi******\",\n                \"InstanceId\": \"tcr-instance\",\n                \"InstanceName\": \"ccr-sa-saopaulo\",\n                \"IsAuthorized\": 1,\n                \"IsLatestImage\": false,\n                \"LatestScanTime\": \"2026-07-01T11:59:34+08:00\",\n                \"LowLevelVulCnt\": 0,\n                \"MediumLevelVulCnt\": 0,\n                \"Namespace\": \"csip\",\n                \"OwnerAccountName\": \"70000*******\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"RegistryRegion\": \"sa-saopaulo\",\n                \"ScanStatus\": 10,\n                \"SensitiveCnt\": 0,\n                \"VirusCnt\": 0,\n                \"VulCnt\": 0\n            }\n        ],\n        \"TotalCount\": 1,\n        \"RequestId\": \"814ca926-af90-42f1-80fd-db1db47b4f7c\"\n    }\n}",
-        "title": "Querying the image list associated with the image repository component"
+        "title": "Query the list of images associated with the image repository component"
       }
     ],
     "DescribeAssetDetail": [
@@ -1776,10 +1808,10 @@
     ],
     "DescribeBaselineCategoryItemList": [
       {
-        "document": "Query the categorization detection item list.",
+        "document": "Query the categorization detection item list",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeBaselineCategoryItemList\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-tencent-6*************29\"\n    ],\n    \"ParentCategoryID\": 4,\n    \"Limit\": 10,\n    \"Offset\": 0\n}",
-        "output": "{\n    \"Response\": {\n        \"ItemList\": [\n            {\n                \"AffectedVersionList\": [],\n                \"Category\": {\n                    \"CheckAssetType\": \"HOST\",\n\"Description\": \"Redis weak password detection (Windows)\"\n                    \"ID\": 206,\n\"Name\": \"Redis weak password detection (Windows)\"\n                },\n                \"CheckObject\": [\n                    \"HOST\"\n                ],\n                \"CustomItemID\": 0,\n                \"CustomValueList\": [],\n                \"DefaultValueList\": [],\n\"Description\": \"Redis uses weak passwords, which hackers can easily guess to obtain data permissions, leading to data theft or deletion. High-privilege Redis users may lead to system compromise.\",\n\"FixSuggestion\": \"1. Open the Redis configuration file redis.conf, find the requirepass parameter, remove the comment, and set a strong password;\\n2. If ACL file authentication is enabled for Redis, find the file corresponding to the aclfile parameter and change the weak password to a strong password in the file;\\n3. Restart the redis service\",\n                \"ID\": 5396,\n                \"IsCustomConf\": false,\n\"Name\": \"Redis weak password detection (Windows)\",\n                \"ReferenceLink\": \"\",\n                \"RiskLevel\": \"HIGH\",\n                \"RuleID\": 14382,\n                \"SupportCustomValue\": false,\n                \"SupportFix\": false,\n                \"SystemCategory\": {\n                    \"CheckAssetType\": \"HOST\",\n\"Description\": \"Weak password\",\n                    \"ID\": 4,\n\"Name\": \"Weak password\"\n                },\n                \"WebEditParam\": \"\"\n            }\n        ],\n        \"TotalCount\": 20,\n        \"RequestId\": \"4e2c62bc-1ea1-4793-92d9-942a876f0eab\"\n    }\n}",
-        "title": "Query the categorization detection item list"
+        "output": "{\n    \"Response\": {\n        \"ItemList\": [\n            {\n                \"AffectedVersionList\": [],\n                \"Category\": {\n                    \"CheckAssetType\": \"HOST\",\n\"Description\": \"Redis weak password detection (Windows)\"\n                    \"ID\": 206,\n\"Name\": \"Redis weak password detection (Windows)\"\n                },\n                \"CheckObject\": [\n                    \"HOST\"\n                ],\n                \"CustomItemID\": 0,\n                \"CustomValueList\": [],\n                \"DefaultValueList\": [],\n\"Description\": \"Redis uses weak passwords, which are easy for hackers to guess and thereby obtain data permissions, leading to data theft or deletion. High-privilege Redis users may lead to system compromise.\",\n\"FixSuggestion\": \"1. Open the Redis configuration file Redis.conf, find the requirepass parameter, delete the note, and set a strong password;\\n2. If ACL file authentication is enabled for Redis, find the file corresponding to the aclfile parameter, and change the weak password to a strong password in the file;\\n3. Restart the Redis service\",\n                \"ID\": 5396,\n                \"IsCustomConf\": false,\n\"Name\": \"Redis weak password detection (Windows)\",\n                \"ReferenceLink\": \"\",\n                \"RiskLevel\": \"HIGH\",\n                \"RuleID\": 14382,\n                \"SupportCustomValue\": false,\n                \"SupportFix\": false,\n                \"SystemCategory\": {\n                    \"CheckAssetType\": \"HOST\",\n\"Description\": \"Weak password\",\n                    \"ID\": 4,\n\"Name\": \"Weak password\"\n                },\n                \"WebEditParam\": \"\"\n            }\n        ],\n        \"TotalCount\": 20,\n        \"RequestId\": \"4e2c62bc-1ea1-4793-92d9-942a876f0eab\"\n    }\n}",
+        "title": "Retrieve the Categorized Detection Item List"
       }
     ],
     "DescribeBaselineFixRecordList": [
@@ -1872,10 +1904,10 @@
     ],
     "DescribeBaselineSyncConf": [
       {
-        "document": "Retrieve admin synchronization configuration",
+        "document": "Retrieve the admin synchronization configuration",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeBaselineSyncConf\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-tencent-6*************29\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"SyncConf\": {\n            \"AutoSync\": true,\n            \"TargetAppidList\": [\n                200000000\n            ],\n            \"UserConfList\": [\n                {\n                    \"AllowSync\": true,\n                    \"AppID\": 200000000,\n                    \"InConf\": true,\n                    \"ManagedByOther\": false\n                }\n            ]\n        },\n        \"RequestId\": \"e61baf5c-ab92-4f36-b109-740196e4859b\"\n    }\n}",
-        "title": "Retrieving Administrator Synchronization Configuration"
+        "title": "Retrieving the Admin Synchronization Configuration"
       }
     ],
     "DescribeBaselineSystemCategoryList": [
@@ -1899,7 +1931,7 @@
         "document": "Obtain weak password configuration",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeBaselineUserWeakPasswordConf\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-**n*********95752f66e429\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"UserConf\": \"sqwu\",\n        \"RequestId\": \"572a143f-9809-47a7-8d17-ef592a3a54bf\"\n    }\n}",
-        "title": "Obtain Weak Password Configuration"
+        "title": "Obtain weak password configuration"
       }
     ],
     "DescribeBruteAttackRules": [
@@ -1916,6 +1948,14 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeBucketInvokeIpList\n<Common request parameters>\n\n{\n    \"RelAppId\": 17223414,\n    \"BucketName\": \"brain-17223414\"\n}",
         "output": "{\n    \"Response\": {\n        \"Data\": [\n            {}\n        ],\n        \"Total\": 156,\n        \"RequestId\": \"6a625df7-dea0-4ba2-9942-97303d13d23e\"\n    }\n}",
         "title": "View the source ip list of bucket calls"
+      }
+    ],
+    "DescribeCFGRiskClassifyTrend": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCFGRiskClassifyTrend\n<Common request parameters>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"ClassifyTrendList\": [\n            {\n                \"Classify\": \"emergency\",\n                \"ClassifyName\": \"Urgent Risk Governance\",\n                \"TrendList\": [\n                    {\n                        \"Date\": \"2026-10-12\",\n                        \"RiskCount\": 0\n                    }\n                ]\n            }\n        ],\n        \"RequestId\": \"3e13241e-a961-49f8-8830-9509c05ac0f6\"\n    }\n}",
+        "title": "Cloud Resource Configuration Detection and Disposal Classification Trends"
       }
     ],
     "DescribeCFGRiskReportStatistics": [
@@ -2308,7 +2348,7 @@
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudAssets\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-0acb10f2*9*****e\"\n    ],\n    \"Limit\": 1,\n    \"Offset\": 0,\n    \"Order\": \"UpdateTime\",\n    \"By\": \"Desc\"\n}",
-        "output": "{\n    \"Response\": {\n        \"AssetTypeList\": [\n            {\nOther environments - cluster node\n                \"Value\": \"other-node\"\n            }\n        ],\n        \"Assets\": [\n            {\n                \"AlarmCount\": 0,\n                \"AppID\": 1300448058,\n                \"AssetID\": \"AKID********rPkusc9TaUBVpzwgGfrr3GKB\",\n                \"AssetName\": \"AKID********rPkusc9TaUBVpzwgGfrr3GKB\",\n                \"AssetRID\": \"dae77*f9092d*b**ed**9efd27d4cbd6\",\n                \"AssetStatus\": \"active\",\n                \"AssetType\": \"cam_user_ak\",\n\"AssetTypeName\": \"CAM user secret key\",\n                \"CloudAccountID\": \"10*0*1*16646\",\n\"CloudAccountName\": \"days ***\",\n                \"CreatedAt\": \"2026-02-02T21:01:22+08:00\",\n                \"CriticalRiskCount\": 0,\n                \"CustomTags\": [],\n                \"FirstSyncTime\": \"2026-02-03T00:20:35+08:00\",\n                \"HighRiskCount\": 0,\n                \"LowRiskCount\": 0,\n                \"MediumRiskCount\": 0,\n                \"OsName\": \"\",\n                \"PrivateDomain\": \"\",\n                \"PrivateIP\": \"\",\n                \"ProtectStatus\": 0,\n                \"Provider\": \"tencent\",\n\"ProviderName\": \"Tencent Cloud\",\n                \"PublicDomain\": \"\",\n                \"PublicExpose\": 0,\n                \"PublicIP\": \"\",\n                \"Region\": \"\",\n                \"RegionName\": \"\",\n                \"RiskCount\": 0,\n                \"Tags\": [],\n                \"UpdateTime\": \"2026-02-05T16:09:11+08:00\"\n            }\n        ],\n        \"TotalCount\": 3024,\n        \"RequestId\": \"1b3622b8-01d6-4f53-af0a-69a277a934c3\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"AssetTypeList\": [\n            {\nOther environments - cluster node\n                \"Value\": \"other-node\"\n            }\n        ],\n        \"Assets\": [\n            {\n                \"AlarmCount\": 0,\n                \"AppID\": 1300448058,\n                \"AssetID\": \"AKID********rPkusc9TaUBVpzwgGfrr3GKB\",\n                \"AssetName\": \"AKID********rPkusc9TaUBVpzwgGfrr3GKB\",\n                \"AssetRID\": \"dae77*f9092d*b**ed**9efd27d4cbd6\",\n                \"AssetStatus\": \"active\",\n                \"AssetType\": \"cam_user_ak\",\n\"AssetTypeName\": \"CAM user secret key\",\n                \"CloudAccountID\": \"10*0*1*16646\",\n\"CloudAccountName\": \"***\",\n                \"CreatedAt\": \"2026-02-02T21:01:22+08:00\",\n                \"CriticalRiskCount\": 0,\n                \"CustomTags\": [],\n                \"FirstSyncTime\": \"2026-02-03T00:20:35+08:00\",\n                \"HighRiskCount\": 0,\n                \"LowRiskCount\": 0,\n                \"MediumRiskCount\": 0,\n                \"OsName\": \"\",\n                \"PrivateDomain\": \"\",\n                \"PrivateIP\": \"\",\n                \"ProtectStatus\": 0,\n                \"Provider\": \"tencent\",\n\"ProviderName\": \"Tencent Cloud\",\n                \"PublicDomain\": \"\",\n                \"PublicExpose\": 0,\n                \"PublicIP\": \"\",\n                \"Region\": \"\",\n                \"RegionName\": \"\",\n                \"RiskCount\": 0,\n                \"Tags\": [],\n                \"UpdateTime\": \"2026-02-05T16:09:11+08:00\"\n            }\n        ],\n        \"TotalCount\": 3024,\n        \"RequestId\": \"1b3622b8-01d6-4f53-af0a-69a277a934c3\"\n    }\n}",
         "title": "All Assets"
       }
     ],
@@ -3166,8 +3206,8 @@
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeDspmIdentifyRuleDetail\n<Common request parameters>\n\n{\n    \"Id\": 10000,\n    \"MemberId\": [\n        \"mem-12e1w112\"\n    ]\n}",
-        "output": "{\n    \"Response\": {\n        \"Description\": \"1\",\n        \"Id\": 10000,\n\"Name\": \"kyrie test\",\n        \"Status\": 1,\n\"StructuredRule\": \"{\\n  \\\"NodeType\\\": \\\"operator\\\",\\n  \\\"OptType\\\": \\\"or\\\",\\n  \\\"RuleInfos\\\": [],\\n  \\\"Nodes\\\": [\\n    {\\n      \\\"NodeType\\\": \\\"operator\\\",\\n      \\\"OptType\\\": \\\"or\\\",\\n      \\\"RuleInfos\\\": [\\n        {\\n          \\\"DataSourceType\\\": \\\"field_comment\\\",\\n          \\\"RuleMethod\\\": \\\"match\\\",\\n          \\\"RuleType\\\": \\\"regex\\\",\\n          \\\"RuleContent\\\": \\\"(Country| Country Code)$\\\",\\n          \\\"Parameters\\\": {\\n            \\\"IsFullWordMatch\\\": \\\"false\\\",\\n            \\\"IsIgnoreCase\\\": \\\"true\\\"\\n          }\\n        }\\n      ],\\n      \\\"Nodes\\\": []\\n    },\\n    {\\n      \\\"NodeType\\\": \\\"operator\\\",\\n      \\\"OptType\\\": \\\"and\\\",\\n      \\\"RuleInfos\\\": [\\n        {\\n          \\\"DataSourceType\\\": \\\"field_name\\\",\\n          \\\"RuleMethod\\\": \\\"match\\\",\\n          \\\"RuleType\\\": \\\"keyword\\\",\\n          \\\"RuleContent\\\": \\\"country\\\\nCountry\\\",\\n          \\\"Parameters\\\": {\\n            \\\"IsFullWordMatch\\\": \\\"false\\\",\\n            \\\"IsIgnoreCase\\\": \\\"true\\\"\\n          }\\n        },\\n        {\\n          \\\"DataSourceType\\\": \\\"field_name\\\",\\n          \\\"RuleMethod\\\": \\\"match\\\",\\n          \\\"RuleType\\\": \\\"keywordNotMatch\\\",\\n          \\\"RuleContent\\\": \\\"side\\\\nmusic\\\\nroad\\\\nlife\\\\nstyle\\\\nfolk\\\\nhouse\\\\nyard\\\\nwide\\\",\\n          \\\"Parameters\\\": {\\n            \\\"IsFullWordMatch\\\": \\\"false\\\",\\n            \\\"IsIgnoreCase\\\": \\\"true\\\"\\n          }\\n        }\\n      ],\\n      \\\"Nodes\\\": []\\n    }\\n  ]\\n}\",\n        \"Type\": 1,\n\"UnStructuredRule\": \"{\\n  \\\"RegexRule\\\": {\\n    \\\"Operator\\\": \\\"or\\\",\\n    \\\"Contents\\\": [\\n      {\\n        \\\"RuleContent\\\": \\\"(?<=\\\\\\\\W)(China|Japan|South Korea|North Korea|Mongolia|Vietnam|Cambodia|Laos|Thailand|Myanmar|Philippines|Brunei|Malaysia|Singapore|Indonesia|Timor-Leste|Nepal|Bhutan|Pakistan|India|Bangladesh|Maldives|Sri Lanka|Kazakhstan|Kyrgyzstan|Tajikistan|Uzbekistan|Turkmenistan|Afghanistan|Iran|Iraq|Syria|Lebanon|Israel|Palestine|Jordan|Saudi Arabia|Bahrain|Qatar|Kuwait|United Arab Emirates|Oman|Yemen|Georgia|Armenia|Azerbaijan|Türkiye|Iceland|Denmark|Norway|Sweden|Finland|UK|Ireland|France|Monaco|Netherlands|Belgium|Luxembourg|Germany|Switzerland|Liechtenstein|Poland|Czech|Slovakia|Austria|Hungary|Estonia|Latvia|Lithuania|Belarus|Ukraine|Moldova|Russia|Portugal|Spain|Andorra|Italy|San Marino|Vatican|Malta|Slovenia|Croatia|Bosnia and Herzegovina|Montenegro|Serbia|Albania|North Macedonia|Bulgaria|Greece|Romania|Cyprus|Egypt|Libya|Tunisia|Algeria|Morocco|Niger|Burkina Faso|Mali|Mauritania|Nigeria|Benin|Togo|Ghana|Côte d'Ivoire|Liberia|Sierra Leone|Guinea|Guinea-Bissau|Senegal|Gambia|Cape Verde|Chad|Central Africa|Cameroon|Democratic Republic of The Congo|Republic of The Congo|Gabon|Equatorial Guinea|Sao Tome and Principe|Djibouti|Somalia|Eritrea|Ethiopia|Sudan|South Sudan|Kenya|Tanzania|Uganda|Rwanda|Burundi|Seychelles|Angola|Zambia|Malawi|Mozambique|Namibia|Botswana|Zimbabwe|South Africa|Eswatini|Lesotho|Madagascar|Mauritius|Comoros|Australia|New Zealand|Palau|Federated States of Micronesia|Marshall Islands|Nauru|Kiribati|Papua New Guinea|Solomon Islands|Vanuatu|Fiji|Tuvalu|Samoa|Tonga|Niue|Cook Islands|Canada|United States|Mexico|Guatemala|Belize|El Salvador|Honduras|Nicaragua|Costa Rica|Panama|Bahamas|Cuba|Jamaica|Haiti|Dominican|Saint Kitts and Nevis|Antigua and Barbuda|Dominica|Saint Lucia|Barbados|Saint Vincent and The Grenadines|Grenada|Trinidad and Tobago|Colombia|Venezuela|Guyana|Suriname|Ecuador|Peru|Bolivia|Brazil|Chile|Argentina|Uruguay|Paraguay|Curaçao|China|Japan|South Korea|North Korea|Mongolia|Vietnam|Cambodia|Laos|Thailand|Myanmar|Philippines|Brunei|Malaysia|Singapore|Indonesia|Timor-Leste|Nepal|Bhutan|Pakistan|India|Bangladesh|Maldives|Sri Lanka|Kazakhstan|Kyrgyzstan|Tajikistan|Uzbekistan|Turkmenistan|Afghanistan|Iran|Iraq|Syria|Lebanon|Israel|Palestine|Jordan|Saudi Arabia|Bahrain|Qatar|Kuwait|United Arab Emirates|Oman|Yemen|Georgia|Armenia|Azerbaijan|Türkiye|Iceland|Denmark|Norway|Sweden|Finland|UK|Ireland|France|Monaco|Netherlands|Belgium|Luxembourg|Germany|Switzerland|Liechtenstein|Poland|Czech|Slovakia|Austria|Hungary|Estonia|Latvia|Lithuania|Belarus|Ukraine|Moldova|Russia|Portugal|Spain|Andorra|Italy|San Marino|Vatican|Malta|Slovenia|Croatia|Bosnia and Herzegovina|Montenegro|Serbia|Albania|North Macedonia|Bulgaria|Greece|Romania|Cyprus|Egypt|Libya|Tunisia|Algeria|Morocco|Niger|Burkina Faso|Mali|Mauritania|Nigeria|Benin|Togo|Ghana|Côte d'Ivoire|Liberia|Sierra Leone|Guinea|Guinea-Bissau|Senegal|Gambia|Cape Verde|Chad|Central Africa|Cameroon|Democratic Republic of The Congo|Republic of The Congo|Gabon|Equatorial Guinea|Sao Tome and Principe|Djibouti|Somalia|Eritrea|Ethiopia|Sudan|South Sudan|Kenya|Tanzania|Uganda|Rwanda|Burundi|Seychelles|Angola|Zambia|Malawi|Mozambique|Namibia|Botswana|Zimbabwe|South Africa|Eswatini|Lesotho|Madagascar|Mauritius|Comoros|Australia|New Zealand|Palau|Federated States of Micronesia|Marshall Islands|Nauru|Kiribati|Papua New Guinea|Solomon Islands|Vanuatu|Fiji|Tuvalu|Samoa|Tonga|Niue|Cook Islands|Canada|United States|Mexico|Guatemala|Belize|El Salvador|Honduras|Nicaragua|Costa Rica|Panama|Bahamas|Cuba|Jamaica|Haiti|Dominican|Saint Kitts and Nevis|Antigua and Barbuda|Dominica|Saint Lucia|Barbados|Saint Vincent and The Grenadines|Grenada|Trinidad and Tobago|Colombia|Venezuela|Guyana|Suriname|Ecuador|Peru|Bolivia|Brazil|Chile|Argentina|Uruguay|Paraguay|Curaçao)(?=\\\\\\\\W)\\\"\\n      }\\n    ]\\n  }\\n}\"Guinea|Solomon Islands|Vanuatu|Fiji|Tuvalu|Samoa|Tonga|Niue|Cook Islands|Canada|United States of America|Mexico|Guatemala|Belize|El Salvador|Honduras|Nicaragua|Costa Rica|Panama|Bahamas|Cuba|Jamaica|Haiti|Dominican Republic|Saint Kitts and Nevis|Antigua and Barbuda|Dominica|Saint Lucia|Barbados|Saint Vincent and the Grenadines|Grenada|Trinidad and Tobago|Colombia|Venezuela|Guyana|Suriname|Ecuador|Peru|Bolivia|Brazil|Chile|Argentina|Uruguay|Paraguay|Curaçao)(?=\\\\\\\\W)|(?i)(?<=((country|country code|country_?code)\\\\\\\\W{1,7}))(\\\\\\\\d{2,3}|[A-Z]{2,3})(?=\\\\\\\\W)\\\",\\n        \\\"IsIgnoreCase\\\": false\\n      }\\n    ]\\n  },\\n  \\\"AlgorithmRule\\\": {\\n    \\\"Operator\\\": \\\"or\\\",\\n    \\\"Contents\\\": []\\n  },\\n  \\\"KeywordRule\\\": {\\n    \\\"Operator\\\": \\\"or\\\",\\n    \\\"Contents\\\": [\\n      {\\n        \\\"RuleContent\\\": \\\"country\\\",\\n        \\\"IsIgnoreCase\\\": false\\n      },\\n      {\\n        \\\"RuleContent\\\": \\\"country\\\",\\n        \\\"IsIgnoreCase\\\": true\\n      }\\n    ]\\n  },\\n  \\\"IgnoreStringRule\\\": {\\n    \\\"Operator\\\": \\\"or\\\",\\n    \\\"Contents\\\": []\\n  },\\n  \\\"MaxMatchRule\\\": {\\n    \\\"Length\\\": 20\\n  },\\n  \\\"GlobalKeywordRule\\\": {\\n    \\\"Contents\\\": [],\\n    \\\"IsIgnoreCase\\\": true\\n  }\\n}\"\n        \"RequestId\": \"8667abd2-8e7e-4a9a-b30b-712a2e66d3b1\"\n    }\n}",
-        "title": "Query the identification data item details of dspm data"
+        "output": "{\n    \"Response\": {\n        \"Description\": \"1\",\n        \"Id\": 10000,\n        \"Name\": \"kyrie test\",\n        \"Status\": 1,\n        \"StructuredRule\": \"{\\n  \\\"NodeType\\\": \\\"operator\\\",\\n  \\\"OptType\\\": \\\"or\\\",\\n  \\\"RuleInfos\\\": [],\\n  \\\"Nodes\\\": [\\n    {\\n      \\\"NodeType\\\": \\\"operator\\\",\\n      \\\"OptType\\\": \\\"or\\\",\\n      \\\"RuleInfos\\\": [\\n        {\\n          \\\"DataSourceType\\\": \\\"field_comment\\\",\\n          \\\"RuleMethod\\\": \\\"match\\\",\\n          \\\"RuleType\\\": \\\"regex\\\",\\n          \\\"RuleContent\\\": \\\"(country|country code)$\\\",\\n          \\\"Parameters\\\": {\\n            \\\"IsFullWordMatch\\\": \\\"false\\\",\\n            \\\"IsIgnoreCase\\\": \\\"true\\\"\\n          }\\n        }\\n      ],\\n      \\\"Nodes\\\": []\\n    },\\n    {\\n      \\\"NodeType\\\": \\\"operator\\\",\\n      \\\"OptType\\\": \\\"and\\\",\\n      \\\"RuleInfos\\\": [\\n        {\\n          \\\"DataSourceType\\\": \\\"field_name\\\",\\n          \\\"RuleMethod\\\": \\\"match\\\",\\n          \\\"RuleType\\\": \\\"keyword\\\",\\n          \\\"RuleContent\\\": \\\"country\\\",\\n          \\\"Parameters\\\": {\\n            \\\"IsFullWordMatch\\\": \\\"false\\\",\\n            \\\"IsIgnoreCase\\\": \\\"true\\\"\\n          }\\n        },\\n        {\\n          \\\"DataSourceType\\\": \\\"field_name\\\",\\n          \\\"RuleMethod\\\": \\\"match\\\",\\n          \\\"RuleType\\\": \\\"keywordNotMatch\\\",\\n          \\\"RuleContent\\\": \\\"side\\\\nmusic\\\\nroad\\\\nlife\\\\nstyle\\\\nfolk\\\\nhouse\\\\nyard\\\\nwide\\\",\\n          \\\"Parameters\\\": {\\n            \\\"IsFullWordMatch\\\": \\\"false\\\",\\n            \\\"IsIgnoreCase\\\": \\\"true\\\"\\n          }\\n        }\\n      ],\\n      \\\"Nodes\\\": []\\n    }\\n  ]\\n}\",\n        \"Type\": 1,\n        \"UnStructuredRule\": \"{\\n  \\\"RegexRule\\\": {\\n    \\\"Operator\\\": \\\"or\\\",\\n    \\\"Contents\\\": [\\n      {\\n        \\\"RuleContent\\\": \\\"(?<=\\\\\\\\W)(China|Japan|South Korea|North Korea|Mongolia|Vietnam|Cambodia|Laos|Thailand|Myanmar|Philippines|Brunei|Malaysia|Singapore|Indonesia|Timor-Leste|Nepal|Bhutan|Pakistan|India|Bangladesh|Maldives|Sri Lanka|Kazakhstan|Kyrgyzstan|Tajikistan|Uzbekistan|Turkmenistan|Afghanistan|Iran|Iraq|Syria|Lebanon|Israel|Palestine|Jordan|Saudi Arabia|Bahrain|Qatar|Kuwait|United Arab Emirates|Oman|Yemen|Georgia|Armenia|Azerbaijan|Turkey|Iceland|Denmark|Norway|Sweden|Finland|The United Kingdom|Ireland|France|Monaco|Netherlands|Belgium|Luxembourg|Germany|Switzerland|Liechtenstein|Poland|Czechia|Slovakia|Austria|Hungary|Estonia|Latvia|Lithuania|Belarus|Ukraine|Moldova|Russian Federation|Portugal|Spain|Andorra|Italy|San Marino|Holy See|Malta|Slovenia|Croatia|Bosnia and Herzegovina|Montenegro|Serbia|Albania|North Macedonia|Bulgaria|Greece|Romania|Cyprus|Egypt|Libya|Tunisia|Algeria|Morocco|Niger|Burkina Faso|Mali|Mauritania|Nigeria|Benin|Togo|Ghana|Cote d'Ivoire|Liberia|Sierra Leone|Guinea|Guinea-Bissau|Senegal|Gambia|Cabo Verde|Chad|Central African Republic|Cameroon|The Democratic Republic of the Congo|Congo|Gabon|Equatorial Guinea|Sao Tome and Principe|Djibouti|Somalia|Eritrea|Ethiopia|Sudan|South Sudan|Kenya|Tanzania|Uganda|Rwanda|Burundi|Seychelles|Angola|Zambia|Malawi|Mozambique|Namibia|Botswana|Zimbabwe|South Africa|Eswatini|Lesotho|Madagascar|Mauritius|Comoros|Australia|New Zealand|Palau|Federated States of Micronesia|Marshall Islands|Nauru|Kiribati|Papua New Guinea|Solomon Islands|Vanuatu|Fiji|Tuvalu|Samoa|Tonga|Niue|Cook Islands|Canada|United States of America|Mexico|Guatemala|Belize|El Salvador|Honduras|Nicaragua|Costa Rica|Panama|Bahamas|Cuba|Jamaica|Haiti|Dominican Republic|Saint Kitts and Nevis|Antigua and Barbuda|Dominica|Saint Lucia|Barbados|Saint Vincent and the Grenadines|Grenada|Trinidad and Tobago|Colombia|Venezuela|Guyana|Suriname|Ecuador|Peru|Bolivia|Brazil|Chile|Argentina|Uruguay|Paraguay|Curacao)(?=\\\\\\\\W)|(?i)(?<=((country|country code|country_?code)\\\\\\\\W{1,7}))(\\\\\\\\d{2,3}|[A-Z]{2,3})(?=\\\\\\\\W)\\\",\\n        \\\"IsIgnoreCase\\\": false\\n      }\\n    ]\\n  },\\n  \\\"AlgorithmRule\\\": {\\n    \\\"Operator\\\": \\\"or\\\",\\n    \\\"Contents\\\": []\\n  },\\n  \\\"KeywordRule\\\": {\\n    \\\"Operator\\\": \\\"or\\\",\\n    \\\"Contents\\\": [\\n      {\\n        \\\"RuleContent\\\": \\\"country\\\",\\n        \\\"IsIgnoreCase\\\": true\\n      }\\n    ]\\n  },\\n  \\\"IgnoreStringRule\\\": {\\n    \\\"Operator\\\": \\\"or\\\",\\n    \\\"Contents\\\": []\\n  },\\n  \\\"MaxMatchRule\\\": {\\n    \\\"Length\\\": 20\\n  },\\n  \\\"GlobalKeywordRule\\\": {\\n    \\\"Contents\\\": [],\\n    \\\"IsIgnoreCase\\\": true\\n  }\\n}\",\n        \"RequestId\": \"8667abd2-8e7e-4a9a-b30b-712a2e66d3b1\"\n    }\n}",
+        "title": "Query the details of a dspm identification data item"
       }
     ],
     "DescribeDspmIdentifyRuleList": [
@@ -3405,7 +3445,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: cwp.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeEdrAlertList\n<Common request parameters>\n\n{\n    \"Limit\": 10,\n    \"Offset\": 0,\n    \"Order\": \"DESC\",\n    \"By\": \"LatestDetectTime\"\n}",
         "output": "{\n    \"Response\": {\n        \"AlertCategoryCounts\": [\n            {\n                \"AlertCategory\": \"VIRUS_TROJAN\",\n                \"Count\": 245\n            }\n        ],\n        \"AttackStageCounts\": [\n            {\n                \"AttackStage\": \"\",\n                \"Count\": 3182\n            }\n        ],\n        \"List\": [\n            {\n                \"AlertCategory\": \"VIRUS_TROJAN\",\n                \"AlertId\": \"3d4463f3f4a7bdee02520b0f83a11c6a\",\n                \"AlertSource\": \"HOST\",\n                \"AlertSubType\": \"MALWARE_PROCESS\",\n                \"AppId\": 260146618,\n                \"AttackStage\": \"\",\n                \"ClusterId\": \"\",\n                \"ContainerId\": \"\",\n                \"ContentType\": \"\",\n                \"DetectMode\": \"PRECISE\",\n                \"EventCount\": 2,\n                \"FirstDetectTime\": \"2026-05-30 17:28:21\",\n                \"Id\": 1000000000008822,\n                \"ImageId\": \"\",\n                \"InstanceId\": \"ins-f1vbqysn\",\n                \"InstanceName\": \"VM-11-16-tencentos\",\n                \"IsProVersion\": 1,\n                \"LatestDetectTime\": \"2026-06-03 17:14:29\",\n                \"Level\": \"CRITICAL\",\n                \"PrivateIp\": \"172.20.11.16\",\n                \"PublicIp\": \"129.28.108.211\",\n                \"Quuid\": \"8ceae791-925f-4a77-be58-22e9f7ead617\",\n                \"RuleId\": \"mp_15003\",\n                \"RuleName\": \"\",\n                \"RuleType\": 0,\n                \"Status\": \"PENDING\",\n                \"ContainerName\": \"nginx-container\",\n                \"ImageName\": \"nginx:latest\",\n                \"ClusterName\": \"cls-demo\"\n            }\n        ],\n        \"TotalCount\": 3496,\n        \"RequestId\": \"dd11c00c-d7b4-48ec-8a7b-00e7bcdc909c\"\n    }\n}",
-        "title": "edr alarm list"
+        "title": "EDR Alarm List"
       }
     ],
     "DescribeEdrAlertMultiAttackStages": [
@@ -3558,10 +3598,10 @@
     ],
     "DescribeExposureTrend": [
       {
-        "document": "Show the cycle adjustment of the Internet exposure count.",
+        "document": "This example shows you how to display periodic changes in the number of internet exposures.",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeExposureTrend\n<Common request parameters>\n\n{}",
-        "output": "{\n    \"Response\": {\n        \"ExposeIncrement\": 6,\n        \"AclCount\": 26,\n        \"CloseCount\": 8,\n        \"OpenCount\": 89,\n        \"ExposeTrendList\": [\n            {\n                \"AclCount\": 26,\n                \"CloseCount\": 8,\n                \"Date\": \"2025-01-15\",\n                \"OpenCount\": 89\n            }\n        ],\n        \"RequestId\": \"a98cde8a-3870-433e-bd8f-a491f4981cd2\"\n    }\n}",
-        "title": "Querying trend statistics of Internet exposure period quantities"
+        "output": "{\n    \"Response\": {\n        \"AclCount\": 0,\n        \"CloseCount\": 8,\n        \"ExposeIncrement\": 0,\n        \"ExposeTotalCount\": 16,\n        \"ExposeTrendList\": [\n            {\n                \"AclCount\": 0,\n                \"CloseCount\": 8,\n                \"Date\": \"2026-11-09\",\n                \"OpenCount\": 8\n            }\n        ],\n        \"OpenCount\": 8,\n        \"ToGovernRiskCount\": 13,\n        \"RequestId\": \"d3c1bb08-ac40-44e3-8670-a2673874500f\"\n    }\n}",
+        "title": "Querying Trend Statistics of Internet Exposure Count by Period"
       }
     ],
     "DescribeExposures": [
@@ -3697,7 +3737,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeImageAssociatedContainerList\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Id\": 806\n}",
         "output": "{\n    \"Response\": {\n        \"ContainerList\": [\n            {\n                \"ClusterId\": \"cls-********\",\n                \"ClusterName\": \"yan***\",\n                \"ClusterStatus\": \"Running\",\n                \"ContainerId\": \"cc51f61a9ae01****************3f276c89cfefd****************0f125b\",\n                \"ContainerName\": \"open****-**\",\n                \"OwnerAccountName\": \"70000*******\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\"\n            }\n        ],\n        \"TotalCount\": 4,\n        \"RequestId\": \"9313572c-b43a-4462-aa9c-542b452c7e62\"\n    }\n}",
-        "title": "Query associated container assets of image"
+        "title": "Query assets of containers associated with an image"
       }
     ],
     "DescribeImageAssociatedHostList": [
@@ -3705,7 +3745,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeImageAssociatedHostList\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Id\": 807\n}",
         "output": "{\n    \"Response\": {\n        \"HostList\": [\n            {\n                \"AgentStatus\": \"ONLINE\",\n\"HostName\": \"y***** self-built cluster\"\n                \"InnerIp\": \"172.**.*.*\",\n                \"OwnerAccountName\": \"70000*******\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"PublicIp\": \"223.160.1.1\",\n                \"QUuid\": \"21fb6c0b-****-****-bd32-7739ab4d9d7c\",\n                \"Uuid\": \"21fb6c0b-****-****-bd32-7739ab4d9d7c\"\n            }\n        ],\n        \"TotalCount\": 2,\n        \"RequestId\": \"0417863b-9e50-464c-9d4d-a026d4acae2e\"\n    }\n}",
-        "title": "Query associated host assets of image"
+        "title": "Query Associated Host Assets of Image"
       }
     ],
     "DescribeImageComponentList": [
@@ -3713,7 +3753,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeImageComponentList\n<Common request parameters>\n\n{\n    \"Id\": \"802\",\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"ComponentList\": [\n            {\n                \"ImageID\": \"802\",\n                \"Name\": \"openssl-devel\",\n                \"Path\": \"/data/openssl\",\n                \"Type\": \"SYSTEM_COMPONENT\",\n                \"Version\": \"1:1.0.1e-51.tl2.9\",\n                \"VulCount\": 0\n            }\n        ],\n        \"TotalCount\": 4,\n        \"RequestId\": \"e0be4de8-697b-4694-8818-f781d9451517\"\n    }\n}",
-        "title": "Inquiring About the Image Component List"
+        "title": "Inquiring the Image Component List"
       }
     ],
     "DescribeImageExportJobList": [
@@ -3721,7 +3761,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeImageExportJobList\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"JobList\": [\n            {\n                \"ExportCreateTime\": \"2026-08-12T20:40:10+08:00\",\n                \"ExportType\": \"ImageAssetList\",\n                \"JobID\": \"8a487ee1-f811-40a1-91f8-53cd45c408c7\",\n                \"Name\": \"asset_list\",\n                \"OwnerAppId\": 260000000,\n                \"Status\": \"SUCCESS\"\n            }\n        ],\n        \"TotalCount\": 88,\n        \"RequestId\": \"341177b1-9a65-4759-88a5-d73545d60944\"\n    }\n}",
-        "title": "Query the Image Repository Export Task List"
+        "title": "Query the export task list of the mirror repository"
       }
     ],
     "DescribeImageLayerList": [
@@ -3729,15 +3769,15 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeImageLayerList\n<Common request parameters>\n\n{\n    \"Id\": \"802\",\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"LayerList\": [\n            {\n                \"CriticalLevelVulCnt\": 0,\n                \"HighLevelVulCnt\": 0,\n                \"LayerCmd\": \"ADD alpine-minirootfs-3.23.3-x86_64.tar.gz / # buildkit\",\n                \"LayerId\": \"sha256:589002ba0eaed121a1dbf42f6648f29e5be55d5c8a6ee0f8eaa0285cc21ac153\",\n                \"LayerIndex\": 0,\n                \"LowLevelVulCnt\": 0,\n                \"MediumLevelVulCnt\": 0,\n                \"SensitiveCnt\": 0,\n                \"Size\": 3861821,\n                \"VirusCnt\": 0\n            }\n        ],\n        \"TotalCount\": 11,\n        \"RequestId\": \"daf3db40-d4ba-41bc-b910-efb7cd4bb444\"\n    }\n}",
-        "title": "Query the Image Layer Information List"
+        "title": "Query the image layer information list"
       }
     ],
     "DescribeImageLayerVulList": [
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeImageLayerVulList\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Filter\": {\n        \"Limit\": 1,\n        \"Offset\": 2,\n        \"Filters\": [\n            {\n                \"Name\": \"ComponentId\",\n                \"Values\": [\n                    \"185391\"\n                ]\n            }\n        ]\n    },\n    \"Id\": \"913\"\n}",
-        "output": "{\n    \"Response\": {\n        \"ImageLayerVulList\": [\n            {\n                \"FirstFoundTime\": \"2026-07-16T03:16:08+08:00\",\n                \"ID\": 133,\n                \"ImageId\": \"913\",\n                \"LatestFoundTime\": \"2026-07-20T11:37:15+08:00\",\n                \"LayerId\": \"sha256:f4af6e45a5238091268325f642727a3b8c521b25f42793a12d491930eba9e07a\",\n\"OwnerAccountName\": \"***-pipe **\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"VulInfo\": {\n                    \"AffectProduct\": \"pnpm\",\n                    \"AffectVendor\": \"\",\n                    \"CVEID\": \"CVE-2026-23890\",\n                    \"CVSSLevel\": \"MEDIUM\",\n                    \"Category\": \"APPLICATION\",\n                    \"CheckMethod\": \"VersionCompare\",\n                    \"CvssScore\": \"6.5\",\n                    \"DefendStatus\": \"NOT_ENABLED\",\n                    \"EPSSScore\": 0.00438,\n\"FixSolution\": \"It is recommended to pay attention to vendor announcements or upgrade to the latest version.\",\n                    \"KVERecord\": false,\n                    \"Mechanism\": \"\",\n\"Name\": \"pnpm security vulnerability (CVE-2026-23890)\",\n                    \"PocId\": \"TVD-2026-4551\",\n\"Precondition\": \"1. The victim system has a vulnerable version of pnpm installed (version less than 10.28.1)\\n2. The attacker can induce the victim to install an npm package containing a malicious bin definition (for example, by installing a local or remote malicious package via the `pnpm add` command)\\n3. The bin name of the malicious package must begin with '@' (such as '@scope/../../evil') to bypass pnpm's bin name validation logic\",\n                    \"PublishTime\": \"2026-01-27 06:15:00\",\n                    \"RefLink\": \"https://github.com/pnpm/pnpm/releases/tag/v10.28.1,https://github.com/pnpm/pnpm/security/advisories/GHSA-xpqm-wm3m-f34h,https://github.com/pnpm/pnpm/commit/8afbb1598445d37985d91fda18abb4795ae5062d\",\n                    \"Remark\": \"\",\n\"Summary\": \"pnpm is an open source package manager. Previous versions of pnpm before 10.28.1 have a security vulnerability. The vulnerability stems from path traversal in binary links, which may cause a malicious npm package to create executable files or symbolic links outside node_modules/.bin.\"\n                    \"SupportFix\": false\n                }\n            }\n        ],\n        \"TotalCount\": 10,\n        \"RequestId\": \"470a3c93-6b62-4596-b1d0-7fa6e619f1b2\"\n    }\n}",
-        "title": "Query the list of vulnerabilities in an image layer"
+        "output": "{\n    \"Response\": {\n        \"ImageLayerVulList\": [\n            {\n                \"FirstFoundTime\": \"2026-07-16T03:16:08+08:00\",\n                \"ID\": 133,\n                \"ImageId\": \"913\",\n                \"LatestFoundTime\": \"2026-07-20T11:37:15+08:00\",\n                \"LayerId\": \"sha256:f4af6e45a5238091268325f642727a3b8c521b25f42793a12d491930eba9e07a\",\n\"OwnerAccountName\": \"***-x**\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"VulInfo\": {\n                    \"AffectProduct\": \"pnpm\",\n                    \"AffectVendor\": \"\",\n                    \"CVEID\": \"CVE-2026-23890\",\n                    \"CVSSLevel\": \"MEDIUM\",\n                    \"Category\": \"APPLICATION\",\n                    \"CheckMethod\": \"VersionCompare\",\n                    \"CvssScore\": \"6.5\",\n                    \"DefendStatus\": \"NOT_ENABLED\",\n                    \"EPSSScore\": 0.00438,\n\"FixSolution\": \"It is recommended to pay attention to vendor announcements or upgrade to the latest version.\",\n                    \"KVERecord\": false,\n                    \"Mechanism\": \"\",\n\"Name\": \"pnpm security vulnerability (CVE-2026-23890)\",\n                    \"PocId\": \"TVD-2026-4551\",\n\"Precondition\": \"1. The victim's system has a vulnerable version of pnpm installed (version less than 10.28.1)\\n2. The attacker can induce the victim to install an npm package containing a malicious bin definition (for example, by installing a local or remote malicious package via the `pnpm add` command)\\n3. The bin name of the malicious package must begin with '@' (such as '@scope/../../evil') to bypass pnpm's bin name validation logic\"\n                    \"PublishTime\": \"2026-01-27 06:15:00\",\n                    \"RefLink\": \"https://github.com/pnpm/pnpm/releases/tag/v10.28.1,https://github.com/pnpm/pnpm/security/advisories/GHSA-xpqm-wm3m-f34h,https://github.com/pnpm/pnpm/commit/8afbb1598445d37985d91fda18abb4795ae5062d\",\n                    \"Remark\": \"\",\n\"Summary\": \"pnpm is an open source package manager. Previous versions before pnpm 10.28.1 have a security vulnerability that stems from path traversal in binary links, which may cause malicious npm packages to create executable files or symbolic links outside node_modules/.bin.\"\n                    \"SupportFix\": false\n                }\n            }\n        ],\n        \"TotalCount\": 10,\n        \"RequestId\": \"470a3c93-6b62-4596-b1d0-7fa6e619f1b2\"\n    }\n}",
+        "title": "Query the list of image layer vulnerabilities"
       }
     ],
     "DescribeImageRegistryAssetOverview": [
@@ -3745,7 +3785,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeImageRegistryAssetOverview\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"ComponentCnt\": 4805,\n        \"ImageCnt\": 319,\n        \"ImageScannedCnt\": 189,\n        \"RemainingQuota\": 1010,\n        \"SensitiveCnt\": 118,\n        \"TimedScanTaskConfigCnt\": 5,\n        \"TotalQuota\": 1010,\n        \"TrialQuota\": 0,\n        \"UsedQuota\": 0,\n        \"VirusCnt\": 496,\n        \"VulCnt\": 419,\n        \"RequestId\": \"aa4beda5-11ef-4295-a4c9-2713255b7e96\"\n    }\n}",
-        "title": "Query the asset overview of a mirror repository"
+        "title": "Querying Image Repository Asset Overview"
       }
     ],
     "DescribeImageRegistryConnectivityTaskResult": [
@@ -3753,7 +3793,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeImageRegistryConnectivityTaskResult\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"TaskId\": \"5a19ab3b-66a0-4f57-bad9-72c5cc17fc2f\"\n}",
         "output": "{\n    \"Response\": {\n        \"ConnDetectResult\": [],\n        \"Finished\": 1,\n        \"RequestId\": \"d5a5bd41-3b86-448d-963c-3af4639c1783\"\n    }\n}",
-        "title": "Query the Connectivity Check Task Result of an Image Repository"
+        "title": "Query the result of the mirror repository connectivity check task"
       }
     ],
     "DescribeImageRegistryList": [
@@ -3776,15 +3816,15 @@
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeImageRegistryScanSubTaskList\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"TaskId\": 2038\n}",
-        "output": "{\n    \"Response\": {\n        \"SubTaskList\": [\n            {\n                \"FailedReason\": \"\",\n                \"ImageId\": \"sha256:6b56d305145037350b3aaa3a7cd7b818543875c8344436b0e2805778b859656e\",\n                \"ImageName\": \"myimages_v7\",\n                \"ImageRepoAddress\": \"172.**.*.**/csip-test/myimages_v7\",\n                \"ImageTag\": \"1.0\",\n                \"IsLatestImage\": false,\n                \"OwnerAccountName\": \"***-pipe **\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"RegistryType\": \"harbor\",\n                \"ScanStatus\": \"FINISHED\",\n                \"Solution\": \"\",\n                \"SubTaskId\": 86411\n            }\n        ],\n        \"TotalCount\": 4,\n        \"RequestId\": \"dbecc1fb-c925-4dec-b319-a20035390462\"\n    }\n}",
-        "title": "Query image repository scanning subtask information"
+        "output": "{\n    \"Response\": {\n        \"SubTaskList\": [\n            {\n                \"FailedReason\": \"\",\n                \"ImageId\": \"sha256:6b56d305145037350b3aaa3a7cd7b818543875c8344436b0e2805778b859656e\",\n                \"ImageName\": \"myimages_v7\",\n                \"ImageRepoAddress\": \"172.**.*.**/csip-test/myimages_v7\",\n                \"ImageTag\": \"1.0\",\n                \"IsLatestImage\": false,\n                \"OwnerAccountName\": \"***-**\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"RegistryType\": \"harbor\",\n                \"ScanStatus\": \"FINISHED\",\n                \"Solution\": \"\",\n                \"SubTaskId\": 86411\n            }\n        ],\n        \"TotalCount\": 4,\n        \"RequestId\": \"dbecc1fb-c925-4dec-b319-a20035390462\"\n    }\n}",
+        "title": "Querying image repository scanning subtask information"
       }
     ],
     "DescribeImageRegistryScanTaskList": [
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeImageRegistryScanTaskList\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ]\n}",
-        "output": "{\n    \"Response\": {\n        \"TaskList\": [\n            {\n                \"CancelReason\": \"Canceled manually\",\n                \"FailureImageCount\": 0,\n                \"Id\": 2,\n                \"ImageIds\": [\n                    3\n                ],\n                \"Name\": \"Test Manual Scan Task\",\n                \"OwnerAccountName\": \"700002365149\",\n                \"OwnerAppId\": 260083796,\n                \"OwnerUin\": \"700002365149\",\n                \"ScanEndTime\": \"2026-06-29T22:50:51+08:00\",\n                \"ScanImageCount\": 0,\n                \"ScanStartTime\": \"2026-06-29T22:30:51+08:00\",\n                \"ScanType\": [\n                    \"MANUAL\"\n                ],\n                \"Status\": 5,\n                \"SuccessImageCount\": 0,\n                \"TimedScanConfigId\": 0,\n                \"Timeout\": 3600\n            }\n        ],\n        \"TotalCount\": 1,\n        \"RequestId\": \"d6674432-32a8-414e-96fa-8cbb421447c6\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"TaskList\": [\n            {\n\"CancelReason\": \"Canceled manually\",\n                \"FailureImageCount\": 0,\n                \"Id\": 2,\n                \"ImageIds\": [\n                    3\n                ],\n\"Name\": \"Test manual scan task\"\n                \"OwnerAccountName\": \"700002365149\",\n                \"OwnerAppId\": 260083796,\n                \"OwnerUin\": \"700002365149\",\n                \"ScanEndTime\": \"2026-06-29T22:50:51+08:00\",\n                \"ScanImageCount\": 0,\n                \"ScanStartTime\": \"2026-06-29T22:30:51+08:00\",\n                \"ScanType\": [\n                    \"MANUAL\"\n                ],\n                \"Status\": 5,\n                \"SuccessImageCount\": 0,\n                \"TimedScanConfigId\": 0,\n                \"Timeout\": 3600\n            }\n        ],\n        \"TotalCount\": 1,\n        \"RequestId\": \"d6674432-32a8-414e-96fa-8cbb421447c6\"\n    }\n}",
         "title": "Query the List of Image Scanning Tasks in an Image Repository"
       }
     ],
@@ -3800,8 +3840,8 @@
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeImageRegistryTimedScanTaskPreview\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"TaskId\": 1123,\n    \"TargetType\": \"MANUAL_CONFIG\"\n}",
-        "output": "{\n    \"Response\": {\n        \"Images\": [\n            {\n                \"Id\": 43428,\n                \"ImageId\": \"sha256*************0433f2e69028fdbdaae4bf922ead8af36db5d60fa1523b49f6cc\",\n                \"ImageName\": \"myimages-v05\",\n                \"ImageRepoAddress\": \"43.***.**.***:****/****-test/myimages-v05\",\n                \"ImageTag\": \"v05\",\n                \"IsLatestImage\": true,\n                \"OwnerAccountName\": \"Multiple**-manage*\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"RegistryType\": \"harbor\"\n            }\n        ],\n        \"PreviewUpdatedAt\": \"2026-08-12T20:43:06+08:00\",\n        \"TotalCount\": 9,\n        \"RequestId\": \"aa0dade0-d8e0-4488-8a3e-ac00ee4e817d\"\n    }\n}",
-        "title": "Query the preview of a scheduled scan task in the mirror repository"
+        "output": "{\n    \"Response\": {\n        \"Images\": [\n            {\n                \"Id\": 43428,\n                \"ImageId\": \"sha256*************0433f2e69028fdbdaae4bf922ead8af36db5d60fa1523b49f6cc\",\n                \"ImageName\": \"myimages-v05\",\n                \"ImageRepoAddress\": \"43.***.**.***:****/****-test/myimages-v05\",\n                \"ImageTag\": \"v05\",\n                \"IsLatestImage\": true,\n                \"OwnerAccountName\": \"Multi**-manage*\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"RegistryType\": \"harbor\"\n            }\n        ],\n        \"PreviewUpdatedAt\": \"2026-08-12T20:43:06+08:00\",\n        \"TotalCount\": 9,\n        \"RequestId\": \"aa0dade0-d8e0-4488-8a3e-ac00ee4e817d\"\n    }\n}",
+        "title": "Querying the preview of a scheduled scan task in a mirror repository"
       }
     ],
     "DescribeImageSensitiveInfoList": [
@@ -3809,7 +3849,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeImageSensitiveInfoList\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Filter\": {\n        \"Filters\": [\n            {\n                \"Name\": \"Id\",\n                \"Values\": [\n                    \"802\"\n                ]\n            }\n        ]\n    }\n}",
         "output": "{\n    \"Response\": {\n        \"SensitiveInfoList\": [\n            {\n                \"Behavior\": 2,\n                \"Describe\": \"sensitive file zh\",\n                \"ImageId\": \"802\",\n                \"InstructionContent\": \"cat /etc/secret/bulk0530-token-0999414\",\n                \"Level\": 2,\n                \"OwnerAccountName\": \"70000*******\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"Type\": 114\n            }\n        ],\n        \"TotalCount\": 1,\n        \"RequestId\": \"aa11082d-719a-48ac-833f-260460df9fc8\"\n    }\n}",
-        "title": "Query Sensitive Information List of an Image"
+        "title": "Query the Sensitive Information List of an Image"
       }
     ],
     "DescribeImageSensitiveWhitelist": [
@@ -3817,7 +3857,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeImageSensitiveWhitelist\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"TotalCount\": 1,\n        \"WhiteList\": [\n            {\n                \"Behavior\": 1,\n                \"ImageIds\": [\n                    1\n                ],\n                \"OwnerAccountName\": \"70000*******\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"Remark\": \"Sensitive information allowlist\",\n                \"RuleId\": 1,\n                \"Scope\": 0,\n                \"Status\": 0\n            }\n        ],\n        \"RequestId\": \"b0f177f7-540f-4118-af3e-e84d57636afa\"\n    }\n}",
-        "title": "Query Sensitive Information Allowlist for Container Images"
+        "title": "Query the sensitive information allowlist for container images"
       }
     ],
     "DescribeImageVirusList": [
@@ -3840,8 +3880,8 @@
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeImageVirusWhitelistDetail\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"RuleId\": 1\n}",
-        "output": "{\n    \"Response\": {\n        \"Detail\": {\n            \"Md5List\": [\n                \"D66D49C5242F9D4B0B2883D014AB4940\"\n            ],\n            \"OwnerAccountName\": \"70000*******\",\n            \"OwnerAppId\": 260000000,\n            \"OwnerUin\": \"70000*******\",\n            \"Remark\": \"Trojan whitelist\",\n            \"RuleId\": 1,\n            \"Scope\": 1\n        },\n        \"RequestId\": \"3dc013ef-bb67-4665-8890-5913d7403d6c\"\n    }\n}",
-        "title": "Query the Trojan whitelist details of an image"
+        "output": "{\n    \"Response\": {\n        \"Detail\": {\n            \"Md5List\": [\n                \"D66D49C5242F9D4B0B2883D014AB4940\"\n            ],\n            \"OwnerAccountName\": \"70000*******\",\n            \"OwnerAppId\": 260000000,\n            \"OwnerUin\": \"70000*******\",\n            \"Remark\": \"Trojan allowlist\",\n            \"RuleId\": 1,\n            \"Scope\": 1\n        },\n        \"RequestId\": \"3dc013ef-bb67-4665-8890-5913d7403d6c\"\n    }\n}",
+        "title": "Query the details of the image Trojan allowlist"
       }
     ],
     "DescribeImageVulList": [
@@ -3856,16 +3896,16 @@
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeImageVulSummaryList\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ]\n}",
-        "output": "{\n    \"Response\": {\n        \"ImageVulSummaryList\": [\n            {\n                \"AffectImageCount\": 58,\n                \"FirstFoundTime\": \"2026-07-25T17:19:53+08:00\",\n                \"ID\": 412,\n                \"LatestFoundTime\": \"2026-08-12T20:58:03+08:00\",\n\"OwnerAccountName\": \"***-*admin*\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"VulInfo\": {\n                    \"AffectProduct\": \"libxml2\",\n                    \"AffectVendor\": \"xmlsoft\",\n                    \"CVEID\": \"CVE-2016-3709\",\n                    \"CVSSLevel\": \"MEDIUM\",\n                    \"Category\": \"LINUX\",\n                    \"CheckMethod\": \"VersionCompare\",\n                    \"CvssScore\": \"6.1\",\n                    \"DefendStatus\": \"NOT_ENABLED\",\n                    \"EPSSScore\": 0.00116,\n\"FixSolution\": \"You are advised to update the current system or software to the latest version to fix vulnerabilities.\",\n                    \"KVERecord\": false,\n                    \"Label\": [\nRemoteExploit\n                    ],\n                    \"Mechanism\": \"\",\n\"Name\": \"libxml2 cross-site scripting vulnerability (CVE-2016-3709)\",\n                    \"PocId\": \"TVD-2016-17163\",\n\"Precondition\": \"Exploiting this vulnerability requires interaction\\n\"\n                    \"PublishTime\": \"2022-07-29 01:15:00\",\n                    \"RefLink\": \"https://mail.gnome.org/archives/xml/2018-January/msg00010.html\",\n                    \"Remark\": \"\",\n\"Summary\": \"libxml2 is an open source function library used to parse XML documents. It is written in C language and can be called by multiple languages, such as C language, C++, XSH. libxml2 has a security vulnerability, which may stem from a cross-site scripting vulnerability in libxml after submission 960f0e2.\",\n                    \"SupportFix\": true\n                }\n            }\n        ],\n        \"TotalCount\": 419,\n        \"RequestId\": \"304f8470-3cff-4b48-997c-02281cd21e22\"\n    }\n}",
-        "title": "Querying the Image Vulnerability Overview List"
+        "output": "{\n    \"Response\": {\n        \"ImageVulSummaryList\": [\n            {\n                \"AffectImageCount\": 58,\n                \"FirstFoundTime\": \"2026-07-25T17:19:53+08:00\",\n                \"ID\": 412,\n                \"LatestFoundTime\": \"2026-08-12T20:58:03+08:00\",\n\"OwnerAccountName\": \"***-*admin*\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"VulInfo\": {\n                    \"AffectProduct\": \"libxml2\",\n                    \"AffectVendor\": \"xmlsoft\",\n                    \"CVEID\": \"CVE-2016-3709\",\n                    \"CVSSLevel\": \"MEDIUM\",\n                    \"Category\": \"LINUX\",\n                    \"CheckMethod\": \"VersionCompare\",\n                    \"CvssScore\": \"6.1\",\n                    \"DefendStatus\": \"NOT_ENABLED\",\n                    \"EPSSScore\": 0.00116,\n\"FixSolution\": \"We recommend updating the current system or software to the latest version to fix the vulnerability.\",\n                    \"KVERecord\": false,\n                    \"Label\": [\nRemoteExploit\n                    ],\n                    \"Mechanism\": \"\",\n\"Name\": \"libxml2 cross-site scripting vulnerability (CVE-2016-3709)\",\n                    \"PocId\": \"TVD-2016-17163\",\n\"Precondition\": \"Exploiting this vulnerability requires interaction\\n\"\n                    \"PublishTime\": \"2022-07-29 01:15:00\",\n                    \"RefLink\": \"https://mail.gnome.org/archives/xml/2018-January/msg00010.html\",\n                    \"Remark\": \"\",\n\"Summary\": \"libxml2 is an open source function library used to parse XML documents. It is written in C language and can be called by multiple languages, such as C language, C++, XSH. libxml2 has a security vulnerability, which may stem from a cross-site scripting vulnerability in libxml after submission 960f0e2.\"\n                    \"SupportFix\": true\n                }\n            }\n        ],\n        \"TotalCount\": 419,\n        \"RequestId\": \"304f8470-3cff-4b48-997c-02281cd21e22\"\n    }\n}",
+        "title": "Query the Image Vulnerability Overview List"
       }
     ],
     "DescribeImageVulWhitelist": [
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeImageVulWhitelist\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ]\n}",
-        "output": "{\n    \"Response\": {\n        \"TotalCount\": 1,\n        \"WhiteList\": [\n            {\n                \"OwnerAccountName\": \"70000*******\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"PocId\": \"tvd736\",\n                \"Remark\": \"Vulnerability Allowlist\",\n                \"RuleId\": 1,\n                \"Scope\": 1,\n                \"VulName\": \"Oracle MySQL Server security vulnerability (CVE-2017-3600)\"\n            }\n        ],\n        \"RequestId\": \"4c833cf5-50cb-42b0-9028-bfcdc9656215\"\n    }\n}",
-        "title": "Inquire About the Container Image Vulnerability Allowlist"
+        "output": "{\n    \"Response\": {\n        \"TotalCount\": 1,\n        \"WhiteList\": [\n            {\n                \"OwnerAccountName\": \"70000*******\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"PocId\": \"tvd736\",\n                \"Remark\": \"Vulnerability allowlist\",\n                \"RuleId\": 1,\n                \"Scope\": 1,\n                \"VulName\": \"Oracle MySQL Server security vulnerability (CVE-2017-3600)\"\n            }\n        ],\n        \"RequestId\": \"4c833cf5-50cb-42b0-9028-bfcdc9656215\"\n    }\n}",
+        "title": "Query the vulnerability allowlist of container images"
       }
     ],
     "DescribeIpInvokeRecord": [
@@ -3954,18 +3994,106 @@
         "title": "Example 1"
       }
     ],
+    "DescribeLogAnalysisAccessAutoSyncConfig": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisAccessAutoSyncConfig\n<Common request parameters>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"AccountScope\": \"SPECIFIED\",\n        \"Enabled\": true,\n        \"SourceAppId\": 260199972,\n        \"SyncMode\": 2,\n        \"SyncStorageLanguage\": true,\n        \"TargetAppIds\": [],\n        \"UpdateTime\": \"2026-12-22 02:15:00\",\n        \"RequestId\": \"0928b194-3b16-4457-8d05-b9fae03cc3f1\"\n    }\n}",
+        "title": "Querying the Automatic Synchronization Policy for Log Analysis Storage Configuration"
+      }
+    ],
     "DescribeLogAnalysisAccessConfig": [
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisAccessConfig\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-********************e429\"\n    ]\n}",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"58301566-748d-4c9d-b525-04b60e472e3f\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"ActiveVersion\": 1,\n        \"ConfigLogAccessList\": [\n            {\n                \"LogExpireTime\": \"\"\n            }\n        ],\n        \"RequestId\": \"58301566-748d-4c9d-b525-04b60e472e3f\"\n    }\n}",
         "title": "DescribeLogAnalysisAccessConfig-test2"
       },
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisAccessConfig\n<Common request parameters>\n\n{}",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"de016bd5-420b-425f-9e8e-1e16be084863\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"ActiveVersion\": 1,\n        \"ConfigLogAccessList\": [\n            {}\n        ],\n        \"RequestId\": \"de016bd5-420b-425f-9e8e-1e16be084863\"\n    }\n}",
         "title": "Reference Data Storage Configuration List"
+      }
+    ],
+    "DescribeLogAnalysisAccessOrganization": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisAccessOrganization\n<Common request parameters>\n\n{\n    \"Filter\": {\n        \"Limit\": 10000,\n        \"Offset\": 0\n    },\n    \"MemberId\": [\n        \"mem-tencent-4bae661b8428da1a\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"LogAccessList\": [\n            {\n                \"AppId\": 260146485,\n                \"CloudType\": 0,\n                \"IsSelfBuy\": 1,\n                \"IsShared\": 2,\n                \"JoinType\": \"create\",\n                \"MemberId\": \"mem-tencent-4bae661b8428da1a\",\n                \"MigrationPhase\": \"\",\n                \"NickName\": \"700002584758\",\n                \"NodeName\": \"Root\",\n                \"ProductList\": [\n                    \"Host Security\"\n                ],\n                \"Uin\": \"700002584758\",\n                \"Version\": \"V2\"\n            }\n        ],\n        \"TotalCount\": 9,\n        \"RequestId\": \"06091578-b26c-45dc-8b4f-ad271eb4dce8\"\n    }\n}",
+        "title": "Getting the Group Member Log Access Configuration"
+      }
+    ],
+    "DescribeLogAnalysisAccessSyncList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisAccessSyncList\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-tencent-7d6290ba007164ef\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"SyncAccessConfigList\": [\n            {\n                \"AppId\": 260146485,\n                \"ExistCreating\": 0,\n                \"IsConfig\": 1,\n                \"IsSameRegion\": true,\n                \"MemberId\": \"mem-tencent-4bae661b8428da1a\",\n                \"MigrationPhase\": \"\",\n                \"NickName\": \"700002584758\",\n                \"ProductAccessStatus\": [\n                    {\n                        \"IsConfig\": 1,\n                        \"Product\": \"bhsaas\"\n                    }\n                ],\n                \"Uin\": \"700002584758\",\n                \"Version\": \"V1\"\n            }\n        ],\n        \"RequestId\": \"cf124982-5281-4dac-897f-e97fce633473\"\n    }\n}",
+        "title": "Getting Syncable Managed Account Configurations"
+      }
+    ],
+    "DescribeLogAnalysisAccessSyncTask": [
+      {
+        "document": "This example shows you how to query the currently running log ingestion configuration synchronization tasks.",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisAccessSyncTask\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-*********************4e\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"TaskId\": \"c2a759ae-b092-4159-bc2a-33e562dcd638\",\n        \"Status\": 0,\n        \"SuccessCount\": 1,\n        \"FailCount\": 0,\n        \"AppIdResults\": [\n            {\n                \"AppId\": 700000000001,\n                \"Success\": true,\n                \"ErrMsg\": \"\"\n            }\n        ],\n        \"ErrMsg\": \"\",\n        \"RequestId\": \"e28dc975-6b7d-46a9-bbf9-9f27ca51b6c5\"\n    }\n}",
+        "title": "DescribeLogAnalysisAccessSyncTask"
+      }
+    ],
+    "DescribeLogAnalysisCLSDelivery": [
+      {
+        "document": "Query CLS log shipping configuration (nested shape)",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisCLSDelivery\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-********************e429\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"69df48b1-724a-4a96-8855-d07a7e869107\"\n    }\n}",
+        "title": "DescribeLogAnalysisCLSDelivery"
+      }
+    ],
+    "DescribeLogAnalysisCategoryTree": [
+      {
+        "document": "Query log type.",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisCategoryTree\n<Common request parameters>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"CategoryList\": [\n            {\n                \"LogCategory\": \"access_control\",\n                \"LogCategoryName\": \"Access control\",\n                \"LogSubCategory\": [\n                    {\n                        \"Key\": \"dns_acl\",\n                        \"Value\": \"DNS switch\"\n                    }\n                ],\n                \"Product\": \"cfw\",\n                \"ProductName\": \"Cloud Firewall\"\n            }\n        ],\n        \"RequestId\": \"eb41226f-533b-4279-a74a-955232f01c1a\"\n    }\n}",
+        "title": "Query log type."
+      }
+    ],
+    "DescribeLogAnalysisKafkaDelivery": [
+      {
+        "document": "This example shows you how to query the Kafka log delivery configuration (nested structure).",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisKafkaDelivery\n<Common request parameters>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"DeliveryCategories\": [\n            {\n                \"DeliveryStatus\": 0,\n                \"LogCategory\": \"alert_center\",\n                \"Product\": \"csip_soc\",\n                \"RuleGroups\": [],\n                \"Switch\": 0\n            }\n        ],\n        \"RequestId\": \"f0f8f689-d036-4ed4-829b-de894e153b55\"\n    }\n}",
+        "title": "DescribeLogAnalysisKafkaDelivery"
+      }
+    ],
+    "DescribeLogAnalysisPayInfo": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisPayInfo\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-********************4624\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"AppID\": 260083796,\n        \"Uin\": \"700002365149\",\n        \"NickName\": \"Multi-account-Administrator\",\n        \"LogIngestion\": 1000,\n        \"LogStorage\": 1000,\n        \"UsedLogStorage\": 0,\n        \"BeginTime\": \"2026-08-01 00:00:00\",\n        \"EndTime\": \"2026-08-31 23:59:59\",\n        \"TimeNow\": \"2026-08-20 13:00:00\",\n        \"IsSelfBuy\": 1,\n        \"IsShareToOther\": 2,\n        \"BetaEndTime\": \"\",\n        \"Items\": [\n            {\n                \"ItemType\": \"paid\",\n                \"LogStorage\": 1000,\n                \"LogIngestion\": 1000,\n                \"BeginTime\": \"2026-08-01 00:00:00\",\n                \"EndTime\": \"2026-08-31 23:59:59\",\n                \"OrderStatus\": 1,\n                \"PayMode\": 1,\n                \"AutoRenew\": 0,\n                \"TimeSpan\": 1,\n                \"TimeUnit\": \"m\",\n                \"ResourceId\": \"loganalysis-a1b2c3d4\"\n            }\n        ],\n        \"RequestId\": \"xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\"\n    }\n}",
+        "title": "Querying Log Analysis Benefit Information"
+      }
+    ],
+    "DescribeLogAnalysisSplunkDelivery": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisSplunkDelivery\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-tencent-54213b157ddf7170\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"DeliveryConfigs\": [\n            {\n                \"DeliveryStatus\": 4,\n                \"ErrorInfo\": \"\",\n                \"InstanceId\": \"51c9f8a8-fa87-4b62-98d8-06103154d84b\",\n                \"IsAllSubCategory\": 0,\n                \"LogCategory\": \"alert_center\",\n                \"LogSubCategory\": [\n                    \"vul_defence\"\n                ],\n                \"LogsetId\": \"\",\n                \"LogsetName\": \"\",\n                \"Product\": \"csip_soc\",\n                \"Region\": \"\",\n                \"Switch\": 0,\n                \"TopicId\": \"\",\n                \"TopicName\": \"\",\n                \"UpdateTime\": \"\"\n            }\n        ],\n        \"SPLUNKConfig\": {\n            \"AuthType\": 1,\n            \"Az\": \"\",\n            \"CustomUri\": \"/services/collector/event\",\n            \"EnableIndexer\": 0,\n            \"HECIp\": \"119.91.33.128\",\n            \"HECPort\": 8088,\n            \"HECToken\": \"51c9f8a8-fa87-4b62-98d8-06103154d84b\",\n            \"IndexName\": \"gululog\",\n            \"InstanceStatus\": 1,\n            \"NetworkType\": 2,\n            \"Region\": \"ap-guangzhou\",\n            \"SPLUNKUin\": \"\",\n            \"ServiceType\": 1,\n            \"Source\": \"gululog\",\n            \"SourceType\": \"_json\",\n            \"VpcId\": \"\",\n            \"Zone\": \"\"\n        },\n        \"SourceAppIds\": [\n            260199972\n        ],\n        \"RequestId\": \"3bf4e0d6-5636-43da-8c1c-0438d9067a8d\"\n    }\n}",
+        "title": "Querying the Splunk Delivery Configuration for Log Analysis"
+      }
+    ],
+    "DescribeLogAnalysisStorageLanguage": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisStorageLanguage\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-*********************6bd\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"StorageLanguageList\": [\n            {\n                \"AppId\": 260199982,\n                \"Language\": \"zh\",\n                \"Product\": \"csip_soc\"\n            }\n        ],\n        \"RequestId\": \"926771e3-7ec6-41b3-a734-061dff63312b\"\n    }\n}",
+        "title": "Querying Log Analysis Storage Language Configuration"
+      }
+    ],
+    "DescribeLogAnalysisStoreRegion": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisStoreRegion\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-tencent-77bf2bb9615af0c0\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"AllowedChangeRegion\": true,\n        \"BackupExpireTime\": \"\",\n        \"ChangePending\": false,\n        \"NextChangeTime\": \"\",\n        \"StoreRegion\": \"ap-guangzhou\",\n        \"RequestId\": \"3c5c6db9-83c4-4f48-9f26-648d3a2381a4\"\n    }\n}",
+        "title": "Querying Storage Regions"
       }
     ],
     "DescribeLoginTypeGlobalConf": [
@@ -4112,6 +4240,22 @@
         "title": "Querying"
       }
     ],
+    "DescribeNetScanQuotaInfo": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeNetScanQuotaInfo\n<Common request parameters>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"UserInfo\": {\n            \"AccountType\": 1,\n            \"AppID\": 201010007,\n            \"CostQuota\": 0,\n            \"PayType\": 1,\n            \"Providers\": [\n                \"tencent\"\n            ],\n            \"QuotaFlushTime\": \"\",\n            \"QuotaFlushType\": \"\",\n            \"QuotaSource\": 1,\n            \"ShareFromAppID\": 0,\n            \"ShareFromUser\": \"\",\n            \"TotalQuota\": 0\n        },\n        \"RequestId\": \"783c20c6-9c41-47ca-bbf4-cfe5d29509fd\"\n    }\n}",
+        "title": "Getting the User Network Scan Purchase Quota Information"
+      }
+    ],
+    "DescribeNetScanVulRiskDetail": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeNetScanVulRiskDetail\n<Common request parameters>\n\n{\n    \"RiskID\": \"137260888c34b57576a615fa48d5b1fd\",\n    \"MemberId\": [\n        \"mem-ali-ab7241b8d51ee7d9\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"VulRisk\": {\n            \"AIJudge\": \"### Vulnerability Analysis\\n\\nNocoDB is an open-source database and API server based on Node.js. A user enumeration vulnerability refers to a situation where attackers can identify user accounts in a system by detecting differences in the system's responses to different user inputs. This vulnerability may allow attackers to obtain a list of valid users through guessing or enumeration, which can then be used for further attempts such as password cracking, phishing attacks, or other malicious activities.\\n\\n### Actual Impact\\n\\n1. **Information Disclosure**: Attackers can obtain a list of users in the system, which may be used for further attacks such as phishing and social engineering attacks.\\n2. **Increased Attack Success Rate**: Knowing the user list allows attackers to conduct more targeted password cracking, brute-force attacks, and other attacks, increasing the success rate.\\n3. **Reduced System Security**: If attackers can confirm that a certain user exists, they may focus more on attacks targeting that user, thereby increasing the risk to the system.\\n\\n### Remediation Suggestions\\n\\n1. **Consistent Response Messages**: Ensure that the system's responses to all user inputs are consistent, regardless of whether the user exists. For example, when login fails, the system should not indicate \\\"username does not exist\\\" or \\\"incorrect password\\\", but should uniformly prompt \\\"incorrect username or password\\\".\\n2. **Limit Attempts**: Implement a limit on the number of login attempts to prevent brute-force attacks.\\n3. **Use CAPTCHA**: After a certain number of login attempts, require users to enter a CAPTCHA to increase the attacker's workload.\\n4. **Logging and Monitoring**: Record all login attempts, including successful and failed ones, and set up a monitoring system to detect abnormal behavior in a timely manner.\\n5. **Regular Security Audits**: Conduct regular security audits on the system to check for other potential security vulnerabilities.\\n\\n### Conclusion\\n\\nUser enumeration vulnerability is a serious security issue that can lead to information disclosure and increase the success rate of attackers. By implementing the above remediation suggestions, the risk posed by this vulnerability can be significantly reduced, improving the overall security of the system.\\n\",\n            \"Appid\": 477261422486494,\n            \"AssetTypeIconURL\": \"https:/*cloud-xspm-web-1258344699.c*s.ap-g*a*g*hou.myqcloud.com/*sset-icon/serverInstanceIcon**d.s*g\",\n            \"EmRiskId\": 26600,\n            \"FirstFindTime\": \"2026-11-12 19:01:04\",\n            \"Host\": \"*7**6.1*.1*\",\n            \"InstanceId\": \"i-b*16ac*a8rv0c**1*z*a\",\n            \"InstanceName\": \"iZbp16acba8rv0clh13z5aZ\",\n            \"InstanceType\": \"ecs_instance\",\n            \"LastFindTime\": \"2026-11-12 19:01:04\",\n            \"Port\": 10000,\n            \"Provider\": \"alibaba\",\n            \"RiskId\": \"137260888c34b57576a615fa48d5b1fd\",\n            \"RiskLevel\": \"middle\",\n            \"Status\": 2,\n            \"Uin\": \"**7*945*1*935*5*\",\n            \"VulDetail\": \"Request:\\n```\\r\\nPOST /api/v1/auth/password/forgot HTTP/1.1\\r\\nHost: *7.*6.*9.*9:1**65\\r\\nUser-Agent: Mozilla/5.0 (Ubuntu; Linux i686) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36\\r\\nConnection: close\\r\\nContent-Length: 49\\r\\nAccept: application/json, text/plain, */*\\r\\nContent-Type: application/json\\r\\nOrigin: http://*7.*6.*9.1*:1*7*5\\r\\nReferer: http://*7.*6.*9.1*:1***5/forgot-password\\r\\nx-agent: yd-em-scan\\r\\nAccept-Encoding: gzip\\r\\n\\r\\n{\\\"email\\\":\\\"3LzsbXoE06aZ8BgFG7TKWtjF6fK@OF5FC.com\\\"}```\\r\\n=========================\\r\\n\\r\\nResponse:\\r\\n```\\r\\nHTTP/1.1 200 OK\\r\\nConnection: close\\r\\nContent-Length: 48\\r\\nContent-Type: application/json\\r\\nDate: Thu, 12 Nov 2026 07:28:42 GMT\\r\\nServer: Apache/2.4.58\\r\\n\\r\\n{\\\"message\\\":\\\"Your email has not been registered\\\"}\\r```\",\n            \"VulName\": \"NocoDB - User Enumeration\",\n            \"VulUrl\": \"http*//4*****19.19:1**65\"\n        },\n        \"RequestId\": \"a1f52e86-8f8a-4ce5-a6e7-3d129a2ac28a\"\n    }\n}",
+        "title": "Getting Vulnerability Details by Risk ID"
+      }
+    ],
     "DescribeNotifyAgentOfflineDuration": [
       {
         "document": "",
@@ -4150,6 +4294,32 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeNotifySettingAlert\n<Common request parameters>\n\n{}",
         "output": "{\n    \"Response\": {\n        \"Settings\": [\n            {\n                \"AssetRange\": 2,\n                \"BeginTime\": \"00:00:00\",\n                \"EndTime\": \"23:59:59\",\n                \"Item\": [],\n                \"Mode\": 1,\n                \"Module\": \"Alert\",\n                \"Option\": [\n                    \"HIGH\"\n                ],\n                \"Status\": 1,\n                \"SubModule\": \"BRUTE_FORCE\"\n            }\n        ],\n        \"RequestId\": \"c5785954-2e97-4927-94de-e567399c0305\"\n    }\n}",
         "title": "Example"
+      }
+    ],
+    "DescribeOrganizationAutoShareConfig": [
+      {
+        "document": "This example shows you how to return the disabled status and default order account when the group has not saved the automatic sharing configuration.",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeOrganizationAutoShareConfig\n<Common request parameters>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"Enabled\": false,\n        \"OwnerAppID\": 1302114615,\n        \"OwnerInvalidReason\": \"\",\n        \"OwnerManageAllMembers\": true,\n        \"AccountScope\": \"\",\n        \"ModuleList\": [\n            {\n                \"Module\": \"DNS\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"DSPM\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"AKSK\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"CSPM\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"SDL\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"CWP\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"IMAGE_SCAN\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"CONTAINER\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"NET_SCAN\",\n                \"Enabled\": false\n            }\n        ],\n        \"OwnerAccountList\": [\n            {\n                \"AppID\": 1302114615,\n                \"Uin\": \"100011132179\",\n                \"NickName\": \"Multi-Account - Member One\",\n                \"CloudType\": 0,\n                \"ManageAllMembers\": true\n            }\n        ],\n        \"RequestId\": \"3a7e0b47-0671-4021-9a11-8aeb1c03e460\"\n    }\n}",
+        "title": "Querying Default Display When Not Configured"
+      },
+      {
+        "document": "This example shows you how to return the order account and the enabling status of each module when automatic sharing is enabled and shared only with administrators.",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeOrganizationAutoShareConfig\n<Common request parameters>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"Enabled\": true,\n        \"OwnerAppID\": 1302114615,\n        \"OwnerInvalidReason\": \"\",\n        \"OwnerManageAllMembers\": true,\n        \"AccountScope\": \"ADMIN\",\n        \"ModuleList\": [\n            {\n                \"Module\": \"DNS\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"DSPM\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"AKSK\",\n                \"Enabled\": true\n            },\n            {\n                \"Module\": \"CSPM\",\n                \"Enabled\": true\n            },\n            {\n                \"Module\": \"SDL\",\n                \"Enabled\": true\n            },\n            {\n                \"Module\": \"CWP\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"IMAGE_SCAN\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"CONTAINER\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"NET_SCAN\",\n                \"Enabled\": false\n            }\n        ],\n        \"OwnerAccountList\": [\n            {\n                \"AppID\": 1302114615,\n                \"Uin\": \"100011132179\",\n                \"NickName\": \"Multi-Account - Member One\",\n                \"CloudType\": 0,\n                \"ManageAllMembers\": true\n            }\n        ],\n        \"RequestId\": \"7c2d5a63-4b8e-4d0f-a1c9-2f6e8b0d41a7\"\n    }\n}",
+        "title": "Querying Display When Configuration Is Enabled"
+      },
+      {
+        "document": "This example shows you how to return the original configuration as usual and require reselecting an order account to save when the order account with the saved configuration exits the group and automatic sharing is suspended.",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeOrganizationAutoShareConfig\n<Common request parameters>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"Enabled\": true,\n        \"OwnerAppID\": 1302114616,\n        \"OwnerInvalidReason\": \"OWNER_LEFT_ORGANIZATION\",\n        \"OwnerManageAllMembers\": false,\n        \"AccountScope\": \"ALL\",\n        \"ModuleList\": [\n            {\n                \"Module\": \"DNS\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"DSPM\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"AKSK\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"CSPM\",\n                \"Enabled\": true\n            },\n            {\n                \"Module\": \"SDL\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"CWP\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"IMAGE_SCAN\",\n                \"Enabled\": true\n            },\n            {\n                \"Module\": \"CONTAINER\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"NET_SCAN\",\n                \"Enabled\": false\n            }\n        ],\n        \"OwnerAccountList\": [\n            {\n                \"AppID\": 1302114615,\n                \"Uin\": \"100011132179\",\n                \"NickName\": \"Multi-Account - Member One\",\n                \"CloudType\": 0,\n                \"ManageAllMembers\": true\n            }\n        ],\n        \"RequestId\": \"5d1f8c2a-9e3b-4a6d-b7c0-1e2f3a4b5c6d\"\n    }\n}",
+        "title": "Querying Display When the Order Account Has Exited the Group"
+      },
+      {
+        "document": "This example shows you how to return the configuration as usual, set OwnerManageAllMembers to false, set ManageAllMembers to false for the account in the candidate list, and require selecting an order account that can manage all members before saving again when the saved order account is a delegated administrator that manages only some members.",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeOrganizationAutoShareConfig\n<Common request parameters>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"Enabled\": true,\n        \"OwnerAppID\": 1302114616,\n        \"OwnerInvalidReason\": \"\",\n        \"OwnerManageAllMembers\": false,\n        \"AccountScope\": \"ADMIN\",\n        \"ModuleList\": [\n            {\n                \"Module\": \"DNS\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"DSPM\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"AKSK\",\n                \"Enabled\": true\n            },\n            {\n                \"Module\": \"CSPM\",\n                \"Enabled\": true\n            },\n            {\n                \"Module\": \"SDL\",\n                \"Enabled\": true\n            },\n            {\n                \"Module\": \"CWP\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"IMAGE_SCAN\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"CONTAINER\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"NET_SCAN\",\n                \"Enabled\": false\n            }\n        ],\n        \"OwnerAccountList\": [\n            {\n                \"AppID\": 1302114615,\n                \"Uin\": \"100011132179\",\n                \"NickName\": \"Multi-Account - Member One\",\n                \"CloudType\": 0,\n                \"ManageAllMembers\": true\n            },\n            {\n                \"AppID\": 1302114616,\n                \"Uin\": \"100011132180\",\n                \"NickName\": \"Multi-Account - Member Two\",\n                \"CloudType\": 0,\n                \"ManageAllMembers\": false\n            }\n        ],\n        \"RequestId\": \"5b1c9e27-8d3a-4f6b-9c2e-1a7d4e0f8b35\"\n    }\n}",
+        "title": "Querying Display When the Order Account Manages Only Some Members"
       }
     ],
     "DescribeOrganizationInfo": [
@@ -4290,7 +4460,7 @@
       {
         "document": "Repository Image List",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeRepositoryImageAssets\n<Common request parameters>\n\n{\n    \"Filter\": {\n        \"Filters\": [\n            {\n                \"Name\": \"TimeRange\",\n                \"Values\": [\n                    \"2\"\n                ],\n                \"OperatorType\": 7\n            }\n        ],\n        \"Limit\": 10,\n        \"Offset\": 0,\n        \"Order\": \"desc\",\n        \"By\": \"InstanceCreateTime\"\n    },\n    \"MemberId\": [\n        \"mem-1fc116ccbc8ac7f6\"\n    ]\n}",
-        "output": "{\n    \"Response\": {\n        \"Data\": [\n            {\n                \"AppId\": 1256299843,\n                \"Uin\": \"100004506473\",\n\"NickName\": \"Fast Cloud Mirror\",\n                \"InstanceId\": \"sha256:2edaeff81ea32d22d88bd7725c7a9fdf6057f8157b45f3bd9d3f75fbf692c187\",\n                \"InstanceName\": \"sha256:2edaeff81ea32d22d88bd7725c7a9fdf6057f8157b45f3bd9d3f75fbf692c187\",\n                \"InstanceCreateTime\": \"2024-12-11 10:25:01\",\n                \"RepositoryName\": \"openobserve\",\n                \"RepositoryUrl\": \"piper.tencentcloudcr.com/redau/openobserve\",\n\"InstanceType\": \"TCR Image\"\n                \"Region\": \"ap-guangzhou\",\n                \"InstanceVersion\": \"v0.13.2\",\n                \"InstanceSize\": \"69.22MB\",\n                \"BuildCount\": 5,\n                \"CheckCount\": 3,\n                \"VulRisk\": 0,\n                \"AuthStatus\": 0,\n                \"IsCore\": 2,\n                \"CheckTime\": \"2025-06-03 20:04:30\",\n                \"IsNewAsset\": 0\n            },\n            {\n                \"AppId\": 1256299843,\n                \"Uin\": \"100004506473\",\n\"NickName\": \"Fast Cloud Mirror\",\n                \"InstanceId\": \"sha256:7a1293036d51f6db27889bc5907e3d8264b1c749f0c9d88412bca6004a221148\",\n                \"InstanceName\": \"sha256:7a1293036d51f6db27889bc5907e3d8264b1c749f0c9d88412bca6004a221148\",\n                \"InstanceCreateTime\": \"2024-12-10 17:43:13\",\n                \"RepositoryName\": \"etcd\",\n                \"RepositoryUrl\": \"piper.tencentcloudcr.com/redau/etcd\",\n\"InstanceType\": \"TCR Image\"\n                \"Region\": \"ap-guangzhou\",\n                \"InstanceVersion\": \"3.5.11\",\n                \"InstanceSize\": \"54.17MB\",\n                \"BuildCount\": 1,\n                \"CheckCount\": 3,\n                \"VulRisk\": 0,\n                \"AuthStatus\": 0,\n                \"IsCore\": 2,\n                \"CheckTime\": \"2025-06-03 20:04:30\",\n                \"IsNewAsset\": 0\n            },\n            {\n                \"AppId\": 1256299843,\n                \"Uin\": \"100004506473\",\n\"NickName\": \"Fast Cloud Mirror\",\n                \"InstanceId\": \"sha256:89d22e819fbd4f7fb97fe2bfd756993e0a193f66029a3eb8e41f43c42bedfaf7\",\n                \"InstanceName\": \"sha256:89d22e819fbd4f7fb97fe2bfd756993e0a193f66029a3eb8e41f43c42bedfaf7\",\n                \"InstanceCreateTime\": \"2024-12-10 17:42:02\",\n                \"RepositoryName\": \"openresty-waf\",\n                \"RepositoryUrl\": \"piper.tencentcloudcr.com/redau/openresty-waf\",\n\"InstanceType\": \"TCR Image\",\n                \"Region\": \"ap-guangzhou\",\n                \"InstanceVersion\": \"latest\",\n                \"InstanceSize\": \"162.18MB\",\n                \"BuildCount\": 10,\n                \"CheckCount\": 3,\n                \"VulRisk\": 0,\n                \"AuthStatus\": 0,\n                \"IsCore\": 2,\n                \"CheckTime\": \"2025-06-03 20:04:30\",\n                \"IsNewAsset\": 0\n            },\n            {\n                \"AppId\": 1256299843,\n                \"Uin\": \"100004506473\",\n\"NickName\": \"Fast Cloud Mirror\",\n                \"InstanceId\": \"sha256:13e1b9e5d6d1d14bb84c6110604ba31bebb5cd0225efd72d943ae9f138d2153c\",\n                \"InstanceName\": \"sha256:13e1b9e5d6d1d14bb84c6110604ba31bebb5cd0225efd72d943ae9f138d2153c\",\n                \"InstanceCreateTime\": \"2024-12-09 19:02:20\",\n                \"RepositoryName\": \"apisix\",\n                \"RepositoryUrl\": \"piper.tencentcloudcr.com/redau/apisix\",\n\"InstanceType\": \"TCR Image\",\n                \"Region\": \"ap-guangzhou\",\n                \"InstanceVersion\": \"3.11.0-debian\",\n                \"InstanceSize\": \"109.72MB\",\n                \"BuildCount\": 17,\n                \"CheckCount\": 3,\n                \"VulRisk\": 0,\n                \"AuthStatus\": 0,\n                \"IsCore\": 2,\n                \"CheckTime\": \"2025-06-03 20:04:30\",\n                \"IsNewAsset\": 0\n            },\n            {\n                \"AppId\": 1256299843,\n                \"Uin\": \"100004506473\",\n\"NickName\": \"Fast Cloud Mirror\",\n                \"InstanceId\": \"sha256:d80c3a4e5e0c8112f09b706334d774178f4819d7af0a26425ce982616a03fe22\",\n                \"InstanceName\": \"sha256:d80c3a4e5e0c8112f09b706334d774178f4819d7af0a26425ce982616a03fe22\",\n                \"InstanceCreateTime\": \"2024-11-28 15:43:10\",\n                \"RepositoryName\": \"a_test\",\n                \"RepositoryUrl\": \"piper.tencentcloudcr.com/tcss/a_test\",\n\"InstanceType\": \"TCR Image\"\n                \"Region\": \"ap-guangzhou\",\n                \"InstanceVersion\": \"20241128154243\",\n                \"InstanceSize\": \"2.68MB\",\n                \"BuildCount\": 17,\n                \"CheckCount\": 3,\n                \"VulRisk\": 0,\n                \"AuthStatus\": 0,\n                \"IsCore\": 2,\n                \"CheckTime\": \"2025-06-03 20:04:30\",\n                \"IsNewAsset\": 0\n            },\n            {\n                \"AppId\": 1256299843,\n                \"Uin\": \"100004506473\",\n\"NickName\": \"Fast Cloud Mirror\",\n                \"InstanceId\": \"sha256:187e97a2774010c25471303e53657f9c6e379f2b4154c383c42bb5fb24feb5d9\",\n                \"InstanceName\": \"sha256:187e97a2774010c25471303e53657f9c6e379f2b4154c383c42bb5fb24feb5d9\",\n                \"InstanceCreateTime\": \"2024-11-27 21:15:38\",\n                \"RepositoryName\": \"a_test\",\n                \"RepositoryUrl\": \"piper.tencentcloudcr.com/tcss/a_test\",\n\"InstanceType\": \"TCR Image\",\n                \"Region\": \"ap-guangzhou\",\n                \"InstanceVersion\": \"20241127211511\",\n                \"InstanceSize\": \"2.68MB\",\n                \"BuildCount\": 17,\n                \"CheckCount\": 6,\n                \"VulRisk\": 0,\n                \"AuthStatus\": 0,\n                \"IsCore\": 2,\n                \"CheckTime\": \"2025-06-03 20:04:30\",\n                \"IsNewAsset\": 0\n            },\n            {\n                \"AppId\": 1256299843,\n                \"Uin\": \"100004506473\",\n\"NickName\": \"Swift Cloud Mirror\",\n                \"InstanceId\": \"sha256:797709008ddc697c8a5ec5075ac91b871f78bd90bbeae8a9dec7c8b369b242a7\",\n                \"InstanceName\": \"sha256:797709008ddc697c8a5ec5075ac91b871f78bd90bbeae8a9dec7c8b369b242a7\",\n                \"InstanceCreateTime\": \"2024-11-27 20:20:43\",\n                \"RepositoryName\": \"a_test\",\n                \"RepositoryUrl\": \"piper.tencentcloudcr.com/tcss/a_test\",\n\"InstanceType\": \"TCR Image\",\n                \"Region\": \"ap-guangzhou\",\n                \"InstanceVersion\": \"20241127202016\",\n                \"InstanceSize\": \"2.68MB\",\n                \"BuildCount\": 17,\n                \"CheckCount\": 3,\n                \"VulRisk\": 0,\n                \"AuthStatus\": 0,\n                \"IsCore\": 2,\n                \"CheckTime\": \"2025-06-03 20:04:30\",\n                \"IsNewAsset\": 0\n            },\n            {\n                \"AppId\": 1256299843,\n                \"Uin\": \"100004506473\",\n\"NickName\": \"Fast Cloud Mirror\",\n                \"InstanceId\": \"sha256:1f87a796cb813e82f915f4a58864b9b7ccd544ad007391fd2b6dc722f5805e69\",\n                \"InstanceName\": \"sha256:1f87a796cb813e82f915f4a58864b9b7ccd544ad007391fd2b6dc722f5805e69\",\n                \"InstanceCreateTime\": \"2024-11-20 15:01:24\",\n                \"RepositoryName\": \"tlinux3.1-ttyd-nvim\",\n                \"RepositoryUrl\": \"piper.tencentcloudcr.com/redau/tlinux3.1-ttyd-nvim\",\n\"InstanceType\": \"TCR Image\",\n                \"Region\": \"ap-guangzhou\",\n                \"InstanceVersion\": \"v1\",\n                \"InstanceSize\": \"1.80GB\",\n                \"BuildCount\": 16,\n                \"CheckCount\": 3,\n                \"VulRisk\": 0,\n                \"AuthStatus\": 0,\n                \"IsCore\": 2,\n                \"CheckTime\": \"2025-06-03 20:04:30\",\n                \"IsNewAsset\": 0\n            },\n            {\n                \"AppId\": 1256299843,\n                \"Uin\": \"100004506473\",\n\"NickName\": \"Fast Cloud Mirror\",\n                \"InstanceId\": \"sha256:82f6de470fd94cfa6e210541a5d10f8a8bf0b941759afb1239101653e6e451dd\",\n                \"InstanceName\": \"sha256:82f6de470fd94cfa6e210541a5d10f8a8bf0b941759afb1239101653e6e451dd\",\n                \"InstanceCreateTime\": \"2024-11-20 14:28:15\",\n                \"RepositoryName\": \"apereo-cas\",\n                \"RepositoryUrl\": \"piper.tencentcloudcr.com/redau/apereo-cas\",\n\"InstanceType\": \"TCR Image\"\n                \"Region\": \"ap-guangzhou\",\n                \"InstanceVersion\": \"4.1.5\",\n                \"InstanceSize\": \"265.16MB\",\n                \"BuildCount\": 31,\n                \"CheckCount\": 6,\n                \"VulRisk\": 0,\n                \"AuthStatus\": 0,\n                \"IsCore\": 2,\n                \"CheckTime\": \"2025-06-03 20:04:30\",\n                \"IsNewAsset\": 0\n            },\n            {\n                \"AppId\": 1256299843,\n                \"Uin\": \"100004506473\",\n\"NickName\": \"Fast Cloud Mirror\",\n                \"InstanceId\": \"sha256:358ff7cbe6c0aa21f7bd99152074f4d951c7a91857c33f4a8c2790261c8ad404\",\n                \"InstanceName\": \"sha256:358ff7cbe6c0aa21f7bd99152074f4d951c7a91857c33f4a8c2790261c8ad404\",\n                \"InstanceCreateTime\": \"2024-10-15 17:24:46\",\n                \"RepositoryName\": \"a_test\",\n                \"RepositoryUrl\": \"piper.tencentcloudcr.com/tcss/a_test\",\n\"InstanceType\": \"TCR Image\"\n                \"Region\": \"ap-guangzhou\",\n                \"InstanceVersion\": \"20241015172428\",\n                \"InstanceSize\": \"2.68MB\",\n                \"BuildCount\": 17,\n                \"CheckCount\": 3,\n                \"VulRisk\": 0,\n                \"AuthStatus\": 0,\n                \"IsCore\": 2,\n                \"CheckTime\": \"2025-06-03 20:04:30\",\n                \"IsNewAsset\": 0\n            }\n        ],\n        \"RegionList\": [\n            {\n\"Text\": \"Guangzhou\"\n                \"Value\": \"ap-guangzhou\"\n            },\n            {\n\"Text\": \"Singapore\"\n                \"Value\": \"ap-singapore\"\n            }\n        ],\n        \"RequestId\": \"a107da68-7b14-48e4-9b1a-8c8688fb7d20\",\n        \"Total\": 411\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": [\n            {\n                \"AppId\": 1256299843,\n                \"Uin\": \"100004506473\",\n\"NickName\": \"Fast Cloud Mirror\",\n                \"InstanceId\": \"sha256:2edaeff81ea32d22d88bd7725c7a9fdf6057f8157b45f3bd9d3f75fbf692c187\",\n                \"InstanceName\": \"sha256:2edaeff81ea32d22d88bd7725c7a9fdf6057f8157b45f3bd9d3f75fbf692c187\",\n                \"InstanceCreateTime\": \"2024-12-11 10:25:01\",\n                \"RepositoryName\": \"openobserve\",\n                \"RepositoryUrl\": \"piper.tencentcloudcr.com/redau/openobserve\",\n\"InstanceType\": \"TCR Image\",\n                \"Region\": \"ap-guangzhou\",\n                \"InstanceVersion\": \"v0.13.2\",\n                \"InstanceSize\": \"69.22MB\",\n                \"BuildCount\": 5,\n                \"CheckCount\": 3,\n                \"VulRisk\": 0,\n                \"AuthStatus\": 0,\n                \"IsCore\": 2,\n                \"CheckTime\": \"2025-06-03 20:04:30\",\n                \"IsNewAsset\": 0\n            },\n            {\n                \"AppId\": 1256299843,\n                \"Uin\": \"100004506473\",\n\"NickName\": \"Fast Cloud Mirror\",\n                \"InstanceId\": \"sha256:7a1293036d51f6db27889bc5907e3d8264b1c749f0c9d88412bca6004a221148\",\n                \"InstanceName\": \"sha256:7a1293036d51f6db27889bc5907e3d8264b1c749f0c9d88412bca6004a221148\",\n                \"InstanceCreateTime\": \"2024-12-10 17:43:13\",\n                \"RepositoryName\": \"etcd\",\n                \"RepositoryUrl\": \"piper.tencentcloudcr.com/redau/etcd\",\n\"InstanceType\": \"TCR Image\",\n                \"Region\": \"ap-guangzhou\",\n                \"InstanceVersion\": \"3.5.11\",\n                \"InstanceSize\": \"54.17MB\",\n                \"BuildCount\": 1,\n                \"CheckCount\": 3,\n                \"VulRisk\": 0,\n                \"AuthStatus\": 0,\n                \"IsCore\": 2,\n                \"CheckTime\": \"2025-06-03 20:04:30\",\n                \"IsNewAsset\": 0\n            },\n            {\n                \"AppId\": 1256299843,\n                \"Uin\": \"100004506473\",\n\"NickName\": \"Fast Cloud Mirror\",\n                \"InstanceId\": \"sha256:89d22e819fbd4f7fb97fe2bfd756993e0a193f66029a3eb8e41f43c42bedfaf7\",\n                \"InstanceName\": \"sha256:89d22e819fbd4f7fb97fe2bfd756993e0a193f66029a3eb8e41f43c42bedfaf7\",\n                \"InstanceCreateTime\": \"2024-12-10 17:42:02\",\n                \"RepositoryName\": \"openresty-waf\",\n                \"RepositoryUrl\": \"piper.tencentcloudcr.com/redau/openresty-waf\",\n\"InstanceType\": \"TCR Image\",\n                \"Region\": \"ap-guangzhou\",\n                \"InstanceVersion\": \"latest\",\n                \"InstanceSize\": \"162.18MB\",\n                \"BuildCount\": 10,\n                \"CheckCount\": 3,\n                \"VulRisk\": 0,\n                \"AuthStatus\": 0,\n                \"IsCore\": 2,\n                \"CheckTime\": \"2025-06-03 20:04:30\",\n                \"IsNewAsset\": 0\n            },\n            {\n                \"AppId\": 1256299843,\n                \"Uin\": \"100004506473\",\n\"NickName\": \"Fast Cloud Mirror\",\n                \"InstanceId\": \"sha256:13e1b9e5d6d1d14bb84c6110604ba31bebb5cd0225efd72d943ae9f138d2153c\",\n                \"InstanceName\": \"sha256:13e1b9e5d6d1d14bb84c6110604ba31bebb5cd0225efd72d943ae9f138d2153c\",\n                \"InstanceCreateTime\": \"2024-12-09 19:02:20\",\n                \"RepositoryName\": \"apisix\",\n                \"RepositoryUrl\": \"piper.tencentcloudcr.com/redau/apisix\",\n\"InstanceType\": \"TCR Image\",\n                \"Region\": \"ap-guangzhou\",\n                \"InstanceVersion\": \"3.11.0-debian\",\n                \"InstanceSize\": \"109.72MB\",\n                \"BuildCount\": 17,\n                \"CheckCount\": 3,\n                \"VulRisk\": 0,\n                \"AuthStatus\": 0,\n                \"IsCore\": 2,\n                \"CheckTime\": \"2025-06-03 20:04:30\",\n                \"IsNewAsset\": 0\n            },\n            {\n                \"AppId\": 1256299843,\n                \"Uin\": \"100004506473\",\n\"NickName\": \"Fast Cloud Mirror\",\n                \"InstanceId\": \"sha256:d80c3a4e5e0c8112f09b706334d774178f4819d7af0a26425ce982616a03fe22\",\n                \"InstanceName\": \"sha256:d80c3a4e5e0c8112f09b706334d774178f4819d7af0a26425ce982616a03fe22\",\n                \"InstanceCreateTime\": \"2024-11-28 15:43:10\",\n                \"RepositoryName\": \"a_test\",\n                \"RepositoryUrl\": \"piper.tencentcloudcr.com/tcss/a_test\",\n\"InstanceType\": \"TCR Image\"\n                \"Region\": \"ap-guangzhou\",\n                \"InstanceVersion\": \"20241128154243\",\n                \"InstanceSize\": \"2.68MB\",\n                \"BuildCount\": 17,\n                \"CheckCount\": 3,\n                \"VulRisk\": 0,\n                \"AuthStatus\": 0,\n                \"IsCore\": 2,\n                \"CheckTime\": \"2025-06-03 20:04:30\",\n                \"IsNewAsset\": 0\n            },\n            {\n                \"AppId\": 1256299843,\n                \"Uin\": \"100004506473\",\n\"NickName\": \"Fast Cloud Mirror\",\n                \"InstanceId\": \"sha256:187e97a2774010c25471303e53657f9c6e379f2b4154c383c42bb5fb24feb5d9\",\n                \"InstanceName\": \"sha256:187e97a2774010c25471303e53657f9c6e379f2b4154c383c42bb5fb24feb5d9\",\n                \"InstanceCreateTime\": \"2024-11-27 21:15:38\",\n                \"RepositoryName\": \"a_test\",\n                \"RepositoryUrl\": \"piper.tencentcloudcr.com/tcss/a_test\",\n\"InstanceType\": \"TCR Image\",\n                \"Region\": \"ap-guangzhou\",\n                \"InstanceVersion\": \"20241127211511\",\n                \"InstanceSize\": \"2.68MB\",\n                \"BuildCount\": 17,\n                \"CheckCount\": 6,\n                \"VulRisk\": 0,\n                \"AuthStatus\": 0,\n                \"IsCore\": 2,\n                \"CheckTime\": \"2025-06-03 20:04:30\",\n                \"IsNewAsset\": 0\n            },\n            {\n                \"AppId\": 1256299843,\n                \"Uin\": \"100004506473\",\n\"NickName\": \"Fast Cloud Mirror\",\n                \"InstanceId\": \"sha256:797709008ddc697c8a5ec5075ac91b871f78bd90bbeae8a9dec7c8b369b242a7\",\n                \"InstanceName\": \"sha256:797709008ddc697c8a5ec5075ac91b871f78bd90bbeae8a9dec7c8b369b242a7\",\n                \"InstanceCreateTime\": \"2024-11-27 20:20:43\",\n                \"RepositoryName\": \"a_test\",\n                \"RepositoryUrl\": \"piper.tencentcloudcr.com/tcss/a_test\",\n\"InstanceType\": \"TCR Image\",\n                \"Region\": \"ap-guangzhou\",\n                \"InstanceVersion\": \"20241127202016\",\n                \"InstanceSize\": \"2.68MB\",\n                \"BuildCount\": 17,\n                \"CheckCount\": 3,\n                \"VulRisk\": 0,\n                \"AuthStatus\": 0,\n                \"IsCore\": 2,\n                \"CheckTime\": \"2025-06-03 20:04:30\",\n                \"IsNewAsset\": 0\n            },\n            {\n                \"AppId\": 1256299843,\n                \"Uin\": \"100004506473\",\n\"NickName\": \"Fast Cloud Mirror\",\n                \"InstanceId\": \"sha256:1f87a796cb813e82f915f4a58864b9b7ccd544ad007391fd2b6dc722f5805e69\",\n                \"InstanceName\": \"sha256:1f87a796cb813e82f915f4a58864b9b7ccd544ad007391fd2b6dc722f5805e69\",\n                \"InstanceCreateTime\": \"2024-11-20 15:01:24\",\n                \"RepositoryName\": \"tlinux3.1-ttyd-nvim\",\n                \"RepositoryUrl\": \"piper.tencentcloudcr.com/redau/tlinux3.1-ttyd-nvim\",\n\"InstanceType\": \"TCR Image\",\n                \"Region\": \"ap-guangzhou\",\n                \"InstanceVersion\": \"v1\",\n                \"InstanceSize\": \"1.80GB\",\n                \"BuildCount\": 16,\n                \"CheckCount\": 3,\n                \"VulRisk\": 0,\n                \"AuthStatus\": 0,\n                \"IsCore\": 2,\n                \"CheckTime\": \"2025-06-03 20:04:30\",\n                \"IsNewAsset\": 0\n            },\n            {\n                \"AppId\": 1256299843,\n                \"Uin\": \"100004506473\",\n\"NickName\": \"Fast Cloud Mirror\",\n                \"InstanceId\": \"sha256:82f6de470fd94cfa6e210541a5d10f8a8bf0b941759afb1239101653e6e451dd\",\n                \"InstanceName\": \"sha256:82f6de470fd94cfa6e210541a5d10f8a8bf0b941759afb1239101653e6e451dd\",\n                \"InstanceCreateTime\": \"2024-11-20 14:28:15\",\n                \"RepositoryName\": \"apereo-cas\",\n                \"RepositoryUrl\": \"piper.tencentcloudcr.com/redau/apereo-cas\",\n\"InstanceType\": \"TCR Image\",\n                \"Region\": \"ap-guangzhou\",\n                \"InstanceVersion\": \"4.1.5\",\n                \"InstanceSize\": \"265.16MB\",\n                \"BuildCount\": 31,\n                \"CheckCount\": 6,\n                \"VulRisk\": 0,\n                \"AuthStatus\": 0,\n                \"IsCore\": 2,\n                \"CheckTime\": \"2025-06-03 20:04:30\",\n                \"IsNewAsset\": 0\n            },\n            {\n                \"AppId\": 1256299843,\n                \"Uin\": \"100004506473\",\n\"NickName\": \"Fast Cloud Mirror\",\n                \"InstanceId\": \"sha256:358ff7cbe6c0aa21f7bd99152074f4d951c7a91857c33f4a8c2790261c8ad404\",\n                \"InstanceName\": \"sha256:358ff7cbe6c0aa21f7bd99152074f4d951c7a91857c33f4a8c2790261c8ad404\",\n                \"InstanceCreateTime\": \"2024-10-15 17:24:46\",\n                \"RepositoryName\": \"a_test\",\n                \"RepositoryUrl\": \"piper.tencentcloudcr.com/tcss/a_test\",\n\"InstanceType\": \"TCR Image\",\n                \"Region\": \"ap-guangzhou\",\n                \"InstanceVersion\": \"20241015172428\",\n                \"InstanceSize\": \"2.68MB\",\n                \"BuildCount\": 17,\n                \"CheckCount\": 3,\n                \"VulRisk\": 0,\n                \"AuthStatus\": 0,\n                \"IsCore\": 2,\n                \"CheckTime\": \"2025-06-03 20:04:30\",\n                \"IsNewAsset\": 0\n            }\n        ],\n        \"RegionList\": [\n            {\n\"Text\": \"Guangzhou\"\n                \"Value\": \"ap-guangzhou\"\n            },\n            {\n\"Text\": \"Singapore\"\n                \"Value\": \"ap-singapore\"\n            }\n        ],\n        \"RequestId\": \"a107da68-7b14-48e4-9b1a-8c8688fb7d20\",\n        \"Total\": 411\n    }\n}",
         "title": "Repository Image List"
       }
     ],
@@ -4420,6 +4590,14 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeRiskRuleDetail\n<Common request parameters>\n\n{\n    \"RiskRuleId\": \"tc_055\"\n}",
         "output": "{\n    \"Response\": {\n        \"AssetType\": \"cos_bucket\",\n        \"Provider\": \"tencent\",\n        \"RiskFixAdvice\": \"W1t7IkRlc2NyaXB0aW9uIjogIueZu+W9lSDlr7nosaHlrZjlgqjmjqfliLblj7DvvIzlnKjlt6bkvqfoj5zljZXmoI/kuK3ljZXlh7vlrZjlgqjmobbliJfooajvvIzov5vlhaXlrZjlgqjmobbliJfooajpobXpnaLjgIIiLCAiSW1nVXJsIjogWyJodHRwczovL2Nsb3VkLXhzcG0tcmlzay1maXgtYWR2aWNlLTEyNTgzNDQ2OTkuY29zLmFwLWd1YW5nemhvdS50ZW5jZW50Y29zLmNuL2ltYWdlcy94c3BtX3Byb2QvY3J1aXNlcl9lMDY3MDliMmQ4ZjRjYTFlNGUxMGNjNzhjNGJlMjE1Yi5wbmciXX0sIHsiRGVzY3JpcHRpb24iOiAi5om+5Yiw5oKo6ZyA6KaB6K6+572u6Ziy55uX6ZO+55qE5a2Y5YKo5qG277yM5Y2V5Ye75YW25ZCN56ew77yM6L+b5YWl5a2Y5YKo5qG2566h55CG6aG16Z2i44CCIiwgIkltZ1VybCI6IFtdfSwgeyJEZXNjcmlwdGlvbiI6ICLljZXlh7vlronlhajnrqHnkIYgPiDpmLLnm5fpk77orr7nva7vvIzmib7liLDpmLLnm5fpk77orr7nva7vvIzljZXlh7vnvJbovpHov5vlhaXlj6/nvJbovpHnirbmgIHjgIIiLCAiSW1nVXJsIjogWyJodHRwczovL2Nsb3VkLXhzcG0tcmlzay1maXgtYWR2aWNlLTEyNTgzNDQ2OTkuY29zLmFwLWd1YW5nemhvdS50ZW5jZW50Y29zLmNuL2ltYWdlcy94c3BtX3Byb2QvY3J1aXNlcl8wZGM5NzhkYzMwYzk2ZDI3YjEzZDA0ZDYxNDcwYWM2Ni5wbmciXX0sIHsiRGVzY3JpcHRpb24iOiAi5pS55b2T5YmN54q25oCB5Li65byA5ZCv77yM6YCJ5oup5ZCN5Y2V57G75Z6L77yI6buR5ZCN5Y2V5oiW55m95ZCN5Y2V77yJ77yM6K6+572u5aW955u45bqU5Z+f5ZCN77yM6K6+572u5a6M5oiQ5ZCO5Y2V5Ye75L+d5a2Y5Y2z5Y+v44CCIiwgIkltZ1VybCI6IFsiaHR0cHM6Ly9jbG91ZC14c3BtLXJpc2stZml4LWFkdmljZS0xMjU4MzQ0Njk5LmNvcy5hcC1ndWFuZ3pob3UudGVuY2VudGNvcy5jbi9pbWFnZXMveHNwbV9wcm9kL2NydWlzZXJfYWE1ZWI2ODAwNWIxNDJmYzIxNjQwYTRhZmNmZTg5YjgucG5nIl19LCB7IkRlc2NyaXB0aW9uIjogIuWPr+WPguiAgyA8YSBocmVmPVwiaHR0cHM6Ly9jbG91ZC50ZW5jZW50LmNvbS9kb2N1bWVudC9wcm9kdWN0LzQzNi8xMzMxOVwiIHRhcmdldD1cIl9ibGFua1wiPmh0dHBzOi8vY2xvdWQudGVuY2VudC5jb20vZG9jdW1lbnQvcHJvZHVjdC80MzYvMTMzMTk8L2E+IOmhtemdoui/m+ihjOaTjeS9nOOAgiIsICJJbWdVcmwiOiBbXX1dXQ==\",\n        \"RiskInfluence\": \"Hotlink protection is not enabled for COS buckets, which can cause malicious programs to consume your public network traffic through resource URLs.\",\n        \"RiskName\": \"COS bucket has anti-hotlinking disabled\",\n        \"RiskRuleId\": \"tc_055\",\n        \"RequestId\": \"d36e3e4c-bbd9-4df2-a5d3-222551da4326\"\n    }\n}",
         "title": "Cloud Resource Configuration Detection Rule Detail"
+      }
+    ],
+    "DescribeRiskRuleParams": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeRiskRuleParams\n<Common request parameters>\n\n{\n    \"RuleID\": \"tc_155\",\n    \"UserAppIDs\": [\n        251009111\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"AccountParams\": [\n            {\n                \"AppID\": 251009111,\n                \"InvalidKeys\": [],\n                \"IsCustomized\": true,\n                \"Params\": \"{\\\"business_ports\\\":[\\\"80\\\",\\\"22\\\"]}\",\n                \"UpdateTime\": \"2026-11-20 14:08:43\"\n            }\n        ],\n        \"Fields\": [\n            {\n                \"DefaultValue\": \"[\\\"80\\\", \\\"443\\\", \\\"8080\\\"]\",\n                \"Description\": \"Service ports that are open to all network segments. Supports a single port or a port range, such as 80 or 8000-8100 (ALL is not supported). Defaults to 80, 443, and 8080.\",\n                \"InputType\": \"input\",\n                \"Key\": \"business_ports\",\n                \"Label\": \"Service Port\",\n                \"MaxItems\": 50,\n                \"MinItems\": 1,\n                \"Rule\": \"port_range\",\n                \"SelectOption\": [],\n                \"Type\": \"string_list\"\n            }\n        ],\n        \"RuleID\": \"tc_155\",\n        \"RuleName\": \"Security Group Has a Rule That Opens Non-Service Ports to All Network Segments\",\n        \"RequestId\": \"21684b9d-3047-4164-9cac-afe55a897c3d\"\n    }\n}",
+        "title": "Querying the Risk Rule Custom Threshold Form and the Current Configuration of the Selected Account"
       }
     ],
     "DescribeRiskRules": [
@@ -4590,6 +4768,14 @@
         "title": "Scan task history"
       }
     ],
+    "DescribeScanTaskStatus": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeScanTaskStatus\n<Common request parameters>\n\n{\n    \"TaskID\": \"csip-main-task-5efe34711d139d81051e90d27b90cfc7\"\n}",
+        "output": "{\n    \"Response\": {\n        \"FailedReasons\": [\n            {\n                \"AppID\": 1374266392,\n                \"Nickname\": \"hddi-fot-org-test\",\n                \"Reason\": \"The account does not exist.\"\n            }\n        ],\n        \"Status\": \"failed\",\n        \"TaskID\": \"csip-main-task-5efe34711d139d81051e90d27b90cfc7\",\n        \"RequestId\": \"377a112a-5923-4ddc-a4c4-e245b75cba4c\"\n    }\n}",
+        "title": "Querying the Cloud Resource Configuration Check Task Status by Task ID"
+      }
+    ],
     "DescribeScfCustomDomainEndpoints": [
       {
         "document": "",
@@ -4604,6 +4790,14 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeSearchBugInfo\n<Common request parameters>\n\n{\n    \"Id\": \"1\"\n}",
         "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"CFWPatch\": \"1\",\n            \"CWPFix\": 0,\n            \"CWPScan\": \"0\",\n            \"CveId\": \"CVE-2024-0884\",\n            \"DataAsset\": [\n                {\n                    \"AppID\": \"12435623\",\n                    \"CVEId\": \"CVE-2012-0023\",\n                    \"IsScan\": 1,\n                    \"InfluenceAsset\": 45,\n                    \"NotRepairAsset\": 33,\n                    \"NotProtectAsset\": 24,\n                    \"TaskId\": \"mis-qbskll7i\",\n                    \"TaskPercent\": 100,\n                    \"TaskTime\": \"1630291892\",\n                    \"ScanTime\": \"2022-1-12\"\n                }\n            ],\n            \"DataBug\": [\n                {\n                    \"CVEId\": \"CVE-2023-22518\",\n                    \"CVSSScore\": \"9.8\",\n                    \"CreateTime\": \"2023-12-17T11:25:43+08:00\",\n\"Fix\": \"1. There is an updated version available. Users affected are advised to upgrade to the following fixed versions:\\nAtlassian Confluence >= 7.19.16\\nAtlassian Confluence >= 8.3.4\\nAtlassian Confluence >= 8.4.4\\nAtlassian Confluence >= 8.5.3\\nAtlassian Confluence >= 8.6.1\\nReference link: https://www.atlassian.com/software/confluence/download-archives\\n2. Mitigation solution\\n(1) Back up the instance by referring to the following link: https://confluence.atlassian.com/doc/production-backup-strategy-38797389.html;\\n(2) Set ACL to restrict externally accessible IPs;\\n(3) It is advisable to delete the instance from the internet based on the actual business situation until it can be upgraded.\"\n                    \"Id\": 1012504,\n                    \"ImpactCOMPENT\": \"(atlassian) confluence\",\n                    \"ImpactOs\": \"debian\",\n                    \"ImpactVersion\": \"version<7.19.16,8.0.0<=version<8.3.4,8.4.0<=version<8.4.4,8.5.0<=version<8.5.3,8.6.0<=version<8.6.1\",\n                    \"IsPublish\": 1,\n                    \"Level\": \"extreme\",\n                    \"PatchId\": \"pcmgr-452553\",\n                    \"ProSupport\": 0,\n                    \"Reference\": \"url\",\n                    \"ReleaseTime\": \"2023-10-30 16:09:48\",\n\"SubCategory\": \"Permission escalation\"\n                    \"Tag\": \"NETWORK,POC,KNOWN_EXPLOITED,APP\",\n                    \"UpdateTime\": \"2023-12-17T11:25:43+08:00\",\n                    \"VULCategory\": 54,\n\"VULDescribe\": \"Confluence is knowledge management and collaboration software developed by Atlassian, designed to help teams collaborate, share information, and create documents. An improper authentication vulnerability exists in affected versions of Confluence Data Center/Server. An unauthenticated attacker can construct malicious requests to escalate privileges and execute commands.\"\n\"VULName\": \"Atlassian Confluence Data Center and Server privilege bypass vulnerability (CVE-2023-22518)\"\n                }\n            ],\n            \"DataSupport\": [\n                {\n                    \"VSSScan\": true,\n                    \"CWPScan\": \"1\",\n                    \"CFWPatch\": \"1\",\n                    \"WafPatch\": 1,\n                    \"CWPFix\": 1,\n                    \"CveId\": \"CVE-2024-1889\"\n                }\n            ],\n            \"StateCode\": \"1\",\n            \"VSSScan\": true,\n            \"WafPatch\": 1\n        },\n        \"RequestId\": \"ea962c2c-4d97-4412-9e3b-db533b59592b\",\n        \"ReturnCode\": 0,\n        \"ReturnMsg\": \"Success\"\n    }\n}",
         "title": "Query vulnerability information"
+      }
+    ],
+    "DescribeSecurityGroupBindCVMs": [
+      {
+        "document": "This example shows you how to query the list of CVM instance IDs bound to the security group sg-1a2b3c4d.",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeSecurityGroupBindCVMs\n<Common request parameters>\n\n{\n    \"SecurityGroupID\": \"sg-*a2**c4d\"\n}",
+        "output": "{\n    \"Response\": {\n        \"InstanceIDs\": [\n            \"ins-8*9b*c1*\",\n            \"ins-2*3*4*5b\"\n        ],\n        \"TotalCount\": 2,\n        \"RequestId\": \"5cd96106-1d72-466c-9bcf-9876543210ab\"\n    }\n}",
+        "title": "Querying Instances Bound to a Security Group"
       }
     ],
     "DescribeSecurityGroupPolicy": [
@@ -4832,6 +5026,14 @@
         "title": "Obtain the user version and quota information"
       }
     ],
+    "DescribeUserSecurityLakeInfoList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeUserSecurityLakeInfoList\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-68b808aa14568000\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Count\": 1,\n        \"List\": [\n            {\n                \"LogStorage\": 50,\n                \"LogIngestion\": 1000,\n                \"AppID\": 1302114615,\n                \"IsSelfBuy\": 2,\n                \"IsShared\": 2,\n                \"NickName\": \"Shengsheng Oolong\",\n                \"ShareFromAppID\": 0,\n                \"Uin\": \"100011132178\"\n            }\n        ],\n        \"RequestId\": \"7e6e0b47-0671-4021-9a11-8aeb1c03e459\",\n        \"SelectedLogIngestion\": 50,\n        \"SelectedLogStorage\": 1000\n    }\n}",
+        "title": "Getting Account Security Lake Information"
+      }
+    ],
     "DescribeVULList": [
       {
         "document": "Example 1",
@@ -4894,6 +5096,14 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeVulFixRecommendList\n<Common request parameters>\n\n{\n    \"VulIds\": [\n        10001\n    ],\n    \"InstanceIds\": [\n        \"ins-a1b2c3d4\",\n        \"ins-e5f6g7h8\"\n    ],\n    \"Offset\": 0,\n    \"Limit\": 10\n}",
         "output": "{\n    \"Response\": {\n        \"Data\": [\n            {\n                \"VulId\": 10001,\n                \"VulName\": \"Discuz!X Security Vulnerability\",\n                \"CveId\": \"CVE-2024-12345\",\n                \"IsCurrent\": true,\n                \"AffectedHostCount\": 2,\n                \"AffectedComponentCount\": 2,\n                \"InstanceIds\": [\n                    \"ins-a1b2c3d4\",\n                    \"ins-e5f6g7h8\"\n                ],\n                \"Components\": [\n                    \"openssl\",\n                    \"zlib\"\n                ],\n                \"NeedReboot\": false\n            },\n            {\n                \"VulId\": 10002,\n                \"VulName\": \"OpenSSL Denial of Service Vulnerability\",\n                \"CveId\": \"CVE-2024-23456\",\n                \"IsCurrent\": false,\n                \"AffectedHostCount\": 2,\n                \"AffectedComponentCount\": 1,\n                \"InstanceIds\": [\n                    \"ins-a1b2c3d4\",\n                    \"ins-e5f6g7h8\"\n                ],\n                \"Components\": [\n                    \"openssl\"\n                ],\n                \"NeedReboot\": false\n            }\n        ],\n        \"TotalCount\": 2,\n        \"RecommendCount\": 1,\n        \"BaseComponents\": [\n            \"openssl\",\n            \"zlib\"\n        ],\n        \"AllVulIds\": [\n            10001,\n            10002\n        ],\n        \"Truncated\": false,\n        \"RequestId\": \"xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\"\n    }\n}",
         "title": "Querying Vulnerabilities That Can Be Fixed Together for the Same Asset and Component"
+      }
+    ],
+    "DescribeVulFixSnapshotPreCheck": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeVulFixSnapshotPreCheck\n<Common request parameters>\n\n{\n    \"FixItems\": [\n        {\n            \"VulId\": 10001,\n            \"InstanceIds\": [\n                \"lhins-a1b2c3d4\",\n                \"ins-e5f6g7h8\"\n            ]\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"TotalCount\": 2,\n        \"LighthouseCount\": 1,\n        \"ReusableSnapshotCount\": 0,\n        \"SnapshotUnavailableCount\": 1,\n        \"Data\": [\n            {\n                \"InstanceId\": \"lhins-a1b2c3d4\",\n                \"MachineName\": \"web-prod-02\",\n                \"Region\": \"ap-guangzhou\",\n                \"ReasonCode\": \"SNAPSHOT_QUOTA_EXHAUSTED\",\n                \"ReasonMessage\": \"The snapshot quota has been used up.\"\n            }\n        ],\n        \"RequestId\": \"xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\"\n    }\n}",
+        "title": "Checking the Availability of Vulnerability Fix Snapshots"
       }
     ],
     "DescribeVulFixTaskDetail": [
@@ -4997,7 +5207,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeVulScanPeriodic\n<Common request parameters>\n\n{}",
         "output": "{\n    \"Response\": {\n        \"AssetList\": [\n            \"1****************************566****\"\n        ],\n        \"AssetRange\": 0,\n        \"CycleType\": 2,\n        \"CycleValue\": [\n            3\n        ],\n        \"EndTime\": \"03:00\",\n        \"Level\": [\n            \"MEDIUM\"\n        ],\n        \"Method\": \"VersionCompare\",\n        \"StartTime\": \"01:00\",\n        \"Status\": 0,\n        \"Timeout\": 3600,\n        \"VulCategory\": [\n            \"LINUX\"\n        ],\n        \"RequestId\": \"a9d0215e-0255-4b0a-8406-722d59c62f75\"\n    }\n}",
-        "title": "Retrieving Vulnerability Scan Configuration (Period Scanning)"
+        "title": "Getting Vulnerability Scan Configuration (Periodic Scan)"
       }
     ],
     "DescribeVulScanTaskDetail": [
@@ -5158,12 +5368,28 @@
         "title": "Modifying the Client Running Mode Configuration"
       }
     ],
+    "ModifyAgentRunModePolicy": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyAgentRunModePolicy\n<Common request parameters>\n\n{\n    \"CustomPolicy\": {\n        \"Cpu\": 30,\n        \"Memory\": 0,\n        \"NetworkPps\": 100000\n    },\n    \"DelAdvanceModeInstanceIDs\": [\n        \"ins-ph00001405\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"ed84663f-8dc1-4b9e-a65f-8ab19490454e\"\n    }\n}",
+        "title": "Modifying"
+      }
+    ],
     "ModifyAgentRunPolicy": [
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyAgentRunPolicy\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-tencent-54213b157ddf7170\"\n    ],\n    \"CustomPolicy\": {\n        \"Memory\": 0,\n        \"Cpu\": 40,\n        \"NetworkPps\": 200000\n    },\n    \"AdvanceModeInstanceIDs\": [\n        \"ins-8l4a28x6\"\n    ],\n    \"CustomModeInstanceIDs\": [\n        \"ins-fckanelo\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"8912eb2a-1205-441b-b358-78460df01d16\"\n    }\n}",
         "title": "Settings"
+      }
+    ],
+    "ModifyAgentSecurityConfig": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyAgentSecurityConfig\n<Common request parameters>\n\n{\n    \"LogCollectSettings\": [],\n    \"AssetSelectionType\": \"all\",\n    \"TagIds\": [],\n    \"InstanceIDs\": [],\n    \"ExcludeInstanceIDs\": [],\n    \"EnhanceLogMode\": 0,\n    \"MalwarePocMode\": 0,\n    \"MemberId\": [\n        \"mem-tencent-54213b157ddf7170\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"0a75e2f7-a95a-4819-ba11-bcfc023dbbba\"\n    }\n}",
+        "title": "Modifying"
       }
     ],
     "ModifyAlarmRiskStatus": [
@@ -5723,7 +5949,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyImageRegistry\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Name\": \"ccr-default\",\n    \"Username\": \"default-user\",\n    \"Password\": \"default-password\",\n    \"Url\": \"https://ccr.ccs.tencentyun.com\",\n    \"RegistryType\": \"ccr\",\n    \"NetType\": \"public\",\n    \"RegistryVersion\": \"1.0\",\n    \"RegistryRegion\": \"ap-guangzhou\",\n    \"SpeedLimit\": 50,\n    \"Insecure\": 0,\n    \"NeedScan\": true,\n    \"SyncMode\": 0,\n    \"InstanceId\": \"ccr-instance\",\n    \"ConnectivityDetectConfig\": [\n        {\n            \"Quuid\": \"backend\",\n            \"Uuid\": \"backend\"\n        }\n    ],\n    \"Id\": 5\n}",
         "output": "{\n    \"Response\": {\n        \"RegistryId\": 5,\n        \"RequestId\": \"359e7e65-cd0c-4293-85a3-b5fb249c383a\"\n    }\n}",
-        "title": "Modify Image Repository Information"
+        "title": "Modify Mirror Repository Information"
       }
     ],
     "ModifyImageRegistryTimedScanTaskConfig": [
@@ -5731,7 +5957,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyImageRegistryTimedScanTaskConfig\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Id\": 3,\n    \"Name\": \"Scheduled scan task 7\",\n    \"Enable\": false,\n    \"ScanType\": [\n        \"VUL\"\n    ],\n    \"Schedule\": {\n        \"CycleType\": \"DAILY\",\n        \"CycleDays\": [\n            1\n        ],\n        \"StartTime\": \"16:00\",\n        \"Timezone\": \"Asia/Shanghai\"\n    },\n    \"Target\": {\n        \"Mode\": \"MANUAL\",\n        \"ExcludeImages\": [\n            518\n        ],\n        \"Images\": [\n            573\n        ],\n        \"AutoMatch\": {\n            \"Clusters\": [\n                \"1\"\n            ]\n        }\n    },\n    \"Filter\": {\n        \"RegistryType\": [\n            \"ccr\"\n        ],\n        \"Namespace\": [\n            \"openclaw\"\n        ]\n    },\n    \"Timeout\": 1800\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"ceb5ef9d-f276-4406-b5fc-b0f95083ea6f\"\n    }\n}",
-        "title": "Modify scheduled scan task configuration for image repository"
+        "title": "Modify the scheduled scan task configuration of a mirror repository"
       }
     ],
     "ModifyImageSensitiveWhitelist": [
@@ -5739,7 +5965,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyImageSensitiveWhitelist\n<Common request parameters>\n\n{\n    \"RuleId\": 1,\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Behavior\": 2,\n    \"ImageIds\": [\n        \"1\"\n    ],\n    \"Scope\": 0,\n    \"Status\": 0,\n    \"Remark\": \"Sensitive information allowlist\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"a4cea968-49df-4ec5-b417-6462c2733129\"\n    }\n}",
-        "title": "Modifying the Sensitive Information Allowlist for Container Images"
+        "title": "Modify the sensitive information allowlist for container images"
       }
     ],
     "ModifyImageVirusWhitelist": [
@@ -5747,7 +5973,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyImageVirusWhitelist\n<Common request parameters>\n\n{\n    \"RuleId\": 1,\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Md5List\": [\n        \"5FEC0F7****************BBF2E9B89\"\n    ],\n    \"Scope\": 1,\n    \"ImageIds\": [\n        \"1\"\n    ],\n    \"Remark\": \"Trojan allowlist\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"a6dde640-5779-4ee2-b652-5fe94e879147\"\n    }\n}",
-        "title": "Modify the Trojan Whitelist of an Image"
+        "title": "Modify Image Trojan Whitelist"
       }
     ],
     "ModifyImageVulWhitelist": [
@@ -5755,15 +5981,31 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyImageVulWhitelist\n<Common request parameters>\n\n{\n    \"RuleId\": 1,\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"PocId\": \"tvd736\",\n    \"ImageIds\": [\n        \"1\"\n    ],\n    \"Scope\": 1,\n    \"Status\": 1,\n    \"Remark\": \"Vulnerability allowlist\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"3c3c0132-cfb2-4ceb-872a-90a7cc8110c2\"\n    }\n}",
-        "title": "Modify the Vulnerability Allowlist of a Container Image"
+        "title": "Modify the vulnerability allowlist of a container image"
+      }
+    ],
+    "ModifyLogAnalysisAccessAutoSyncConfig": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLogAnalysisAccessAutoSyncConfig\n<Common request parameters>\n\n{\n    \"Enabled\": true,\n    \"SourceAppId\": 260199972,\n    \"AccountScope\": \"SPECIFIED\",\n    \"SyncMode\": 2,\n    \"SyncStorageLanguage\": true,\n    \"TargetAppIds\": []\n}",
+        "output": "{\n    \"Response\": {\n        \"Msg\": \"success\",\n        \"Result\": 0,\n        \"RequestId\": \"0432d679-06c8-4642-9826-83409ee2844b\"\n    }\n}",
+        "title": "Modifying the Automatic Synchronization Policy for Log Analysis Storage Configuration"
       }
     ],
     "ModifyLogAnalysisAccessConfig": [
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLogAnalysisAccessConfig\n<Common request parameters>\n\n{\n    \"LogAccessChangeList\": [\n        {}\n    ]\n}",
-        "output": "{\n    \"Response\": {\n        \"ReturnMessage\": \"success\",\n        \"RequestId\": \"6e1b5aa7-b121-48c2-9c0c-75b51bee5808\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"ReturnCode\": 0,\n        \"ReturnMessage\": \"success\",\n        \"RequestId\": \"6e1b5aa7-b121-48c2-9c0c-75b51bee5808\"\n    }\n}",
         "title": "Modifying Storage Configurations"
+      }
+    ],
+    "ModifyLogAnalysisCLSDeliveryConfig": [
+      {
+        "document": "This example shows you how to save the CLS access configuration.",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLogAnalysisCLSDeliveryConfig\n<Common request parameters>\n\n{\n    \"SourceAppIds\": [\n        1308953346\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"08006941-4293-4ace-9f7e-72e1dc248205\"\n    }\n}",
+        "title": "ModifyLogAnalysisCLSDeliveryConfig"
       }
     ],
     "ModifyLogAnalysisCLSDeliveryDetail": [
@@ -5772,6 +6014,38 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLogAnalysisCLSDeliveryDetail\n<Common request parameters>\n\n{\n    \"DeliveryCategories\": [\n        {\n            \"Product\": \"cfw\",\n            \"LogCategory\": \"access_control\",\n            \"Switch\": 1,\n            \"RuleGroups\": [\n                {\n                    \"LogSubCategory\": [\n                        \"nat_acl\"\n                    ],\n                    \"IsAllSubCategory\": 0,\n                    \"Region\": \"ap-guangzhou\",\n                    \"LogsetId\": \"78-12-64578\",\n                    \"LogsetName\": \"waf logs\",\n                    \"TopicId\": \"topic-b352hym6\"\n                }\n            ]\n        }\n    ],\n    \"MemberId\": [\n        \"mem-*********************a1a\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"08006941-4293-4ace-9f7e-72e1dc248205\"\n    }\n}",
         "title": "ModifyLogAnalysisCLSDeliveryDetail"
+      }
+    ],
+    "ModifyLogAnalysisKafkaDeliveryConfig": [
+      {
+        "document": "This example shows you how to save the Kafka access configuration and delivery rules.",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLogAnalysisKafkaDeliveryConfig\n<Common request parameters>\n\n{\n    \"KafkaConfig\": {\n        \"AccessMethod\": 2,\n        \"CkafkaUin\": \"100014592178\",\n        \"EnableSSL\": 1,\n        \"HasPwd\": 1,\n        \"KafkaAddr\": \"21.204.240.3:9608\",\n        \"KafkaId\": \"ckafka-o9jk7pdr\",\n        \"KafkaName\": \"Log Analysis Test\",\n        \"Password\": \"8A8D4D04F1B84F5D4C397B4F1A6B497A\",\n        \"Region\": \"ap-guangzhou\",\n        \"UserName\": \"ckafka-o9jk7pdr#v_test\"\n    },\n    \"MemberId\": [\n        \"mem-*********************a1a\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"08006941-4293-4ace-9f7e-72e1dc248205\"\n    }\n}",
+        "title": "ModifyLogAnalysisKafkaDeliveryConfig"
+      }
+    ],
+    "ModifyLogAnalysisKafkaDeliveryDetail": [
+      {
+        "document": "This example shows you how to save only the Kafka delivery rules.",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLogAnalysisKafkaDeliveryDetail\n<Common request parameters>\n\n{\n    \"DeliveryCategories\": [\n        {\n            \"Product\": \"cfw\",\n            \"LogCategory\": \"access_control\",\n            \"Switch\": 1,\n            \"RuleGroups\": [\n                {\n                    \"LogSubCategory\": [\n                        \"nat_acl\"\n                    ],\n                    \"IsAllSubCategory\": 0,\n                    \"TopicId\": \"topic-b352hym6\",\n                    \"TopicName\": \"gulu_Cloud_Firewall\"\n                }\n            ]\n        }\n    ],\n    \"MemberId\": [\n        \"mem-*********************a1a\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"08006941-4293-4ace-9f7e-72e1dc248205\"\n    }\n}",
+        "title": "ModifyLogAnalysisKafkaDeliveryDetail"
+      }
+    ],
+    "ModifyLogAnalysisSplunkDeliveryConfig": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLogAnalysisSplunkDeliveryConfig\n<Common request parameters>\n\n{\n    \"DeliveryConfigs\": [\n        {\n            \"DeliveryStatus\": 4,\n            \"ErrorInfo\": \"\",\n            \"InstanceId\": \"51c9f8a8-fa87-4b62-98d8-06103154d84b\",\n            \"IsAllSubCategory\": 0,\n            \"LogCategory\": \"alert_center\",\n            \"LogSubCategory\": [\n                \"vul_defence\"\n            ],\n            \"LogsetId\": \"\",\n            \"LogsetName\": \"\",\n            \"MemberId\": [\n                \"mem-tencent-54213b157ddf7170\"\n            ],\n            \"Product\": \"csip_soc\",\n            \"Region\": \"\",\n            \"Switch\": 0,\n            \"TopicId\": \"\",\n            \"TopicName\": \"\",\n            \"Uin\": [\n                \"700002653567\"\n            ],\n            \"UpdateTime\": \"\"\n        }\n    ],\n    \"MemberId\": [\n        \"mem-*********************170\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"be8eb761-47d6-47e6-b542-2b26f27e2028\"\n    }\n}",
+        "title": "Saving the SPLUNK Delivery Configuration"
+      }
+    ],
+    "ModifyLogAnalysisStorageLanguage": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLogAnalysisStorageLanguage\n<Common request parameters>\n\n{\n    \"StorageLanguageList\": [\n        {\n            \"AppId\": 260199972,\n            \"Language\": \"en\",\n            \"Product\": \"csip_soc\"\n        }\n    ],\n    \"MemberId\": [\n        \"mem-**********************70\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"ReturnCode\": 0,\n        \"ReturnMessage\": \"success\",\n        \"RequestId\": \"35899a43-aa5c-4dad-8f9f-c9207d684756\"\n    }\n}",
+        "title": "Modifying the Log Analysis Storage Language Configuration"
       }
     ],
     "ModifyLogAnalysisStoreRegion": [
@@ -5930,6 +6204,20 @@
         "title": "Modify Group Account Status"
       }
     ],
+    "ModifyOrganizationAutoShareConfig": [
+      {
+        "document": "This example shows you how to disable automatic sharing, retain the original configuration options, and not revoke the shares that have already been generated.",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyOrganizationAutoShareConfig\n<Common request parameters>\n\n{\n    \"Enabled\": false\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": 0,\n        \"Msg\": \"success\",\n        \"RequestId\": \"b8f2c6d1-9064-4a53-8ff2-1c2f0e7a9d31\"\n    }\n}",
+        "title": "Disabling Automatic Sharing for the Group"
+      },
+      {
+        "document": "This example shows you how to share the quotas of the AKSK, DNS, and SDL modules for all group accounts.",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyOrganizationAutoShareConfig\n<Common request parameters>\n\n{\n    \"Enabled\": true,\n    \"OwnerAppID\": 1302114615,\n    \"AccountScope\": \"ALL\",\n    \"ModuleList\": [\n        \"AKSK\",\n        \"DNS\",\n        \"SDL\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": 0,\n        \"Msg\": \"success\",\n        \"RequestId\": \"4a5e197b-1f6d-4e9f-8407-a2a54555716c\"\n    }\n}",
+        "title": "Enabling Automatic Sharing for the Group"
+      }
+    ],
     "ModifyPayConfig": [
       {
         "document": "Disable auto-scaling for the host in the billing configuration pop-up.",
@@ -5992,6 +6280,14 @@
         "title": "Modify Risk Center Scan Task"
       }
     ],
+    "ModifyRiskRuleParams": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyRiskRuleParams\n<Common request parameters>\n\n{\n    \"Params\": \"{\\\"business_ports\\\":[\\\"80\\\",\\\"22\\\"]}\",\n    \"RuleID\": \"tc_155\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Message\": \"Success\",\n        \"RequestId\": \"4f0397c4-401f-4ca9-a324-01f7008276d4\"\n    }\n}",
+        "title": "Modifying the Custom Threshold of a Risk Rule"
+      }
+    ],
     "ModifyRiskScanCronConfig": [
       {
         "document": "",
@@ -6022,6 +6318,14 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifySandboxAlertStatus\n<Common request parameters>\n\n{\n    \"AlertType\": \"ACL\",\n    \"BelongAssetType\": \"HOST\",\n    \"IDList\": [\n        7001,\n        7002\n    ],\n    \"Status\": \"HANDLED\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\"\n    }\n}",
         "title": "Batch Update Alarm Status Example"
+      }
+    ],
+    "ModifySandboxAutoHookSwitch": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifySandboxAutoHookSwitch\n<Common request parameters>\n\n{\n    \"InstanceIDs\": [\n        \"ins-a1*****4\"\n    ],\n    \"Enable\": true,\n    \"MemberId\": [\n        \"mem-tencent-54*************0\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\"\n    }\n}",
+        "title": "Enabling Automatic Traffic Sandbox Hooking for a Specified Host"
       }
     ],
     "ModifySandboxDLPRule": [
@@ -6125,7 +6429,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyVulScanPeriodic\n<Common request parameters>\n\n{\n    \"Status\": 1,\n    \"VulCategory\": [\n        \"LINUX\"\n    ],\n    \"Level\": [\n        \"CRITICAL\"\n    ],\n    \"Method\": \"VersionComparePOC\",\n    \"StartTime\": \"03:50\",\n    \"EndTime\": \"05:50\",\n    \"AssetRange\": 0,\n    \"CycleType\": 2,\n    \"Timeout\": 3600,\n    \"CycleValue\": [\n        1\n    ],\n    \"MemberId\": [\n        \"mem-ten********7************\"\n    ],\n    \"AssetList\": [\n        \"ins-********\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"bcb33b18-dbc7-4685-aa41-1ad51d0f9a3d\"\n    }\n}",
-        "title": "Modifying vulnerability scan configuration (period scanning)"
+        "title": "Modifying Vulnerability Scan Configuration (Periodic Scan)"
       }
     ],
     "ModifyVulWhitelistConfig": [
@@ -6373,7 +6677,15 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: SyncImageRegistry\n<Common request parameters>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"RegistryIds\": [\n        1\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"c7e1a435-c286-4d4d-a96e-8e940e20c810\"\n    }\n}",
-        "title": "Synchronize Mirror Repository"
+        "title": "Synchronize a Mirror Repository"
+      }
+    ],
+    "SyncLogAnalysisAccessConfig": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: SyncLogAnalysisAccessConfig\n<Common request parameters>\n\n{\n    \"SyncMode\": 2,\n    \"TargetAppIds\": [\n        251308491\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"TaskId\": \"9d8b7e55-4686-44b4-b4de-57738862ea17\",\n        \"RequestId\": \"8f7f2bcf-9537-4840-8e23-da308e47b2ac\"\n    }\n}",
+        "title": "SyncLogAnalysisAccessConfig-test1"
       }
     ],
     "TestWebhookReceiver": [
