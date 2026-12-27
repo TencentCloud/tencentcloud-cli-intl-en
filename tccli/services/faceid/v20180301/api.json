@@ -64,9 +64,9 @@
       "status": "online"
     },
     "CompareFaceLiveness": {
-      "document": "This interface supports judgment of real person and photo comparison to verify the user's identity online. By passing the video and photo into the interface, it will first judge whether the person in the video is real. If yes, it judges whether the person in the video is the same one as the uploaded photo and returns authentication result.",
+      "document": "This API is used to determine whether a video contains a real person and compare the person in the video with a photo for online identity verification. By passing a video and a photo to the API, it first determines whether the video contains a real person. If so, it then determines whether the person in the video and the person in the uploaded photo are the same person, and returns the verification result.",
       "input": "CompareFaceLivenessRequest",
-      "name": "CompareFaceLiveness",
+      "name": "Compares faces with liveness detection for overseas users",
       "output": "CompareFaceLivenessResponse",
       "status": "online"
     },
@@ -1885,7 +1885,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Base64 string of the image for face comparison.\n- The size of the Base64-encoded image data can be up to 3 MB. JPG and PNG formats are supported.\n- Please use the standard Base64 encoding method (with = padding). Refer to RFC4648 for the encoding specification.",
+          "document": "Base64 value of the photo used for face comparison.\n- The size of the Base64-encoded image data cannot exceed 3 MB. Only jpg and png formats are supported.\n- Use standard Base64 encoding (with = padding). For encoding specifications, see RFC4648.",
           "example": "/9j/4AAQSk...KiiK//2Q==",
           "member": "string",
           "name": "ImageBase64",
@@ -1894,7 +1894,7 @@
         },
         {
           "disabled": false,
-          "document": "Base64 string of the video for liveness detection.\n- The size of the Base64-encoded video data can be up to 8 MB. MP4, AVI, and FLV formats are supported.\n-Use standard Base64 encoding (with = padding), following RFC4648.",
+          "document": "Base64 value of the video used for liveness detection.\n- The size of the Base64-encoded video cannot exceed 8 MB. Only mp4, avi, and flv formats are supported.\n- Use standard Base64 encoding (with = padding). For encoding specifications, see RFC4648.",
           "example": "/9j/4AAQSk...U7JbKxuf/Z",
           "member": "string",
           "name": "VideoBase64",
@@ -1903,7 +1903,7 @@
         },
         {
           "disabled": false,
-          "document": "Liveness detection type.\n-Values:\nACTION is action mode.\nSILENT is silent mode.\n-Choose one of the two modes to pass in.",
+          "document": "Liveness detection type.\n- Valid values:\nACTION: action mode.\nSILENT: silent mode.\n- Pass in one of the two modes.",
           "example": "SILENT",
           "member": "string",
           "name": "LivenessType",
@@ -1912,7 +1912,7 @@
         },
         {
           "disabled": false,
-          "document": "Control the action sequence. Action types include: 1 (open mouth), 2 (blink), 3 (nod), 4 (shake head). Supports one or two actions.\n-Required when the LivenessType parameter is set to ACTION.\n-Single action example: \"1\".\n-Multiple actions parameter passing example: \"4,2\".\n-When the LivenessType parameter is set to SILENT, leave it blank.",
+          "document": "Controls the action sequence. Action types: 1 (open mouth), 2 (blink), 3 (nod), and 4 (shake head). You can select one or two of the four actions.\n- Required when the value of `LivenessType` is `ACTION`.\n- Example of passing a single action: \"1\".\n- Example of passing multiple actions: \"4,2\".\n- Leave this parameter empty when the value of `LivenessType` is `SILENT`.",
           "example": "1",
           "member": "string",
           "name": "ValidateData",
@@ -1927,7 +1927,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Business Error Codes.\n-When the return value is \"Success\", it indicates that liveness detection and face comparison passed. Determined to be the same person.\n-When the return value is \"FailedOperation.CompareLowSimilarity\", it indicates that liveness detection passed, but face comparison similarity is below 70. Determined not to be the same person.\n-For other error cases, please refer to [Selfie Verification (Pure API) Error Codes](https://www.tencentcloud.com/document/product/1061/55390?lang=en&pg=#97df7537-87fe-4266-87e9-02c816d41ee2)",
+          "document": "Business error code.\n- If the returned value is \"Success\", liveness detection and face comparison are passed, and the person is determined to be the same.\n- If the returned value is \"FailedOperation.CompareLowSimilarity\", liveness detection is passed, but the face comparison similarity is lower than 70, and the person is determined not to be the same.\n- For other errors, see [Liveness face comparison (pure API) error codes](https://www.tencentcloud.com/zh/document/product/1061/55390?lang=zh&pg=#97df7537-87fe-4266-87e9-02c816d41ee2)",
           "example": "Success",
           "member": "string",
           "name": "Result",
@@ -1937,7 +1937,7 @@
         },
         {
           "disabled": false,
-          "document": "The service result description",
+          "document": "Business result description.",
           "example": "Success",
           "member": "string",
           "name": "Description",
@@ -1947,7 +1947,7 @@
         },
         {
           "disabled": false,
-          "document": "This value indicates the similarity of face comparison. Value range: 0.00-100.00.\n- The false acceptance rate for a threshold of 70 is 0.1%, and for a threshold of 80, it is 0.01%.\n- This value is valid when the Result parameter is \"Success\" or \"FailedOperation.CompareLowSimilarity\".",
+          "document": "This value indicates the face comparison similarity, with a value range of [0.00, 100.00].\n- The false pass rate is one in a thousand at a threshold of 70 and one in ten thousand at a threshold of 80.\n- This value is valid only when the value of `Result` is \"Success\" or \"FailedOperation.CompareLowSimilarity\".",
           "example": "80.00",
           "member": "float",
           "name": "Sim",
@@ -1957,7 +1957,7 @@
         },
         {
           "disabled": false,
-          "document": "The best screenshot photo from the video after verification, encoded in BASE64, in jpg format.\nThe optimal screenshot of the video after verification is the value encoded by BASE64, jpg format. \nNote: This field may return \"null\", indicating that no valid value can be obtained. \nExample values: \"/9j/4AAQSk... (total length:142036)s97n//2Q==\"",
+          "document": "Best screenshot of the video after verification passes. The image is a BASE64-encoded value in jpg format.",
           "example": "/9j/4AAQSk...s97n//2Q==",
           "member": "string",
           "name": "BestFrameBase64",
@@ -6548,7 +6548,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Original document recognition information (when CheckMode value is 4, the current field will be returned)</p>",
+          "document": "<p>Original document recognition information (when CheckMode value is 4, the current field will be returned)</p>\n1.HKIDCard: Hong Kong (China) ID Card\n- CnName: Chinese name\n- EnName: English name\n- Sex: Gender\n- Birthday: Date of birth\n- IdNum: ID card number\n- TelexCode: Telegraph code corresponding to the Chinese name\n- Permanent: Type of permanent resident ID card. 0: non-permanent; 1: permanent; -1: unknown.\n- Symbol: Document symbol printed below the date of birth, e.g. \"***AZ\"\n- FirstIssueDate: Date of first issue\n- CurrentIssueDate: Date of most recent issue\n- WindowEmbeddedText: Text embedded in the transparent window of the card\n- HKIDVersion: Hong Kong ID card version\n- HeadImage: Large portrait image on the left side of the card\n- SmallHeadImage: Small portrait image on the right side of the card\n- WarnCardInfos: Warning codes\n\n2.MLIDCard: Malaysian ID Card\n- Name: Name\n- ID: ID number\n- Sex: Gender\n- Address: Address\n- Type: Document type\n- Birthday: Date of birth\n- Image: Card image\n- MyKadNumber: Number on the back of the Malaysian ID card (MyKad)\n- WarnCardInfos: Warning codes\n\n3.IndonesiaIDCard: Indonesian ID Card\n- NIK: ID number\n- Nama: Name\n- TempatTglLahir: Place / date of birth\n- JenisKelamin: Gender\n- GolDarah: Blood type\n- Alamat: Address\n- RTRW: Street\n- KelDesa: Village\n- Kecamatan: District\n- Agama: Religion\n- StatusPerkawinan: Marital status\n- Perkerjaan: Occupation\n- KewargaNegaraan: Nationality\n- BerlakuHingga: ID validity period (valid until)\n- IssuedDate: Date of issue\n- Provinsi: Province\n- Kota: City\n- Photo: Cropped portrait image\n- WarnCardInfos: Warning codes\n\n4.PhilippinesVoteID: Philippines Voter's ID\n- VIN: Voter's Identification Number\n- LastName: Last name\n- FirstName: First name\n- MiddleName: Middle name\n- Birthday: Date of birth\n- CivilStatus: marital status\n- Citizenship: Citizenship\n- Address: Address\n- PrecinctNo: Precinct number\n- HeadPortrait: Portrait photo \n\n5.PhilippinesDrivingLicense: Philippines Driving License\n- HeadPortrait: Portrait photo\n- Name: Name\n- Nationality: Nationality\n- Sex: Gender\n- Address: Address\n- LicenseNo: License number\n- ExpiresDate: Expiry date\n- AgencyCode: Agency code\n- Birthday: Date of birth\n- BloodType: Blood type\n- Height: Height\n- Weight: Body weight\n- EyeColor: Eye color\n- DLCodes: Driving license category codes\n- Restrictions: Numeric restriction codes\n- Conditions: Additional driving conditions\n\n6.PhilippinesTinID: Philippines TIN ID\n- LicenseNumber: Document number\n- FullName: Full name\n- GivenName: Given name\n- MiddleName: Middle name\n- LastName: Last name\n- Birthday: Date of birth\n- IssueDate: Date of issue\n- RDO: Revenue District Office code\n- Address: Address\n- HeadPortrait: Portrait photo\n\n7.PhilippinesSSSID: Philippines SSS ID\n- LicenseNumber: Document number\n- FullName: Full name\n- GivenName: Given name\n- MiddleName: Middle name\n- LastName: Last name\n- Birthday: Date of birth\n- HeadPortrait: Portrait photo\n\n8.PhilippinesUMID: Philippines UMID\n- CRN: Common Reference Number\n- Surname: Surname\n- GivenName: Given name\n- MiddleName: Middle name\n- Sex: Gender\n- Birthday: Date of birth\n- Address: Address\n- HeadPortrait: Portrait photo\n\n9.InternationalIDPassport: Passports of the Hong Kong, Macao and Taiwan regions and foreign passports\n-  ID: ID number\n-   Surname: Surname\n-   GivEnName: Given name\n-   Name: Full name\n-   Type: Type\n-   DateOfBirth: Date of birth\n-   Sex: Gender\n-   IssuingCountry: Issuing country\n-   Nationality: Nationality\n-   DateOfExpiration: Expiry date\n-   CodeSet: First MRZ code line at the bottom\n-   CodeCrc: Second MRZ code line at the bottom\n-   Image: Portrait image in the document\n-   WarnCardInfos: Warning codes\n\n10.ThailandIDCard: Thai ID Card\n- ID: ID number\n- ThaiName: Name in Thai\n- EnFirstName: English first name\n- EnLastName: English last name\n- Birthday: Date of birth in Thai\n- EnBirthday: Date of birth in English\n- IssueDate: Date of issue in Thai\n- EnIssueDate: Date of issue in English\n- ExpirationDate: Date of expiry in Thai\n- EnExpirationDate: Date of expiry in English\n- Address: Address\n- Religion: Religion\n- SerialNumber: Serial number\n- PortraitImage: Portrait photo on the card\n- LaserID: laser ID\n- WarnCardInfos: Warning codes\n\n11.SingaporeIDCard: Singapore ID Card\n- ChName: Chinese name\n- EnName: English name\n- Sex: Gender\n- CountryOfBirth: Country of birth\n- Birthday: Date of birth\n- ID: ID number\n- Race: Race\n- Photo: Photo\n- WarnCardInfos: Warning codes\n\n12.MainlandIDCard: Mainland China ID Card\n- Name: Name\n- Sex: Gender\n- Nation: Ethnicity\n- Birth: Date of birth\n- Address: Address\n- IdNum: ID card number\n- PortraitImage: Portrait on the ID card\n- Authority: Issuing authority\n- ValidDate: Validity period of the document\n- WarnCardInfos: Warning codes",
           "example": "{\\\"CnName\\\":\\\"李**\\\",\\\"EnName\\\":\\\"LEE**\\\",\\\"WarnCardInfos\\\":[-9101,-9104],\\\"RequestId\\\":\\\"946d***5e333d\\\"}",
           "member": "string",
           "name": "OriginalCardInfo",

@@ -114,7 +114,7 @@
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: ocr.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: PermitOCR\n<Common request parameters>\n\n{\n    \"ImageUrl\": \"https://ocr-demo-1254418846.cos.ap-guangzhou.myqcloud.com/card/PermitOCR/PermitOCR1.jpg\"\n}",
-        "output": "{\n    \"Response\": {\n        \"Birthday\": \"1900.10.27\",\n        \"EnglishName\": \"XXX,XXXX\",\n        \"IssueAddress\": \"XX\",\n\"IssueAuthority\": \"Exit and Entry Administration of the Ministry of Public Security\"\n\"Name\": \"Name\",\n        \"Number\": \"C900001111\",\n        \"PortraitImage\": \"\",\n        \"RequestId\": \"fedf285d-60bc-4e46-8d27-3f1d80bb19f6\",\n\"Sex\": \"Female\",\n\"Type\": \"Mainland Travel Permit for Hong Kong and Macao Residents\"\n        \"ValidDate\": \"2018.10.09-2028.10.08\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"Birthday\": \"1900.10.27\",\n        \"EnglishName\": \"XXX,XXXX\",\n        \"IssueAddress\": \"XX\",\n        \"IssueAuthority\": \"Exit and Entry Administration of the Ministry of Public Security\",\n        \"Name\": \"Name\",\n        \"Number\": \"C900001111\",\n        \"PortraitImage\": \"\",\n        \"RequestId\": \"fedf285d-60bc-4e46-8d27-3f1d80bb19f6\",\n        \"Sex\": \"Female\",\n        \"Type\": \"Mainland Travel Permit for Hong Kong and Macao Residents\",\n        \"ValidDate\": \"2018.10.09-2028.10.08\"\n    }\n}",
         "title": "PermitOCR API call"
       }
     ],
