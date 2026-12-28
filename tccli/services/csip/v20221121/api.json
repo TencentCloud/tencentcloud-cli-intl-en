@@ -77,6 +77,41 @@
       "output": "BatchModifyImageVulWhitelistResponse",
       "status": "online"
     },
+    "BatchModifyLocalImageBuildRiskWhitelist": {
+      "document": "This API is used to modify the risk allowlist for local image build instructions in batches.",
+      "input": "BatchModifyLocalImageBuildRiskWhitelistRequest",
+      "name": "Modifies the risk allowlist for local image build instructions in batches",
+      "output": "BatchModifyLocalImageBuildRiskWhitelistResponse",
+      "status": "online"
+    },
+    "BatchModifyLocalImageSensitiveFileWhitelist": {
+      "document": "This API is used to modify the allowlist of sensitive files in local images in batches.",
+      "input": "BatchModifyLocalImageSensitiveFileWhitelistRequest",
+      "name": "Modifies the allowlist of sensitive files in local images in batches",
+      "output": "BatchModifyLocalImageSensitiveFileWhitelistResponse",
+      "status": "online"
+    },
+    "BatchModifyLocalImageTimedScanTaskConfig": {
+      "document": "This API is used to modify the local image scheduled scan task configuration in batches.",
+      "input": "BatchModifyLocalImageTimedScanTaskConfigRequest",
+      "name": "Modifies the local image scheduled scan task configuration in batches",
+      "output": "BatchModifyLocalImageTimedScanTaskConfigResponse",
+      "status": "online"
+    },
+    "BatchModifyLocalImageVirusWhitelist": {
+      "document": "This API is used to modify the trojan allowlist for local images in batches.",
+      "input": "BatchModifyLocalImageVirusWhitelistRequest",
+      "name": "Modifies the trojan allowlist for local images in batches",
+      "output": "BatchModifyLocalImageVirusWhitelistResponse",
+      "status": "online"
+    },
+    "BatchModifyLocalImageVulWhitelist": {
+      "document": "This API is used to modify the local image vulnerability allowlist in batches.",
+      "input": "BatchModifyLocalImageVulWhitelistRequest",
+      "name": "Modifies the local image vulnerability allowlist in batches",
+      "output": "BatchModifyLocalImageVulWhitelistResponse",
+      "status": "online"
+    },
     "CancelEdrAlertIgnore": {
       "document": "Cancel a permanently ignored EDR multi-behavior alarm. Remove the corresponding host and rule record from the AI-Link permanent ignore allowlist and restore the alarm status to PENDING.",
       "input": "CancelEdrAlertIgnoreRequest",
@@ -588,6 +623,20 @@
       "output": "CreateImageAssociatedHostListExportJobResponse",
       "status": "online"
     },
+    "CreateImageBuildRiskListExportJob": {
+      "document": "This API is used to create an export task for image build instruction risks.",
+      "input": "CreateImageBuildRiskListExportJobRequest",
+      "name": "Creates an export task for the image build instruction risk list",
+      "output": "CreateImageBuildRiskListExportJobResponse",
+      "status": "online"
+    },
+    "CreateImageBuildRiskWhitelist": {
+      "document": "This API is used to create a risk allowlist for container image build instructions.",
+      "input": "CreateImageBuildRiskWhitelistRequest",
+      "name": "Creates a risk allowlist for container image build instructions",
+      "output": "CreateImageBuildRiskWhitelistResponse",
+      "status": "online"
+    },
     "CreateImageComponentListExportJob": {
       "document": "Create an image component list export task.",
       "input": "CreateImageComponentListExportJobRequest",
@@ -628,6 +677,20 @@
       "input": "CreateImageRegistryTimedScanTaskConfigRequest",
       "name": "Creates an image scanning task configuration for a mirror repository",
       "output": "CreateImageRegistryTimedScanTaskConfigResponse",
+      "status": "online"
+    },
+    "CreateImageSensitiveFileListExportJob": {
+      "document": "This API is used to create an export task for the list of sensitive files in images.",
+      "input": "CreateImageSensitiveFileListExportJobRequest",
+      "name": "Creates an export task for the list of sensitive files in images",
+      "output": "CreateImageSensitiveFileListExportJobResponse",
+      "status": "online"
+    },
+    "CreateImageSensitiveFileWhitelist": {
+      "document": "This API is used to create a sensitive file allowlist for container images.",
+      "input": "CreateImageSensitiveFileWhitelistRequest",
+      "name": "Creates a sensitive file allowlist for container images",
+      "output": "CreateImageSensitiveFileWhitelistResponse",
       "status": "online"
     },
     "CreateImageSensitiveInfoListExportJob": {
@@ -677,6 +740,146 @@
       "input": "CreateImageVulWhitelistRequest",
       "name": "Creates a vulnerability allowlist for a container image",
       "output": "CreateImageVulWhitelistResponse",
+      "status": "online"
+    },
+    "CreateLocalImageAssetComponentListExportJob": {
+      "document": "This API is used to create a task to export the component list from local image assets.",
+      "input": "CreateLocalImageAssetComponentListExportJobRequest",
+      "name": "Creates a task to export the component list from local image assets",
+      "output": "CreateLocalImageAssetComponentListExportJobResponse",
+      "status": "online"
+    },
+    "CreateLocalImageAssetComponentRelatedImageListExportJob": {
+      "document": "This API is used to create a task to export the list of images associated with local image components.",
+      "input": "CreateLocalImageAssetComponentRelatedImageListExportJobRequest",
+      "name": "Creates a task to export the list of images associated with local image components",
+      "output": "CreateLocalImageAssetComponentRelatedImageListExportJobResponse",
+      "status": "online"
+    },
+    "CreateLocalImageAssetListExportJob": {
+      "document": "This API is used to create an export task for the local image asset list.",
+      "input": "CreateLocalImageAssetListExportJobRequest",
+      "name": "Creates an export task for the local image asset list",
+      "output": "CreateLocalImageAssetListExportJobResponse",
+      "status": "online"
+    },
+    "CreateLocalImageAssociatedClusterListExportJob": {
+      "document": "This API is used to create a local image associated cluster information export task.",
+      "input": "CreateLocalImageAssociatedClusterListExportJobRequest",
+      "name": "Creates a local image associated cluster information export task",
+      "output": "CreateLocalImageAssociatedClusterListExportJobResponse",
+      "status": "online"
+    },
+    "CreateLocalImageAssociatedContainerListExportJob": {
+      "document": "This API is used to create an export task for container assets associated with local images.",
+      "input": "CreateLocalImageAssociatedContainerListExportJobRequest",
+      "name": "Creates an export task for container assets associated with local images",
+      "output": "CreateLocalImageAssociatedContainerListExportJobResponse",
+      "status": "online"
+    },
+    "CreateLocalImageAssociatedHostListExportJob": {
+      "document": "This API is used to create a task to export the list of host assets associated with local images.",
+      "input": "CreateLocalImageAssociatedHostListExportJobRequest",
+      "name": "Creates a task to export the list of host assets associated with local images",
+      "output": "CreateLocalImageAssociatedHostListExportJobResponse",
+      "status": "online"
+    },
+    "CreateLocalImageAssociatedSuperNodeListExportJob": {
+      "document": "This API is used to create an export task for local images associated with super nodes.",
+      "input": "CreateLocalImageAssociatedSuperNodeListExportJobRequest",
+      "name": "Creates an export task for local images associated with super nodes",
+      "output": "CreateLocalImageAssociatedSuperNodeListExportJobResponse",
+      "status": "online"
+    },
+    "CreateLocalImageBuildRiskListExportJob": {
+      "document": "This API is used to create a local image build instruction risk list export task.",
+      "input": "CreateLocalImageBuildRiskListExportJobRequest",
+      "name": "Creates a local image build instruction risk list export task",
+      "output": "CreateLocalImageBuildRiskListExportJobResponse",
+      "status": "online"
+    },
+    "CreateLocalImageBuildRiskWhitelist": {
+      "document": "This API is used to create a risk allowlist for local image build instructions.",
+      "input": "CreateLocalImageBuildRiskWhitelistRequest",
+      "name": "Creates a risk allowlist for local image build instructions",
+      "output": "CreateLocalImageBuildRiskWhitelistResponse",
+      "status": "online"
+    },
+    "CreateLocalImageComponentListExportJob": {
+      "document": "This API is used to create a task for exporting the local image component list.",
+      "input": "CreateLocalImageComponentListExportJobRequest",
+      "name": "Creates a task for exporting the local image component list",
+      "output": "CreateLocalImageComponentListExportJobResponse",
+      "status": "online"
+    },
+    "CreateLocalImageScanTask": {
+      "document": "This API is used to create a local image scan task.",
+      "input": "CreateLocalImageScanTaskRequest",
+      "name": "Creates a local image scan task",
+      "output": "CreateLocalImageScanTaskResponse",
+      "status": "online"
+    },
+    "CreateLocalImageSensitiveFileListExportJob": {
+      "document": "This API is used to create a task for exporting a list of sensitive files from a local image.",
+      "input": "CreateLocalImageSensitiveFileListExportJobRequest",
+      "name": "Creates a task for exporting a list of sensitive files from a local image",
+      "output": "CreateLocalImageSensitiveFileListExportJobResponse",
+      "status": "online"
+    },
+    "CreateLocalImageSensitiveFileWhitelist": {
+      "document": "This API is used to add sensitive files to the local image allowlist.",
+      "input": "CreateLocalImageSensitiveFileWhitelistRequest",
+      "name": "Adds sensitive files to the local image allowlist",
+      "output": "CreateLocalImageSensitiveFileWhitelistResponse",
+      "status": "online"
+    },
+    "CreateLocalImageSyncTask": {
+      "document": "This API is used to create a local image sync task.",
+      "input": "CreateLocalImageSyncTaskRequest",
+      "name": "Creates a local image sync task",
+      "output": "CreateLocalImageSyncTaskResponse",
+      "status": "online"
+    },
+    "CreateLocalImageTimedScanTaskConfig": {
+      "document": "This API is used to create a scan task configuration for local images.",
+      "input": "CreateLocalImageTimedScanTaskConfigRequest",
+      "name": "Creates a scan task configuration for local images",
+      "output": "CreateLocalImageTimedScanTaskConfigResponse",
+      "status": "online"
+    },
+    "CreateLocalImageVirusListExportJob": {
+      "document": "This API is used to create a task to export the list of trojans and viruses in local images.",
+      "input": "CreateLocalImageVirusListExportJobRequest",
+      "name": "Creates a task to export the list of trojans and viruses in local images",
+      "output": "CreateLocalImageVirusListExportJobResponse",
+      "status": "online"
+    },
+    "CreateLocalImageVirusWhitelist": {
+      "document": "This API is used to create a trojan allowlist for local images.",
+      "input": "CreateLocalImageVirusWhitelistRequest",
+      "name": "Creates a trojan allowlist for local images",
+      "output": "CreateLocalImageVirusWhitelistResponse",
+      "status": "online"
+    },
+    "CreateLocalImageVulListExportJob": {
+      "document": "This API is used to create a local image vulnerability list export task.",
+      "input": "CreateLocalImageVulListExportJobRequest",
+      "name": "Creates a local image vulnerability list export task",
+      "output": "CreateLocalImageVulListExportJobResponse",
+      "status": "online"
+    },
+    "CreateLocalImageVulSummaryListExportJob": {
+      "document": "This API is used to create a local image vulnerability overview list export task.",
+      "input": "CreateLocalImageVulSummaryListExportJobRequest",
+      "name": "Creates a local image vulnerability overview list export task",
+      "output": "CreateLocalImageVulSummaryListExportJobResponse",
+      "status": "online"
+    },
+    "CreateLocalImageVulWhitelist": {
+      "document": "This API is used to create a vulnerability allowlist for local images.",
+      "input": "CreateLocalImageVulWhitelistRequest",
+      "name": "Creates a vulnerability allowlist for local images",
+      "output": "CreateLocalImageVulWhitelistResponse",
       "status": "online"
     },
     "CreatePodContainerListExportJob": {
@@ -1043,6 +1246,20 @@
       "output": "DeleteIaCFileResponse",
       "status": "online"
     },
+    "DeleteImageBuildRiskWhitelist": {
+      "document": "This API is used to delete risk allowlist entries for container image build instructions.",
+      "input": "DeleteImageBuildRiskWhitelistRequest",
+      "name": "Deletes risk allowlist entries for container image build instructions",
+      "output": "DeleteImageBuildRiskWhitelistResponse",
+      "status": "online"
+    },
+    "DeleteImageCICDAccessToken": {
+      "document": "This API is used to delete the CICD access token for image scanning.",
+      "input": "DeleteImageCICDAccessTokenRequest",
+      "name": "Deletes the CICD access token for image scanning",
+      "output": "DeleteImageCICDAccessTokenResponse",
+      "status": "online"
+    },
     "DeleteImageRegistry": {
       "document": "Delete image repository information.",
       "input": "DeleteImageRegistryRequest",
@@ -1064,6 +1281,13 @@
       "output": "DeleteImageRegistryTimedScanTaskConfigResponse",
       "status": "online"
     },
+    "DeleteImageSensitiveFileWhitelist": {
+      "document": "This API is used to delete the sensitive file allowlist for container images.",
+      "input": "DeleteImageSensitiveFileWhitelistRequest",
+      "name": "Deletes the sensitive file allowlist for container images",
+      "output": "DeleteImageSensitiveFileWhitelistResponse",
+      "status": "online"
+    },
     "DeleteImageSensitiveWhitelist": {
       "document": "This API is used to delete an allowlist for sensitive information from a container image.",
       "input": "DeleteImageSensitiveWhitelistRequest",
@@ -1083,6 +1307,48 @@
       "input": "DeleteImageVulWhitelistRequest",
       "name": "Deletes the vulnerability allowlist of a container image",
       "output": "DeleteImageVulWhitelistResponse",
+      "status": "online"
+    },
+    "DeleteLocalImageBuildRiskWhitelist": {
+      "document": "This API is used to delete the local image build instruction risk allowlist.",
+      "input": "DeleteLocalImageBuildRiskWhitelistRequest",
+      "name": "Deletes the local image build instruction risk allowlist",
+      "output": "DeleteLocalImageBuildRiskWhitelistResponse",
+      "status": "online"
+    },
+    "DeleteLocalImageScanTask": {
+      "document": "This API is used to delete a local image scan task.",
+      "input": "DeleteLocalImageScanTaskRequest",
+      "name": "Deletes a local image scan task",
+      "output": "DeleteLocalImageScanTaskResponse",
+      "status": "online"
+    },
+    "DeleteLocalImageSensitiveFileWhitelist": {
+      "document": "This API is used to delete sensitive files from the local image allowlist.",
+      "input": "DeleteLocalImageSensitiveFileWhitelistRequest",
+      "name": "Deletes sensitive files from the local image allowlist",
+      "output": "DeleteLocalImageSensitiveFileWhitelistResponse",
+      "status": "online"
+    },
+    "DeleteLocalImageTimedScanTaskConfig": {
+      "document": "This API is used to delete a scheduled scan task configuration for local images.",
+      "input": "DeleteLocalImageTimedScanTaskConfigRequest",
+      "name": "Deletes a scheduled scan task configuration for local images",
+      "output": "DeleteLocalImageTimedScanTaskConfigResponse",
+      "status": "online"
+    },
+    "DeleteLocalImageVirusWhitelist": {
+      "document": "This API is used to delete a trojan allowlist entry for local images.",
+      "input": "DeleteLocalImageVirusWhitelistRequest",
+      "name": "Deletes a trojan allowlist entry for local images",
+      "output": "DeleteLocalImageVirusWhitelistResponse",
+      "status": "online"
+    },
+    "DeleteLocalImageVulWhitelist": {
+      "document": "This API is used to delete vulnerabilities from the allowlist for local images.",
+      "input": "DeleteLocalImageVulWhitelistRequest",
+      "name": "Deletes vulnerabilities from the allowlist for local images",
+      "output": "DeleteLocalImageVulWhitelistResponse",
       "status": "online"
     },
     "DeleteLoginWhiteCustomEDR": {
@@ -2133,6 +2399,13 @@
       "input": "DescribeClusterContainerWebServiceListRequest",
       "name": "Queries the Web service list associated with a container",
       "output": "DescribeClusterContainerWebServiceListResponse",
+      "status": "online"
+    },
+    "DescribeClusterDefendQuotaInfo": {
+      "document": "This API is used to query cluster protection quota information, which displays the available host flagship edition licenses and container protection cores for each account before enabling container protection.\n\nReturns results grouped by quota source: accounts that share the same host flagship edition license pool and the same container protection core pool are grouped together. For each group, the order account, purchased quantity, usage, remaining quantity, and shared account list of the two types of quotas are returned.\n\nAdditional notes:\n1. If an account has a valid order, its own order quota is used. Otherwise, the order quota shared with the account is used. Host flagship edition licenses and container protection cores are shared separately, and the two types of quotas for the same account may come from different order accounts;\n2. The usage is the total usage of the order account and all shared accounts, which is consistent with the quota verification scope when cluster protection is enabled;\n3. Accounts without valid orders for either type of quota are grouped separately, and `HasOrder` returns `false`;\n4. If `AppIDList` contains an account that the current account does not have permission to access, an `InvalidParameter` error is returned;\n5. For the two types of quotas, whether elastic scaling of orders is enabled (`ElasticEnabled`) is returned separately, regardless of the billing mode. For hosts, the value is taken from the general auto-scaling switch; for containers, it is taken from the container elastic scaling switch. A value of `true` only indicates that the switch is enabled for the order. Whether the excess quota can continue to be used and whether it is billed on a pay-as-you-go basis also depend on the order status, expiration time, and activation of postpaid resources, which are determined by the quota verification and billing process when protection is enabled.",
+      "input": "DescribeClusterDefendQuotaInfoRequest",
+      "name": "Queries cluster protection quota information",
+      "output": "DescribeClusterDefendQuotaInfoResponse",
       "status": "online"
     },
     "DescribeClusterDetail": {
@@ -3241,6 +3514,20 @@
       "output": "DescribeImageAssociatedHostListResponse",
       "status": "online"
     },
+    "DescribeImageBuildRiskDetail": {
+      "document": "This API is used to query the risk details of image build instructions.",
+      "input": "DescribeImageBuildRiskDetailRequest",
+      "name": "Queries the risk details of image build instructions",
+      "output": "DescribeImageBuildRiskDetailResponse",
+      "status": "online"
+    },
+    "DescribeImageCICDAccessTokenList": {
+      "document": "This API is used to query the list of CICD access tokens for image scanning.",
+      "input": "DescribeImageCICDAccessTokenListRequest",
+      "name": "Queries the list of CICD access tokens for image scanning",
+      "output": "DescribeImageCICDAccessTokenListResponse",
+      "status": "online"
+    },
     "DescribeImageComponentList": {
       "document": "Queries the image component list.",
       "input": "DescribeImageComponentListRequest",
@@ -3323,6 +3610,13 @@
       "input": "DescribeImageRegistryTimedScanTaskPreviewRequest",
       "name": "Queries the preview of a scheduled scan task in an image repository",
       "output": "DescribeImageRegistryTimedScanTaskPreviewResponse",
+      "status": "online"
+    },
+    "DescribeImageSensitiveFileWhitelist": {
+      "document": "This API is used to query the sensitive file allowlist for container images.",
+      "input": "DescribeImageSensitiveFileWhitelistRequest",
+      "name": "Queries the sensitive file allowlist for container images",
+      "output": "DescribeImageSensitiveFileWhitelistResponse",
       "status": "online"
     },
     "DescribeImageSensitiveInfoList": {
@@ -3451,6 +3745,34 @@
       "output": "DescribeListenerListResponse",
       "status": "online"
     },
+    "DescribeLocalImageAssetComponentList": {
+      "document": "This API is used to query the component list in local image assets.",
+      "input": "DescribeLocalImageAssetComponentListRequest",
+      "name": "Queries the component list in local image assets",
+      "output": "DescribeLocalImageAssetComponentListResponse",
+      "status": "online"
+    },
+    "DescribeLocalImageAssociatedAssetCount": {
+      "document": "This API is used to query the number of assets associated with a local image.",
+      "input": "DescribeLocalImageAssociatedAssetCountRequest",
+      "name": "Queries the number of assets associated with a local image",
+      "output": "DescribeLocalImageAssociatedAssetCountResponse",
+      "status": "online"
+    },
+    "DescribeLocalImageAssociatedContainerList": {
+      "document": "This API is used to query the container assets associated with local images.",
+      "input": "DescribeLocalImageAssociatedContainerListRequest",
+      "name": "Queries the container assets associated with local images",
+      "output": "DescribeLocalImageAssociatedContainerListResponse",
+      "status": "online"
+    },
+    "DescribeLocalImageSensitiveFileWhitelist": {
+      "document": "This API is used to query the sensitive file allowlist for local images.",
+      "input": "DescribeLocalImageSensitiveFileWhitelistRequest",
+      "name": "Queries the sensitive file allowlist for local images",
+      "output": "DescribeLocalImageSensitiveFileWhitelistResponse",
+      "status": "online"
+    },
     "DescribeLogAnalysisAccessAutoSyncConfig": {
       "document": "This API is used to query the automatic synchronization policy for the log storage configuration of the current group. After this feature is enabled, the log ingestion and storage configurations of the source account are automatically synchronized to existing and newly managed group member accounts.",
       "input": "DescribeLogAnalysisAccessAutoSyncConfigRequest",
@@ -3533,6 +3855,13 @@
       "input": "DescribeLogAnalysisPayInfoRequest",
       "name": "Queries log analysis entitlement information",
       "output": "DescribeLogAnalysisPayInfoResponse",
+      "status": "online"
+    },
+    "DescribeLogAnalysisSearch": {
+      "document": "This API is used to search and analyze logs. v3",
+      "input": "DescribeLogAnalysisSearchRequest",
+      "name": "Searches log analysis logs",
+      "output": "DescribeLogAnalysisSearchResponse",
       "status": "online"
     },
     "DescribeLogAnalysisSplunkDelivery": {
@@ -4191,6 +4520,13 @@
       "input": "DescribeSecurityScoreRuleRequest",
       "name": "Queries a security scoring rule",
       "output": "DescribeSecurityScoreRuleResponse",
+      "status": "online"
+    },
+    "DescribeShareQuotaInfo": {
+      "document": "This API is used to query the shared quota information of each billing module under the current account, which is used to display the \"Edit Shared Quota\" dialog.\n\nThis API is used to return the list of accounts with which each module is currently shared, the set of accounts that can be shared with the selected account, the account information of the selected account, and the reason why the account cannot be shared in a single-account scenario. To query quota values (total and used), call DescribeCSCPayInfo.\n\nAdditional notes:\n1. Only administrators or delegated administrators can call this API. If a regular member calls this API, a parameter error is returned;\n2. The target account set is the group member accounts converted from the common parameter MemberId (if MemberId is not passed, it degrades to the current logged-in account), which is used to calculate the set of accounts that can be shared with each module and must be within the organization member scope;\n3. The accounts that can be shared with have excluded the operator, accounts that have already purchased the module quota, and accounts that have already been shared the module quota by other accounts;\n4. For modules for which the operator has no valid orders, HasOrder returns false, the module cannot be shared (grayed out on the frontend), and the set of accounts that can be shared with is not calculated;\n5. When the target account is a single member, NonShareableReason returns the reason why the account cannot be shared with the corresponding module (NO_ORDER/SELF/SELF_BOUGHT/SHARED_BY_OTHER), and an empty string when sharing is allowed. When the target account consists of multiple members, per-account reasons are not returned, and this field is an empty string.",
+      "input": "DescribeShareQuotaInfoRequest",
+      "name": "Queries shared quota information",
+      "output": "DescribeShareQuotaInfoResponse",
       "status": "online"
     },
     "DescribeSkillScanAlertDetail": {
@@ -5166,6 +5502,13 @@
       "output": "ModifyIaCTokenPeriodResponse",
       "status": "online"
     },
+    "ModifyImageCICDAccessToken": {
+      "document": "This API is used to modify the CICD access Token for image scanning.",
+      "input": "ModifyImageCICDAccessTokenRequest",
+      "name": "Modifies the CICD access Token for image scanning",
+      "output": "ModifyImageCICDAccessTokenResponse",
+      "status": "online"
+    },
     "ModifyImageRegistry": {
       "document": "Modify image repository information.",
       "input": "ModifyImageRegistryRequest",
@@ -5199,6 +5542,13 @@
       "input": "ModifyImageVulWhitelistRequest",
       "name": "Modifies the vulnerability allowlist of a container image",
       "output": "ModifyImageVulWhitelistResponse",
+      "status": "online"
+    },
+    "ModifyLocalImageSensitiveFileWhitelist": {
+      "document": "This API is used to modify the sensitive file allowlist for local images.",
+      "input": "ModifyLocalImageSensitiveFileWhitelistRequest",
+      "name": "Modifies the sensitive file allowlist for local images",
+      "output": "ModifyLocalImageSensitiveFileWhitelistResponse",
       "status": "online"
     },
     "ModifyLogAnalysisAccessAutoSyncConfig": {
@@ -17534,6 +17884,258 @@
       ],
       "type": "object"
     },
+    "BatchModifyLocalImageBuildRiskWhitelistRequest": {
+      "document": "BatchModifyLocalImageBuildRiskWhitelist request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Sensitive information allowlist id.</p>",
+          "example": "[53]",
+          "member": "uint64",
+          "name": "RuleId",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Member id of the group account.</p>",
+          "example": "[\"mem-tencent-54213b157ddf7170\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Allowlist status.</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "Status",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "BatchModifyLocalImageBuildRiskWhitelistResponse": {
+      "document": "BatchModifyLocalImageBuildRiskWhitelist response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "BatchModifyLocalImageSensitiveFileWhitelistRequest": {
+      "document": "BatchModifyLocalImageSensitiveFileWhitelist request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Sensitive information allowlist id</p>",
+          "example": "[63]",
+          "member": "uint64",
+          "name": "RuleId",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account</p>",
+          "example": "[\"mem-tencent-1eea1069187aa5a6\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Allowlist status</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Status",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "BatchModifyLocalImageSensitiveFileWhitelistResponse": {
+      "document": "BatchModifyLocalImageSensitiveFileWhitelist response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "BatchModifyLocalImageTimedScanTaskConfigRequest": {
+      "document": "BatchModifyLocalImageTimedScanTaskConfig request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-tencent-54213b157ddf7170\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Task ID.</p>",
+          "example": "[992161]",
+          "member": "uint64",
+          "name": "Id",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to enable.</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enable",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Scan category.</p><p>Valid values:</p><ul><li>CVE: Vulnerability</li><li>RISK: Risk</li><li>VIRUS: Trojan</li></ul>",
+          "example": "[\"VIRUS\"]",
+          "member": "string",
+          "name": "ScanType",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Scheduled task scheduling configuration.</p>",
+          "example": "无",
+          "member": "ImageScanScheduleConfig",
+          "name": "Schedule",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Timeout period, in seconds.</p>",
+          "example": "7200",
+          "member": "uint64",
+          "name": "Timeout",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "BatchModifyLocalImageTimedScanTaskConfigResponse": {
+      "document": "BatchModifyLocalImageTimedScanTaskConfig response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "BatchModifyLocalImageVirusWhitelistRequest": {
+      "document": "BatchModifyLocalImageVirusWhitelist request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Trojan allowlist id.</p>",
+          "example": "[54]",
+          "member": "uint64",
+          "name": "RuleId",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-tencent-6f5795752f66e429\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to enable.</p><p>Valid values:</p><ul><li>0: Disabled</li><li>1: Enabled</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Status",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "BatchModifyLocalImageVirusWhitelistResponse": {
+      "document": "BatchModifyLocalImageVirusWhitelist response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "BatchModifyLocalImageVulWhitelistRequest": {
+      "document": "BatchModifyLocalImageVulWhitelist request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Vulnerability allowlist id.</p>",
+          "example": "[364]",
+          "member": "uint64",
+          "name": "RuleId",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Member id of the group account.</p>",
+          "example": "[\"mem-tencent-6f5795752f66e429\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Allowlist status.</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "Status",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "BatchModifyLocalImageVulWhitelistResponse": {
+      "document": "BatchModifyLocalImageVulWhitelist response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "BehaviorInfo": {
       "document": "User behavior - abnormal behavior detailed information",
       "members": [
@@ -21635,6 +22237,194 @@
         }
       ],
       "usage": "in"
+    },
+    "ClusterDefendQuotaGroup": {
+      "document": "Cluster protection quota group. Accounts in the group share the same host flagship edition license pool and the same container protection core pool.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "List of AppIDs of accounts in this group, which are accounts in the requested accounts that belong to this group. The maximum number is the same as the number of requested accounts, with no duplicates, and the order is the same as that of the request.",
+          "example": "[1302114600, 1302114615]",
+          "member": "int64",
+          "name": "AppIDList",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Host flagship edition license quota pool.",
+          "example": "无",
+          "member": "ClusterDefendQuotaPool",
+          "name": "HostLicense",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Container protection core quota pool.",
+          "example": "无",
+          "member": "ClusterDefendQuotaPool",
+          "name": "ContainerCore",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "ClusterDefendQuotaPool": {
+      "document": "Cluster defense quota pool. The quota is purchased by the order account and shared by the order account and all shared accounts.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "Indicates whether there is a valid order. true indicates that there is a valid order (including normal, isolated, and trial orders). false indicates that there is no valid order, in which case the other numeric fields are 0 and SharedAppList is an empty array.",
+          "example": "true",
+          "member": "bool",
+          "name": "HasOrder",
+          "output_required": true,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Indicates whether the quota comes from a trial order. true indicates that the order is in trial, in which case the quota cannot be shared or directly scaled out, and will expire after the trial period.",
+          "example": "false",
+          "member": "bool",
+          "name": "IsTrial",
+          "output_required": true,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Indicates whether elastic scale-out is enabled for the quota pool order, regardless of the billing mode. For the host pool, this field reflects the order's general automatic scale-out switch (enabled when either the prepaid automatic additional purchase mode or the postpaid elastic mode is enabled). For the container pool, this field reflects the container elastic scale-out switch. true indicates that elastic scale-out is enabled for the order. false indicates that it is not enabled, and is also returned when there is no valid order. This field only reflects the order switch. Whether the excess quota can continue to be used and whether it is billed on a pay-as-you-go basis also depends on the order status, expiration time, and activation of postpaid resources, which are determined by the quota validation and billing process when protection is enabled.",
+          "example": "true",
+          "member": "bool",
+          "name": "ElasticEnabled",
+          "output_required": true,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "AppID of the order account. 0 when there is no valid order.",
+          "example": "1302114600",
+          "member": "int64",
+          "name": "OwnerAppID",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "UIN of the order account. Empty string when there is no valid order.",
+          "example": "100011132100",
+          "member": "string",
+          "name": "OwnerUin",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Nickname of the order account. Empty string when there is no valid order.",
+          "example": "飞快的云镜",
+          "member": "string",
+          "name": "OwnerNickName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Indicates whether the quota can be directly scaled out. true indicates that the current logged-in account is the order account and the order is not a trial order. false indicates that scale-out must be performed from the order account, or that a trial order must be converted to a standard order first.",
+          "example": "true",
+          "member": "bool",
+          "name": "CanExpand",
+          "output_required": true,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Purchase quantity. The unit is license for the host flagship edition, and core for container protection cores.",
+          "example": "20",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Usage, which is the total usage of the order account and all shared accounts. For the host flagship edition, it is the number of bound licenses, in the unit of license. For container protection cores, it is the sum of billable cores of clusters with protection enabled (rounded up), in the unit of core.",
+          "example": "13",
+          "member": "int64",
+          "name": "Used",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Remaining quantity, which equals the purchase quantity minus the usage, with a minimum value of 0.",
+          "example": "7",
+          "member": "int64",
+          "name": "Remain",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "List of shared accounts, excluding the order account, with no duplicates. Empty array when there are no shared accounts or no valid order.",
+          "example": "无",
+          "member": "ClusterDefendQuotaShareApp",
+          "name": "SharedAppList",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "ClusterDefendQuotaShareApp": {
+      "document": "Shared account information.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "Account AppID.",
+          "example": "1302114615",
+          "member": "int64",
+          "name": "AppID",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Account UIN.",
+          "example": "100011132179",
+          "member": "string",
+          "name": "Uin",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Account nickname.",
+          "example": "青提乌龙",
+          "member": "string",
+          "name": "NickName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
     },
     "ClusterIDWithAppIdItem": {
       "document": "Cluster location information.",
@@ -31657,6 +32447,133 @@
       ],
       "type": "object"
     },
+    "CreateImageBuildRiskListExportJobRequest": {
+      "document": "CreateImageBuildRiskListExportJob request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-12e1se11\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter.</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to save to the export task.</p><p>Valid values:</p><ul><li>0: Do not save</li><li>1: Save</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Save",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Export file name.</p>",
+          "example": "build_risk_export",
+          "member": "string",
+          "name": "ExportName",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateImageBuildRiskListExportJobResponse": {
+      "document": "CreateImageBuildRiskListExportJob response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Export task ID.</p>",
+          "example": "2750d046-22a0-427b-968f-4acd6c4cf5a4",
+          "member": "string",
+          "name": "JobID",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateImageBuildRiskWhitelistRequest": {
+      "document": "CreateImageBuildRiskWhitelist request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-12e1se11\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Build risk rule id.</p>",
+          "example": "[1]",
+          "member": "uint64",
+          "name": "BuildRuleIds",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Allowlist scope.</p><p>Valid values:</p><ul><li>0: Selected images</li><li>1: All images</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Scope",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Remarks.</p>",
+          "example": "测试白名单",
+          "member": "string",
+          "name": "Remark",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Status.</p><p>Valid values:</p><ul><li>0: Inactive</li><li>1: Active</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Status",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateImageBuildRiskWhitelistResponse": {
+      "document": "CreateImageBuildRiskWhitelist response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "CreateImageComponentListExportJobRequest": {
       "document": "CreateImageComponentListExportJob request structure.",
       "members": [
@@ -32156,6 +33073,133 @@
       ],
       "type": "object"
     },
+    "CreateImageSensitiveFileListExportJobRequest": {
+      "document": "CreateImageSensitiveFileListExportJob request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account</p>",
+          "example": "[\"mem-12e1se11\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to save to the export task.</p><p>Valid values:</p><ul><li>0: Do not save</li><li>1: Save</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Save",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Export file name.</p>",
+          "example": "sensitive*****_export",
+          "member": "string",
+          "name": "ExportName",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateImageSensitiveFileListExportJobResponse": {
+      "document": "CreateImageSensitiveFileListExportJob response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Export task ID.</p>",
+          "example": "ed7fb30f-f4a3-4924-ad67-5c2eaaea0a57",
+          "member": "string",
+          "name": "JobID",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateImageSensitiveFileWhitelistRequest": {
+      "document": "CreateImageSensitiveFileWhitelist request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-12e1se11\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Sensitive file aggregation Id.</p>",
+          "example": "[\"b353bf6150c9f1298e1722c9df3001c3\"]",
+          "member": "string",
+          "name": "SecretFileAggIds",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Allowlist scope.</p><p>Valid values:</p><ul><li>0: Selected images</li><li>1: All images</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Scope",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Remarks.</p>",
+          "example": "测试规则",
+          "member": "string",
+          "name": "Remark",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Status.</p><p>Valid values:</p><ul><li>0: Inactive</li><li>1: Active</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Status",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateImageSensitiveFileWhitelistResponse": {
+      "document": "CreateImageSensitiveFileWhitelist response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "CreateImageSensitiveInfoListExportJobRequest": {
       "document": "CreateImageSensitiveInfoListExportJob request structure.",
       "members": [
@@ -32636,6 +33680,1405 @@
     },
     "CreateImageVulWhitelistResponse": {
       "document": "CreateImageVulWhitelist response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageAssetComponentListExportJobRequest": {
+      "document": "CreateLocalImageAssetComponentListExportJob request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the group account.</p>",
+          "example": "[\"mem-tencent-6f5795752f66e429\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter item.</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to save to the export task.</p><p>Valid values:</p><ul><li>0: Do not save</li><li>1: Save</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Save",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Save file name.</p>",
+          "example": "export_file",
+          "member": "string",
+          "name": "ExportName",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageAssetComponentListExportJobResponse": {
+      "document": "CreateLocalImageAssetComponentListExportJob response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Export task ID.</p>",
+          "example": "f8ecfebd-5b01-431d-afcb-3f6489a8399c",
+          "member": "string",
+          "name": "JobID",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageAssetComponentRelatedImageListExportJobRequest": {
+      "document": "CreateLocalImageAssetComponentRelatedImageListExportJob request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-tencent-6f5795752f66e429\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Component id.</p>",
+          "example": "15448402",
+          "member": "string",
+          "name": "Id",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter.</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to save to the export task.</p><p>Valid values:</p><ul><li>0: Do not save</li><li>1: Save</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Save",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Export file name.</p>",
+          "example": "export_file",
+          "member": "string",
+          "name": "ExportName",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageAssetComponentRelatedImageListExportJobResponse": {
+      "document": "CreateLocalImageAssetComponentRelatedImageListExportJob response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Export task ID.</p>",
+          "example": "deac548b-3816-46ca-bb00-5012403acab2",
+          "member": "string",
+          "name": "JobID",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageAssetListExportJobRequest": {
+      "document": "CreateLocalImageAssetListExportJob request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-tencent-6f5795752f66e429\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter item.</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to save to the export job.</p><p>Valid values:</p><ul><li>0: Do not save</li><li>1: Save</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Save",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Export file name.</p>",
+          "example": "zz_bug167037646_pos",
+          "member": "string",
+          "name": "ExportName",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageAssetListExportJobResponse": {
+      "document": "CreateLocalImageAssetListExportJob response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Export task ID.</p>",
+          "example": "49b9697c-7898-4b27-9193-ca5edf870f0c",
+          "member": "string",
+          "name": "JobID",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageAssociatedClusterListExportJobRequest": {
+      "document": "CreateLocalImageAssociatedClusterListExportJob request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-tencent-54213b157ddf7170\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Image ID.</p>",
+          "example": "2578",
+          "member": "uint64",
+          "name": "Id",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter.</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to save to the export task.</p><p>Valid values:</p><ul><li>0: Do not save</li><li>1: Save</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Save",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Export file name.</p>",
+          "example": "export_file",
+          "member": "string",
+          "name": "ExportName",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageAssociatedClusterListExportJobResponse": {
+      "document": "CreateLocalImageAssociatedClusterListExportJob response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Export task ID.</p>",
+          "example": "cfaf84f2-d1f0-407a-b735-810510f97c8b",
+          "member": "string",
+          "name": "JobID",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageAssociatedContainerListExportJobRequest": {
+      "document": "CreateLocalImageAssociatedContainerListExportJob request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-tencent-54213b157ddf7170\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Image ID.</p>",
+          "example": "1091085",
+          "member": "uint64",
+          "name": "Id",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter.</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to save to the export task.</p><p>Valid values:</p><ul><li>0: Do not save</li><li>1: Save</li></ul>",
+          "example": "0",
+          "member": "uint64",
+          "name": "Save",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Export filename.</p>",
+          "example": "export",
+          "member": "string",
+          "name": "ExportName",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageAssociatedContainerListExportJobResponse": {
+      "document": "CreateLocalImageAssociatedContainerListExportJob response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Export task ID.</p>",
+          "example": "800b5c45-9227-42b0-b319-e48756187bb3",
+          "member": "string",
+          "name": "JobID",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageAssociatedHostListExportJobRequest": {
+      "document": "CreateLocalImageAssociatedHostListExportJob request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-tencent-6f5795752f66e429\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Image ID.</p>",
+          "example": "6844",
+          "member": "uint64",
+          "name": "Id",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter item.</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to save to the export task.</p><p>Valid values:</p><ul><li>0: Do not save</li><li>1: Save</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Save",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Export file name.</p>",
+          "example": "export_file",
+          "member": "string",
+          "name": "ExportName",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageAssociatedHostListExportJobResponse": {
+      "document": "CreateLocalImageAssociatedHostListExportJob response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Export task ID.</p>",
+          "example": "4416753a-1a8d-47f8-a909-a98c0875edbb",
+          "member": "string",
+          "name": "JobID",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageAssociatedSuperNodeListExportJobRequest": {
+      "document": "CreateLocalImageAssociatedSuperNodeListExportJob request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-tencent-54213b157ddf7170\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Image ID.</p>",
+          "example": "2561",
+          "member": "uint64",
+          "name": "Id",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter.</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to save to the export job.</p><p>Valid values:</p><ul><li>0: Do not save</li><li>1: Save</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Save",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Export filename.</p>",
+          "example": "export_file",
+          "member": "string",
+          "name": "ExportName",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageAssociatedSuperNodeListExportJobResponse": {
+      "document": "CreateLocalImageAssociatedSuperNodeListExportJob response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Export task ID.</p>",
+          "example": "01a77f7d-d17a-42b0-a06f-d9cb4493a5f2",
+          "member": "string",
+          "name": "JobID",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageBuildRiskListExportJobRequest": {
+      "document": "CreateLocalImageBuildRiskListExportJob request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the group account</p>",
+          "example": "[\"mem-tencent-6f5795752f66e429\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to save to the export task</p><p>Valid values:</p><ul><li>0: Do not save</li><li>1: Save</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Save",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Export filename</p>",
+          "example": "export_file",
+          "member": "string",
+          "name": "ExportName",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageBuildRiskListExportJobResponse": {
+      "document": "CreateLocalImageBuildRiskListExportJob response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Export task ID.</p>",
+          "example": "f025e6a1-f36d-48f3-afbf-41f2af4e8523",
+          "member": "string",
+          "name": "JobID",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageBuildRiskWhitelistRequest": {
+      "document": "CreateLocalImageBuildRiskWhitelist request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-tencent-54213b157ddf7170\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Build risk rule id.</p>",
+          "example": "[26]",
+          "member": "uint64",
+          "name": "BuildRuleIds",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Allowlist scope.</p><p>Valid values:</p><ul><li>0: Selected images</li><li>1: All images</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Scope",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Remarks.</p>",
+          "example": "构建风险白名单备注",
+          "member": "string",
+          "name": "Remark",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Status.</p><p>Valid values:</p><ul><li>0: Inactive</li><li>1: Active</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Status",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageBuildRiskWhitelistResponse": {
+      "document": "CreateLocalImageBuildRiskWhitelist response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageComponentListExportJobRequest": {
+      "document": "CreateLocalImageComponentListExportJob request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Image ID.</p>",
+          "example": "2560",
+          "member": "string",
+          "name": "Id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Member id of the group account.</p>",
+          "example": "[\"mem-tencent-54213b157ddf7170\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter.</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to save to the export task.</p><p>Valid values:</p><ul><li>0: Do not save.</li><li>1: Save.</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Save",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Export file name.</p>",
+          "example": "export_file",
+          "member": "string",
+          "name": "ExportName",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageComponentListExportJobResponse": {
+      "document": "CreateLocalImageComponentListExportJob response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Export task ID.</p>",
+          "example": "b1d8371b-8c82-49e4-bf13-ebb493aec266",
+          "member": "string",
+          "name": "JobID",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageScanTaskRequest": {
+      "document": "CreateLocalImageScanTask request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-tencent-6f5795752f66e429\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Scan type.</p><p>Valid values:</p><ul><li>VUL: Vulnerability</li><li>VIRUS: Trojan</li><li>RISK: Sensitive information</li></ul>",
+          "example": "[\"VUL\"]",
+          "member": "string",
+          "name": "ScanType",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Timeout period, in seconds.</p>",
+          "example": "18000",
+          "member": "uint64",
+          "name": "Timeout",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Task name.</p>",
+          "example": "20261201_151237",
+          "member": "string",
+          "name": "Name",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter configuration for scan target images.</p>",
+          "example": "无",
+          "member": "ImageScanAssetTarget",
+          "name": "Target",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter.</p>",
+          "example": "无",
+          "member": "ImageScanRegistryFilter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageScanTaskResponse": {
+      "document": "CreateLocalImageScanTask response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageSensitiveFileListExportJobRequest": {
+      "document": "CreateLocalImageSensitiveFileListExportJob request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-tencent-6f5795752f66e429\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter.</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to save to the export job.</p><p>Valid values:</p><ul><li>0: Do not save</li><li>1: Save</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Save",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Export file name.</p>",
+          "example": "export_file",
+          "member": "string",
+          "name": "ExportName",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageSensitiveFileListExportJobResponse": {
+      "document": "CreateLocalImageSensitiveFileListExportJob response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Export task ID.</p>",
+          "example": "840d2d9c-1b4d-4299-a112-5b8a635d5d9c",
+          "member": "string",
+          "name": "JobID",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageSensitiveFileWhitelistRequest": {
+      "document": "CreateLocalImageSensitiveFileWhitelist request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-tencent-54213b157ddf7170\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Sensitive file aggregation Id.</p>",
+          "example": "[\"b767554048017345e032aa0d94f93dc3\"]",
+          "member": "string",
+          "name": "SecretFileAggIds",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Allowlist scope.</p><p>Valid values:</p><ul><li>0: Selected images</li><li>1: All images</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Scope",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Remarks.</p>",
+          "example": "镜像详情-敏感文件-批量加白",
+          "member": "string",
+          "name": "Remark",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Status.</p><p>Valid values:</p><ul><li>0: Inactive</li><li>1: Active</li></ul>",
+          "example": "0",
+          "member": "uint64",
+          "name": "Status",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageSensitiveFileWhitelistResponse": {
+      "document": "CreateLocalImageSensitiveFileWhitelist response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageSyncTaskRequest": {
+      "document": "CreateLocalImageSyncTask request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the group account.</p>",
+          "example": "[\"mem-tencent-54213b157ddf7170\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Sync mode.</p><p>Valid values:</p><ul><li>CLUSTER: Sync by cluster</li><li>ALL: Full sync</li></ul>",
+          "example": "CLUSTER",
+          "member": "string",
+          "name": "SyncMode",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>CaMd5 of the cluster to sync.</p>",
+          "example": "[\"6c3967fcdabc3697ca38dec1c24bfc07\"]",
+          "member": "string",
+          "name": "ClusterCaMd5",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>CaMd5 of the cluster excluded from sync.</p>",
+          "example": "[\"5b9fa6bd564b7e369304b92ae5b3ad4d\"]",
+          "member": "string",
+          "name": "ExcludeClusterCaMd5",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter.</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageSyncTaskResponse": {
+      "document": "CreateLocalImageSyncTask response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageTimedScanTaskConfigRequest": {
+      "document": "CreateLocalImageTimedScanTaskConfig request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-tencent-54213b157ddf7170\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Task name.</p>",
+          "example": "管****************t_20261203_205720",
+          "member": "string",
+          "name": "Name",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to enable.</p><p>Valid values:</p><ul><li>true: Enable</li><li>false: Disable</li></ul>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enable",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Scan type.</p><p>Valid values:</p><ul><li>VUL: Vulnerability</li><li>VIRUS: Trojan</li><li>RISK: Sensitive information</li></ul>",
+          "example": "[\"VUL\"]",
+          "member": "string",
+          "name": "ScanType",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Scheduled task scheduling configuration.</p>",
+          "example": "无",
+          "member": "ImageScanScheduleConfig",
+          "name": "Schedule",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Scan target image filter configuration.</p>",
+          "example": "无",
+          "member": "ImageScanAssetTarget",
+          "name": "Target",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Image filter configuration.</p>",
+          "example": "无",
+          "member": "ImageScanRegistryFilter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>CreateImageRegistryTimedScanTaskConfig</p>",
+          "example": "18000",
+          "member": "uint64",
+          "name": "Timeout",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageTimedScanTaskConfigResponse": {
+      "document": "CreateLocalImageTimedScanTaskConfig response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageVirusListExportJobRequest": {
+      "document": "CreateLocalImageVirusListExportJob request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account</p>",
+          "example": "[\"mem-tencent-6f5795752f66e429\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to save to the export task.</p><p>Valid values:</p><ul><li>0: Do not save</li><li>1: Save</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Save",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Export file name.</p>",
+          "example": "export_file",
+          "member": "string",
+          "name": "ExportName",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageVirusListExportJobResponse": {
+      "document": "CreateLocalImageVirusListExportJob response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Export task ID.</p>",
+          "example": "553c8a4a-243b-4b78-aee9-3964021ae9ec",
+          "member": "string",
+          "name": "JobID",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageVirusWhitelistRequest": {
+      "document": "CreateLocalImageVirusWhitelist request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-tencent-6f5795752f66e429\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>md5 of the trojan allowlist.</p>",
+          "example": "[\"d*********00b204e9800********272\"]",
+          "member": "string",
+          "name": "Md5List",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Allowlist scope.</p><p>Valid values:</p><ul><li>0: Selected images</li><li>1: All images</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Scope",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Image ID.</p>",
+          "example": "[1]",
+          "member": "uint64",
+          "name": "ImageIds",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Remarks.</p>",
+          "example": "全部镜像新增镜像",
+          "member": "string",
+          "name": "Remark",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Trojan id.</p>",
+          "example": "[990233]",
+          "member": "uint64",
+          "name": "VirusId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Trojan allowlist name.</p>",
+          "example": "specimen_d6465b338d68af74d759dff13ef0d671",
+          "member": "string",
+          "name": "Name",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Status.</p><p>Valid values:</p><ul><li>0: Disabled</li><li>1: Enabled</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Status",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageVirusWhitelistResponse": {
+      "document": "CreateLocalImageVirusWhitelist response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageVulListExportJobRequest": {
+      "document": "CreateLocalImageVulListExportJob request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-tencent-6f5795752f66e429\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter.</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to save to the export job.</p><p>Valid values:</p><ul><li>0: Do not save</li><li>1: Save</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Save",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Export filename.</p>",
+          "example": "export_name",
+          "member": "string",
+          "name": "ExportName",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageVulListExportJobResponse": {
+      "document": "CreateLocalImageVulListExportJob response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Export task ID.</p>",
+          "example": "b1341755-1504-4da0-9f2f-8163d84e725b",
+          "member": "string",
+          "name": "JobID",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageVulSummaryListExportJobRequest": {
+      "document": "CreateLocalImageVulSummaryListExportJob request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-tencent-6f5795752f66e429\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter.</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to save to the export task.</p><p>Valid values:</p><ul><li>0: Do not save</li><li>1: Save</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Save",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Export file name.</p>",
+          "example": "export_file",
+          "member": "string",
+          "name": "ExportName",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageVulSummaryListExportJobResponse": {
+      "document": "CreateLocalImageVulSummaryListExportJob response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Export task ID.</p>",
+          "example": "f30da5b0-6f4f-4789-803f-ccc250d3cdbe",
+          "member": "string",
+          "name": "JobID",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageVulWhitelistRequest": {
+      "document": "CreateLocalImageVulWhitelist request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-tencent-0e09e9a8aa88b35a\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Vulnerability id.</p>",
+          "example": "[\"TVD-2022-5035\"]",
+          "member": "string",
+          "name": "PocId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Effective image id.</p>",
+          "example": "[\"1\"]",
+          "member": "string",
+          "name": "ImageIds",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Allowlist effective scope.</p><p>Valid values:</p><ul><li>0: Custom images</li><li>1: All images</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Scope",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Effective status.</p><p>Valid values:</p><ul><li>0: Ineffective</li><li>1: Effective</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Status",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Remarks.</p>",
+          "example": "全部镜像-新增验证",
+          "member": "string",
+          "name": "Remark",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLocalImageVulWhitelistResponse": {
+      "document": "CreateLocalImageVulWhitelist response structure.",
       "members": [
         {
           "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
@@ -36770,6 +39213,78 @@
       ],
       "type": "object"
     },
+    "DeleteImageBuildRiskWhitelistRequest": {
+      "document": "DeleteImageBuildRiskWhitelist request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the group account.</p>",
+          "example": "[\"mem-12e1se11\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Sensitive information allowlist id</p>",
+          "example": "[1]",
+          "member": "uint64",
+          "name": "RuleId",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteImageBuildRiskWhitelistResponse": {
+      "document": "DeleteImageBuildRiskWhitelist response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteImageCICDAccessTokenRequest": {
+      "document": "DeleteImageCICDAccessToken request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the group account.</p>",
+          "example": "[\"mem-12e1se11\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of Token IDs to delete.</p>",
+          "example": "[10238]",
+          "member": "uint64",
+          "name": "Id",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteImageCICDAccessTokenResponse": {
+      "document": "DeleteImageCICDAccessToken response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DeleteImageRegistryRequest": {
       "document": "DeleteImageRegistry request structure.",
       "members": [
@@ -36878,6 +39393,42 @@
       ],
       "type": "object"
     },
+    "DeleteImageSensitiveFileWhitelistRequest": {
+      "document": "DeleteImageSensitiveFileWhitelist request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the group account.</p>",
+          "example": "[\"mem-12e1se11\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Sensitive information allowlist id.</p>",
+          "example": "[1]",
+          "member": "uint64",
+          "name": "RuleId",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteImageSensitiveFileWhitelistResponse": {
+      "document": "DeleteImageSensitiveFileWhitelist response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DeleteImageSensitiveWhitelistRequest": {
       "document": "DeleteImageSensitiveWhitelist request structure.",
       "members": [
@@ -36976,6 +39527,222 @@
     },
     "DeleteImageVulWhitelistResponse": {
       "document": "DeleteImageVulWhitelist response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteLocalImageBuildRiskWhitelistRequest": {
+      "document": "DeleteLocalImageBuildRiskWhitelist request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the group account.</p>",
+          "example": "[\"mem-tencent-0e09e9a8aa88b35a\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Sensitive information allowlist id.</p>",
+          "example": "[52]",
+          "member": "uint64",
+          "name": "RuleId",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteLocalImageBuildRiskWhitelistResponse": {
+      "document": "DeleteLocalImageBuildRiskWhitelist response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteLocalImageScanTaskRequest": {
+      "document": "DeleteLocalImageScanTask request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-tencent-27051d6e361ec69a\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Scan task id.</p>",
+          "example": "[1100849]",
+          "member": "uint64",
+          "name": "TaskId",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteLocalImageScanTaskResponse": {
+      "document": "DeleteLocalImageScanTask response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteLocalImageSensitiveFileWhitelistRequest": {
+      "document": "DeleteLocalImageSensitiveFileWhitelist request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account</p>",
+          "example": "[\"mem-tencent-54213b157ddf7170\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Sensitive information allowlist id</p>",
+          "example": "[60]",
+          "member": "uint64",
+          "name": "RuleId",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteLocalImageSensitiveFileWhitelistResponse": {
+      "document": "DeleteLocalImageSensitiveFileWhitelist response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteLocalImageTimedScanTaskConfigRequest": {
+      "document": "DeleteLocalImageTimedScanTaskConfig request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-tencent-1eea1069187aa5a6\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Timed task id.</p>",
+          "example": "[992247]",
+          "member": "uint64",
+          "name": "Ids",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteLocalImageTimedScanTaskConfigResponse": {
+      "document": "DeleteLocalImageTimedScanTaskConfig response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteLocalImageVirusWhitelistRequest": {
+      "document": "DeleteLocalImageVirusWhitelist request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-tencent-1eea1069187aa5a6\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Trojan allowlist id.</p>",
+          "example": "[54]",
+          "member": "uint64",
+          "name": "RuleId",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteLocalImageVirusWhitelistResponse": {
+      "document": "DeleteLocalImageVirusWhitelist response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteLocalImageVulWhitelistRequest": {
+      "document": "DeleteLocalImageVulWhitelist request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-tencent-27051d6e361ec69a\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Vulnerability allowlist id.</p>",
+          "example": "[340]",
+          "member": "uint64",
+          "name": "RuleId",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteLocalImageVulWhitelistResponse": {
+      "document": "DeleteLocalImageVulWhitelist response structure.",
       "members": [
         {
           "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
@@ -48542,6 +51309,52 @@
           "example": "无",
           "member": "ContainerWebServiceItem",
           "name": "List",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeClusterDefendQuotaInfoRequest": {
+      "document": "DescribeClusterDefendQuotaInfo request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "List of AppIDs of the accounts to which the clusters to be protected belong. The maximum number is the number of member accounts accessible to the current account. Duplicate values are automatically deduplicated. The value cannot be 0 and must be within the range of member accounts accessible to the current account. If this parameter is not specified, the member account corresponding to MemberId is used (if MemberId is not specified, the current logged-in account is used). You can obtain this value from the AppID field in the response of DescribeClusterListV2.",
+          "example": "[1302114600, 1302114615]",
+          "member": "int64",
+          "name": "AppIDList",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-6wfo0fzks3\",\"mem-85fo0fzks4\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeClusterDefendQuotaInfoResponse": {
+      "document": "DescribeClusterDefendQuotaInfo response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "List of cluster defense quota groups, returned in the order in which the requested accounts first appear, with a maximum number equal to the number of requested accounts.",
+          "example": "无",
+          "member": "ClusterDefendQuotaGroup",
+          "name": "GroupList",
           "output_required": true,
           "type": "list",
           "value_allowed_null": false
@@ -61093,6 +63906,108 @@
       ],
       "type": "object"
     },
+    "DescribeImageBuildRiskDetailRequest": {
+      "document": "DescribeImageBuildRiskDetail request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-12e1se11\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Risk id.</p>",
+          "example": "1055",
+          "member": "string",
+          "name": "Id",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeImageBuildRiskDetailResponse": {
+      "document": "DescribeImageBuildRiskDetail response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Build risk details.</p>",
+          "example": "无",
+          "member": "ImageBuildRiskDetail",
+          "name": "Detail",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeImageCICDAccessTokenListRequest": {
+      "document": "DescribeImageCICDAccessTokenList request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-12e1se11\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter item.</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeImageCICDAccessTokenListResponse": {
+      "document": "DescribeImageCICDAccessTokenList response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Total.</p>",
+          "example": "4",
+          "member": "uint64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of CI/CD tokens.</p>",
+          "example": "无",
+          "member": "ImageCICDAccessToken",
+          "name": "TokenList",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeImageComponentListRequest": {
       "document": "DescribeImageComponentList request structure.",
       "members": [
@@ -61959,6 +64874,62 @@
           "name": "PreviewUpdatedAt",
           "output_required": false,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeImageSensitiveFileWhitelistRequest": {
+      "document": "DescribeImageSensitiveFileWhitelist request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-12e1se11\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter.</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeImageSensitiveFileWhitelistResponse": {
+      "document": "DescribeImageSensitiveFileWhitelist response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Total.</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of sensitive file allowlists</p>",
+          "example": "无",
+          "member": "ImageSensitiveFileWhitelist",
+          "name": "WhiteList",
+          "output_required": false,
+          "type": "list",
           "value_allowed_null": false
         },
         {
@@ -62999,6 +65970,238 @@
       ],
       "type": "object"
     },
+    "DescribeLocalImageAssetComponentListRequest": {
+      "document": "DescribeLocalImageAssetComponentList request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-tencent-1eea1069187aa5a6\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter.</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeLocalImageAssetComponentListResponse": {
+      "document": "DescribeLocalImageAssetComponentList response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Total.</p>",
+          "example": "329",
+          "member": "uint64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of asset component information.</p>",
+          "example": "无",
+          "member": "LocalAssetComponent",
+          "name": "ComponentList",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeLocalImageAssociatedAssetCountRequest": {
+      "document": "DescribeLocalImageAssociatedAssetCount request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-tencent-54213b157ddf7170\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Image ID.</p>",
+          "example": "[1089101]",
+          "member": "uint64",
+          "name": "Id",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Preview data image Id.</p>",
+          "example": "[1000001]",
+          "member": "uint64",
+          "name": "PreviewId",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeLocalImageAssociatedAssetCountResponse": {
+      "document": "DescribeLocalImageAssociatedAssetCount response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Number of assets associated with the image.</p>",
+          "example": "无",
+          "member": "LocalImageAssociatedAssetCount",
+          "name": "ImageCountList",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeLocalImageAssociatedContainerListRequest": {
+      "document": "DescribeLocalImageAssociatedContainerList request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the group account.</p>",
+          "example": "[\"mem-tencent-54213b157ddf7170\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Image ID.</p>",
+          "example": "3107",
+          "member": "uint64",
+          "name": "Id",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter.</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeLocalImageAssociatedContainerListResponse": {
+      "document": "DescribeLocalImageAssociatedContainerList response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Container information associated with the image.</p>",
+          "example": "无",
+          "member": "ImageAssociatedContainer",
+          "name": "ContainerList",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Total.</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeLocalImageSensitiveFileWhitelistRequest": {
+      "document": "DescribeLocalImageSensitiveFileWhitelist request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the group account.</p>",
+          "example": "[\"mem-tencent-6f5795752f66e429\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Filter.</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeLocalImageSensitiveFileWhitelistResponse": {
+      "document": "DescribeLocalImageSensitiveFileWhitelist response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Total.</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of sensitive information allowlists.</p>",
+          "example": "无",
+          "member": "ImageSensitiveFileWhitelist",
+          "name": "WhiteList",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeLogAnalysisAccessAutoSyncConfigRequest": {
       "document": "DescribeLogAnalysisAccessAutoSyncConfig request structure.",
       "members": [],
@@ -63764,6 +66967,268 @@
           "name": "OrderStatus",
           "output_required": false,
           "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeLogAnalysisSearchRequest": {
+      "document": "DescribeLogAnalysisSearch request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Start time.</p>",
+          "example": "1776300037000",
+          "member": "int64",
+          "name": "From",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>End time.</p>",
+          "example": "1776310037000",
+          "member": "int64",
+          "name": "To",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Query condition.</p>",
+          "example": "*",
+          "member": "string",
+          "name": "Query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Syntax</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "SyntaxRule",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-xxxxxx\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Topic</p>",
+          "example": "无",
+          "member": "LogContextInfo",
+          "name": "Topics",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Sort</p>",
+          "example": "desc",
+          "member": "string",
+          "name": "Sort",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>limit</p>",
+          "example": "10",
+          "member": "int64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>offset</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Sampling</p>",
+          "example": "1",
+          "member": "float",
+          "name": "SamplingRate",
+          "required": false,
+          "type": "float"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to highlight</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "HighLight",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to use new analysis</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "UseNewAnalysis",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Query optimization</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "QueryOptimize",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Topic id</p>",
+          "example": "csip-test-logaccess-251308491-tcss-container_assets",
+          "member": "string",
+          "name": "TopicId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Context information</p>",
+          "example": "b1b6-a90d595ac704",
+          "member": "string",
+          "name": "Context",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Query type</p>",
+          "example": "[\"cls_event_type:login\"]",
+          "member": "string",
+          "name": "SubQueryTypes",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeLogAnalysisSearchResponse": {
+      "document": "DescribeLogAnalysisSearch response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Context.</p>",
+          "example": "Y29udGV4dC1mMzI5ZTc0Ny05NzM1LTRmNDQtYjk4NS1hMDA2NjcwNDMwYWIxNzc2MzEwNjMyMzU2",
+          "member": "string",
+          "name": "Context",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>listover</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "ListOver",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to use analysis.</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "Analysis",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Result.</p>",
+          "example": "无",
+          "member": "LogSearchResult",
+          "name": "Results",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Column name.</p>",
+          "example": "[\"cls_event_type\"]",
+          "member": "string",
+          "name": "ColNames",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Analysis result.</p>",
+          "example": "无",
+          "member": "LogItems",
+          "name": "AnalysisResults",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Analysis record.</p>",
+          "example": "[\"cls_event_type\"]",
+          "member": "string",
+          "name": "AnalysisRecords",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Column name.</p>",
+          "example": "无",
+          "member": "LogColumn",
+          "name": "Columns",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Sampling.</p>",
+          "example": "0",
+          "member": "float",
+          "name": "SamplingRate",
+          "output_required": false,
+          "type": "float",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Topic information.</p>",
+          "example": "无",
+          "member": "LogSearchTopics",
+          "name": "Topics",
+          "output_required": false,
+          "type": "object",
           "value_allowed_null": false
         },
         {
@@ -71387,6 +74852,53 @@
           "member": "ScoreRuleItem",
           "name": "Rules",
           "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeShareQuotaInfoRequest": {
+      "document": "DescribeShareQuotaInfo request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the group account.</p>",
+          "example": "[\"mem-6wfo0fzks3\",\"mem-85fo0fzks4\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeShareQuotaInfoResponse": {
+      "document": "DescribeShareQuotaInfo response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "List of sharing information in the unified shared billing module, returned in ascending order by module enum value. There are 8 modules in total, excluding COS audit. To share COS audit, use the ModifyCosAuditMonitorAccount API.",
+          "example": "无",
+          "member": "ShareQuotaModuleInfo",
+          "name": "List",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "List of account information for the target account set. The order is consistent with the sorted and deduplicated AppID list converted from MemberId, with a maximum of the number of organization members.",
+          "example": "无",
+          "member": "ShareQuotaAppInfo",
+          "name": "AppInfoList",
+          "output_required": false,
           "type": "list",
           "value_allowed_null": false
         },
@@ -86102,7 +89614,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>Maximum number of results to return.</p>",
+          "document": "<p>Query quantity limit</p>",
           "example": "10",
           "member": "int64",
           "name": "Limit",
@@ -86111,7 +89623,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Query offset.</p>",
+          "document": "<p>Query offset</p>",
           "example": "0",
           "member": "int64",
           "name": "Offset",
@@ -86120,7 +89632,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Whether to sort in ascending or descending order. asc: ascending, desc: descending.</p>",
+          "document": "<p>Sort order: asc for ascending or desc for descending.</p>",
           "example": "Desc",
           "member": "string",
           "name": "Order",
@@ -86129,7 +89641,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Field to sort by.</p>",
+          "document": "<p>Field to sort by</p>",
           "example": "insert_time",
           "member": "string",
           "name": "By",
@@ -86138,7 +89650,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Columns and content to filter.</p>",
+          "document": "<p>Columns and content to filter</p>",
           "example": "无",
           "member": "WhereFilter",
           "name": "Filters",
@@ -86147,7 +89659,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Can be left empty. The log query time is used.</p>",
+          "document": "<p>Can be left empty. The log uses the query time.</p>",
           "example": "2022-05-23 16:42:22",
           "member": "string",
           "name": "StartTime",
@@ -86156,7 +89668,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Can be left empty. The log query time is used.</p>",
+          "document": "<p>Can be left empty. The log uses the query time.</p>",
           "example": "2022-05-23 16:42:22",
           "member": "string",
           "name": "EndTime",
@@ -88862,7 +92374,7 @@
       "usage": "both"
     },
     "ImageAssociatedContainer": {
-      "document": "Asset of the host associated with the mirror",
+      "document": "Container assets associated with the image.",
       "members": [
         {
           "disabled": false,
@@ -88910,7 +92422,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Account name to which the pod belongs</p>",
+          "document": "<p>Account name to which the pod belongs.</p>",
           "example": "70000*******",
           "member": "string",
           "name": "OwnerAccountName",
@@ -88921,7 +92433,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>appid of the account associated with the pod</p>",
+          "document": "<p>appid of the account to which the pod belongs.</p>",
           "example": "260000000",
           "member": "uint64",
           "name": "OwnerAppId",
@@ -88932,7 +92444,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>uin of the account to which the pod belongs</p>",
+          "document": "<p>uin of the account to which the pod belongs.</p>",
           "example": "70000*******",
           "member": "string",
           "name": "OwnerUin",
@@ -88965,7 +92477,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Cluster status.</p><p>Enumeration values: </p><ul><li>Running: Running, </li><li>Exception: Exception, </li><li>Unknown: Unknown, </li><li>Creating: Creating.</li></ul>",
+          "document": "<p>Cluster status.</p><p>Valid values:</p><ul><li>Running: Running</li><li>Exception: Exceptional</li><li>Unknown: Unknown</li><li>Creating: Creating</li></ul>",
           "example": "Running",
           "member": "string",
           "name": "ClusterStatus",
@@ -88976,7 +92488,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Image cmd</p>",
+          "document": "<p>Image cmd.</p>",
           "example": "sleep infinity",
           "member": "string",
           "name": "Cmd",
@@ -88987,7 +92499,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Pod unique id</p>",
+          "document": "<p>Unique Pod id.</p>",
           "example": "f2a7ca3cde2e00283f1b584a4a2810de",
           "member": "string",
           "name": "PodId",
@@ -89002,6 +92514,17 @@
           "example": "814fe1612b3df5b197bf9129471e26ae",
           "member": "string",
           "name": "ClusterCaMd5",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Container asset status.</p><p>Valid values:</p><ul><li>Running: Running</li><li>Unknown: Unknown</li></ul>",
+          "example": "RUNNING",
+          "member": "string",
+          "name": "ContainerStatus",
           "output_required": false,
           "required": false,
           "type": "string",
@@ -89136,6 +92659,374 @@
         }
       ],
       "usage": "both"
+    },
+    "ImageBuildRiskDetail": {
+      "document": "Image build instruction risk details",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Image Id.</p>",
+          "example": "1055",
+          "member": "uint64",
+          "name": "Id",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Build risk rule Id.</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "RuleId",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Rule name.</p>",
+          "example": "代码应避免硬编码密码和密钥",
+          "member": "string",
+          "name": "RuleName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Rule description.</p>",
+          "example": "应用程序代码中不应硬编码密码或密钥。",
+          "member": "string",
+          "name": "Description",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Instruction content.</p>",
+          "example": "RUN /bin/sh -c echo \"$AK\"=************************************ # ********",
+          "member": "string",
+          "name": "Instruction",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Image ID.</p>",
+          "example": "1512",
+          "member": "uint64",
+          "name": "ImageId",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Image layer Id.</p>",
+          "example": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+          "member": "string",
+          "name": "LayerId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Image layer sequence number.</p>",
+          "example": "4",
+          "member": "uint64",
+          "name": "LayerIndex",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Risk level.</p><p>Enumeration values:</p><ul><li>1: Low risk</li><li>2: Medium risk</li><li>3: High risk</li><li>4: Critical risk</li></ul>",
+          "example": "HIGH",
+          "member": "string",
+          "name": "Level",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of affected repository images.</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "AffectedRegistryImageCount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of affected CICD images.</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "AffectedCICDImageCount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Time when the risk was first discovered.</p><p>Parameter format: YYYY-MM-DD hh:mm:ss</p>",
+          "example": "2026-10-17T03:38:04+08:00",
+          "member": "string",
+          "name": "FirstFoundTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Time when the risk was last discovered.</p><p>Parameter format: YYYY-MM-DD hh:mm:ss</p>",
+          "example": "2026-10-19T03:44:03+08:00",
+          "member": "string",
+          "name": "LatestFoundTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Remediation suggestion.</p>",
+          "example": "将密码和密钥移至密钥管理服务（如 Vault、云 KMS）或通过 Kubernetes Secrets 以文件方式挂载，避免硬编码在代码或环境变量中。",
+          "member": "string",
+          "name": "FixSuggestion",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Image name.</p>",
+          "example": "43.134.73.109/yancyw/poc-test-all:v07",
+          "member": "string",
+          "name": "ImageName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Image Tag.</p>",
+          "example": "v07",
+          "member": "string",
+          "name": "ImageTag",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "ImageCICDAccessToken": {
+      "document": "token for accessing the container image CI/CD.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>CI/CD Token Id</p>",
+          "example": "10238",
+          "member": "uint64",
+          "name": "Id",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>CI/CD name.</p>",
+          "example": "v*******-test-****",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Desensitized CI/CD Token.</p>",
+          "example": "f871c274-****-****-****-****7ac2",
+          "member": "string",
+          "name": "Token",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Retention period of scan results.</p><p>Unit: day.</p>",
+          "example": "30",
+          "member": "uint64",
+          "name": "Period",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of scanned images.</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "ImageCnt",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of scanned files.</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "IaCFileCnt",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Account name.</p>",
+          "example": "***-管理员",
+          "member": "string",
+          "name": "OwnerAccountName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Account uin.</p>",
+          "example": "700002365149",
+          "member": "string",
+          "name": "OwnerUin",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Account appid.</p>",
+          "example": "260083796",
+          "member": "uint64",
+          "name": "OwnerAppId",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Latest scan status.</p><p>Valid values:</p><ul><li>NOT_SCANNED: Not scanned</li><li>SCANNING: Scanning</li><li>SCAN_EXCEPTION: Scan exception</li><li>FINISHED: Scanned</li></ul>",
+          "example": "NOT_SCANNED",
+          "member": "string",
+          "name": "LastScanStatus",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Latest CI/CD scan status.</p>",
+          "example": "FINISHED",
+          "member": "string",
+          "name": "LastCICDScanStatus",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Latest CI/CD scan time.</p><p>Format: YYYY-MM-DD hh:mm:ss</p>",
+          "example": "2026-09-15T17:57:12+08:00",
+          "member": "string",
+          "name": "LastCICDScanTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Reason for the last CI/CD scan failure.</p>",
+          "example": "请求仓库信息或下载镜像失败，网络连接失败或镜像不存在",
+          "member": "string",
+          "name": "CICDScanFailReason",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Solution to the last CI/CD scan failure.</p>",
+          "example": "检查仓库安全组配置或重新同步镜像信息后重试",
+          "member": "string",
+          "name": "CICDScanSolution",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Latest IaC scan status.</p>",
+          "example": "SCAN_EXCEPTION",
+          "member": "string",
+          "name": "LastIaCScanStatus",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Latest IaC scan time.</p><p>Format: YYYY-MM-DD hh:mm:ss</p>",
+          "example": "2026-09-22T16:44:32+08:00",
+          "member": "string",
+          "name": "LastIaCScanTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Reason for the last IaC scan failure.</p>",
+          "example": "检测超时",
+          "member": "string",
+          "name": "IaCScanFailReason",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Solution to the last IaC scan failure.</p>",
+          "example": "请稍后重试",
+          "member": "string",
+          "name": "IaCScanSolution",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
     },
     "ImageComponent": {
       "document": "Image component information",
@@ -90496,11 +94387,11 @@
       "usage": "out"
     },
     "ImageScanAssetTarget": {
-      "document": "Image scanning mirror matching configuration",
+      "document": "Image scan image match configuration",
       "members": [
         {
           "disabled": false,
-          "document": "<p>Target image match mode</p><p>Enumeration values:</p><ul><li>ALL: all images</li><li>MANUAL: select</li><li>AUTO_MATCH: auto-match</li></ul>",
+          "document": "<p>Target image match mode</p><p>Valid values:</p><ul><li>ALL: All images</li><li>MANUAL: Manual selection</li><li>AUTO_MATCH: Auto match</li></ul>",
           "example": "MANUAL",
           "member": "string",
           "name": "Mode",
@@ -90511,7 +94402,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Image id excluded from scan in mirror mode for all</p>",
+          "document": "<p>IDs of images excluded from scanning in all-image mode</p>",
           "example": "[\"814\"]",
           "member": "string",
           "name": "ExcludeImages",
@@ -90522,7 +94413,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>id of the mirror that needs to be scanned in manual selection mode</p>",
+          "document": "<p>IDs of images to scan in manual selection mode</p>",
           "example": "[\"4694\"]",
           "member": "string",
           "name": "Images",
@@ -90533,7 +94424,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Matching configuration in auto-match mode</p>",
+          "document": "<p>Match configuration in auto match mode</p>",
           "example": "无",
           "member": "ImageScanAutoMatchConfig",
           "name": "AutoMatch",
@@ -90546,11 +94437,11 @@
       "usage": "both"
     },
     "ImageScanAutoMatchConfig": {
-      "document": "Image scanning auto-match configuration",
+      "document": "Image scan auto-match configuration",
       "members": [
         {
           "disabled": false,
-          "document": "<p>Match mode</p><p>Enumeration values:</p><ul><li>BY_CLUSTER: select by cluster</li><li>RUNNING_CONTAINER: images running on the container cluster</li><li>LATEST_VERSION: latest version image</li><li>LOCAL_HOST: images running on the host node</li></ul>",
+          "document": "<p>Match mode.</p><p>Valid values:</p><ul><li>BY_CLUSTER: Select by cluster.</li><li>RUNNING_CONTAINER: Images running on the container cluster.</li><li>LATEST_VERSION: Latest image version.</li><li>LOCAL_HOST: Images running on the host node.</li></ul>",
           "example": "[\"BY_CLUSTER\"]",
           "member": "string",
           "name": "Modes",
@@ -90574,11 +94465,11 @@
       "usage": "both"
     },
     "ImageScanRegistryFilter": {
-      "document": "Image repository scanning filter",
+      "document": "Image repository scan filter.",
       "members": [
         {
           "disabled": false,
-          "document": "<p>Repository type</p>",
+          "document": "<p>Repository type.</p>",
           "example": "[\"ccr\"]",
           "member": "string",
           "name": "RegistryType",
@@ -90589,7 +94480,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Repository namespace</p>",
+          "document": "<p>Repository namespace.</p>",
           "example": "[\"openclaw\"]",
           "member": "string",
           "name": "Namespace",
@@ -90602,11 +94493,11 @@
       "usage": "both"
     },
     "ImageScanScheduleConfig": {
-      "document": "Image scanning cycle configuration",
+      "document": "Image scan cycle configuration",
       "members": [
         {
           "disabled": false,
-          "document": "<p>Cycle type</p><p>Enumeration values:</p><ul><li>DAILY: Daily</li><li>WEEKLY: Weekly</li><li>MONTHLY: Monthly</li></ul>",
+          "document": "<p>Cycle type.</p><p>Valid values:</p><ul><li>DAILY: Daily</li><li>WEEKLY: Weekly</li><li>MONTHLY: Monthly</li></ul>",
           "example": "DAILY",
           "member": "string",
           "name": "CycleType",
@@ -90617,7 +94508,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Specific date. For weekly type: 1-7 (Monday to Sunday); for monthly type: 1-31; disabled for daily type.</p>",
+          "document": "<p>Specific date. For the weekly type: 1-7 (Monday to Sunday); For the monthly type: 1-31; Not applicable for the daily type.</p>",
           "example": "[1]",
           "member": "uint64",
           "name": "CycleDays",
@@ -90628,7 +94519,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Scan start time</p><p>Parameter format: hh:mm</p>",
+          "document": "<p>Scan start time.</p><p>Parameter format: hh:mm</p>",
           "example": "16:00:00",
           "member": "string",
           "name": "StartTime",
@@ -90639,10 +94530,137 @@
         },
         {
           "disabled": false,
-          "document": "<p>Time zone</p>",
+          "document": "<p>Time zone.</p>",
           "example": "Asia/Shanghai",
           "member": "string",
           "name": "Timezone",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "ImageSensitiveFileWhitelist": {
+      "document": "Container image sensitive file allowlist",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Sensitive file allowlist id.</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "RuleId",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Account name to which the allowlist belongs.</p>",
+          "example": "多账号-管理员",
+          "member": "string",
+          "name": "OwnerAccountName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>uin of the account to which the allowlist belongs.</p>",
+          "example": "700002365149",
+          "member": "string",
+          "name": "OwnerUin",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>appid of the account to which the allowlist belongs.</p>",
+          "example": "260083796",
+          "member": "uint64",
+          "name": "OwnerAppId",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Allowlist scope.</p><p>Valid values:</p><ul><li>0: Selected images</li><li>1: All images</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Scope",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>id of the image on which the allowlist takes effect.</p>",
+          "example": "[10104]",
+          "member": "uint64",
+          "name": "ImageIds",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>File Md5.</p>",
+          "example": "615fbab7eba88fe3d29d243253ebba3c",
+          "member": "string",
+          "name": "Md5",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Remarks.</p>",
+          "example": "测试规则",
+          "member": "string",
+          "name": "Remark",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Status.</p><p>Valid values:</p><ul><li>0: The allowlist is invalid.</li><li>1: The allowlist is valid.</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Status",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Sensitive file allowlist name.</p>",
+          "example": "测试规则",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Update time.</p><p>Parameter format: YYYY-MM-DD hh:mm:ss</p>",
+          "example": "2026-10-08T16:27:41+08:00",
+          "member": "string",
+          "name": "UpdateTime",
           "output_required": false,
           "required": false,
           "type": "string",
@@ -93553,6 +97571,216 @@
       ],
       "usage": "out"
     },
+    "LocalAssetComponent": {
+      "document": "Component information in the asset",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Component name</p>",
+          "example": "systemd-shared",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Component version</p>",
+          "example": "2.38-49.tl4.1",
+          "member": "string",
+          "name": "Version",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Component type</p>",
+          "example": "APP_COMPONENT",
+          "member": "string",
+          "name": "Type",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>First discovered time</p><p>Parameter format: YYYY-MM-DD hh:mm:ss</p>",
+          "example": "2026-11-24T03:01:02+08:00",
+          "member": "string",
+          "name": "FirstFoundTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Last discovered time</p><p>Parameter format: YYYY-MM-DD hh:mm:ss</p>",
+          "example": "2026-12-01T03:01:11+08:00",
+          "member": "string",
+          "name": "LatestFoundTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Component id</p>",
+          "example": "14935369",
+          "member": "string",
+          "name": "Id",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Account name of the component</p>",
+          "example": "cwptest",
+          "member": "string",
+          "name": "OwnerAccountName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>appid of the account to which the component belongs</p>",
+          "example": "260082268",
+          "member": "uint64",
+          "name": "OwnerAppId",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>uin of the account to which the component belongs</p>",
+          "example": "700002332361",
+          "member": "string",
+          "name": "OwnerUin",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of affected local images</p>",
+          "example": "19",
+          "member": "uint64",
+          "name": "AffectedLocalImageCount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "LocalImageAssociatedAssetCount": {
+      "document": "Number of assets associated with the local image",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Image ID.</p>",
+          "example": "1092554",
+          "member": "uint64",
+          "name": "Id",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of hosts associated with the image.</p>",
+          "example": "9",
+          "member": "uint64",
+          "name": "HostCount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of containers associated with the image.</p>",
+          "example": "30",
+          "member": "uint64",
+          "name": "ContainerCount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Account name to which the image belongs.</p>",
+          "example": "多账号-管理员",
+          "member": "string",
+          "name": "OwnerAccountName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>appid of the account to which the image belongs.</p>",
+          "example": "260083796",
+          "member": "uint64",
+          "name": "OwnerAppId",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>uin of the account to which the image belongs.</p>",
+          "example": "700002365149",
+          "member": "string",
+          "name": "OwnerUin",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of super nodes associated with the image.</p>",
+          "example": "4",
+          "member": "uint64",
+          "name": "SuperNodeHostCount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Number of clusters associated with the image.</p>",
+          "example": "6",
+          "member": "uint64",
+          "name": "ClusterCount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "Location": {
       "document": "Location information",
       "members": [
@@ -94518,7 +98746,7 @@
       "usage": "in"
     },
     "LogColumn": {
-      "document": "Log column information",
+      "document": "Log column information.",
       "members": [
         {
           "disabled": false,
@@ -94544,7 +98772,7 @@
       "usage": "out"
     },
     "LogContextInfo": {
-      "document": "Context information of log retrieval",
+      "document": "Log search context information",
       "members": [
         {
           "disabled": false,
@@ -94559,7 +98787,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>context</p>",
+          "document": "<p>Context</p>",
           "example": "context-aa",
           "member": "string",
           "name": "Context",
@@ -94869,11 +99097,11 @@
       "usage": "out"
     },
     "LogHighLightItem": {
-      "document": "Log highlight information",
+      "document": "Log highlighting information.",
       "members": [
         {
           "disabled": false,
-          "document": "<p>Key</p>",
+          "document": "<p>Key.</p>",
           "example": "msg",
           "member": "string",
           "name": "Key",
@@ -94945,7 +99173,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>Key</p>",
+          "document": "<p>Key.</p>",
           "example": "level",
           "member": "string",
           "name": "Key",
@@ -94967,7 +99195,7 @@
       "usage": "out"
     },
     "LogItems": {
-      "document": "Log entry list",
+      "document": "List of log entries.",
       "members": [
         {
           "disabled": false,
@@ -95035,11 +99263,11 @@
       "usage": "out"
     },
     "LogSearchErrors": {
-      "document": "Log retrieval error message",
+      "document": "Log retrieval error information.",
       "members": [
         {
           "disabled": false,
-          "document": "<p>Topic</p>",
+          "document": "<p>Topic.</p>",
           "example": "mock-topic-251308491",
           "member": "string",
           "name": "TopicId",
@@ -95071,11 +99299,11 @@
       "usage": "out"
     },
     "LogSearchInfos": {
-      "document": "Log retrieval information",
+      "document": "Log search information.",
       "members": [
         {
           "disabled": false,
-          "document": "<p>Topic</p>",
+          "document": "<p>Topic.</p>",
           "example": "csip-test-logaccess-251308491-tcss-container_assets",
           "member": "string",
           "name": "TopicId",
@@ -95085,7 +99313,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Time interval</p>",
+          "document": "<p>Time interval.</p>",
           "example": "180",
           "member": "int64",
           "name": "Period",
@@ -95095,7 +99323,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>context</p>",
+          "document": "<p>Context.</p>",
           "example": "Y29udGV4dC1mMzI5ZTc0Ny05NzM1LTRmNDQtYjk4NS1hMDA2NjcwNDMwYWIxNzc2MzEwNjMyMzU2",
           "member": "string",
           "name": "Context",
@@ -95107,11 +99335,11 @@
       "usage": "out"
     },
     "LogSearchResult": {
-      "document": "Log retrieval results",
+      "document": "Log search result",
       "members": [
         {
           "disabled": false,
-          "document": "<p>Time</p>",
+          "document": "<p>Time.</p>",
           "example": "1778205767000",
           "member": "int64",
           "name": "Time",
@@ -95121,7 +99349,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Topic</p>",
+          "document": "<p>Topic.</p>",
           "example": "csip-test-logaccess-251308491-tcss-container_assets",
           "member": "string",
           "name": "TopicId",
@@ -95151,7 +99379,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>File name</p>",
+          "document": "<p>File name.</p>",
           "example": "/var/log/mock.log",
           "member": "string",
           "name": "FileName",
@@ -95181,7 +99409,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>json data</p>",
+          "document": "<p>json data.</p>",
           "example": "{\"container_port\":\"3333\"}",
           "member": "string",
           "name": "LogJson",
@@ -95201,7 +99429,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>log message</p>",
+          "document": "<p>log information.</p>",
           "example": "mock raw log",
           "member": "string",
           "name": "RawLog",
@@ -95221,7 +99449,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Highlighted Information</p>",
+          "document": "<p>Highlighted information.</p>",
           "example": "无",
           "member": "LogHighLightItem",
           "name": "HighLights",
@@ -95233,7 +99461,7 @@
       "usage": "out"
     },
     "LogSearchTopics": {
-      "document": "Topic information of log retrieval",
+      "document": "Log retrieval topic information.",
       "members": [
         {
           "disabled": false,
@@ -95247,7 +99475,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Normal information</p>",
+          "document": "<p>Normal information.</p>",
           "example": "无",
           "member": "LogSearchInfos",
           "name": "Infos",
@@ -104474,6 +108702,51 @@
       ],
       "type": "object"
     },
+    "ModifyImageCICDAccessTokenRequest": {
+      "document": "ModifyImageCICDAccessToken request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-12e1se11\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Image repository id.</p>",
+          "example": "10241",
+          "member": "uint64",
+          "name": "Id",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Retention period of scan results.</p>",
+          "example": "90",
+          "member": "uint64",
+          "name": "Period",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyImageCICDAccessTokenResponse": {
+      "document": "ModifyImageCICDAccessToken response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "ModifyImageRegistryRequest": {
       "document": "ModifyImageRegistry request structure.",
       "members": [
@@ -104987,6 +109260,78 @@
     },
     "ModifyImageVulWhitelistResponse": {
       "document": "ModifyImageVulWhitelist response structure.",
+      "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyLocalImageSensitiveFileWhitelistRequest": {
+      "document": "ModifyLocalImageSensitiveFileWhitelist request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Trojan allowlist id.</p>",
+          "example": "63",
+          "member": "uint64",
+          "name": "RuleId",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Member id of the organization account.</p>",
+          "example": "[\"mem-tencent-1eea1069187aa5a6\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Allowlist scope.</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Scope",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Remarks.</p>",
+          "example": "测试**",
+          "member": "string",
+          "name": "Remark",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to enable.</p><p>Valid values:</p><ul><li>0: Disabled</li><li>1: Enabled</li></ul>",
+          "example": "0",
+          "member": "uint64",
+          "name": "Status",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Allowlist name.</p>",
+          "example": "测试**",
+          "member": "string",
+          "name": "Name",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyLocalImageSensitiveFileWhitelistResponse": {
+      "document": "ModifyLocalImageSensitiveFileWhitelist response structure.",
       "members": [
         {
           "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
@@ -117528,6 +121873,108 @@
       ],
       "usage": "out"
     },
+    "ShareQuotaAppInfo": {
+      "document": "Account information.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "AppID of the account.",
+          "example": "1302114615",
+          "member": "int64",
+          "name": "AppID",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "UIN of the account.",
+          "example": "100011132178",
+          "member": "string",
+          "name": "Uin",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Account nickname. For multi-cloud accounts, the identifier name specified by the account is returned first.",
+          "example": "多账号-成员一",
+          "member": "string",
+          "name": "NickName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Cloud type of the account.\nValid values:\n0: Tencent Cloud\n1: Amazon Web Services\n2: Microsoft Azure\n3: Google Cloud\n4: Alibaba Cloud\n5: Huawei Cloud",
+          "example": "0",
+          "member": "int64",
+          "name": "CloudType",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "ShareQuotaModuleInfo": {
+      "document": "Shared quota information of the billing module",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Billing module<br>Valid values:<br>AKSK: Cloud API anomaly monitoring<br>DNS: DNS threat monitoring<br>SDL: Log analysis<br>DSPM: Data security posture management<br>CSPM: Cloud security posture management<br>CWP: Host security<br>IMAGE_SCAN: Container image scan<br>CONTAINER: Container security<br>NET_SCAN: Network vulnerability scan</p>",
+          "example": "AKSK",
+          "member": "string",
+          "name": "Module",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether the module has a valid order. true indicates that there is a valid order and it can be shared; false indicates that there is no valid order and it cannot be shared.</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "HasOrder",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of AppIDs of accounts with which the module is currently shared. The maximum number is the number of organization members, and duplicates are not supported. An empty array is returned when there is no valid order.</p>",
+          "example": "[116732198]",
+          "member": "int64",
+          "name": "SharedAppIDList",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of AppIDs of target accounts with which the module can be shared. The maximum number is the number of organization members, excluding the operator, accounts that have already purchased the module quota, and accounts with which the module quota has been shared by other accounts. An empty array is returned when the operator has no valid order.</p>",
+          "example": "[1302114615]",
+          "member": "int64",
+          "name": "ShareableAppIDList",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Reason why the module cannot be shared. Returned only when the target account is a single member. An empty string is returned when the module can be shared. When the module cannot be shared, the value is the same as the exclusion reason of the ModifyShareQuota API:<br>SELF: The target account is the operator.<br>SELF_BOUGHT: The target account has already purchased the module quota.<br>SHARED_BY_OTHER: The module quota has been shared with the target account by another account.<br>NO_ORDER: The operator has no valid order for the module.<br>When the target account consists of multiple members, this parameter is always an empty string. Determine the shareable accounts through ShareableAppIDList.</p>",
+          "example": "SELF",
+          "member": "string",
+          "name": "NonShareableReason",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "SkillCapabilityTag": {
       "document": "Skill capacity tag",
       "members": [
@@ -128555,7 +133002,7 @@
         },
         {
           "disabled": false,
-          "document": "Defined in the middle platform:\n1: equal to; 2: greater than; 3: less than; 4: greater than or equal to; 5: less than or equal to; 6: not equal to; 9: fuzzy match; 13: non-fuzzy match; 14: bitwise AND\nEnter 7 for exact match and 9 for fuzzy match. \n",
+          "document": "Definition in the middle platform:\n1: equal to; 2: greater than; 3: less than; 4: greater than or equal to; 5: less than or equal to; 6: not equal to; 9: fuzzy match; 13: non-fuzzy match; 14: bitwise AND\nEnter 7 for exact match and 9 for fuzzy match. \n",
           "example": "9",
           "member": "int64",
           "name": "OperatorType",

@@ -72,6 +72,14 @@
         "title": "Check the application result of a free certificate. Successfully applied for a free certificate."
       }
     ],
+    "CheckResource": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: teo.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CheckResource\n<Common request parameters>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"IsExistsResource\": false,\n        \"RequestId\": \"eab60b8e-df20-4ef1-b952-3c220fab8035\"\n    }\n}",
+        "title": "Checking Whether a Resource Exists"
+      }
+    ],
     "ConfirmMultiPathGatewayOriginACL": [
       {
         "document": "Confirm that the instance with ZoneId 'zone-27q0p0bal192' and GatewayId 'mpgw-lbxuhk1oh' has updated the latest origin-pull IP range to the origin server firewall.",
