@@ -7,7 +7,7 @@ from tccli.plugins.sso import texts, configs
 
 
 def logout_command_entrypoint(args, parsed_globals):
-    """Log out the current profile and clear the shared session cache for its authUrl."""
+    """登出当前 Profile 并清除对应 authUrl 的共享会话缓存（其他 Profile 现有临时密钥不受影响，但不再自动刷新）。"""
     language = parsed_globals.get("language")
     if not language:
         language = configs.DEFAULT_LANG
