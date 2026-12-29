@@ -64,7 +64,7 @@ def login(args, profile, language):
     characters = string.ascii_letters + string.digits
     state = ''.join(random.choice(characters) for x in range(32))
 
-    token = _get_token(auth_url, state, language)
+    token = _get_token(auth_url, state, language, profile)
 
     if token["State"] != state:
         raise ValueError("invalid state %s" % token["State"])
@@ -79,6 +79,7 @@ def login(args, profile, language):
     except Exception as e:
         if from_cache and sso.is_token_expired_error(e):
             sso.delete_session_cache(auth_url)
+            sso.clear_inline_login_token(profile)
             print_message(_("cached_session_expired"))
         raise
 
@@ -107,11 +108,14 @@ def login(args, profile, language):
         return
 
     specified_role = args.get("rolename", "")
+    specified_role_id = args.get("roleid", "")
+    role_key = "RoleConfigurationId" if specified_role_id else "RoleConfigurationName"
+    specified_role = specified_role_id or specified_role
     if specified_role:
-        role = next((x for x in roles if x["RoleConfigurationName"] == specified_role), None)
+        role = next((x for x in roles if x[role_key] == specified_role), None)
         if not role:
             print_message(
-                _("specified_role_not_found") % (specified_role, ",".join(x["RoleConfigurationName"] for x in roles)))
+                _("specified_role_not_found") % (specified_role, ",".join(x[role_key] for x in roles)))
             return
     else:
         default_idx = 0
@@ -122,18 +126,22 @@ def login(args, profile, language):
         role = roles[idx]
 
     print_message("role: %s" % role["RoleConfigurationName"])
+    print_message("role id: %s" % role["RoleConfigurationId"])
 
     saml_resp = sso.gen_saml_response(
         login_token, "RoleSAML", account["Uin"], "", role["RoleConfigurationId"], site)
 
     cache_enabled = sso.is_session_cache_enabled()
     if from_cache:
-        zone_id = token["ZoneId"]
+        zone_id = token.get("ZoneId")
+        if not zone_id:
+            zone_id = sso.verify_login_skey(login_token, site)["ZoneId"]
         sso_expires = token["ExpiresAt"]
         duration = min(duration, max(sso._SKEY_REFRESH_SAFE_DUR, int(sso_expires - time.time())))
     else:
-        zone_id = sso.verify_login_skey(login_token, site)["ZoneId"]
-        sso_expires = int(time.time()) + _SSO_SESSION_DEFAULT_DUR
+        token_info = sso.verify_login_skey(login_token, site)
+        zone_id = token_info["ZoneId"]
+        sso_expires = int(token_info.get("ExpiresAt") or 0) or int(time.time()) + _SSO_SESSION_DEFAULT_DUR
         if cache_enabled:
             sso.save_session_cache(auth_url, login_token, site, zone_id, sso_expires)
 
@@ -158,8 +166,8 @@ def login(args, profile, language):
     print_message(_("login_success") % sso.cred_path_of_profile(profile))
 
 
-def _get_token(auth_url, state, language):
-    """Acquire an SSO LoginToken: reuse valid shared cache when enabled, otherwise open browser and poll."""
+def _get_token(auth_url, state, language, profile=None):
+    """Acquire an SSO LoginToken: reuse shared cache (when enabled) or this profile inline login token before browser sign-in."""
     if sso.is_session_cache_enabled():
         cache = sso.load_session_cache(auth_url)
         if cache and int(cache["expiresAt"] - time.time()) >= sso._SKEY_REFRESH_SAFE_DUR:
@@ -170,6 +178,19 @@ def _get_token(auth_url, state, language):
                 "Site": cache["site"],
                 "ZoneId": cache["zoneId"],
                 "ExpiresAt": cache["expiresAt"],
+                "FromCache": True,
+            }
+
+    if profile:
+        cached = sso.load_login_token(profile)
+        if cached and (cached["expiresAt"] - time.time()) >= sso._SKEY_REFRESH_SAFE_DUR:
+            print_message(_("login_token_valid") % max(0, int((cached["expiresAt"] - time.time()) / 60)))
+            return {
+                "State": state,
+                "Token": cached["token"],
+                "Site": cached["site"],
+                "ZoneId": cached.get("zoneId", ""),
+                "ExpiresAt": cached["expiresAt"],
                 "FromCache": True,
             }
 
