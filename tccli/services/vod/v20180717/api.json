@@ -2182,7 +2182,7 @@
       "usage": "out"
     },
     "AdaptiveDynamicStreamingTaskInput": {
-      "document": "Input parameter type for video to adaptive bitrate stream",
+      "document": "Input parameter type for adaptive bitrate streaming of a video.",
       "members": [
         {
           "disabled": false,
@@ -2208,7 +2208,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Traceable watermark.</p>",
+          "document": "<p>Traceability watermark.</p>",
           "example": "无",
           "member": "TraceWatermarkInput",
           "name": "TraceWatermark",
@@ -2241,7 +2241,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>External subtitle list. The element is Subtitle ID. Supports multiple subtitles, up to 16.</p>",
+          "document": "<p>External subtitle list, whose elements are subtitle IDs. Up to 16 subtitles are supported.</p>",
           "example": "[\"z8gnl*H\"]",
           "member": "string",
           "name": "SubtitleSet",
@@ -2252,7 +2252,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Subtitle suppression information list. Up to 2 supported.</p>",
+          "document": "<p>Subtitle burn-in list. Up to 2 subtitles are supported.</p>",
           "example": "无",
           "member": "SubtitleInfoInput",
           "name": "SubtitleInfoSet",
@@ -2263,7 +2263,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Third-party DRM encryption information. It is not currently supported to initiate tasks using third-party DRM information via task flow.</p>",
+          "document": "<p>Third-party DRM encryption information. Currently, initiating tasks with third-party DRM information through task flows is not supported.</p>",
           "example": "无",
           "member": "ThirdPartyDrmInfo",
           "name": "DrmInfo",
@@ -2274,8 +2274,8 @@
         },
         {
           "disabled": false,
-          "document": "<p>The save path of the output file.</p>\n<p>OutputAsIndependentMedia must be set to ON.<br>It must be used together with an application in <a href=\"https://www.tencentcloud.com/document/product/266/126825?from_cn_redirect=1\">FileID + Path mode</a>.</p>",
-          "example": "/my-adaptive-dynamic-streaming/video.m3u8",
+          "document": "<p>Save path of the output file. The following variable names can be used:</p><ul><li><code>{inputName}</code>: Source object file name without extension</li><li><code>{inputFormat}</code>: Source object file extension without <code>.</code></li><li><code>{format}</code>: Output file extension without <code>.</code></li><li><code>{definition}</code>: ID of the processing template used by this subtask</li><li><code>{inputFileId}</code>: FileId of the source media asset</li></ul><p>Requires OutputAsIndependentMedia=ON<br>Needs to be used with the <a href=\"https://www.tencentcloud.com/document/product/266/126825?from_cn_redirect=1\">FileID + Path mode</a> application</p>",
+          "example": "/my-adaptive-dynamic-streaming/{definition}.m3u8",
           "member": "string",
           "name": "OutputObjectPath",
           "output_required": false,
@@ -57458,7 +57458,7 @@
       "usage": "out"
     },
     "TranscodeTaskInput": {
-      "document": "Transcode task input parameter type",
+      "document": "Transcoding task input parameter type",
       "members": [
         {
           "disabled": false,
@@ -57484,7 +57484,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Traceable watermark.</p>",
+          "document": "<p>Source tracing watermark.</p>",
           "example": "无",
           "member": "TraceWatermarkInput",
           "name": "TraceWatermark",
@@ -57517,7 +57517,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Mosaic list. Up to 10 images are supported.</p>",
+          "document": "<p>Mosaic list. Up to 10 mosaics are supported.</p>",
           "example": "无",
           "member": "MosaicInput",
           "name": "MosaicSet",
@@ -57528,7 +57528,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Opening and ending content list. Up to 10 supported.</p>",
+          "document": "<p>Opening and ending credits list. Up to 10 opening and ending credits are supported.</p>",
           "example": "无",
           "member": "HeadTailTaskInput",
           "name": "HeadTailSet",
@@ -57539,7 +57539,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Start time offset of the transcoded video, in seconds.</p><li>If not specified or set to 0, the transcoded video starts from the start position of the original video;</li><li>If the value is greater than 0 (assuming n), the transcoded video starts from the nth second of the original video;</li><li>If the value is less than 0 (assuming -n), the transcoded video starts from the position n seconds before the end of the original video.</li>",
+          "document": "<p>Start time offset of the transcoded video, in seconds.</p><li>If not specified or set to 0, the transcoded video starts from the beginning of the original video.</li><li>If the value is greater than 0 (assuming n), the transcoded video starts from the nth second of the original video.</li><li>If the value is less than 0 (assuming -n), the transcoded video starts from n seconds before the end of the original video.</li>",
           "example": "2",
           "member": "float",
           "name": "StartTimeOffset",
@@ -57572,7 +57572,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Subtitle suppression information list. Up to 2 supported.</p>",
+          "document": "<p>Subtitle burn-in list. Up to 2 subtitles are supported.</p>",
           "example": "无",
           "member": "SubtitleInfoInput",
           "name": "SubtitleInfoSet",
@@ -57583,8 +57583,8 @@
         },
         {
           "disabled": false,
-          "document": "<p>The save path of the output file.</p>\n<p>OutputAsIndependentMedia must be set to ON.<br>It must be used together with an application in <a href=\"https://www.tencentcloud.com/document/product/266/126825?from_cn_redirect=1\">FileID + Path mode</a>.</p>",
-          "example": "/my-mp4/video.mp4",
+          "document": "<p>Save path of the output file. The following variable names can be used:</p><ul><li><code>{inputName}</code>: Source object file name without extension</li><li><code>{inputFormat}</code>: Source object file extension without <code>.</code></li><li><code>{format}</code>: Output file extension without <code>.</code></li><li><code>{definition}</code>: ID of the processing template used by this subtask</li><li><code>{inputFileId}</code>: FileId of the source media asset</li></ul><p>Requires OutputAsIndependentMedia=ON<br>Needs to be used with the <a href=\"https://www.tencentcloud.com/document/product/266/126825?from_cn_redirect=1\">FileID + Path mode</a> application</p>",
+          "example": "/my-mp4/{definition}.mp4",
           "member": "string",
           "name": "OutputObjectPath",
           "output_required": false,

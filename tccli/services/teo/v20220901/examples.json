@@ -1234,6 +1234,14 @@
         "title": "Query the deployment historical record list of a specified reasoning service"
       }
     ],
+    "DescribeInferenceServiceInstances": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: teo.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeInferenceServiceInstances\n<Common request parameters>\n\n{\n    \"ZoneId\": \"zone-3w4******yv9\",\n    \"ServiceId\": \"inf-p9o******pha\",\n    \"Filters\": [\n        {\n            \"Name\": \"Status\",\n            \"Values\": [\n                \"Running\"\n            ]\n        }\n    ],\n    \"SortBy\": \"CreateTime\",\n    \"SortOrder\": \"Desc\",\n    \"Limit\": 10\n}",
+        "output": "{\n    \"Response\": {\n        \"Instances\": [\n            {\n                \"CreateTime\": \"2026-11-01T12:01:00Z\",\n                \"InstanceId\": \"01b8614c************f23068b299703f5754\",\n                \"Status\": \"Running\"\n            }\n        ],\n        \"TotalCount\": 1,\n        \"RequestId\": \"d60f25a5-aabe-463a-a765-e935e99af0d8\"\n    }\n}",
+        "title": "Querying the List of Instances of the Inference Service in a Specified Status"
+      }
+    ],
     "DescribeInferenceServiceMonitorData": [
       {
         "document": "",
