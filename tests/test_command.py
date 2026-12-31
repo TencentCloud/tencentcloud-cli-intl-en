@@ -728,23 +728,15 @@ def test_D14_create_parser_returns_cliarg_parser():
 
 
 def test_D15_clicommand_call_with_as_alias():
-    """D15: on __call__, when the first argument is 'as' -> replace it with 'autoscaling' (if that service exists)."""
+    """D15: 'as' command alias maps directly to the autoscaling ServiceCommand."""
     cli = CLICommand()
     avail = cli._cli_data.get_available_services()
     if "autoscaling" not in avail:
         pytest.skip("autoscaling service not available")
-    # Simulate args=["as", "help"]
-    args = ["as", "help"]
-    try:
-        cli(args)
-    except SystemExit:
-        # The help command usually ends with SystemExit
-        pass
-    except Exception:
-        # Other exceptions are also allowed -- we only verify 'as' is rewritten to 'autoscaling'
-        pass
-    # Verify the side effect: args[0] has been replaced
-    assert args[0] == "autoscaling"
+    cmap = cli._get_command_map()
+    assert "as" in cmap
+    assert cmap["as"] is cmap["autoscaling"]
+    assert cmap["as"]._service_name == "autoscaling"
 
 
 # ============================================================

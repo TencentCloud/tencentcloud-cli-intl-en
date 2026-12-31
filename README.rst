@@ -56,6 +56,17 @@ Usage
 
 Note: If a parameter is not a basic type (number or string), you need to specify a json string format. For example, above parameter `Placement` is a dictionary object, so its format is a quoted json string `'{"Zone":"ap-guangzhou-2"}'`. For list type parameter, such as `SecurityGroupIds`, its format is a quoted json string like `["sg-1q2w3e4r"]`.
 
+Debug Mode
+----------
+
+You can add ``--debug`` (or set the environment variable ``TCCLI_DEBUG=1``) to turn on debug logging and inspect detailed request and response logs:
+
+.. code-block:: sh
+
+    tccli cvm DescribeZones --debug
+    # Or enable via environment variable
+    TCCLI_DEBUG=1 tccli cvm DescribeZones
+
 Compliance Notice
 =================
 
