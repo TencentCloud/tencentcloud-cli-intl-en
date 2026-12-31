@@ -120,7 +120,7 @@
       "status": "online"
     },
     "CloseSSL": {
-      "document": "Disable SSL encryption",
+      "document": "This API is used to disable SSL encryption.",
       "input": "CloseSSLRequest",
       "name": "Disables SSL encryption",
       "output": "CloseSSLResponse",
@@ -229,6 +229,13 @@
       "input": "CreateProxyEndPointRequest",
       "name": "Creates a database proxy connection point",
       "output": "CreateProxyEndPointResponse",
+      "status": "online"
+    },
+    "CreateProxyEndPoints": {
+      "document": "This API is used to create database proxy connection points in batches.",
+      "input": "CreateProxyEndPointsRequest",
+      "name": "Creates database proxy connection points in batches",
+      "output": "CreateProxyEndPointsResponse",
       "status": "online"
     },
     "CreateResourcePackage": {
@@ -581,6 +588,13 @@
       "output": "DescribeInstanceParamsResponse",
       "status": "online"
     },
+    "DescribeInstanceServerlessQuota": {
+      "document": "This API is used to query the serverless elastic configuration of a cluster.",
+      "input": "DescribeInstanceServerlessQuotaRequest",
+      "name": "Queries the serverless elastic configuration of cluster instances",
+      "output": "DescribeInstanceServerlessQuotaResponse",
+      "status": "online"
+    },
     "DescribeInstanceSlowQueries": {
       "document": "This API is used to query the slow log details of an instance. Subject to platform return size limits, return results may be truncated if they are too large.",
       "input": "DescribeInstanceSlowQueriesRequest",
@@ -831,6 +845,13 @@
       "input": "DescribeSQLExecutionPlanRequest",
       "name": "Queries SQL execution plans",
       "output": "DescribeSQLExecutionPlanResponse",
+      "status": "online"
+    },
+    "DescribeSSLStatus": {
+      "document": "This API is used to query the SSL status of an instance.",
+      "input": "DescribeSSLStatusRequest",
+      "name": "Queries the SSL status of an instance",
+      "output": "DescribeSSLStatusResponse",
       "status": "online"
     },
     "DescribeSaveBackupClusters": {
@@ -1267,6 +1288,13 @@
       "output": "ModifyResourcePackagesDeductionPriorityResponse",
       "status": "online"
     },
+    "ModifySSL": {
+      "document": "This API is used to replace an SSL certificate.",
+      "input": "ModifySSLRequest",
+      "name": "Replaces an SSL certificate",
+      "output": "ModifySSLResponse",
+      "status": "online"
+    },
     "ModifyServerlessStrategy": {
       "document": "Modify a serverless policy",
       "input": "ModifyServerlessStrategyRequest",
@@ -1363,6 +1391,13 @@
       "input": "OpenReadOnlyInstanceExclusiveAccessRequest",
       "name": "Enables dedicated access group for read-only instances",
       "output": "OpenReadOnlyInstanceExclusiveAccessResponse",
+      "status": "online"
+    },
+    "OpenSSL": {
+      "document": "This API is used to enable SSL encryption.",
+      "input": "OpenSSLRequest",
+      "name": "Enables SSL encryption",
+      "output": "OpenSSLResponse",
       "status": "online"
     },
     "OpenWan": {
@@ -1482,6 +1517,13 @@
       "input": "SearchClusterTablesRequest",
       "name": "Lists data tables in a search cluster",
       "output": "SearchClusterTablesResponse",
+      "status": "online"
+    },
+    "SetInstanceServerlessQuota": {
+      "document": "This API is used to convert a standard cluster into a Serverless cluster.",
+      "input": "SetInstanceServerlessQuotaRequest",
+      "name": "Sets the Serverless elastic configuration of cluster instances",
+      "output": "SetInstanceServerlessQuotaResponse",
       "status": "online"
     },
     "SetLibraDBClusterRenewFlag": {
@@ -4450,7 +4492,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Task status.</p>",
+          "document": "<p>Task status</p><p>Valid values:</p><ul><li>waiting: Waiting for execution</li><li>processing: In progress</li><li>success: Succeeded</li><li>fail: Failed</li><li>paused: Paused (existing task status)</li><li>undoing: Rolling back</li><li>undoed: Rolled back</li></ul>",
           "example": "success",
           "member": "string",
           "name": "Status",
@@ -4990,6 +5032,89 @@
         }
       ],
       "type": "object"
+    },
+    "CertDetail": {
+      "document": "Certificate details",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Certificate ID</p>",
+          "example": "bsHZTsfi",
+          "member": "string",
+          "name": "CertId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Certificate alias</p>",
+          "example": "ssl证书",
+          "member": "string",
+          "name": "Alias",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Primary domain bound to the certificate</p>",
+          "example": "test.example.com",
+          "member": "string",
+          "name": "Domain",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Certificate source</p>",
+          "example": "upload",
+          "member": "string",
+          "name": "Source",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Expiration time (second-level timestamp)</p><p>Unit: second</p>",
+          "example": "1819868190",
+          "member": "int64",
+          "name": "EndTime",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Remaining days before certificate expiration</p>",
+          "example": "310",
+          "member": "int64",
+          "name": "RemainDays",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Certificate status. 1 indicates approved.</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "CertStatus",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
     },
     "CheckCreateLibraDBInstanceRequest": {
       "document": "CheckCreateLibraDBInstance request structure.",
@@ -5749,6 +5874,16 @@
         },
         {
           "disabled": false,
+          "document": "<p>Serverless elastic configuration information of the instance.</p>",
+          "example": "无",
+          "member": "InstanceServerlessQuotaInfo",
+          "name": "ServerlessQuotaInfo",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
           "document": "<p>AI optimizer status</p>",
           "example": "无",
           "member": "AIOptimizerStatus",
@@ -6110,6 +6245,42 @@
           "member": "string",
           "name": "ReadOnlyValue",
           "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "ClusterServerlessQuotaConfig": {
+      "document": "serverless elastic configuration of the cluster.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Instance type.</p><p>Valid values:</p><ul><li>rw: read/write</li><li>ro: read-only</li></ul>",
+          "example": "ro",
+          "member": "string",
+          "name": "InstanceType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Serverless elastic CCU upper limit of the instance.</p>",
+          "example": "4",
+          "member": "float",
+          "name": "MaxCcu",
+          "output_required": false,
+          "type": "float",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Serverless elastic status of the instance.</p><p>Valid values:</p><ul><li>opening: enabling</li><li>opened: enabled</li><li>closing: disabling</li><li>closed: disabled</li></ul>",
+          "example": "closed",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
           "type": "string",
           "value_allowed_null": false
         }
@@ -7111,6 +7282,15 @@
         },
         {
           "disabled": false,
+          "document": "<p>Storage architecture type. </p><p>Valid values:</p><ul><li>1.0: Version 1.0, the default value</li><li>2.0: Version 2.0</li></ul>",
+          "example": "2.0",
+          "member": "string",
+          "name": "StorageVersion",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
           "document": "<p>Cluster level, nullable. For example, P0, P1. (This field can be ignored.)</p>",
           "example": "P0",
           "member": "string",
@@ -7144,6 +7324,15 @@
           "name": "SemiSyncTimeout",
           "required": false,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Serverless elastic configuration of the cluster instance.</p>",
+          "example": "无",
+          "member": "ServerlessQuotaConfig",
+          "name": "ServerlessQuotaConfigs",
+          "required": false,
+          "type": "list"
         }
       ],
       "type": "object"
@@ -8160,12 +8349,68 @@
       ],
       "type": "object"
     },
+    "CreateProxyEndPointsRequest": {
+      "document": "CreateProxyEndPoints request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Cluster ID.</p>",
+          "example": "cynosdbmysql-e4q3jddv",
+          "member": "string",
+          "name": "ClusterId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Parameter configuration of proxyEndPoint</p>",
+          "example": "无",
+          "member": "ProxyEndPointItem",
+          "name": "ProxyEndPointItems",
+          "required": true,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateProxyEndPointsResponse": {
+      "document": "CreateProxyEndPoints response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Async flow ID.</p>",
+          "example": "17679",
+          "member": "int64",
+          "name": "FlowId",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Async task ID.</p>",
+          "example": "25278",
+          "member": "int64",
+          "name": "TaskId",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "CreateProxyRequest": {
       "document": "CreateProxy request structure.",
       "members": [
         {
           "disabled": false,
-          "document": "Cluster ID",
+          "document": "<p>Cluster ID.</p>",
           "example": "cynosdbmysql-mwg7212w",
           "member": "string",
           "name": "ClusterId",
@@ -8174,7 +8419,7 @@
         },
         {
           "disabled": false,
-          "document": "Number of CPU cores",
+          "document": "<p>Number of cpu cores</p>",
           "example": "2",
           "member": "int64",
           "name": "Cpu",
@@ -8183,7 +8428,7 @@
         },
         {
           "disabled": false,
-          "document": "memory",
+          "document": "<p>Memory</p>",
           "example": "4000",
           "member": "int64",
           "name": "Mem",
@@ -8192,7 +8437,16 @@
         },
         {
           "disabled": false,
-          "document": "VPC ID. Default value: the VPC ID of the cluster.",
+          "document": "<p>Proxy kernel version. If not specified, the latest stable version is used by default (for allowlist users, the appoint policy prevails). If explicitly specified, the system checks in real time whether the version is in the set of proxy versions supported by the current cluster. If not, an error is returned. If the cluster has read-only instances with columnar indexes enabled, the selected version must not be lower than the minimum version required for columnar forwarding (for example, 1.4.7).</p>",
+          "example": "1.4.7",
+          "member": "string",
+          "name": "ProxyVersion",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>VPC ID. By default, it is the same as the cluster VPC ID.</p>",
           "example": "vpc-5l7l5q11",
           "member": "string",
           "name": "UniqueVpcId",
@@ -8201,7 +8455,7 @@
         },
         {
           "disabled": false,
-          "document": "VPC subnet ID. Default value: the cluster subnet ID.",
+          "document": "<p>VPC subnet ID. By default, it is the same as the cluster subnet ID.</p>",
           "example": "subnet-b5v6id11",
           "member": "string",
           "name": "UniqueSubnetId",
@@ -8210,7 +8464,7 @@
         },
         {
           "disabled": false,
-          "document": "Number of database proxy group nodes (this parameter is no longer recommended. Use ProxyZones instead)",
+          "document": "<p>Number of database proxy group nodes. This parameter is no longer recommended. Use ProxyZones instead.</p>",
           "example": "2",
           "member": "int64",
           "name": "ProxyCount",
@@ -8219,7 +8473,7 @@
         },
         {
           "disabled": false,
-          "document": "Connection pool type: SessionConnectionPool (session-level connection pool)",
+          "document": "<p>Connection pool type: SessionConnectionPool (session-level connection pool)</p>",
           "example": "SessionConnectionPool",
           "member": "string",
           "name": "ConnectionPoolType",
@@ -8228,7 +8482,7 @@
         },
         {
           "disabled": false,
-          "document": "Whether connection pool is enabled. yes: enabled; no: not enabled",
+          "document": "<p>Whether to enable the connection pool. yes: enable; no: disable.</p>",
           "example": "yes",
           "member": "string",
           "name": "OpenConnectionPool",
@@ -8237,7 +8491,7 @@
         },
         {
           "disabled": false,
-          "document": "Connection pool threshold. Unit: second",
+          "document": "<p>Connection pool threshold, in seconds.</p>",
           "example": "0",
           "member": "int64",
           "name": "ConnectionPoolTimeOut",
@@ -8246,8 +8500,8 @@
         },
         {
           "disabled": false,
-          "document": "Security group ID array",
-          "example": "sg-qwaszx",
+          "document": "<p>Array of security group IDs.</p>",
+          "example": "[\"sg-qwaszx\"]",
           "member": "string",
           "name": "SecurityGroupIds",
           "required": false,
@@ -8255,7 +8509,7 @@
         },
         {
           "disabled": false,
-          "document": "Description.",
+          "document": "<p>Description.</p>",
           "example": "一区代理",
           "member": "string",
           "name": "Description",
@@ -8264,8 +8518,8 @@
         },
         {
           "disabled": false,
-          "document": "Database node information (either this parameter or ProxyCount is required)",
-          "example": "[{\"ProxyNodeZone\": \"ap-guangzhou-3\",\"ProxyNodeCount\": \"2\"}]",
+          "document": "<p>Database node information. Either this parameter or ProxyCount must be specified.</p>",
+          "example": "无",
           "member": "ProxyZone",
           "name": "ProxyZones",
           "required": false,
@@ -8279,7 +8533,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Async process ID",
+          "document": "<p>Async process ID.</p>",
           "example": "358874",
           "member": "int64",
           "name": "FlowId",
@@ -8289,7 +8543,7 @@
         },
         {
           "disabled": false,
-          "document": "Asynchronous Task ID",
+          "document": "<p>Async task ID.</p>",
           "example": "1063084",
           "member": "int64",
           "name": "TaskId",
@@ -8299,7 +8553,7 @@
         },
         {
           "disabled": false,
-          "document": "Database Proxy Group ID",
+          "document": "<p>Database proxy group ID.</p>",
           "example": "cynosdbmysql-proxy-1qasdfre",
           "member": "string",
           "name": "ProxyGroupId",
@@ -9677,6 +9931,16 @@
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Indicates whether the instance is in the second-level rollback link.</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "IsInInstantRollbackChain",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -10319,6 +10583,16 @@
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Serverless elastic information of the instance.</p>",
+          "example": "无",
+          "member": "InstanceServerlessQuotaInfo",
+          "name": "ServerlessQuotaInfo",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -10714,6 +10988,16 @@
           "name": "StorageVersion",
           "output_required": false,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Serverless elastic information of the instance.</p>",
+          "example": "无",
+          "member": "InstanceServerlessQuotaInfo",
+          "name": "ServerlessQuotaInfo",
+          "output_required": false,
+          "type": "object",
           "value_allowed_null": false
         }
       ],
@@ -13854,7 +14138,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Cluster ID.",
+          "document": "<p>Cluster ID.</p>",
           "example": "cynosdbmysql-ck8fmk11",
           "member": "string",
           "name": "ClusterId",
@@ -13863,7 +14147,16 @@
         },
         {
           "disabled": false,
-          "document": "Pagination Offset",
+          "document": "<p>DB name (fuzzy match supported).</p>",
+          "example": "[\"database\"]",
+          "member": "string",
+          "name": "FuzzyDBNames",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Pagination offset.</p>",
           "example": "0",
           "member": "int64",
           "name": "Offset",
@@ -13872,7 +14165,7 @@
         },
         {
           "disabled": false,
-          "document": "Page limit",
+          "document": "<p>Pagination limit.</p>",
           "example": "10",
           "member": "int64",
           "name": "Limit",
@@ -13887,7 +14180,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Total number of entries.",
+          "document": "<p>Total quantity.</p>",
           "example": "3",
           "member": "int64",
           "name": "TotalCount",
@@ -13897,7 +14190,7 @@
         },
         {
           "disabled": false,
-          "document": "Pagination Offset",
+          "document": "<p>Pagination offset.</p>",
           "example": "1",
           "member": "int64",
           "name": "Offset",
@@ -13907,7 +14200,7 @@
         },
         {
           "disabled": false,
-          "document": "Database list.",
+          "document": "<p>Database list.</p>",
           "example": "[\"database_1\",\"database_2\"]",
           "member": "string",
           "name": "Databases",
@@ -13917,7 +14210,7 @@
         },
         {
           "disabled": false,
-          "document": "Pagination limit",
+          "document": "<p>Pagination limit.</p>",
           "example": "20",
           "member": "int64",
           "name": "Limit",
@@ -14911,6 +15204,62 @@
           "member": "InstanceParamItem",
           "name": "Items",
           "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeInstanceServerlessQuotaRequest": {
+      "document": "DescribeInstanceServerlessQuota request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Cluster ID.</p>",
+          "example": "cynosdbmysql-mf7uf72f",
+          "member": "string",
+          "name": "ClusterId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Instance type.</p><p>Valid values:</p><ul><li>rw: read/write</li><li>ro: read-only</li></ul>",
+          "example": "rw",
+          "member": "string",
+          "name": "InstanceType",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeInstanceServerlessQuotaResponse": {
+      "document": "DescribeInstanceServerlessQuota response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Serverless elastic configuration of the cluster instance.</p>",
+          "example": "无",
+          "member": "ClusterServerlessQuotaConfig",
+          "name": "QuotaConfigs",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Serverless elastic status of the cluster instance.</p>",
+          "example": "无",
+          "member": "InstanceServerlessQuotaInfo",
+          "name": "InstanceQuotas",
+          "output_required": false,
           "type": "list",
           "value_allowed_null": false
         },
@@ -18092,6 +18441,82 @@
       ],
       "type": "object"
     },
+    "DescribeSSLStatusRequest": {
+      "document": "DescribeSSLStatus request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "Cluster ID",
+          "example": "cynosdbmysql-bzxxrmtq",
+          "member": "string",
+          "name": "ClusterId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "Instance ID.",
+          "example": "cynosdbmysql-ins-bzxxrmtq",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeSSLStatusResponse": {
+      "document": "DescribeSSLStatus response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "yes-enabled, no-disabled",
+          "example": "no",
+          "member": "string",
+          "name": "IsOpenSSL",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Certificate download address.",
+          "example": "https://tencentdb-user-crt-54163.cos.ap-nanjing.myqclouda.com/cluster.zip",
+          "member": "string",
+          "name": "DownloadUrl",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Certificate type</p><p>Valid values:</p><ul><li>platform: cloud certificate</li><li>custom: custom certificate</li></ul>",
+          "example": "custom",
+          "member": "string",
+          "name": "CertType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Custom certificate details. This parameter has a value only when CertType=custom.</p>",
+          "example": "无",
+          "member": "CertDetail",
+          "name": "CertDetail",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeSaveBackupClustersRequest": {
       "document": "DescribeSaveBackupClusters request structure.",
       "members": [
@@ -18360,19 +18785,55 @@
       "members": [
         {
           "disabled": false,
-          "document": "Cluster ID",
+          "document": "<p>Cluster ID. Either this parameter or Zone/DbVersion/CynosVersion is required: It is required when querying proxy versions supported by existing clusters; If not passed, it indicates a pre-creation query scenario, in which case Zone, DbVersion, and CynosVersion must be passed at the same time.</p>",
           "example": "cynosdbmysql-mwg7121e",
           "member": "string",
           "name": "ClusterId",
-          "required": true,
+          "required": false,
           "type": "string"
         },
         {
           "disabled": false,
-          "document": "Database Proxy Group ID",
+          "document": "<p>Database proxy group ID. It is valid only when ClusterId is passed. If passed, the current proxy version is returned.</p>",
           "example": "cynosdbmysql-proxy-aroh7ka2",
           "member": "string",
           "name": "ProxyGroupId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>AZ, such as ap-guangzhou-3. It is required in the pre-creation query scenario (when ClusterId is not passed).</p>",
+          "example": "ap-guangzhou-3",
+          "member": "string",
+          "name": "Zone",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Database engine version, such as 5.7 and 8.0. It is required in the pre-creation query scenario (when ClusterId is not passed).</p>",
+          "example": "8.0",
+          "member": "string",
+          "name": "DbVersion",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Target kernel version, such as 3.1.20.001. It is required in the pre-creation query scenario (when ClusterId is not passed).</p>",
+          "example": "3.1.20.001",
+          "member": "string",
+          "name": "CynosVersion",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Storage version. Valid values: 1.0 and 2.0. This parameter is optional and valid only in the pre-creation query scenario.</p>",
+          "example": "1.0",
+          "member": "string",
+          "name": "StorageVersion",
           "required": false,
           "type": "string"
         }
@@ -18384,7 +18845,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Collection of supported database proxy versions",
+          "document": "<p>Supported database proxy versions</p>",
           "example": "[\"1.3.7\",\"1.3.9\",\"1.2.1\",\"1.3.14\"]",
           "member": "string",
           "name": "SupportProxyVersions",
@@ -18394,7 +18855,7 @@
         },
         {
           "disabled": false,
-          "document": "Current proxy version number",
+          "document": "<p>Current proxy version</p>",
           "example": "1.3.13",
           "member": "string",
           "name": "CurrentProxyVersion",
@@ -18404,8 +18865,8 @@
         },
         {
           "disabled": false,
-          "document": "Proxy version details",
-          "example": "[{\"ProxyVersion\": \"1.3.7\",\"ProxyVersionType\": \"DEPRECATED\"},{\"ProxyVersion\": \"1.3.9\",\"ProxyVersionType\": \"DEPRECATED\"}]",
+          "document": "<p>Proxy version details</p>",
+          "example": "无",
           "member": "ProxyVersionInfo",
           "name": "SupportProxyVersionDetail",
           "output_required": true,
@@ -21170,6 +21631,62 @@
       ],
       "usage": "out"
     },
+    "InstanceServerlessQuotaInfo": {
+      "document": "serverless elastic configuration details of the instance.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Instance ID.</p>",
+          "example": "cynosdbmysql-ins-7h4treqm",
+          "member": "string",
+          "name": "InstanceId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Instance type.</p><p>Valid values:</p><ul><li>rw: read/write</li><li>ro: read-only</li></ul>",
+          "example": "ro",
+          "member": "string",
+          "name": "InstanceType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Maximum CCU specification.</p>",
+          "example": "8",
+          "member": "float",
+          "name": "MaxCcu",
+          "output_required": false,
+          "type": "float",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Serverless elastic enablement status of the instance.</p><p>Valid values:</p><ul><li>opening: enabling</li><li>opened: enabled</li><li>closing: disabling</li><li>closed: disabled</li></ul>",
+          "example": "opened",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Time when Serverless elasticity is enabled.</p>",
+          "example": "2026-08-26 16:30:21",
+          "member": "string",
+          "name": "EnableTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "InstanceSet": {
       "document": "Instance information",
       "members": [
@@ -21587,7 +22104,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Cluster ID",
+          "document": "<p>Cluster ID.</p>",
           "example": "cynosdbpg-bzxxrmtq",
           "member": "string",
           "name": "ClusterId",
@@ -21596,7 +22113,7 @@
         },
         {
           "disabled": false,
-          "document": "This parameter has been deprecated.",
+          "document": "<p>This parameter is deprecated.</p>",
           "example": "MYSQL",
           "member": "string",
           "name": "DbType",
@@ -21605,7 +22122,7 @@
         },
         {
           "disabled": false,
-          "document": "Reason type for instance return",
+          "document": "<p>Reason type for instance return.</p>",
           "example": "[1,2,3]",
           "member": "int64",
           "name": "IsolateReasonTypes",
@@ -21614,7 +22131,7 @@
         },
         {
           "disabled": false,
-          "document": "Supplementary reason for instance return",
+          "document": "<p>Additional reasons for instance return.</p>",
           "example": "隔离原因",
           "member": "string",
           "name": "IsolateReason",
@@ -21623,10 +22140,19 @@
         },
         {
           "disabled": false,
-          "document": "Retain backup. true: retain (fees will be incurred)",
+          "document": "<p>Whether to retain backups. true: retain (fees will be incurred).</p>",
           "example": "false",
           "member": "bool",
           "name": "SaveBackup",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Immediately and permanently deletes the read-only instance.</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "ImmediateRecycleRo",
           "required": false,
           "type": "bool"
         }
@@ -21638,7 +22164,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Task flow ID (returned for postpaid or serverless resources; to sync task status if necessary, please use the DescribeFlow API)",
+          "document": "<p>Task flow ID (returned for postpaid or serverless resources. To synchronize the task status, use the DescribeFlow API).</p>",
           "example": "147284",
           "member": "int64",
           "name": "FlowId",
@@ -21648,7 +22174,7 @@
         },
         {
           "disabled": false,
-          "document": "Refund order number (returned for prepaid resources. If you need to synchronize the order status, please use the billing product's DescribeDealsByCond to synchronize the order status.)",
+          "document": "<p>Refund order number (returned for prepaid resources. To synchronize the order status, use the DescribeDealsByCond API of the billing service).</p>",
           "example": "[\"20241226054077125855171\"]",
           "member": "string",
           "name": "DealNames",
@@ -21670,7 +22196,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Cluster ID",
+          "document": "<p>Cluster ID.</p>",
           "example": "cynosdbmysql-ins-bzkxxrmt",
           "member": "string",
           "name": "ClusterId",
@@ -21679,7 +22205,7 @@
         },
         {
           "disabled": false,
-          "document": "Instance ID array, for example, [\"cynosdbbmysql-ins-asd\",\"cynosdbmysql-ins-zxc\"]",
+          "document": "<p>Instance ID array, for example, [&quot;cynosdbbmysql-ins-asd&quot;,&quot;cynosdbmysql-ins-zxc&quot;]</p>",
           "example": "[\"cynosdbmysql-ixgbd0di\\n\"]",
           "member": "string",
           "name": "InstanceIdList",
@@ -21688,7 +22214,7 @@
         },
         {
           "disabled": false,
-          "document": "This parameter has been deprecated.",
+          "document": "<p>This parameter is deprecated.</p>",
           "example": "MYSQL",
           "member": "string",
           "name": "DbType",
@@ -21697,7 +22223,7 @@
         },
         {
           "disabled": false,
-          "document": "Refund reason type of the instance",
+          "document": "<p>Reason type for instance return</p>",
           "example": "[1,2,3]",
           "member": "int64",
           "name": "IsolateReasonTypes",
@@ -21706,7 +22232,7 @@
         },
         {
           "disabled": false,
-          "document": "Supplementary reason for instance return",
+          "document": "<p>Additional information about the instance return reason</p>",
           "example": "退还原因",
           "member": "string",
           "name": "IsolateReason",
@@ -21715,10 +22241,19 @@
         },
         {
           "disabled": false,
-          "document": "Retain backups",
+          "document": "<p>Retain backups</p>",
           "example": "false",
           "member": "bool",
           "name": "SaveBackup",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Immediately and permanently delete the read-only instance</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "ImmediateRecycleRo",
           "required": false,
           "type": "bool"
         }
@@ -21730,7 +22265,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Task flow id.",
+          "document": "<p>Task flow id.</p>",
           "example": "147285",
           "member": "int64",
           "name": "FlowId",
@@ -21740,7 +22275,7 @@
         },
         {
           "disabled": false,
-          "document": "Order ID of the isolated instance (prepaid instance)",
+          "document": "<p>Order id of the isolated instance (prepaid instance).</p>",
           "example": "[\"8345452\"]",
           "member": "string",
           "name": "DealNames",
@@ -24647,7 +25182,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Cluster ID",
+          "document": "<p>Cluster ID.</p>",
           "example": "cynosdbmysql-jhi2gdi0",
           "member": "string",
           "name": "ClusterId",
@@ -24656,7 +25191,7 @@
         },
         {
           "disabled": false,
-          "document": "List of parameters to modify. Each element is a combination of ParamName, CurrentValue, and OldValue. ParamName is the parameter name, CurrentValue is the current value, and OldValue is the old value and is not validated.",
+          "document": "<p>List of parameters to modify. Each element is a combination of ParamName, CurrentValue, and OldValue. ParamName is the parameter name, CurrentValue is the current value, and OldValue is the previous value and is not verified.</p>",
           "example": "无",
           "member": "ParamItem",
           "name": "ParamList",
@@ -24665,7 +25200,7 @@
         },
         {
           "disabled": false,
-          "document": "Execute during the maintenance period - yes, immediate execution - no",
+          "document": "<p>Whether to execute during the maintenance window. yes: execute during the maintenance window; no: execute immediately.</p>",
           "example": "yes",
           "member": "string",
           "name": "IsInMaintainPeriod",
@@ -24680,12 +25215,22 @@
       "members": [
         {
           "disabled": false,
-          "document": "Async request Id, used for querying results",
+          "document": "<p>Async request Id, used to query the result</p>",
           "example": "56317d06-8078-4e5c-b675-9e048995c820",
           "member": "string",
           "name": "AsyncRequestId",
           "output_required": true,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Task ID</p>",
+          "example": "122424",
+          "member": "int64",
+          "name": "TaskId",
+          "output_required": false,
+          "type": "int",
           "value_allowed_null": false
         },
         {
@@ -25181,7 +25726,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Cluster ID",
+          "document": "<p>Cluster ID.</p>",
           "example": "cynosdbmysql-j8zw5111",
           "member": "string",
           "name": "ClusterId",
@@ -25190,8 +25735,8 @@
         },
         {
           "disabled": false,
-          "document": "Instance ID.",
-          "example": "cynosdbmysql-ins-1rfvx111",
+          "document": "<p>Instance ID.</p>",
+          "example": "[\"cynosdbmysql-ins-i448qqew\"]",
           "member": "string",
           "name": "InstanceIds",
           "required": false,
@@ -25199,8 +25744,8 @@
         },
         {
           "disabled": false,
-          "document": "Cluster parameter list, for example, [{           \"CurrentValue\":\"2\",        \"ParamName\":\"auto_increment_increment\"}]",
-          "example": "[{\"CurrentValue\":\"2\",\"OldValue\":\"1\",\"ParamName\":\"auto_increment_increment\"}]",
+          "document": "<p>List of cluster parameters, for example, [{           &quot;CurrentValue&quot;:&quot;2&quot;,        &quot;ParamName&quot;:&quot;auto_increment_increment&quot;}].</p>",
+          "example": "无",
           "member": "ModifyParamItem",
           "name": "ClusterParamList",
           "required": false,
@@ -25208,8 +25753,8 @@
         },
         {
           "disabled": false,
-          "document": "Instance parameter list, for example, [{           \"CurrentValue\":\"2\",        \"ParamName\":\"innodb_stats_transient_sample_pages\"}]",
-          "example": "[{\"CurrentValue\":\"2\",\"OldValue\":\"1\",\"ParamName\":\"auto_increment_increment\"}]",
+          "document": "<p>List of instance parameters, for example, [{           &quot;CurrentValue&quot;:&quot;2&quot;,        &quot;ParamName&quot;:&quot;innodb_stats_transient_sample_pages&quot;}].</p>",
+          "example": "无",
           "member": "ModifyParamItem",
           "name": "InstanceParamList",
           "required": false,
@@ -25217,7 +25762,7 @@
         },
         {
           "disabled": false,
-          "document": "yes: modify within the Ops time window. no: immediately execute (default value).",
+          "document": "<p>yes: modify within the maintenance window. no: execute immediately (default value).</p>",
           "example": "no",
           "member": "string",
           "name": "IsInMaintainPeriod",
@@ -25232,7 +25777,17 @@
       "members": [
         {
           "disabled": false,
-          "document": "Task ID.",
+          "document": "<p>Task ID</p>",
+          "example": "112248",
+          "member": "int64",
+          "name": "TaskId",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Async task flow ID</p>",
           "example": "147286",
           "member": "int64",
           "name": "FlowId",
@@ -26285,6 +26840,70 @@
     "ModifyResourcePackagesDeductionPriorityResponse": {
       "document": "ModifyResourcePackagesDeductionPriority response structure.",
       "members": [
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifySSLRequest": {
+      "document": "ModifySSL request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "Cluster ID",
+          "example": "cynosdbmysql-or36zk9b",
+          "member": "string",
+          "name": "ClusterId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "Instance ID.",
+          "example": "cynosdbmysql-ins-94jnwnkq",
+          "member": "string",
+          "name": "InstanceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Certificate type.</p><p>Valid values:</p><ul><li>platform: Cloud certificate</li><li>custom: Custom certificate</li></ul>",
+          "example": "custom",
+          "member": "string",
+          "name": "CertType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Certificate ID. Required when CertType is custom.</p>",
+          "example": "bcLI2t1W",
+          "member": "string",
+          "name": "CertId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifySSLResponse": {
+      "document": "ModifySSL response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Task ID.</p>",
+          "example": "11375",
+          "member": "int64",
+          "name": "TaskId",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
         {
           "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
           "member": "string",
@@ -27466,7 +28085,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Cluster ID",
+          "document": "<p>Cluster ID.</p>",
           "example": "cynosdbmysql-12345678",
           "member": "string",
           "name": "ClusterId",
@@ -27475,7 +28094,7 @@
         },
         {
           "disabled": false,
-          "document": "Port.",
+          "document": "<p>Port.</p>",
           "example": "3306",
           "member": "string",
           "name": "Port",
@@ -27484,8 +28103,8 @@
         },
         {
           "disabled": false,
-          "document": "Security group ID",
-          "example": " [\"sg-nm4bjh11\",\"sg-nm4bjh22\"]",
+          "document": "<p>Security group ID.</p>",
+          "example": "[\"sg-nm4bjh11\",\"sg-nm4bjh22\"]",
           "member": "string",
           "name": "SecurityGroupIds",
           "required": false,
@@ -27499,7 +28118,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Process ID for initiation",
+          "document": "<p>Enablement process ID.</p>",
           "example": "147287",
           "member": "int64",
           "name": "FlowId",
@@ -27659,6 +28278,80 @@
           "member": "int64",
           "name": "FlowId",
           "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "OpenSSLRequest": {
+      "document": "OpenSSL request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "Cluster ID",
+          "example": "cynosdbmysql-bzxxrmtq",
+          "member": "string",
+          "name": "ClusterId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "Instance ID.",
+          "example": "cynosdbmysql-ins-bzxxrmtq",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Certificate type</p><p>Valid values:</p><ul><li>platform: Cloud certificate</li><li>custom: Custom certificate</li></ul><p>Default value: platform</p>",
+          "example": "custom",
+          "member": "string",
+          "name": "CertType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Certificate ID. Required when CertType is custom.</p>",
+          "example": "bbyGSycd",
+          "member": "string",
+          "name": "CertId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "OpenSSLResponse": {
+      "document": "OpenSSL response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "Task flow ID.",
+          "example": "147285",
+          "member": "int64",
+          "name": "FlowId",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Task ID.",
+          "example": "148726",
+          "member": "int64",
+          "name": "TaskId",
+          "output_required": false,
           "type": "int",
           "value_allowed_null": false
         },
@@ -28821,6 +29514,15 @@
           "name": "ProxyZones",
           "required": false,
           "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>proxy version</p>",
+          "example": "1.4.7",
+          "member": "string",
+          "name": "ProxyVersion",
+          "required": false,
+          "type": "string"
         }
       ],
       "usage": "in"
@@ -28983,6 +29685,199 @@
         }
       ],
       "usage": "in"
+    },
+    "ProxyEndPointItem": {
+      "document": "Batch proxy access point configuration",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>vpc id</p>",
+          "example": "vpc-mvev6kw9",
+          "member": "string",
+          "name": "UniqueVpcId",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Subnet ID.</p>",
+          "example": "subnet-oxrmkp18",
+          "member": "string",
+          "name": "UniqueSubnetId",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Security group list.</p>",
+          "example": "[\"sg-2uzdz3cv\"]",
+          "member": "string",
+          "name": "SecurityGroupIds",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Weight mode.</p><p>Valid values:</p><ul><li>system: system allocation</li><li>custom: custom</li></ul>",
+          "example": "custom",
+          "member": "string",
+          "name": "WeightMode",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to automatically add read-only instances.</p><p>Valid values:</p><ul><li>yes: yes</li><li>no: no</li></ul>",
+          "example": "no",
+          "member": "string",
+          "name": "AutoAddRo",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Read/write type.</p><p>Valid values:</p><ul><li>READWRITE: read/write</li><li>READONLY: read-only</li></ul>",
+          "example": "READWRITE",
+          "member": "string",
+          "name": "RwType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to enable failover.</p><p>Valid values:</p><ul><li>yes: yes</li><li>no: no</li></ul>",
+          "example": "no",
+          "member": "string",
+          "name": "FailOver",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Consistency timeout period.</p>",
+          "example": "100",
+          "member": "int64",
+          "name": "ConsistencyTimeOut",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Consistency type.</p><p>Valid values:</p><ul><li>eventual: eventual consistency</li><li>global: global consistency</li><li>session: session consistency</li></ul><p>This parameter can be set only when the value of RwType is READWRITE.</p>",
+          "example": "eventual",
+          "member": "string",
+          "name": "ConsistencyType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to enable transaction splitting.</p><p>After it is enabled, reads and writes in a transaction are split to different instances for execution.</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "TransSplit",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Access mode.</p><p>Valid values:</p><ul><li>nearby: Nearby access</li><li>balance: Balanced allocation</li></ul>",
+          "example": "nearby",
+          "member": "string",
+          "name": "AccessMode",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Instances and weights.</p>",
+          "example": "无",
+          "member": "ProxyInstanceWeight",
+          "name": "InstanceWeights",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Description.</p>",
+          "example": "batch-desc-test-0",
+          "member": "string",
+          "name": "Description",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Automatic load mode.</p><p>Valid values:</p><ul><li>static: Static</li><li>dynamic: Adaptive</li></ul>",
+          "example": "static",
+          "member": "string",
+          "name": "LoadBalanceMode",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Whether to enable connection pool.</p><p>Valid values:</p><ul><li>yes: Enable</li><li>no: Disable</li></ul>",
+          "example": "no",
+          "member": "string",
+          "name": "OpenConnectionPool",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Connection pool type.</p><p>Valid values:</p><ul><li>SessionConnectionPool: Session-level connection pool</li><li>TransactionConnectionPool: Transaction-level connection pool</li></ul>",
+          "example": "SessionConnectionPool",
+          "member": "string",
+          "name": "ConnectionPoolType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Connection pool threshold.</p>",
+          "example": "15",
+          "member": "int64",
+          "name": "ConnectionPoolTimeOut",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
     },
     "ProxyGroup": {
       "document": "proxy group",
@@ -30769,7 +31664,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Cluster ID",
+          "document": "<p>Cluster ID.</p>",
           "example": "cynosdbpg-bzxxrmtq",
           "member": "string",
           "name": "ClusterId",
@@ -30778,7 +31673,7 @@
         },
         {
           "disabled": false,
-          "document": "Rollback policy. timeRollback: rollback by time point. snapRollback: rollback by backup file.",
+          "document": "<p>Rollback policy. timeRollback: roll back by point in time; snapRollback: roll back by backup file.</p>",
           "example": "snapRollback",
           "member": "string",
           "name": "RollbackStrategy",
@@ -30787,7 +31682,7 @@
         },
         {
           "disabled": false,
-          "document": "Backup file ID.\nRequired when the rollback policy is rollback by backup file.",
+          "document": "<p>Backup file ID.<br>Required when the rollback policy is snapRollback.</p>",
           "example": "1",
           "member": "uint64",
           "name": "RollbackId",
@@ -30796,7 +31691,7 @@
         },
         {
           "disabled": false,
-          "document": "Expected restore time.\nRequired if the rollback policy is timeRollback for rollback by time point.",
+          "document": "<p>Expected rollback time.<br>Required when the rollback policy is timeRollback.</p>",
           "example": "2022-01-20 00:00:00",
           "member": "string",
           "name": "ExpectTime",
@@ -30805,7 +31700,7 @@
         },
         {
           "disabled": false,
-          "document": "Expected threshold (abandoned)",
+          "document": "<p>Expected threshold (deprecated).</p>",
           "example": "1",
           "member": "uint64",
           "name": "ExpectTimeThresh",
@@ -30814,7 +31709,7 @@
         },
         {
           "disabled": false,
-          "document": "Database list for rollback",
+          "document": "<p>List of databases to roll back</p>",
           "example": "无",
           "member": "RollbackDatabase",
           "name": "RollbackDatabases",
@@ -30823,7 +31718,7 @@
         },
         {
           "disabled": false,
-          "document": "List of rollback database tables",
+          "document": "<p>List of database tables to roll back</p>",
           "example": "无",
           "member": "RollbackTable",
           "name": "RollbackTables",
@@ -30832,7 +31727,7 @@
         },
         {
           "disabled": false,
-          "document": "Point-in-Time Restore Mode. full: ordinary; db: quick; table: ultra-fast (ordinary is selected by default)",
+          "document": "<p>Rollback mode by point in time. full: normal; db: fast; table: ultra-fast. Default value: full.</p>",
           "example": "full",
           "member": "string",
           "name": "RollbackMode",
@@ -30841,7 +31736,7 @@
         },
         {
           "disabled": false,
-          "document": "Safe id",
+          "document": "<p>Vault id</p>",
           "example": "vault-b5044c44-9e41-4c88-b75d-72a77ed8a759",
           "member": "string",
           "name": "VaultId",
@@ -30856,7 +31751,17 @@
       "members": [
         {
           "disabled": false,
-          "document": "Task flow ID.",
+          "document": "<p>Task ID</p>",
+          "example": "124221",
+          "member": "int64",
+          "name": "TaskId",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Async task flow ID</p>",
           "example": "147283",
           "member": "int64",
           "name": "FlowId",
@@ -32387,6 +33292,39 @@
       ],
       "usage": "out"
     },
+    "ServerlessQuotaConfig": {
+      "document": "serverless elastic quota.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Instance type.</p><p>Valid values:</p><ul><li>rw: read/write</li><li>ro: read-only</li></ul>",
+          "example": "ro",
+          "member": "string",
+          "name": "InstanceType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Maximum CCU.</p>",
+          "example": "2",
+          "member": "float",
+          "name": "MaxCcu",
+          "required": false,
+          "type": "float"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Switch.</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enabled",
+          "required": false,
+          "type": "bool"
+        }
+      ],
+      "usage": "in"
+    },
     "ServerlessSpec": {
       "document": "serverless specification",
       "members": [
@@ -32508,6 +33446,52 @@
         }
       ],
       "usage": "out"
+    },
+    "SetInstanceServerlessQuotaRequest": {
+      "document": "SetInstanceServerlessQuota request structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Cluster ID.</p>",
+          "example": "cynosdbmysql-9tbxdtfl",
+          "member": "string",
+          "name": "ClusterId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>SLS specification configuration of the instance.</p>",
+          "example": "无",
+          "member": "ServerlessQuotaConfig",
+          "name": "ServerlessQuotaConfigs",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "SetInstanceServerlessQuotaResponse": {
+      "document": "SetInstanceServerlessQuota response structure.",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Task ID.</p>",
+          "example": "64769",
+          "member": "int64",
+          "name": "TaskId",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
     },
     "SetLibraDBClusterRenewFlagRequest": {
       "document": "SetLibraDBClusterRenewFlag request structure.",
@@ -34694,7 +35678,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Authorized user",
+          "document": "<p>Authorized user.</p>",
           "example": "root",
           "member": "string",
           "name": "DbUserName",
@@ -34705,7 +35689,7 @@
         },
         {
           "disabled": false,
-          "document": "Client IP",
+          "document": "<p>Client ip.</p>",
           "example": "%",
           "member": "string",
           "name": "DbHost",
@@ -34716,13 +35700,24 @@
         },
         {
           "disabled": false,
-          "document": "User permission",
+          "document": "<p>User permission.</p>",
           "example": "readonly",
           "member": "string",
           "name": "DbPrivilege",
           "output_required": true,
           "required": true,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>List of permission details.</p>",
+          "example": "[\"SELECT\"]",
+          "member": "string",
+          "name": "PrivilegeList",
+          "output_required": false,
+          "required": false,
+          "type": "list",
           "value_allowed_null": false
         }
       ],

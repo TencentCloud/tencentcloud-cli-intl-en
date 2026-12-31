@@ -616,10 +616,10 @@
     ],
     "UpdateOIDCConfig": [
       {
-        "document": " ",
-        "input": "POST / HTTP/1.1\nHost: cam.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: UpdateOIDCConfig\n<Common request parameters>\n\n{\n    \"IdentityKey\": \"ewogICAgImtleXMiOiBbCiAgICAgICAgewogIC************klJbUpsLV9jenYyT0kiCiAgICAgICAgfQogICAgXQp9\",\n    \"IdentityUrl\": \"https://test.qq.cn/\",\n    \"Name\": \"test-oidc\",\n    \"ClientId\": [\n        \"61adcf0*****9546\"\n    ],\n    \"Description\": \"Desc\"\n}",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"59b8efa4-cdd3-46dd-b9e7-0925aa1bee74\"\n    }\n}",
-        "title": "Modifying role OIDC configurations"
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cam.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: UpdateOIDCConfig\n<Common request parameters>\n\n{\n    \"IdentityUrl\": \"https://dev-6237974.okta.com\",\n    \"ClientId\": [\n        \"61adcf00620c31e3ddbc9546\"\n    ],\n    \"Name\": \"oidc\",\n    \"IdentityKey\": \"eyJrZXlzIjpbeyJrdHkiOiJSU0EiLCJ1c2UiOiJzaWciLCJraWQiOiI3S2Mz***********************************************************MNG1SOHEzSHhON3ZZMmVLOWFKZkI2c0NnUGhVNXRXZFhtWnJRMW9JIn1dfQ\",\n    \"Description\": \"Modify configuration information\",\n    \"AutoRotateKey\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"68bedb22-0c9d-4f83-9509-f79249ef7fd2\"\n    }\n}",
+        "title": "Modify Configuration Information"
       }
     ],
     "UpdatePasswordRules": [
